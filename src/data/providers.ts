@@ -1,0 +1,493 @@
+/**
+ * Verified MTD for Income Tax shortlist.
+ *
+ * Prices, year-end filing, free-via-bank notes and HMRC status are taken from
+ * provider pages and from HMRC software-finder checks published in November
+ * 2026. Introductory discounts (for example "90% off for six months") are not
+ * treated as the ongoing price. If a figure was not on a provider page we
+ * could rely on, the card says "Check provider site" or "Pricing varies".
+ *
+ * HMRC recognition is a technical listing, not a recommendation.
+ */
+
+export type Audience = "sole" | "landlord";
+export type YearEnd = "yes" | "quarterly-only" | "confirm";
+
+export type ProviderSource = {
+  label: string;
+  url: string;
+};
+
+export type Provider = {
+  id: string;
+  name: string;
+  url: string;
+  audiences: Audience[];
+  yearEnd: YearEnd;
+  bridging: boolean;
+  freeViaBank: boolean;
+  bankOffer: string | null;
+  /** True when an HMRC finder check listed foreign property. */
+  foreignProperty: boolean;
+  priceLabel: string;
+  priceDetail: string;
+  /**
+   * Ongoing monthly equivalent in pounds, before VAT where the provider
+   * prices ex VAT, ignoring short introductory discounts and bank deals.
+   * Null means we will not sort it as a known price.
+   */
+  sortMonthlyExVat: number | null;
+  /** Lowest listed plan is under £15 a month on the figure we publish. */
+  under15: boolean;
+  priceVerified: "provider" | "check";
+  bestFor: string;
+  watchOut: string;
+  hmrc: string;
+  sources: ProviderSource[];
+};
+
+export const providers: Provider[] = [
+  {
+    id: "flonancial",
+    name: "flonancial",
+    url: "https://flonancial.co.uk/",
+    audiences: ["sole", "landlord"],
+    yearEnd: "yes",
+    bridging: true,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: false,
+    priceLabel: "£0",
+    priceDetail:
+      "The provider has said quarterly updates and the year-end return stay free. That statement was checked on the provider’s site on 21 October 2026. Confirm what “supported cases” covers before you rely on it.",
+    sortMonthlyExVat: 0,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Spreadsheet keepers who want a free bridge that files both quarterly updates and the year-end return.",
+    watchOut:
+      "It is a smaller product than the high-street accounting brands. Foreign property was not in the finder extract we used. Confirm the current HMRC listing and the free terms on flonancial’s site.",
+    hmrc: "Listed in an HMRC-recognised catalogue reconciled on 26 October 2026 for self-employment, UK property and spreadsheet bridging, including the tax return.",
+    sources: [
+      { label: "flonancial", url: "https://flonancial.co.uk/" },
+      {
+        label: "Bridging prices checked 21 October 2026",
+        url: "https://tillradar.co.uk/mtd-bridging-software/",
+      },
+    ],
+  },
+  {
+    id: "sage-sole-trader",
+    name: "Sage Sole Trader",
+    url: "https://www.sage.com/en-gb/products/sage-sole-trader/",
+    audiences: ["sole", "landlord"],
+    yearEnd: "yes",
+    bridging: false,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: false,
+    priceLabel: "£0, or £7 + VAT/month",
+    priceDetail:
+      "Sole Trader Free is £0. Sage’s page caps it at 25 auto-categorised transactions a month, one bank account and 5 sales invoices a month. The paid Sole Trader plan is £7 a month excluding VAT (promotions can change the amount you are shown). Sage bills monthly; an annual price was not listed.",
+    sortMonthlyExVat: 0,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Sole traders and landlords who want a free, HMRC-recognised app that submits quarterly updates and the year-end return, and who can live inside the free-plan caps.",
+    watchOut:
+      "The free plan is easy to outgrow if you have a busy bank feed or more than one income source. Sage says each income source is a separate business: one can sit on the free plan, and the others need the paid plan. Not listed for foreign property or spreadsheet bridging. Not a bank deal — it is free without opening an account.",
+    hmrc: "HMRC’s finder, checked for this guide in autumn 2026, lists Sage Sole Trader (including a free version) for quarterly updates and the tax return, for sole traders and UK property.",
+    sources: [
+      {
+        label: "Sage Sole Trader",
+        url: "https://www.sage.com/en-gb/products/sage-sole-trader/",
+      },
+      { label: "Sage pricing", url: "https://www.sage.com/en-gb/pricing/" },
+    ],
+  },
+  {
+    id: "123-sheets",
+    name: "123 Sheets",
+    url: "https://www.123sheets.com/",
+    audiences: ["sole", "landlord"],
+    yearEnd: "yes",
+    bridging: true,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: false,
+    priceLabel: "£19.75 + VAT for the first year",
+    priceDetail:
+      "£19.75 plus VAT is the first-year price after a 50% discount (£23.70 including VAT). The renewal price was not clearly published. Doubling the discounted price would imply about £39.50 + VAT, and that renewal figure is not confirmed. It links a worksheet to Excel, Google Sheets, Numbers or LibreOffice.",
+    sortMonthlyExVat: 19.75 / 12,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "People who already keep Excel or Google Sheets and want a low-cost bridge that also files the year-end return.",
+    watchOut:
+      "Treat £19.75 as a first-year price, not a promise for year two. Confirm the renewal on 123 Sheets before you subscribe.",
+    hmrc: "Listed for self-employment, UK property, bridging and the tax return in the 26 October 2026 recognised-software catalogue.",
+    sources: [
+      { label: "123 Sheets", url: "https://www.123sheets.com/" },
+      {
+        label: "Price checked 21 October 2026",
+        url: "https://tillradar.co.uk/mtd-bridging-software/",
+      },
+    ],
+  },
+  {
+    id: "vitaltax",
+    name: "VitalTax",
+    url: "https://vitaltax.uk/",
+    audiences: ["sole", "landlord"],
+    yearEnd: "yes",
+    bridging: true,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: false,
+    priceLabel: "£30 + VAT/year",
+    priceDetail:
+      "£30 plus VAT a year per National Insurance number (£36 including VAT). The first quarterly submission is free. It is an Excel add-in (Windows, Mac, web and mobile) rather than a full bookkeeping app. One licence covers that person’s sole-trader businesses and properties.",
+    sortMonthlyExVat: 30 / 12,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Excel users who want to map their own workbook and file both quarterly updates and the year-end return.",
+    watchOut:
+      "It is Excel-only, so a Google Sheets workbook needs to move. Foreign property was not in the finder extract we used.",
+    hmrc: "Listed for self-employment, UK property, bridging and the tax return in the 26 October 2026 catalogue. Price read from the provider on 21 October 2026.",
+    sources: [
+      { label: "VitalTax", url: "https://vitaltax.uk/" },
+      {
+        label: "Price checked 21 October 2026",
+        url: "https://tillradar.co.uk/mtd-bridging-software/",
+      },
+    ],
+  },
+  {
+    id: "hammock",
+    name: "Hammock",
+    url: "https://www.usehammock.com/pricing/",
+    audiences: ["landlord"],
+    yearEnd: "yes",
+    bridging: true,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: true,
+    priceLabel: "From £8 + VAT/month",
+    priceDetail:
+      "For 1–3 properties: £8 + VAT a month, or £76.80 + VAT a year (20% off annual billing). 4–10 properties: £15 + VAT/month or £144 + VAT/year. 11–20: £25 + VAT/month or £240 + VAT/year. 21+: £31.50 + VAT/month or £302.40 + VAT/year. Every tier lists quarterly updates and the final declaration. 30-day free trial.",
+    sortMonthlyExVat: 76.8 / 12,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Landlords, including those with foreign property, who want quarterly updates and the final declaration in one property tool and are happy to pay from £8 + VAT a month.",
+    watchOut:
+      "Not listed for sole-trader income. If you also trade, you need another product for that source. Hammock is not a free-via-bank tool. We have no affiliate arrangement that changes its place in the list.",
+    hmrc: "On 14 November 2026 HMRC’s finder listed “Hammock for landlords” for quarterly updates and the tax return, for UK property and foreign property, as both record-keeping and bridging software.",
+    sources: [
+      { label: "Hammock pricing", url: "https://www.usehammock.com/pricing/" },
+    ],
+  },
+  {
+    id: "xero",
+    name: "Xero",
+    url: "https://www.xero.com/uk/accounting-software/simplify-mtd-for-it/",
+    audiences: ["sole", "landlord"],
+    yearEnd: "yes",
+    bridging: false,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: true,
+    priceLabel: "£7 + VAT/month (Simple)",
+    priceDetail:
+      "Xero Simple is £0.70 + VAT a month for the first six months, then £7 + VAT a month. It is for businesses that are not VAT registered, and it includes up to 10 invoices or quotes a month. MTD for Income Tax is included, with no separate MTD add-on. VAT-registered businesses need a higher plan — Ignite is £18 + VAT a month. There is no free plan and no annual billing on these prices.",
+    sortMonthlyExVat: 7,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Sole traders and landlords who are not VAT registered and want full bookkeeping, foreign property and more than one income source in a single subscription.",
+    watchOut:
+      "Xero’s MTD page says quarterly updates and final declarations are built in. A 20 November 2026 write-up still described final declarations as beta for some users, so confirm your own eligibility when you sign up. Simple is the wrong plan if you are VAT registered. No spreadsheet bridging.",
+    hmrc: "HMRC’s finder lists Xero for quarterly updates and the tax return, for sole traders, UK property and foreign property. Xero says you can report several income sources inside one subscription.",
+    sources: [
+      {
+        label: "Xero Simple",
+        url: "https://www.xero.com/uk/pricing-plans/simple-business/",
+      },
+      {
+        label: "Xero MTD for Income Tax",
+        url: "https://www.xero.com/uk/accounting-software/simplify-mtd-for-it/",
+      },
+    ],
+  },
+  {
+    id: "freeagent",
+    name: "FreeAgent",
+    url: "https://www.freeagent.com/pricing/",
+    audiences: ["sole", "landlord"],
+    yearEnd: "yes",
+    bridging: false,
+    freeViaBank: true,
+    bankOffer:
+      "£0 with a NatWest, Royal Bank of Scotland or Ulster Bank business current account (while you keep it), or with Mettle if you make at least one transaction a month. One free licence per NatWest Group business account. Optional add-ons can still be charged.",
+    foreignProperty: false,
+    priceLabel: "£0 with NatWest Group, or from £10 + VAT/month",
+    priceDetail:
+      "Unincorporated landlord plan: £10 + VAT/month or £100 + VAT/year, with an introductory £5 + VAT/month for six months. Sole trader plan: £19 + VAT/month or £190 + VAT/year, with 50% off for the first six months (£9.50 + VAT/month). A sole trader who also has property income needs a second FreeAgent account. The bank deal funds one account per NatWest Group business account.",
+    sortMonthlyExVat: 100 / 12,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Sole traders and unincorporated landlords who want quarterly updates and the final declaration, especially if they already bank with NatWest, RBS, Ulster Bank or Mettle.",
+    watchOut:
+      "The sole trader plan is £19 + VAT/month, which is over £15. Foreign property is not on the HMRC listing we used. There is no spreadsheet bridging. Mixed income means two accounts, and the free bank perk covers one licence per business account. FreeAgent is included here with no affiliate link, on the same rules as every other tool.",
+    hmrc: "HMRC lists FreeAgent, and a separate free listing for Mettle, NatWest and RBS, for quarterly updates and the tax return, for sole traders and UK property. FreeAgent says it files the final declaration from the same account.",
+    sources: [
+      { label: "FreeAgent pricing", url: "https://www.freeagent.com/pricing/" },
+      {
+        label: "Free with a business account",
+        url: "https://www.freeagent.com/pricing/free-accounting-software/",
+      },
+    ],
+  },
+  {
+    id: "quickbooks",
+    name: "QuickBooks",
+    url: "https://quickbooks.intuit.com/uk/",
+    audiences: ["sole", "landlord"],
+    yearEnd: "yes",
+    bridging: false,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: false,
+    priceLabel: "£10 + VAT/month (Sole Trader Plus)",
+    priceDetail:
+      "Sole Trader Plus is £10 a month excluding VAT. A November 2026 comparison also listed about £9 a month on annual billing — confirm that on Intuit, because the UK pricing page often loads prices in the browser and discounts heavily for new customers. The “90% off for six months” offer is introductory, not the ongoing price. VAT-registered businesses need a higher plan (Simple Start has been listed around £16–£18 + VAT). 30-day trial. No free plan.",
+    sortMonthlyExVat: 10,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Sole traders, and landlords with a single UK property business, who want MTD for Income Tax including the year-end return on a £10 + VAT plan.",
+    watchOut:
+      "QuickBooks says you need a separate account for each business income source, so a landlord who also trades pays for two. Foreign property is not supported — Intuit’s help has pointed those landlords to Hammock. Not bridging software. Confirm the live price on Intuit before you buy.",
+    hmrc: "HMRC’s finder lists QuickBooks for quarterly updates and the tax return, for sole traders and UK property. It was not listed for foreign property.",
+    sources: [
+      { label: "QuickBooks UK", url: "https://quickbooks.intuit.com/uk/" },
+    ],
+  },
+  {
+    id: "coconut",
+    name: "Coconut",
+    url: "https://www.getcoconut.com/pricing",
+    audiences: ["sole", "landlord"],
+    yearEnd: "yes",
+    bridging: true,
+    freeViaBank: true,
+    bankOffer:
+      "New Zempler customers who open the account through Coconut, connect it, and pay in within 7 days can get Coconut free for 2 years (Coconut values the offer at up to £238). The 14-day trial does not let you submit MTD updates or a Self Assessment return.",
+    foreignProperty: false,
+    priceLabel: "£12.99/month or £129.99/year",
+    priceDetail:
+      "MTD Filing is £12.99 a month or £129.99 a year and includes quarterly updates and the annual submission. MTD Bridging is £49.99 a year (no monthly option) for spreadsheet quarterly updates. Coconut’s pricing page lists the year-end declaration on the bridging plan as a £49.99 add-on; its help centre (23 September 2026) describes the annual submission as included in a 12-month bridging subscription. Confirm which of those you would be sold. The pages do not state clearly whether VAT is added on top. If VAT is added, £12.99 becomes £15.59.",
+    sortMonthlyExVat: 129.99 / 12,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Sole traders and landlords who want a simpler bookkeeping app with the year-end submission included, or a spreadsheet bridge, and who can use the Zempler two-year offer.",
+    watchOut:
+      "Read the bridging year-end line carefully before you buy the £49.99 plan. The Zempler deal is for new Zempler customers and ends after two years. Foreign property was not part of the listing we relied on.",
+    hmrc: "Coconut describes MTD Filing as HMRC-recognised for sole traders and landlords, including the annual submission. It also appears, at £129.99 a year, in the 26 October 2026 recognised-software catalogue for self-employment and property.",
+    sources: [
+      { label: "Coconut pricing", url: "https://www.getcoconut.com/pricing" },
+      {
+        label: "Two years with Zempler",
+        url: "https://www.getcoconut.com/free-making-tax-digital-software",
+      },
+      {
+        label: "Which MTD features each plan includes",
+        url: "https://help.getcoconut.com/en/articles/16404866-which-mtd-features-are-included-in-my-coconut-plan",
+      },
+    ],
+  },
+  {
+    id: "landlord-vision",
+    name: "Landlord Vision",
+    url: "https://www.landlordvision.co.uk/landlord-software-pricing.html",
+    audiences: ["sole", "landlord"],
+    yearEnd: "yes",
+    bridging: false,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: true,
+    priceLabel: "From £21.97 + VAT/month",
+    priceDetail:
+      "Starter has been shown on the pricing page as both £19.97 and £21.97. A check of that page on 1 November 2026 read Starter as £21.97 plus VAT a month. A 26 October 2026 catalogue turned a £19.97 ex-VAT monthly price into £287.57 a year including VAT. Confirm the live figure. Plans are sized by active tenancies. The provider says every plan includes MTD for Income Tax at no extra cost. Two-week trial.",
+    sortMonthlyExVat: 21.97,
+    under15: false,
+    priceVerified: "provider",
+    bestFor:
+      "Portfolio landlords who also want self-employment income, foreign property and the year-end return inside property-management software, and who will pay more than a simple ledger.",
+    watchOut:
+      "It is the expensive end of this shortlist, and the headline number on the pricing page has moved. Not listed as bridging software. Check the tenancy allowance on Starter before you assume a larger portfolio fits the entry price.",
+    hmrc: "On 14 November 2026 HMRC’s finder listed Landlord Vision for quarterly updates and the tax return, for sole traders, UK property and foreign property. It creates digital records; it was not listed as bridging.",
+    sources: [
+      {
+        label: "Landlord Vision pricing",
+        url: "https://www.landlordvision.co.uk/landlord-software-pricing.html",
+      },
+    ],
+  },
+  {
+    id: "provestor",
+    name: "Provestor",
+    url: "https://www.provestor.co.uk/",
+    audiences: ["landlord"],
+    yearEnd: "yes",
+    bridging: true,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: false,
+    priceLabel: "Check provider site",
+    priceDetail:
+      "Pricing varies. Provestor sells the same software at three service levels — DIY, Assisted (an accountant checks the quarterly updates and prepares the return) and Done For You. A catalogue reconciled on 26 October 2026 listed about £99 a year including VAT for the lowest tier. That is a dated third-party figure, not a price we are prepared to treat as current. Check provestor.co.uk.",
+    sortMonthlyExVat: null,
+    under15: false,
+    priceVerified: "check",
+    bestFor:
+      "UK landlords who want quarterly updates and the tax return, with the option of an accountant checking the figures rather than a pure DIY app.",
+    watchOut:
+      "Not listed for sole-trader income. Provestor says it supports UK property only and the cash basis only, so trading income and foreign lets need another product. Do not budget using the old £99 catalogue line without opening the current pricing page.",
+    hmrc: "On 14 November 2026 HMRC’s finder listed Provestor for Landlords for quarterly updates and the tax return, for UK property, as record-keeping and bridging software.",
+    sources: [{ label: "Provestor", url: "https://www.provestor.co.uk/" }],
+  },
+  {
+    id: "tide",
+    name: "Tide",
+    url: "https://www.tide.co/pricing/",
+    audiences: ["sole"],
+    yearEnd: "confirm",
+    bridging: false,
+    freeViaBank: true,
+    bankOffer:
+      "Tide lists free Making Tax Digital tools on every plan, including Lite at no plan fee. The tools come with a Tide account, not as a standalone free app.",
+    foreignProperty: false,
+    priceLabel: "£0 with a Tide account",
+    priceDetail:
+      "Lite has no plan fee. Paid Tide plans start at £12.49 a month if you want the wider banking package. “Tide Accounting” as a named bookkeeping product is listed on the Pro plan (£27.49 a month), which is separate from the free MTD tools line. Confirm which one you are being offered.",
+    sortMonthlyExVat: 0,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Sole traders opening or already using Tide who want the bank’s free MTD tools and do not have rental income to file.",
+    watchOut:
+      "The HMRC-status catalogue we used (26 October 2026) lists Tide Accounting for sole traders, not UK property. A 16 October 2026 review of Tide’s pages said the free tools are not for sole traders on the Construction Industry Scheme, and that they file Income Tax returns — confirm the final declaration is actually available on the free tier before you drop a separate tax product.",
+    hmrc: "Listed as free-with-conditions Tide Accounting for self-employment in the 26 October 2026 catalogue. Property was not ticked on that row. Year-end filing should be confirmed on Tide’s own screens.",
+    sources: [{ label: "Tide plans", url: "https://www.tide.co/pricing/" }],
+  },
+  {
+    id: "starling",
+    name: "Starling",
+    url: "https://www.starlingbank.com/",
+    audiences: ["sole", "landlord"],
+    yearEnd: "confirm",
+    bridging: false,
+    freeViaBank: true,
+    bankOffer:
+      "Starling includes its accounting tools with a Starling business account. It is not sold as a separate subscription in the sources we checked.",
+    foreignProperty: false,
+    priceLabel: "£0 with a Starling business account",
+    priceDetail:
+      "No separate software price was published in the checks we used. The product described alongside the account is Accounting Essentials, opened from the Starling app.",
+    sortMonthlyExVat: 0,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Starling business customers who want MTD submissions inside the banking app and will check that the year-end return is switched on.",
+    watchOut:
+      "On 16 October 2026, Starling’s pages still listed the end-of-year tax return as coming soon. Do not assume one app will file the final declaration until you see it in the product. Not listed as bridging software.",
+    hmrc: "A 26 October 2026 catalogue lists a Starling product for self-employment and UK property, free with the bank. That catalogue did not show spreadsheet bridging.",
+    sources: [{ label: "Starling", url: "https://www.starlingbank.com/" }],
+  },
+  {
+    id: "patma",
+    name: "PaTMa",
+    url: "https://www.patma.co.uk/property-manager/solutions/mtd-making-tax-digital/",
+    audiences: ["landlord"],
+    yearEnd: "quarterly-only",
+    bridging: false,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: false,
+    priceLabel: "£0 for 1 unit, then £15/month inc. VAT",
+    priceDetail:
+      "Free plan: £0 for one rental unit. PaTMa says prices include VAT. Pro is £15 a month including VAT for 5 units, then £1.50 a month including VAT for each extra unit (£1.20 above 101 units). 14-day Pro trial, no card required, no minimum term. The free plan has no Open Banking. Both plans can record a tax report; that report is not the same as sending the return.",
+    sortMonthlyExVat: 0,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "A landlord with one UK rental who wants a free property record and quarterly updates, and who will file the tax return somewhere else.",
+    watchOut:
+      "HMRC’s list in November 2026 showed the year-end return as intended, not available. You need a second recognised product for the final declaration. Not listed for sole-trader income or as bridging software. No bank feed on the free plan.",
+    hmrc: "On HMRC’s finder in November 2026 PaTMa Property Manager was listed for UK property and quarterly updates, with a free version. The tax return was marked intended, not ready. Checked again on public finder write-ups dated 13 November 2026.",
+    sources: [
+      {
+        label: "PaTMa MTD",
+        url: "https://www.patma.co.uk/property-manager/solutions/mtd-making-tax-digital/",
+      },
+    ],
+  },
+  {
+    id: "landlord-studio",
+    name: "Landlord Studio",
+    url: "https://www.landlordstudio.com/uk/pricing",
+    audiences: ["landlord"],
+    yearEnd: "quarterly-only",
+    bridging: true,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: false,
+    priceLabel: "£0 + £5 per submission, or Pro from £12 + VAT/month",
+    priceDetail:
+      "MTD Go is £0 a month for up to 3 units, then £5 per MTD submission. The pricing page does not add VAT to that £5 fee. Four quarterly updates are £20 in a tax year. Pro is £15 + VAT a month, or £12 + VAT a month billed annually (£144 + VAT a year), with submissions included, 3 units, then £1.20 + VAT per extra unit. Pro Plus is £30 + VAT a month, or £24 + VAT a month billed annually (£288 + VAT a year). 14-day Pro trial, no card to start.",
+    sortMonthlyExVat: 20 / 12,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Landlords with one to three UK properties who want a free-to-start record and will pay £5 each time they send a quarterly update.",
+    watchOut:
+      "On 14 November 2026 HMRC’s finder listed Landlord Studio for quarterly updates only, not the tax return. Landlord Studio’s own pages talk about keeping records ready for the final declaration — that is not the same as HMRC listing the product to submit it. Not listed for sole-trader income or foreign property. Budget a second tool for 31 January.",
+    hmrc: "HMRC finder, 14 November 2026: Landlord Studio, paid version, digital records and bridging, quarterly updates, UK property only.",
+    sources: [
+      {
+        label: "Landlord Studio pricing",
+        url: "https://www.landlordstudio.com/uk/pricing",
+      },
+      {
+        label: "Landlord Studio MTD",
+        url: "https://www.landlordstudio.com/uk/making-tax-digital",
+      },
+    ],
+  },
+];
+
+export function getProvider(id: string): Provider {
+  const provider = providers.find((item) => item.id === id);
+  if (!provider) {
+    throw new Error(`Unknown provider: ${id}`);
+  }
+  return provider;
+}
+
+export function yearEndLabel(yearEnd: YearEnd) {
+  if (yearEnd === "yes") return "Quarterly + year-end";
+  if (yearEnd === "quarterly-only") return "Quarterly only";
+  return "Confirm year-end";
+}
+
+export function audienceLabel(audiences: Audience[]) {
+  const sole = audiences.includes("sole");
+  const landlord = audiences.includes("landlord");
+  if (sole && landlord) return "Sole trader and landlord";
+  if (landlord) return "Landlord";
+  return "Sole trader";
+}

@@ -1,0 +1,65 @@
+import Link from "next/link";
+import { siteConfig } from "@/config/site";
+import { comparisonPages, guidePages, segmentPages } from "@/data/launch-pages";
+
+export function SiteFooter() {
+  const columns = [
+    {
+      title: "Find software",
+      links: [
+        { href: "/", label: "Software finder" },
+        { href: "/deadline-checker", label: "Start-date checker" },
+        { href: "/compare", label: "Compare up to 3" },
+        { href: "/how-we-test", label: "How we test" },
+        { href: "/guides", label: "All guides" },
+      ],
+    },
+    {
+      title: "Best for",
+      links: segmentPages.map((page) => ({ href: page.path, label: page.h1 })),
+    },
+    {
+      title: "Head to head",
+      links: comparisonPages.map((page) => ({
+        href: `/compare/${page.slug}`,
+        label: page.h1,
+      })),
+    },
+    {
+      title: "Guides",
+      links: guidePages.map((page) => ({ href: page.path, label: page.h1 })),
+    },
+  ];
+
+  return (
+    <footer className="mt-16 border-t border-border bg-card">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+        {columns.map((column) => (
+          <div key={column.title}>
+            <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+              {column.title}
+            </h2>
+            <ul className="mt-3 space-y-2">
+              {column.links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sm leading-5 text-foreground hover:text-primary">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="border-t border-border">
+        <div className="mx-auto max-w-6xl space-y-3 px-4 py-6 text-xs leading-5 text-muted-foreground sm:px-6">
+          <p>{siteConfig.disclosure}</p>
+          <p>
+            {siteConfig.verifiedLabel}. Figures are list prices from provider pages and from HMRC software-finder checks published in November 2026. They are not a quote. This is general information, not tax advice. HMRC does not endorse {siteConfig.name}.
+          </p>
+          <p>© {siteConfig.name}. Placeholder brand — set the public name and domain in src/config/site.ts.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

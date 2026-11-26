@@ -1,0 +1,130 @@
+export type IncomeBand = "over50" | "30to50" | "20to30" | "under20";
+export type PersonType = "sole" | "landlord" | "both";
+
+export const incomeBands: { id: IncomeBand; label: string; hint: string }[] = [
+  { id: "over50", label: "Over £50k", hint: "More than £50,000" },
+  { id: "30to50", label: "£30k to £50k", hint: "More than £30,000, up to £50,000" },
+  { id: "20to30", label: "£20k to £30k", hint: "More than £20,000, up to £30,000" },
+  { id: "under20", label: "Under £20k", hint: "£20,000 or less" },
+];
+
+export const personTypes: { id: PersonType; label: string }[] = [
+  { id: "sole", label: "Sole trader" },
+  { id: "landlord", label: "Landlord" },
+  { id: "both", label: "Both" },
+];
+
+export const quarterlyDeadlines = [
+  { period: "6 April – 5 July", due: "7 August" },
+  { period: "6 July – 5 October", due: "7 November" },
+  { period: "6 October – 5 January", due: "7 February" },
+  { period: "6 January – 5 April", due: "7 May" },
+];
+
+export type DeadlineResult = {
+  status: string;
+  when: string;
+  test: string;
+  steps: string[];
+  softwareHref: string;
+  softwareLabel: string;
+  guideHref?: string;
+  guideLabel?: string;
+};
+
+const softwareByPerson: Record<PersonType, { href: string; label: string }> = {
+  sole: {
+    href: "/best-mtd-software-for-sole-traders",
+    label: "Best MTD software for sole traders",
+  },
+  landlord: {
+    href: "/best-mtd-software-for-landlords",
+    label: "Best MTD software for landlords",
+  },
+  both: {
+    href: "/best-mtd-software-for-landlord-and-sole-trader",
+    label: "Best MTD software for mixed income",
+  },
+};
+
+export function deadlineResult(band: IncomeBand, person: PersonType): DeadlineResult {
+  const software = softwareByPerson[person];
+  const who =
+    person === "sole"
+      ? "sole trader"
+      : person === "landlord"
+        ? "landlord"
+        : "sole trader and landlord";
+
+  if (band === "over50") {
+    return {
+      status: "April 2026",
+      when: "You should already be using MTD for Income Tax. It started on 6 April 2026 for this band.",
+      test: "HMRC uses qualifying income on the 2024 to 2025 tax return. More than £50,000 means you started on 6 April 2026.",
+      steps: [
+        `Sign up for Making Tax Digital for Income Tax if you have not already. You need to be registered for Self Assessment and to have sent a return in the last two years.`,
+        `Use software that covers you as a ${who}. Quarterly updates are summaries of income and expenses, not the tax bill.`,
+        "As of November 2026, the next standard-quarter deadline for people already in MTD is 7 February 2027, for 6 October 2026 to 5 January 2027. The following update (6 January to 5 April 2027) is due 7 May 2027.",
+        "The final declaration for the 2026 to 2027 tax year is due by 31 January 2028. Pick a tool that files it, or plan a second recognised product for that submission.",
+      ],
+      ...software,
+      softwareHref: software.href,
+      softwareLabel: software.label,
+    };
+  }
+
+  if (band === "30to50") {
+    return {
+      status: "April 2027",
+      when: "Your start date is 6 April 2027, if this band matches the 2025 to 2026 return.",
+      test: "HMRC looks at qualifying income on the 2025 to 2026 tax return. More than £30,000, and not already over the £50,000 test, means you start on 6 April 2027.",
+      steps: [
+        "You still file a normal Self Assessment return for the year before you join. Do not wait for a letter — HMRC asks you to check the threshold yourself.",
+        `Choose software before April 2027 that can keep digital records for you as a ${who}, and decide now whether it must also file the final declaration.`,
+        "From 6 April 2027, keep digital records of self-employment and property income and expenses. The first standard quarter (6 April to 5 July 2027) is due by 7 August 2027.",
+        "Other income — wages, dividends, pensions, partnership profit — does not count towards the threshold, but it still goes on the year-end return.",
+      ],
+      ...software,
+      softwareHref: software.href,
+      softwareLabel: software.label,
+      guideHref: "/guides/mtd-30000-threshold-april-2027",
+      guideLabel: "£30,000 threshold guide",
+    };
+  }
+
+  if (band === "20to30") {
+    return {
+      status: "April 2028",
+      when: "Your start date is 6 April 2028, if this band matches the 2026 to 2027 return.",
+      test: "HMRC looks at qualifying income on the 2026 to 2027 tax return. More than £20,000, and not already over an earlier threshold, means you start on 6 April 2028.",
+      steps: [
+        "You are not in MTD for Income Tax yet. Use the time to separate rental and trading records so the first quarterly update is not a reconstruction.",
+        `Shortlist software for a ${who}. If you use a spreadsheet, you still need bridging software to send figures to HMRC.`,
+        "The first standard quarter after 6 April 2028 (6 April to 5 July 2028) is due by 7 August 2028.",
+        "If a later return goes over a threshold that already applies, the start date can move earlier. Check each return, not just this estimate.",
+      ],
+      ...software,
+      softwareHref: software.href,
+      softwareLabel: software.label,
+      guideHref: "/guides/mtd-20000-threshold-april-2028",
+      guideLabel: "£20,000 threshold guide",
+    };
+  }
+
+  return {
+    status: "Not yet required",
+    when: "HMRC has not set a start date for qualifying income of £20,000 or less.",
+    test: "The lowest threshold announced so far is more than £20,000 of gross self-employment and property income. At £20,000 or below, MTD for Income Tax is not yet required.",
+    steps: [
+      "This is not an exemption you apply for. It is simply outside the thresholds HMRC has set. Check again when you file each return.",
+      "Partnerships are due to join later. HMRC has not dated that stage.",
+      "You can still keep digital records and use the software below. There is no requirement to wait until a mandate.",
+      `If you are a ${who} and income may cross £20,000, read the April 2028 guide so the combined total does not surprise you.`,
+    ],
+    ...software,
+    softwareHref: software.href,
+    softwareLabel: software.label,
+    guideHref: "/guides/mtd-20000-threshold-april-2028",
+    guideLabel: "What happens at £20,000",
+  };
+}

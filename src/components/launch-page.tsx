@@ -1,0 +1,89 @@
+import Link from "next/link";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { FaqList } from "@/components/faq-list";
+import { InlineText } from "@/components/inline-text";
+import { JsonLd } from "@/components/json-ld";
+import { ProviderExplorer } from "@/components/provider-explorer";
+import { VerifiedStamp } from "@/components/verified-stamp";
+import type { LaunchPage } from "@/data/launch-pages";
+import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
+
+export function LaunchArticle({ page }: { page: LaunchPage }) {
+  return (
+    <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <JsonLd data={breadcrumbJsonLd(page.crumbs)} />
+      <JsonLd data={faqJsonLd(page.faqs)} />
+      <Breadcrumbs items={page.crumbs} />
+      <header className="mt-6 max-w-3xl">
+        <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
+          {page.eyebrow}
+        </p>
+        <h1 className="mt-2 font-heading text-4xl tracking-tight text-balance text-foreground sm:text-5xl">
+          {page.h1}
+        </h1>
+        <p className="mt-4 text-lg leading-8 text-muted-foreground">
+          <InlineText text={page.lede} />
+        </p>
+        <VerifiedStamp className="mt-4" />
+      </header>
+
+      <div className="mt-8">
+        <ProviderExplorer
+          preset={page.preset}
+          onlyIds={page.onlyIds}
+          title={page.explorerTitle}
+          intro={page.explorerIntro}
+        />
+      </div>
+
+      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,42rem)_18rem] lg:items-start">
+        <div className="max-w-3xl space-y-8">
+          {page.sections.map((section) => (
+            <section key={section.heading}>
+              <h2 className="font-heading text-3xl tracking-tight text-foreground">
+                {section.heading}
+              </h2>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 48)} className="mt-3 text-base leading-7 text-foreground">
+                  <InlineText text={paragraph} />
+                </p>
+              ))}
+              {section.bullets ? (
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-foreground">
+                  {section.bullets.map((bullet) => (
+                    <li key={bullet}>
+                      <InlineText text={bullet} />
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </section>
+          ))}
+          <section>
+            <h2 className="font-heading text-3xl tracking-tight text-foreground">Questions</h2>
+            <div className="mt-4">
+              <FaqList faqs={page.faqs} />
+            </div>
+          </section>
+        </div>
+        <aside className="space-y-3 lg:sticky lg:top-4">
+          <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            Related
+          </h2>
+          {page.related.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40"
+            >
+              <span className="font-medium text-foreground">{link.title}</span>
+              <span className="mt-1 block text-sm leading-6 text-muted-foreground">
+                {link.description}
+              </span>
+            </Link>
+          ))}
+        </aside>
+      </div>
+    </article>
+  );
+}
