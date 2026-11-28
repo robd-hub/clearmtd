@@ -17,21 +17,19 @@ export const siteConfig = {
     "ClearMTD is an independent UK guide. We are not HMRC and we are not GOV.UK. Where a button says Affiliate link, we may earn a commission if you visit that provider, at no extra cost to you. Tools with no affiliate link — including Hammock and FreeAgent — are ordered with the same rules as every other tool: year-end filing first, then a lower ongoing price.",
   /**
    * Legal and contact details shown on /about, /contact, /privacy and /terms.
-   * Replace every value in square brackets before launch. The pages show
-   * these strings exactly as written, so a placeholder stays visible until
-   * it is filled in.
+   * Empty optional values are left off the pages.
    */
   legal: {
     /** The person or company that runs the site, as it should appear publicly. */
-    operatorName: "[Operator name]",
-    /** Registered or correspondence address, or leave as is if you will not publish one. */
-    operatorAddress: "[Operator address]",
+    operatorName: "Rob Doughty",
+    /** Registered or correspondence address. Leave empty to leave it off the pages. */
+    operatorAddress: "",
     /** Inbox for corrections, privacy requests and general contact. */
-    contactEmail: "[contact email]",
-    /** ICO data protection fee reference, if you pay the fee. */
-    icoRegistration: "[ICO registration number, if any]",
+    contactEmail: "rob.doughty@ymail.com",
+    /** ICO data protection fee reference, if you pay the fee. Leave empty to leave it off. */
+    icoRegistration: "",
     /** Date the privacy notice and terms were last reviewed. */
-    lastUpdated: "[date]",
+    lastUpdated: "28 November 2026",
   },
   /**
    * Optional affiliate or campaign URLs, keyed by provider id from
