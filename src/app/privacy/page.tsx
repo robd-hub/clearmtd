@@ -27,8 +27,10 @@ export default function PrivacyPage() {
           heading: "Who is responsible for your data",
           body: (
             <p>
-              The data controller is {legal.operatorName}, {legal.operatorAddress}. Contact:{" "}
-              <a href={`mailto:${legal.contactEmail}`}>{legal.contactEmail}</a>. ICO registration: {legal.icoRegistration}.
+              The data controller is {legal.operatorName}
+              {legal.operatorAddress ? `, ${legal.operatorAddress}` : ""}. Contact:{" "}
+              <a href={`mailto:${legal.contactEmail}`}>{legal.contactEmail}</a>.
+              {legal.icoRegistration ? ` ICO registration: ${legal.icoRegistration}.` : ""}
             </p>
           ),
         },
