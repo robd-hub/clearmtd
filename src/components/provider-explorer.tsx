@@ -154,7 +154,7 @@ export function ProviderExplorer({
 
   return (
     <section id="software" className="scroll-mt-6">
-      <div className="sticky top-0 z-30 -mx-4 border-b border-border bg-background/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+      <div className="-mx-4 border-b border-border bg-background px-4 py-3 sm:-mx-6 sm:px-6">
         <div className="flex items-end justify-between gap-3">
           <div>
             <h2 className="font-heading text-3xl tracking-tight text-foreground">{title}</h2>
