@@ -58,6 +58,17 @@ export function matchesFilters(provider: Provider, filters: Filters) {
   if (filters.freeBank && !provider.freeViaBank) return false;
   if (filters.bridging && !provider.bridging) return false;
   if (filters.under15 && !provider.under15) return false;
+  if (filters.under15 && provider.under15Audiences) {
+    const cheap = provider.under15Audiences;
+    if (filters.userType === "sole" && !cheap.includes("sole")) return false;
+    if (filters.userType === "landlord" && !cheap.includes("landlord")) return false;
+    if (
+      filters.userType === "both" &&
+      !(cheap.includes("sole") && cheap.includes("landlord"))
+    ) {
+      return false;
+    }
+  }
   return true;
 }
 
