@@ -1,0 +1,64 @@
+# ClearMTD handover
+
+Last updated: 28 November 2026.
+
+This file is for anyone (person or coding agent) picking up ClearMTD. It explains what the site is, where it stands, how it ships and what is left to do. Coding rules live in [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md); setup steps live in [`README.md`](README.md).
+
+## What ClearMTD is
+
+ClearMTD is an independent UK guide to Making Tax Digital (MTD) for Income Tax software. It helps sole traders and landlords work out when MTD applies to them and which HMRC-recognised software fits.
+
+- **Audience:** UK sole traders, landlords, and people with both kinds of income.
+- **Business model:** affiliate links to software providers. Rankings must stay honest: affiliate status never changes sort order or badges, and tools without an affiliate deal (for example Hammock and FreeAgent) are ranked by the same rules as everyone else.
+- **Positioning:** not HMRC and not GOV.UK. This is stated in the header, footer and disclosure.
+
+## Current state
+
+- Next.js 16 (App Router, statically rendered), React 19, TypeScript, Tailwind CSS 4, shadcn components on Base UI.
+- 15 providers in the finder, with prices and HMRC status checked in November 2026.
+- Pages: home finder (start-date checker, filters, cards, compare tray), deadline checker, compare board and 5 head-to-head comparisons, How we test, 4 threshold and date guides, 6 "best for" segment pages, and About, Contact, Privacy and Terms.
+- SEO basics in place: sitemap, robots, canonical tags, Open Graph image, FAQPage, BreadcrumbList and WebSite JSON-LD, and a "verified" stamp on pages.
+- `npm run lint` and `npm run build` pass. There are no automated tests and no CI.
+- No affiliate links yet: `affiliateUrls` in `src/config/site.ts` is empty, so every button is a direct link.
+- No analytics and no Search Console yet.
+
+## How it is deployed
+
+- **Host:** Vercel, team `designimp-projects`, project `quick-pulsar-ydu6mtz`.
+- **Live URL:** https://quick-pulsar-ydu6mtz-designimp-projects.vercel.app (no custom domain yet).
+- **Merging to `main` does not put changes live.** Since an earlier rollback, a merge builds a production deployment but the production URL is not moved to it automatically. Someone has to **promote** that deployment in the Vercel dashboard (or with the Vercel CLI or API). Check the live site after promoting.
+- **Deploy from git only.** A past `vercel` deploy run straight from a local machine once put unpushed changes live. Always merge to `main` first, then promote the deployment Vercel built from that commit.
+- No environment variables are needed.
+
+## Where things live
+
+| What | Where |
+| --- | --- |
+| Brand name, canonical URL, verified label, disclosure, legal and contact details, affiliate links | `src/config/site.ts` (the single config file) |
+| Provider data: prices, year-end filing, free via bank, bridging, HMRC notes, sources | `src/data/providers.ts` |
+| Segment pages, comparisons and guides copy | `src/data/launch-pages.ts` |
+| Start-date rules and quarterly deadlines | `src/lib/deadlines.ts` |
+| Filter and "Recommended" sort logic | `src/lib/filters.ts` |
+| Affiliate vs direct outbound links | `src/lib/links.ts` |
+| JSON-LD helpers | `src/lib/seo.ts`, `src/components/json-ld.tsx` |
+| Routes | `src/app/` |
+
+The canonical URL in `src/config/site.ts` is still the placeholder `https://www.clearmtd.co.uk`. That domain is registered, so confirm who owns it before using it.
+
+## SEO strategy
+
+1. **Long-tail, high-intent pages:** segments (landlords with 1 to 3 properties, sole trader and landlord, free via a bank, spreadsheet bridging), head-to-head comparisons (Hammock vs Landlord Studio, FreeAgent vs Coconut, Xero vs QuickBooks and others), and threshold and date queries.
+2. **The checker is the hook,** backed by real testing notes and structured data (FAQPage now; SoftwareApplication and comparison/ItemList schema still to add).
+3. **10 to 20 early UK backlinks:** Reddit and landlord forums, outreach to smaller vendors (Hammock, PaTMa, Coconut, Landlord Studio), and an embeddable start-date checker widget for accountants.
+4. **Technical basics:** clean URLs, sitemap, Search Console from day one, and "Last verified" stamps.
+5. **Timing:** launch early so pages can rank before searches peak from January to April 2027, ahead of the £30,000 threshold starting in April 2027.
+
+## Known gaps and next steps
+
+1. **Real domain.** Pick and connect the production domain, set `url` in `src/config/site.ts`, then check `/sitemap.xml` and `/robots.txt`.
+2. **Affiliate programmes.** Apply to provider programmes and add approved URLs to `affiliateUrls`. Ranking rules must not change.
+3. **Analytics and Search Console.** Add privacy-friendly analytics (update the privacy page to match) and verify the domain in Google Search Console, then submit the sitemap.
+4. **Price recheck process.** Prices go stale. Recheck every provider against its own pricing page on a regular schedule (at least monthly, and before January 2027), update `sources`, and update `verifiedLabel` in `src/config/site.ts`.
+5. **Sage data is unverified.** Sage's pages could not be fetched automatically. Check the Sage Sole Trader figures by hand on sage.com.
+6. **SEO additions.** SoftwareApplication and ItemList schema, the embeddable checker widget, and author or testing detail for trust.
+7. **Housekeeping.** Remove the default Next.js SVGs in `public/`, and consider a basic CI check (lint, typecheck, build).
