@@ -15,6 +15,15 @@ export function SiteFooter() {
       ],
     },
     {
+      title: "About",
+      links: [
+        { href: "/about", label: "About ClearMTD" },
+        { href: "/contact", label: "Contact and corrections" },
+        { href: "/privacy", label: "Privacy and cookies" },
+        { href: "/terms", label: "Terms of use" },
+      ],
+    },
+    {
       title: "Best for",
       links: segmentPages.map((page) => ({ href: page.path, label: page.h1 })),
     },
@@ -33,7 +42,7 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-16 border-t border-border bg-card">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-5">
         {columns.map((column) => (
           <div key={column.title}>
             <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
@@ -57,7 +66,7 @@ export function SiteFooter() {
           <p>
             {siteConfig.verifiedLabel}. Figures are list prices from provider pages and from HMRC software-finder checks published in November 2026. They are not a quote. This is general information, not tax advice. HMRC does not endorse {siteConfig.name}.
           </p>
-          <p>© {siteConfig.name}. Placeholder brand — set the public name and domain in src/config/site.ts.</p>
+          <p>© {siteConfig.name}, run by {siteConfig.legal.operatorName}.</p>
         </div>
       </div>
     </footer>

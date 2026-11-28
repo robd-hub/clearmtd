@@ -39,6 +39,12 @@ export type Provider = {
   sortMonthlyExVat: number | null;
   /** Lowest listed plan is under £15 a month on the figure we publish. */
   under15: boolean;
+  /**
+   * When the under-£15 plan only covers some audiences, list them here.
+   * The "From under £15/mo" filter then leaves this provider out when the
+   * finder is set to an audience the cheap plan does not cover.
+   */
+  under15Audiences?: Audience[];
   priceVerified: "provider" | "check";
   bestFor: string;
   watchOut: string;
@@ -59,21 +65,17 @@ export const providers: Provider[] = [
     foreignProperty: false,
     priceLabel: "£0",
     priceDetail:
-      "The provider has said quarterly updates and the year-end return stay free. That statement was checked on the provider’s site on 21 October 2026. Confirm what “supported cases” covers before you rely on it.",
+      "flonancial says quarterly updates and the year-end tax return “will always remain free”, and “not just for the first year”. It is designed for straightforward sole traders and UK landlords with less than £90,000 a year before expenses. It says it may add optional paid extras later. Checked on flonancial’s site on 28 November 2026.",
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
     bestFor:
       "Spreadsheet keepers who want a free bridge that files both quarterly updates and the year-end return.",
     watchOut:
-      "It is a smaller product than the high-street accounting brands. Foreign property was not in the finder extract we used. Confirm the current HMRC listing and the free terms on flonancial’s site.",
+      "It is a smaller product than the high-street accounting brands, and it is aimed at simple cases under £90,000 a year. Foreign property was not in the finder extract we used. If you have property finance costs, read its FAQ first.",
     hmrc: "Listed in an HMRC-recognised catalogue reconciled on 26 October 2026 for self-employment, UK property and spreadsheet bridging, including the tax return.",
     sources: [
-      { label: "flonancial", url: "https://flonancial.co.uk/" },
-      {
-        label: "Bridging prices checked 21 October 2026",
-        url: "https://tillradar.co.uk/mtd-bridging-software/",
-      },
+      { label: "flonancial (free terms, checked 28 November 2026)", url: "https://www.flonancial.co.uk/" },
     ],
   },
   {
@@ -117,21 +119,18 @@ export const providers: Provider[] = [
     foreignProperty: false,
     priceLabel: "£19.75 + VAT for the first year",
     priceDetail:
-      "£19.75 plus VAT is the first-year price after a 50% discount (£23.70 including VAT). The renewal price was not clearly published. Doubling the discounted price would imply about £39.50 + VAT, and that renewal figure is not confirmed. It links a worksheet to Excel, Google Sheets, Numbers or LibreOffice.",
+      "123 Sheets lists £19.75 a year excluding VAT per taxpayer (£23.70 including VAT), and says this includes a first-year 50% discount. It does not publish the full price or the renewal price. One licence covers several self-employments and lets for one taxpayer. Its own bookkeeping spreadsheet is an extra £40 + VAT; you can use your own instead. It links a worksheet to Excel, Google Sheets, Numbers or LibreOffice. Checked on 123 Sheets’ pricing pages on 28 November 2026.",
     sortMonthlyExVat: 19.75 / 12,
     under15: true,
     priceVerified: "provider",
     bestFor:
       "People who already keep Excel or Google Sheets and want a low-cost bridge that also files the year-end return.",
     watchOut:
-      "Treat £19.75 as a first-year price, not a promise for year two. Confirm the renewal on 123 Sheets before you subscribe.",
+      "Treat £19.75 as a first-year price, not a promise for year two. Its landlord page still invites people to join an Income Tax beta, so confirm the product is generally available and files the year-end return before you subscribe.",
     hmrc: "Listed for self-employment, UK property, bridging and the tax return in the 26 October 2026 recognised-software catalogue.",
     sources: [
-      { label: "123 Sheets", url: "https://www.123sheets.com/" },
-      {
-        label: "Price checked 21 October 2026",
-        url: "https://tillradar.co.uk/mtd-bridging-software/",
-      },
+      { label: "123 Sheets pricing: self-employed", url: "https://123sheets.com/self-employed.aspx" },
+      { label: "123 Sheets pricing: landlords", url: "https://123sheets.com/landlords.aspx" },
     ],
   },
   {
@@ -144,23 +143,19 @@ export const providers: Provider[] = [
     freeViaBank: false,
     bankOffer: null,
     foreignProperty: false,
-    priceLabel: "£30 + VAT/year",
+    priceLabel: "Check provider site",
     priceDetail:
-      "£30 plus VAT a year per National Insurance number (£36 including VAT). The first quarterly submission is free. It is an Excel add-in (Windows, Mac, web and mobile) rather than a full bookkeeping app. One licence covers that person’s sole-trader businesses and properties.",
-    sortMonthlyExVat: 30 / 12,
-    under15: true,
-    priceVerified: "provider",
+      "Pricing varies. VitalTax says its prices are annual and exclude VAT, and that the first submission is free, but we could not read a current Income Tax price on its own site. A third-party price list dated 21 October 2026 showed £30 + VAT a year per National Insurance number; we do not treat that as current. It is an Excel add-in (Windows, Mac, web and mobile) rather than a full bookkeeping app.",
+    sortMonthlyExVat: null,
+    under15: false,
+    priceVerified: "check",
     bestFor:
       "Excel users who want to map their own workbook and file both quarterly updates and the year-end return.",
     watchOut:
-      "It is Excel-only, so a Google Sheets workbook needs to move. Foreign property was not in the finder extract we used.",
-    hmrc: "Listed for self-employment, UK property, bridging and the tax return in the 26 October 2026 catalogue. Price read from the provider on 21 October 2026.",
+      "It is Excel-only, so a Google Sheets workbook needs to move. Its homepage mainly describes VAT returns, so confirm the Income Tax product and price with VitalTax before you buy. Foreign property was not in the finder extract we used.",
+    hmrc: "Listed for self-employment, UK property, bridging and the tax return in the 26 October 2026 catalogue.",
     sources: [
       { label: "VitalTax", url: "https://vitaltax.uk/" },
-      {
-        label: "Price checked 21 October 2026",
-        url: "https://tillradar.co.uk/mtd-bridging-software/",
-      },
     ],
   },
   {
@@ -231,11 +226,12 @@ export const providers: Provider[] = [
     bankOffer:
       "£0 with a NatWest, Royal Bank of Scotland or Ulster Bank business current account (while you keep it), or with Mettle if you make at least one transaction a month. One free licence per NatWest Group business account. Optional add-ons can still be charged.",
     foreignProperty: false,
-    priceLabel: "£0 with NatWest Group, or from £10 + VAT/month",
+    priceLabel: "£0 via a bank, or £10–£19 + VAT/month",
     priceDetail:
       "Unincorporated landlord plan: £10 + VAT/month or £100 + VAT/year, with an introductory £5 + VAT/month for six months. Sole trader plan: £19 + VAT/month or £190 + VAT/year, with 50% off for the first six months (£9.50 + VAT/month). A sole trader who also has property income needs a second FreeAgent account. The bank deal funds one account per NatWest Group business account.",
     sortMonthlyExVat: 100 / 12,
     under15: true,
+    under15Audiences: ["landlord"],
     priceVerified: "provider",
     bestFor:
       "Sole traders and unincorporated landlords who want quarterly updates and the final declaration, especially if they already bank with NatWest, RBS, Ulster Bank or Mettle.",
@@ -286,9 +282,9 @@ export const providers: Provider[] = [
     bankOffer:
       "New Zempler customers who open the account through Coconut, connect it, and pay in within 7 days can get Coconut free for 2 years (Coconut values the offer at up to £238). The 14-day trial does not let you submit MTD updates or a Self Assessment return.",
     foreignProperty: false,
-    priceLabel: "£12.99/month or £129.99/year",
+    priceLabel: "From £129.99/year",
     priceDetail:
-      "MTD Filing is £12.99 a month or £129.99 a year and includes quarterly updates and the annual submission. MTD Bridging is £49.99 a year (no monthly option) for spreadsheet quarterly updates. Coconut’s pricing page lists the year-end declaration on the bridging plan as a £49.99 add-on; its help centre (23 September 2026) describes the annual submission as included in a 12-month bridging subscription. Confirm which of those you would be sold. The pages do not state clearly whether VAT is added on top. If VAT is added, £12.99 becomes £15.59.",
+      "MTD Filing includes quarterly updates and the annual submission. Coconut’s pricing page shows “£12.99 per month, or £129.99 per year” and, on the same card, “£21.99 per month” next to a Yearly/Monthly switch and “Save over £100”. The page does not label which is which. Our reading is that £21.99 is the monthly-billed price and £12.99 a month is the yearly price spread over 12 months (£129.99 ÷ 12 is about £10.83). Check the price at checkout. MTD Bridging is £49.99 a year (no monthly option) for spreadsheet quarterly updates. Coconut’s pricing page lists the year-end declaration on the bridging plan as a £49.99 add-on; its help centre (23 September 2026) describes the annual submission as included in a 12-month bridging subscription. Confirm which of those you would be sold. The pages do not state clearly whether VAT is added on top. If VAT is added, £12.99 becomes £15.59.",
     sortMonthlyExVat: 129.99 / 12,
     under15: true,
     priceVerified: "provider",
@@ -418,9 +414,9 @@ export const providers: Provider[] = [
     freeViaBank: false,
     bankOffer: null,
     foreignProperty: false,
-    priceLabel: "£0 for 1 unit, then £15/month inc. VAT",
+    priceLabel: "£0 for 1 unit, then from £9/month",
     priceDetail:
-      "Free plan: £0 for one rental unit. PaTMa says prices include VAT. Pro is £15 a month including VAT for 5 units, then £1.50 a month including VAT for each extra unit (£1.20 above 101 units). 14-day Pro trial, no card required, no minimum term. The free plan has no Open Banking. Both plans can record a tax report; that report is not the same as sending the return.",
+      "Free plan: £0 for one rental unit. Accounts is £9 a month with unlimited units, and PaTMa describes it as the MTD-focused plan. Pro is £15 a month for 5 units, then £1.50 a month including VAT for each extra unit (£1.20 above 101 units). PaTMa states VAT is included on the extra-unit price; the plan prices do not say either way. 14-day Pro trial, no card required, no minimum term. The free plan has no Open Banking. Both plans can record a tax report; that report is not the same as sending the return.",
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",

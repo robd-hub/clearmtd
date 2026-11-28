@@ -101,7 +101,7 @@ export default function HowWeTestPage() {
         <section>
           <h2 className="font-heading text-3xl tracking-tight">Affiliate links</h2>
           <p className="mt-3">
-            Outbound buttons use the provider’s own URL unless <code>affiliateUrls</code> in <code>src/config/site.ts</code> overrides that provider’s id. An override is labelled Affiliate link and uses <code>rel=&quot;sponsored&quot;</code>. It does not change sort order, badges, or which tools are included. There is no paid placement.
+            Some buttons may take you to a provider through an affiliate link. If you then buy, we may earn a commission, at no extra cost to you. Every affiliate button is labelled Affiliate link, and every other button says Direct link. Commission does not change the order, the badges, or which tools are on the list, and no provider can pay to be included or to move up.
           </p>
         </section>
       </div>

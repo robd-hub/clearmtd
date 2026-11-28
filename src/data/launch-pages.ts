@@ -309,7 +309,7 @@ export const segmentPages: LaunchPage[] = [
         heading: "Zempler — Coconut for two years",
         paragraphs: [
           "New Zempler customers who apply inside Coconut, connect the account and pay money in within seven days can get Coconut free for two years. Coconut values that at up to £238. The 14-day Coconut trial does not include MTD submissions, but the Zempler offer does.",
-          "After the offer, MTD Filing is £12.99 a month or £129.99 a year, including the annual submission. The pages do not say clearly whether VAT is extra. This is a new-customer deal, not a permanent perk of an existing Zempler account.",
+          "After the offer, MTD Filing is £129.99 a year, or up to £21.99 a month if billed monthly, including the annual submission. The pages do not say clearly whether VAT is extra. This is a new-customer deal, not a permanent perk of an existing Zempler account.",
         ],
       },
       {
@@ -387,7 +387,7 @@ export const segmentPages: LaunchPage[] = [
       {
         heading: "Bridges that also file the return",
         paragraphs: [
-          "flonancial says quarterly updates and the year-end return stay free, and that you can upload a spreadsheet. VitalTax is £30 + VAT a year per National Insurance number, an Excel add-in, with the first quarterly submission free. 123 Sheets is £19.75 + VAT for the first year, a 50% discount, and works with Excel, Google Sheets, Numbers and LibreOffice. Its renewal price was not published.",
+          "flonancial says quarterly updates and the year-end return stay free, and that you can upload a spreadsheet. VitalTax is an Excel add-in with the first submission free; we could not confirm its current Income Tax price on its own site. 123 Sheets is £19.75 + VAT for the first year, a 50% discount, and works with Excel, Google Sheets, Numbers and LibreOffice. Its renewal price was not published.",
           "Coconut’s MTD Bridging plan is £49.99 a year and uses Coconut’s template. The pricing page says the year-end declaration is a further £49.99. The help centre has also described that submission as included in the 12-month bridging subscription. Check the checkout, not a review, before you assume the return is in the £49.99.",
         ],
       },
@@ -414,7 +414,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "What is the cheapest MTD bridging software?",
         answer:
-          "flonancial says it stays free, including the year-end return. 123 Sheets is £19.75 + VAT in the first year. VitalTax is £30 + VAT a year. Coconut’s bridging plan is £49.99 a year before any year-end add-on. Confirm each price on the provider’s site.",
+          "flonancial says it stays free, including the year-end return. 123 Sheets is £19.75 + VAT in the first year. VitalTax did not show a current Income Tax price we could confirm. Coconut’s bridging plan is £49.99 a year before any year-end add-on. Confirm each price on the provider’s site.",
       },
       {
         question: "Is Hammock bridging software?",
@@ -672,7 +672,7 @@ export const comparisonPages: ComparisonPage[] = [
       "Both cover sole traders and UK property, and both can file the year-end submission on their main MTD plan. FreeAgent is the permanent bank perk. Coconut is the simpler app with a two-year Zempler offer and a spreadsheet bridge.",
     paragraphs: [
       "FreeAgent’s sole trader price is £19 + VAT a month or £190 + VAT a year. The unincorporated landlord price is £10 + VAT a month or £100 + VAT a year. It is £0 with NatWest, RBS or Ulster Bank for as long as you keep the account, or with Mettle if you transact monthly. One income stream needs one account. There is no bridging and no foreign-property listing in the checks we used.",
-      "Coconut MTD Filing is £12.99 a month or £129.99 a year and includes quarterly updates and the annual submission. Whether VAT is added is not stated clearly. Bridging is £49.99 a year, with the year-end declaration shown as a £49.99 add-on on the pricing page and described as included in a help article from 23 September 2026. New Zempler customers can get two years free if they open the account through Coconut and deposit within seven days.",
+      "Coconut MTD Filing is £129.99 a year, or up to £21.99 a month billed monthly (the pricing page does not label the two figures clearly), and includes quarterly updates and the annual submission. Whether VAT is added is not stated clearly. Bridging is £49.99 a year, with the year-end declaration shown as a £49.99 add-on on the pricing page and described as included in a help article from 23 September 2026. New Zempler customers can get two years free if they open the account through Coconut and deposit within seven days.",
       "Neither link on this site is an affiliate link unless you add one in the config. The order of the two cards follows the same year-end-then-price rule as the rest of the finder.",
     ],
     pick: [
@@ -690,7 +690,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Is FreeAgent or Coconut cheaper?",
         answer:
-          "For a sole trader paying the published price, Coconut MTD Filing at £12.99 a month or £129.99 a year is below FreeAgent’s £19 + VAT a month. FreeAgent is £0 with a qualifying NatWest Group or Mettle account, which beats both paid prices for as long as the account qualifies. Coconut can be £0 for two years with a new Zempler account. Landlord-only FreeAgent is £10 + VAT a month.",
+          "For a sole trader paying the published price, Coconut MTD Filing at £129.99 a year (about £10.83 a month) is below FreeAgent’s £19 + VAT a month. FreeAgent is £0 with a qualifying NatWest Group or Mettle account, which beats both paid prices for as long as the account qualifies. Coconut can be £0 for two years with a new Zempler account. Landlord-only FreeAgent is £10 + VAT a month.",
       },
       {
         question: "Do both file the final declaration?",
