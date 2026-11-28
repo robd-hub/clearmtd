@@ -66,7 +66,7 @@ export function LaunchArticle({ page }: { page: LaunchPage }) {
             </div>
           </section>
         </div>
-        <aside className="space-y-3 lg:sticky lg:top-4">
+        <aside className="space-y-3">
           <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
             Related
           </h2>
