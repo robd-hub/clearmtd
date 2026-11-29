@@ -146,7 +146,7 @@ export const segmentPages: LaunchPage[] = [
         heading: "A free plan is not the same as a free bank deal",
         paragraphs: [
           "Sage Sole Trader Free is £0 without opening a new bank account. It files quarterly updates and the year-end return, and it is capped at 25 auto-categorised transactions a month, one bank account and five invoices. flonancial is a free spreadsheet bridge that says the year-end return stays free.",
-          "FreeAgent is £0 only while you keep a NatWest, RBS or Ulster Bank business current account, or a Mettle account with at least one transaction a month. Otherwise the sole trader plan is £19 + VAT a month, or £190 + VAT a year. Tide and Starling include tools with their own accounts. [The bank deals are collected here](/free-mtd-software-via-uk-banks).",
+          "FreeAgent is £0 only while you keep a NatWest, RBS or Ulster Bank business current account, or a Mettle account with at least one transaction a month. Otherwise the sole trader plan is £19 + VAT a month, or £190 + VAT a year. Monzo, Lloyds, Tide and Starling include tools with their own accounts. [The bank deals are collected here](/free-mtd-software-via-uk-banks).",
         ],
       },
       {
@@ -173,7 +173,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "Is there free MTD software for freelancers?",
         answer:
-          "Yes. Sage Sole Trader has a free plan with transaction and invoice caps. flonancial says its bridging software stays free. FreeAgent, Coconut, Tide and Starling can be free through a bank, with conditions that are spelled out on the free-via-bank page.",
+          "Yes. Sage Sole Trader, Pandle, Clear Books, Zoho Books and QuickFile have free plans that file the tax return. flonancial says its bridging software stays free. FreeAgent, Coconut, Monzo, Lloyds, Tide and Starling can be free through a bank, with conditions that are spelled out on the free-via-bank page.",
       },
       {
         question: "Do I have to leave my spreadsheet?",
@@ -190,7 +190,7 @@ export const segmentPages: LaunchPage[] = [
       {
         href: "/free-mtd-software-via-uk-banks",
         title: "Free software via a UK bank",
-        description: "FreeAgent, Coconut with Zempler, Tide and Starling, with the conditions.",
+        description: "FreeAgent, Coconut with Zempler, Monzo, Lloyds, Tide and Starling, with the conditions.",
       },
       {
         href: "/compare/freeagent-vs-coconut",
@@ -292,7 +292,7 @@ export const segmentPages: LaunchPage[] = [
     path: "/free-mtd-software-via-uk-banks",
     title: "Free MTD Software via UK Business Bank Accounts",
     description:
-      "FreeAgent with NatWest, RBS, Ulster Bank and Mettle; Coconut with Zempler; Tide and Starling. The conditions, and whether the year-end return is included.",
+      "FreeAgent with NatWest, RBS, Ulster Bank and Mettle; Coconut with Zempler; Monzo, Lloyds, Tide and Starling. The conditions, and whether the year-end return is included.",
     eyebrow: "Free with a bank",
     h1: "Free MTD software via UK business bank accounts",
     lede:
@@ -313,16 +313,23 @@ export const segmentPages: LaunchPage[] = [
         ],
       },
       {
+        heading: "Monzo and Lloyds",
+        paragraphs: [
+          "Monzo includes its MTD tools with a Monzo Business account, which has a free plan. On 29 November 2026 HMRC’s finder listed Monzo for quarterly updates and the tax return, for sole traders and UK property.",
+          "Lloyds includes its MTD software free for Lloyds business customers. The account has no monthly fee for the first year, then £10 a month. HMRC’s finder listed Lloyds Bank for quarterly updates only, so plan a second product for the tax return.",
+        ],
+      },
+      {
         heading: "Tide and Starling",
         paragraphs: [
-          "Tide lists free Making Tax Digital tools on every plan, including Lite with no plan fee. The catalogue row we used is for sole traders, not UK property, and Tide’s pages exclude Construction Industry Scheme sole traders. Confirm the final declaration on the free tier rather than assuming the bank screen files the January return.",
-          "Starling includes Accounting Essentials with a business account and was listed for sole traders and UK property. On 16 October 2026 the end-of-year tax return was still described as coming soon. Until that label changes inside the app, keep a second route for the final declaration.",
+          "Tide lists free Making Tax Digital tools on every plan, including Lite with no plan fee. HMRC’s finder lists Tide Accounting for sole traders only, and for quarterly updates only. Tide’s own page says it helps you submit the final declaration, but until HMRC lists it, plan a second product for the tax return. Tide’s pages exclude Construction Industry Scheme sole traders.",
+          "Starling includes Accounting Essentials with a business account and is listed for sole traders and UK property. On 29 November 2026 Starling’s page still said end-of-year declarations are coming soon, and HMRC listed it for quarterly updates only. Keep a second route for the final declaration.",
         ],
       },
       {
         heading: "Free without a bank",
         paragraphs: [
-          "Sage Sole Trader Free, PaTMa’s one-unit plan and flonancial do not require a new current account. They are excluded by the “Free via UK bank” filter on purpose, so a bank deal is not confused with a free app. Clear that filter on the [main finder](/) if you want both.",
+          "Sage Sole Trader Free, Pandle, Clear Books, Zoho Books, QuickFile, GetGround’s Basic plan, PaTMa’s one-unit plan and flonancial do not require a new current account. They are excluded by the “Free via UK bank” filter on purpose, so a bank deal is not confused with a free app. Clear that filter on the [main finder](/) if you want both.",
         ],
       },
     ],
@@ -330,7 +337,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "Which UK banks include free MTD software?",
         answer:
-          "NatWest, Royal Bank of Scotland, Ulster Bank and Mettle include FreeAgent. Mettle requires at least one transaction a month. New Zempler customers can get Coconut free for two years if they open the account through Coconut and deposit within seven days. Tide and Starling include their own tools with a business account.",
+          "NatWest, Royal Bank of Scotland, Ulster Bank and Mettle include FreeAgent. Mettle requires at least one transaction a month. New Zempler customers can get Coconut free for two years if they open the account through Coconut and deposit within seven days. Monzo, Lloyds, Tide and Starling include their own tools with a business account.",
       },
       {
         question: "Is the free FreeAgent account the full product?",
@@ -340,7 +347,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "Does free bank software file the tax return?",
         answer:
-          "FreeAgent does. Coconut’s Zempler offer includes the MTD features that the trial withholds, including submissions. Tide should be confirmed on the free tier. Starling’s year-end return was still “coming soon” on 16 October 2026.",
+          "FreeAgent and Monzo do. Coconut’s Zempler offer includes the MTD features that the trial withholds, including submissions. On 29 November 2026 HMRC listed Lloyds, Tide and Starling for quarterly updates only, and Starling’s year-end return was still “coming soon”.",
       },
       {
         question: "What happens if I close the account?",
@@ -466,8 +473,8 @@ export const segmentPages: LaunchPage[] = [
       {
         heading: "Listed for the tax return",
         paragraphs: [
-          "From the November 2026 checks behind this guide, these file quarterly updates and the year-end return: FreeAgent, Hammock, Xero, QuickBooks, Sage Sole Trader, Coconut’s MTD Filing plan, Landlord Vision, Provestor, 123 Sheets, VitalTax and flonancial.",
-          "Landlord Studio was listed for quarterly updates only on 14 November 2026. PaTMa’s tax return was intended, not available. Tide and Starling are marked “confirm” here because a bank screen is not the same thing as an HMRC listing we could read for the final declaration. Starling still said “coming soon” on 16 October 2026.",
+          "From the November 2026 checks behind this guide, these file quarterly updates and the year-end return: FreeAgent, Hammock, Xero, QuickBooks, Sage Sole Trader, Coconut’s MTD Filing plan, Landlord Vision, Provestor, 123 Sheets, VitalTax, flonancial, Monzo, ANNA, Pandle, Clear Books, Zoho Books, QuickFile, Taxfix and IRIS KashFlow.",
+          "Landlord Studio was listed for quarterly updates only on 14 November 2026. PaTMa’s tax return was intended, not available. On 29 November 2026 HMRC listed Lloyds, Tide, Starling and GetGround for quarterly updates only. Starling still said “coming soon” for the year-end declaration.",
         ],
       },
       {
@@ -712,7 +719,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         href: "/free-mtd-software-via-uk-banks",
         title: "All free bank deals",
-        description: "Tide and Starling sit alongside these two, with narrower confirmation.",
+        description: "Monzo, Lloyds, Tide and Starling sit alongside these two.",
       },
       {
         href: "/best-mtd-software-for-sole-traders",
@@ -1158,7 +1165,7 @@ export const guidePages: LaunchPage[] = [
       {
         heading: "How to read the badges on this site",
         paragraphs: [
-          "Quarterly + year-end means the November 2026 checks listed the product for both submissions. Quarterly only means the tax return was absent or still intended, which is where Landlord Studio and PaTMa sat. Confirm year-end means a bank product whose return we could not verify — Tide, and Starling while “coming soon” was still on the page. [The filtered list is here](/mtd-software-with-year-end-filing).",
+          "Quarterly + year-end means the November 2026 checks listed the product for both submissions. Quarterly only means the tax return was absent or still intended, which is where Landlord Studio, PaTMa, GetGround and the Lloyds, Tide and Starling bank tools sat. Confirm year-end means a product whose return we could not verify. [The filtered list is here](/mtd-software-with-year-end-filing).",
         ],
       },
     ],

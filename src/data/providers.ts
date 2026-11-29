@@ -361,7 +361,7 @@ export const providers: Provider[] = [
     name: "Tide",
     url: "https://www.tide.co/pricing/",
     audiences: ["sole"],
-    yearEnd: "confirm",
+    yearEnd: "quarterly-only",
     bridging: false,
     freeViaBank: true,
     bankOffer:
@@ -374,18 +374,25 @@ export const providers: Provider[] = [
     under15: true,
     priceVerified: "provider",
     bestFor:
-      "Sole traders opening or already using Tide who want the bank’s free MTD tools and do not have rental income to file.",
+      "Sole traders opening or already using Tide who want the bank’s free quarterly updates and do not have rental income to file.",
     watchOut:
-      "The HMRC-status catalogue we used (26 October 2026) lists Tide Accounting for sole traders, not UK property. A 16 October 2026 review of Tide’s pages said the free tools are not for sole traders on the Construction Industry Scheme, and that they file Income Tax returns — confirm the final declaration is actually available on the free tier before you drop a separate tax product.",
-    hmrc: "Listed as free-with-conditions Tide Accounting for self-employment in the 26 October 2026 catalogue. Property was not ticked on that row. Year-end filing should be confirmed on Tide’s own screens.",
-    sources: [{ label: "Tide plans", url: "https://www.tide.co/pricing/" }],
+      "On 29 November 2026 HMRC’s finder listed Tide Accounting for quarterly updates only, not the tax return. Tide’s own MTD page says the app helps you submit the final declaration, but until HMRC lists it, plan to file the tax return with a second recognised product. Sole traders only: not listed for UK or foreign property. A 16 October 2026 review of Tide’s pages said the free tools are not for sole traders on the Construction Industry Scheme.",
+    hmrc: "HMRC finder, 29 November 2026: Tide Accounting, free version, digital records, quarterly updates, sole trader only. The tax return was not listed.",
+    sources: [
+      { label: "Tide plans", url: "https://www.tide.co/pricing/" },
+      { label: "Tide MTD (checked 29 November 2026)", url: "https://www.tide.co/making-tax-digital/" },
+      {
+        label: "HMRC software finder (checked 29 November 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+    ],
   },
   {
     id: "starling",
     name: "Starling",
-    url: "https://www.starlingbank.com/",
+    url: "https://www.starlingbank.com/features/making-tax-digital/",
     audiences: ["sole", "landlord"],
-    yearEnd: "confirm",
+    yearEnd: "quarterly-only",
     bridging: false,
     freeViaBank: true,
     bankOffer:
@@ -398,11 +405,20 @@ export const providers: Provider[] = [
     under15: true,
     priceVerified: "provider",
     bestFor:
-      "Starling business customers who want MTD submissions inside the banking app and will check that the year-end return is switched on.",
+      "Starling business customers who want quarterly updates inside the banking app and will file the tax return with another product.",
     watchOut:
-      "On 16 October 2026, Starling’s pages still listed the end-of-year tax return as coming soon. Do not assume one app will file the final declaration until you see it in the product. Not listed as bridging software.",
-    hmrc: "A 26 October 2026 catalogue lists a Starling product for self-employment and UK property, free with the bank. That catalogue did not show spreadsheet bridging.",
-    sources: [{ label: "Starling", url: "https://www.starlingbank.com/" }],
+      "On 29 November 2026 Starling’s MTD page still said end-of-year declarations are coming soon, and HMRC’s finder listed it for quarterly updates only. Plan to file the tax return with a second recognised product. Not listed for foreign property or as bridging software.",
+    hmrc: "HMRC finder, 29 November 2026: Starling, free version, digital records, quarterly updates, for sole traders and UK property. The tax return was not listed.",
+    sources: [
+      {
+        label: "Starling MTD (checked 29 November 2026)",
+        url: "https://www.starlingbank.com/features/making-tax-digital/",
+      },
+      {
+        label: "HMRC software finder (checked 29 November 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+    ],
   },
   {
     id: "patma",
@@ -461,6 +477,332 @@ export const providers: Provider[] = [
       {
         label: "Landlord Studio MTD",
         url: "https://www.landlordstudio.com/uk/making-tax-digital",
+      },
+    ],
+  },
+  {
+    id: "monzo",
+    name: "Monzo",
+    url: "https://monzo.com/business-banking/features/making-tax-digital",
+    audiences: ["sole", "landlord"],
+    yearEnd: "yes",
+    bridging: false,
+    freeViaBank: true,
+    bankOffer: 
+      "Monzo includes its MTD tools with a Monzo Business account, which has a free plan. Paid Pro and Team plans start at £9 a month and add tax pots.",
+    foreignProperty: false,
+    priceLabel: "£0 with a Monzo Business account",
+    priceDetail:
+      "The MTD tools come with the free Monzo Business plan. Paid plans start at £9 a month if you want the extra banking features. Monzo does not sell the MTD tools as a separate subscription.",
+    sortMonthlyExVat: 0,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Monzo Business customers who want quarterly updates and the tax return filed from the banking app.",
+    watchOut:
+      "Free only while you bank with Monzo Business. Not listed for foreign property or as bridging software, so a spreadsheet keeper needs a different tool.",
+    hmrc: "HMRC finder, 29 November 2026: Monzo, free version, digital records, quarterly updates and the tax return, for sole traders and UK property.",
+    sources: [
+      {
+        label: "Monzo MTD (checked 29 November 2026)",
+        url: "https://monzo.com/business-banking/features/making-tax-digital",
+      },
+      {
+        label: "HMRC software finder (checked 29 November 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+    ],
+  },
+  {
+    id: "lloyds-bank",
+    name: "Lloyds Bank",
+    url: "https://www.lloydsbank.com/business/accounting-software/making-tax-digital.html",
+    audiences: ["sole", "landlord"],
+    yearEnd: "quarterly-only",
+    bridging: false,
+    freeViaBank: true,
+    bankOffer: 
+      "Lloyds includes its MTD software free for Lloyds business customers. Lloyds says the business account has no monthly fee for the first year, then £10 a month.",
+    foreignProperty: false,
+    priceLabel: "£0 for Lloyds business customers",
+    priceDetail:
+      "The MTD software is free with a Lloyds business account. The account itself has no fee for the first year, then £10 a month, so the real ongoing cost is the account fee.",
+    sortMonthlyExVat: 0,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Existing Lloyds business customers who want quarterly updates in their banking and will file the tax return with another product.",
+    watchOut:
+      "On 29 November 2026 HMRC’s finder listed Lloyds Bank for quarterly updates only, not the tax return. Plan a second recognised product for the final declaration. Budget for the £10 a month account fee after the first year. Not listed for foreign property or bridging.",
+    hmrc: "HMRC finder, 29 November 2026: Lloyds Bank, free version, digital records, quarterly updates, for sole traders and UK property. The tax return was not listed.",
+    sources: [
+      {
+        label: "Lloyds Bank MTD (checked 29 November 2026)",
+        url: "https://www.lloydsbank.com/business/accounting-software/making-tax-digital.html",
+      },
+      {
+        label: "HMRC software finder (checked 29 November 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+    ],
+  },
+  {
+    id: "anna",
+    name: "ANNA",
+    url: "https://anna.money/plus-taxes/self-assessment/",
+    audiences: ["sole", "landlord"],
+    yearEnd: "yes",
+    bridging: true,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: false,
+    priceLabel: "Free for 2026/27 (ANNA offer)",
+    priceDetail:
+      "ANNA says it will file your 2026/27 MTD Self Assessment for free with an ANNA account, and your 2025/26 return too if you sign up for the offer. You connect your business bank account and ANNA’s automated accountant prepares and sends the updates. ANNA’s page did not show what it charges after the offer, so check the price before 2027/28.",
+    sortMonthlyExVat: null,
+    under15: false,
+    priceVerified: "provider",
+    bestFor:
+      "Sole traders and landlords who want the quarterly updates and the tax return done for them, free for the 2026/27 tax year.",
+    watchOut:
+      "The free price is an offer for 2026/27, not a published ongoing price. Read the offer terms on ANNA’s site before you sign up. Not listed for foreign property.",
+    hmrc: "HMRC finder, 29 November 2026: ANNA Self Assessment, free version, digital records and bridging, quarterly updates and the tax return, for sole traders and UK property.",
+    sources: [
+      {
+        label: "ANNA MTD (checked 29 November 2026)",
+        url: "https://anna.money/plus-taxes/self-assessment/",
+      },
+      {
+        label: "HMRC software finder (checked 29 November 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+    ],
+  },
+  {
+    id: "pandle",
+    name: "Pandle",
+    url: "https://www.pandle.com/pricing/",
+    audiences: ["sole", "landlord"],
+    yearEnd: "yes",
+    bridging: true,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: false,
+    priceLabel: "£0, or Pro £5 + VAT/month",
+    priceDetail:
+      "Pandle’s free plan is £0 with no time limit. Pandle Pro is £5 + VAT a month.",
+    sortMonthlyExVat: 0,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Sole traders and landlords who want free bookkeeping that files quarterly updates and the tax return, with an option to send a spreadsheet instead.",
+    watchOut:
+      "Not listed for foreign property. Check which features sit on the free plan and which need Pro before you rely on it.",
+    hmrc: "HMRC finder, 29 November 2026: Pandle, free version, digital records and bridging, quarterly updates and the tax return, for sole traders and UK property.",
+    sources: [
+      {
+        label: "Pandle pricing (checked 29 November 2026)",
+        url: "https://www.pandle.com/pricing/",
+      },
+      {
+        label: "HMRC software finder (checked 29 November 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+    ],
+  },
+  {
+    id: "clear-books",
+    name: "Clear Books",
+    url: "https://www.clearbooks.co.uk/pricing/",
+    audiences: ["sole", "landlord"],
+    yearEnd: "yes",
+    bridging: false,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: true,
+    priceLabel: "£0, or from £5/month",
+    priceDetail:
+      "Clear Books has free plans for sole traders, UK property and foreign property (one property). The paid Sole Trader and Property plans are £5 a month, and Sole Trader Plus is £15 a month. The pricing page does not say whether VAT is included.",
+    sortMonthlyExVat: 0,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Sole traders and landlords, including landlords with a foreign property, who want a free plan that files quarterly updates and the tax return.",
+    watchOut:
+      "The free foreign property plan covers one property. Clear Books Free and the paid plans are listed separately by HMRC; both file the tax return. Not listed as bridging software.",
+    hmrc: "HMRC finder, 29 November 2026: Clear Books Free and Clear Books, digital records, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
+    sources: [
+      {
+        label: "Clear Books pricing (checked 29 November 2026)",
+        url: "https://www.clearbooks.co.uk/pricing/",
+      },
+      {
+        label: "Clear Books MTD (checked 29 November 2026)",
+        url: "https://clearbooks.co.uk/making-tax-digital/",
+      },
+      {
+        label: "HMRC software finder (checked 29 November 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+    ],
+  },
+  {
+    id: "zoho-books",
+    name: "Zoho Books",
+    url: "https://www.zoho.com/uk/books/pricing/",
+    audiences: ["sole", "landlord"],
+    yearEnd: "yes",
+    bridging: true,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: true,
+    priceLabel: "£0, or from £10/month billed annually",
+    priceDetail:
+      "Zoho’s Free plan is £0 and lists MTD for Income Tax for sole traders and landlords. Paid plans start at £10 a month billed annually, or £12 a month billed monthly. The pricing page does not say whether VAT is included. Add-ons are not available on the Free plan.",
+    sortMonthlyExVat: 0,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Sole traders and landlords, including foreign property, who want a free plan from a large accounting brand.",
+    watchOut:
+      "Zoho is a big general business suite, so it has more settings than a simple tax app. Check the Free plan limits on Zoho’s pricing page.",
+    hmrc: "HMRC finder, 29 November 2026: Zoho, free version, digital records and bridging, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
+    sources: [
+      {
+        label: "Zoho Books pricing (checked 29 November 2026)",
+        url: "https://www.zoho.com/uk/books/pricing/",
+      },
+      {
+        label: "HMRC software finder (checked 29 November 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+    ],
+  },
+  {
+    id: "quickfile",
+    name: "QuickFile",
+    url: "https://www.quickfile.co.uk/home/pricing",
+    audiences: ["sole", "landlord"],
+    yearEnd: "yes",
+    bridging: false,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: false,
+    priceLabel: "£0, or £60 + VAT/year",
+    priceDetail:
+      "QuickFile has a free plan. Power User is £60 + VAT a year (£5 + VAT a month). Bank feeds are an extra £15 + VAT a year.",
+    sortMonthlyExVat: 0,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Sole traders and UK landlords who want long-standing free UK accounting software that files the tax return.",
+    watchOut:
+      "Bank feeds cost extra. Not listed for foreign property or as bridging software.",
+    hmrc: "HMRC finder, 29 November 2026: QuickFile Accounting Software, paid version, digital records, quarterly updates and the tax return, for sole traders and UK property.",
+    sources: [
+      {
+        label: "QuickFile pricing (checked 29 November 2026)",
+        url: "https://www.quickfile.co.uk/home/pricing",
+      },
+      {
+        label: "HMRC software finder (checked 29 November 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+    ],
+  },
+  {
+    id: "taxfix",
+    name: "Taxfix",
+    url: "https://taxfix.com/en-uk/making-tax-digital",
+    audiences: ["sole", "landlord"],
+    yearEnd: "yes",
+    bridging: true,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: true,
+    priceLabel: "From £4.99/month inc. VAT",
+    priceDetail:
+      "Taxfix says MTD starts at £4.99 a month including VAT, with the first 3 months free.",
+    sortMonthlyExVat: 4.16,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Sole traders and landlords, including foreign property, who want a low-cost app that files quarterly updates and the tax return.",
+    watchOut:
+      "The first 3 months free is introductory; budget for £4.99 a month after that.",
+    hmrc: "HMRC finder, 29 November 2026: Taxfix, paid version, digital records and bridging, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
+    sources: [
+      {
+        label: "Taxfix MTD (checked 29 November 2026)",
+        url: "https://taxfix.com/en-uk/making-tax-digital",
+      },
+      {
+        label: "HMRC software finder (checked 29 November 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+    ],
+  },
+  {
+    id: "kashflow",
+    name: "IRIS KashFlow",
+    url: "https://www.kashflow.com/pricing/",
+    audiences: ["sole"],
+    yearEnd: "yes",
+    bridging: false,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: false,
+    priceLabel: "From £13.50/month",
+    priceDetail:
+      "Starter is £13.50 a month, with 90% off for the first 6 months for new customers. It allows 10 invoices and 25 reconciled bank transactions. Business is £27.50 a month. The pricing page does not say whether VAT is included.",
+    sortMonthlyExVat: 13.5,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "Sole traders who want an established UK accounting brand that files quarterly updates and the tax return.",
+    watchOut:
+      "Sole traders only: HMRC does not list it for UK or foreign property. The Starter plan caps bank transactions at 25, and the 90% discount ends after 6 months.",
+    hmrc: "HMRC finder, 29 November 2026: IRIS Kashflow, paid version, digital records, quarterly updates and the tax return, sole trader only.",
+    sources: [
+      {
+        label: "KashFlow pricing (checked 29 November 2026)",
+        url: "https://www.kashflow.com/pricing/",
+      },
+      {
+        label: "HMRC software finder (checked 29 November 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+    ],
+  },
+  {
+    id: "getground",
+    name: "GetGround",
+    url: "https://www.getground.co.uk/features/making-tax-digital-landlords",
+    audiences: ["landlord"],
+    yearEnd: "quarterly-only",
+    bridging: true,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: false,
+    priceLabel: "£0 on the Basic plan",
+    priceDetail:
+      "GetGround says its MTD tools are free on the Basic plan.",
+    sortMonthlyExVat: 0,
+    under15: true,
+    priceVerified: "provider",
+    bestFor:
+      "UK landlords who want free quarterly updates and will file the tax return with another product.",
+    watchOut:
+      "On 29 November 2026 HMRC’s finder listed GetGround for quarterly updates only, and GetGround’s own page says you still file the year-end return yourself. Not listed for sole-trader income or foreign property.",
+    hmrc: "HMRC finder, 29 November 2026: GetGround, free version, digital records and bridging, quarterly updates, UK property only. The tax return was not listed.",
+    sources: [
+      {
+        label: "GetGround MTD (checked 29 November 2026)",
+        url: "https://www.getground.co.uk/features/making-tax-digital-landlords",
+      },
+      {
+        label: "HMRC software finder (checked 29 November 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
       },
     ],
   },
