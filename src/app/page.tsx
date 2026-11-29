@@ -13,20 +13,20 @@ export default function HomePage() {
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <JsonLd data={websiteJsonLd()} />
       <JsonLd data={faqJsonLd(homeFaqs)} />
-      <header className="max-w-3xl pt-2 sm:pt-6">
-        <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
-          Making Tax Digital for Income Tax
-        </p>
-        <h1 className="mt-3 font-heading text-4xl leading-[1.08] tracking-tight text-balance text-foreground sm:text-6xl">
-          Find MTD software that files what you actually have to send.
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg leading-7 text-muted-foreground sm:text-xl sm:leading-8">
-          An independent UK comparison of HMRC-recognised tools for sole traders and landlords. Verified prices, year-end filing, and which “free” offers depend on a bank account.
-        </p>
-        <VerifiedStamp className="mt-4" />
-      </header>
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-start lg:gap-12 lg:pt-6">
+        <header className="max-w-3xl pt-2 sm:pt-6 lg:pt-0">
+          <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
+            Making Tax Digital for Income Tax
+          </p>
+          <h1 className="mt-3 font-heading text-4xl leading-[1.08] tracking-tight text-balance text-foreground sm:text-6xl lg:text-[3.5rem]">
+            Find MTD software that files what you actually have to send.
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg leading-7 text-muted-foreground sm:text-xl sm:leading-8">
+            An independent UK comparison of HMRC-recognised tools for sole traders and landlords. Verified prices, year-end filing, and which “free” offers depend on a bank account.
+          </p>
+          <VerifiedStamp className="mt-4" />
+        </header>
 
-      <div className="mt-8">
         <DeadlineChecker />
       </div>
 

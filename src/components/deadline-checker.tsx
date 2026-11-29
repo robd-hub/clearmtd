@@ -45,7 +45,7 @@ export function DeadlineChecker({ variant = "compact" }: { variant?: "compact" |
   return (
     <section
       aria-label="MTD start-date checker"
-      className="rounded-xl border border-border bg-card p-4 sm:p-5"
+      className="@container rounded-xl border border-border bg-card p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
@@ -64,7 +64,7 @@ export function DeadlineChecker({ variant = "compact" }: { variant?: "compact" |
         ) : null}
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+      <div className="mt-4 grid gap-4 @3xl:grid-cols-2">
         <fieldset>
           <legend className="mb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
             Income band
