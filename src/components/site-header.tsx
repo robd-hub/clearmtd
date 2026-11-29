@@ -36,9 +36,17 @@ export function SiteHeader() {
         </nav>
         <MobileNav />
       </div>
-      <p className="border-t border-border px-4 py-2 text-center text-xs leading-5 text-muted-foreground sm:px-6">
-        {siteConfig.disclosure}
-      </p>
+      <div className="border-t border-border">
+        <p className="mx-auto max-w-6xl px-4 py-2 text-xs leading-5 text-muted-foreground sm:px-6">
+          {siteConfig.shortDisclosure}{" "}
+          <Link
+            href="/how-we-test#affiliate-links"
+            className="font-medium whitespace-nowrap text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
+          >
+            How we rank
+          </Link>
+        </p>
+      </div>
     </header>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { SlidersHorizontal } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ProviderCard } from "@/components/provider-card";
 import { Button } from "@/components/ui/button";
@@ -51,7 +52,7 @@ function Chip({
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "h-10 rounded-lg border px-3 text-left text-sm font-medium",
+        "min-h-10 rounded-full border px-3.5 py-1.5 text-left text-sm font-medium transition-colors",
         pressed
           ? "border-primary bg-primary text-primary-foreground"
           : "border-border bg-card text-foreground hover:border-primary/40",
@@ -70,7 +71,7 @@ function FilterControls({
   setFilters: React.Dispatch<React.SetStateAction<Filters>>;
 }) {
   return (
-    <div className="grid gap-4">
+    <div className="grid gap-4 lg:grid-cols-[auto_1fr] lg:gap-8">
       <fieldset>
         <legend className="mb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
           User type
@@ -108,27 +109,6 @@ function FilterControls({
           ))}
         </div>
       </fieldset>
-      <label className="flex flex-col gap-2 text-sm">
-        <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-          Sort
-        </span>
-        <select
-          value={filters.sort}
-          onChange={(event) =>
-            setFilters((current) => ({
-              ...current,
-              sort: event.target.value as SortKey,
-            }))
-          }
-          className="h-11 rounded-lg border border-border bg-card px-3 text-sm text-foreground"
-        >
-          {sortOptions.map((option) => (
-            <option key={option.id} value={option.id}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </label>
     </div>
   );
 }
@@ -154,19 +134,36 @@ export function ProviderExplorer({
 
   return (
     <section id="software" className="scroll-mt-6">
-      <div className="-mx-4 border-b border-border bg-background px-4 py-3 sm:-mx-6 sm:px-6">
-        <div className="flex items-end justify-between gap-3">
-          <div>
-            <h2 className="font-heading text-3xl tracking-tight text-foreground">{title}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Showing {results.length} of {universe}. Recommended puts year-end filing first, then a lower ongoing price. Free tools are not pushed down.
-            </p>
-          </div>
+      <div className="max-w-3xl">
+        <h2 className="font-heading text-3xl tracking-tight text-foreground sm:text-4xl">{title}</h2>
+        {intro ? <p className="mt-2 text-base leading-7 text-muted-foreground">{intro}</p> : null}
+      </div>
+
+      <div className="mt-5 hidden rounded-xl border border-border bg-card p-5 lg:block">
+        <FilterControls filters={filters} setFilters={setFilters} />
+      </div>
+
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
+        <p className="text-sm text-muted-foreground" aria-live="polite">
+          Showing <span className="font-semibold text-foreground">{results.length}</span> of {universe}
+          {preset ? (
+            <>
+              {" · "}
+              <button
+                type="button"
+                onClick={() => setFilters(initial)}
+                className="font-medium text-primary hover:underline"
+              >
+                Reset to this page
+              </button>
+            </>
+          ) : null}
+        </p>
+        <div className="flex items-center gap-2">
           <div className="lg:hidden">
             <Sheet>
-              <SheetTrigger
-                render={<Button variant="outline" size="touch" />}
-              >
+              <SheetTrigger render={<Button variant="outline" size="touch" />}>
+                <SlidersHorizontal aria-hidden />
                 Filters
               </SheetTrigger>
               <SheetContent side="bottom" className="max-h-[85vh] overflow-y-auto rounded-t-2xl">
@@ -182,21 +179,30 @@ export function ProviderExplorer({
               </SheetContent>
             </Sheet>
           </div>
+          <label className="flex items-center gap-2 text-sm">
+            <span className="text-muted-foreground">Sort</span>
+            <select
+              value={filters.sort}
+              onChange={(event) =>
+                setFilters((current) => ({
+                  ...current,
+                  sort: event.target.value as SortKey,
+                }))
+              }
+              className="h-11 rounded-lg border border-border bg-card px-3 text-sm font-medium text-foreground"
+            >
+              {sortOptions.map((option) => (
+                <option key={option.id} value={option.id}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
-        {intro ? <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{intro}</p> : null}
-        <div className="mt-3 hidden lg:block">
-          <FilterControls filters={filters} setFilters={setFilters} />
-        </div>
-        {preset ? (
-          <button
-            type="button"
-            onClick={() => setFilters(initial)}
-            className="mt-3 text-sm font-medium text-primary hover:underline"
-          >
-            Reset to this page
-          </button>
-        ) : null}
       </div>
+      <p className="mt-2 text-xs leading-5 text-muted-foreground">
+        Recommended puts year-end filing first, then a lower ongoing price. Free tools are not pushed down.
+      </p>
 
       {results.length === 0 ? (
         <div className="mt-6 rounded-xl border border-dashed border-border bg-card p-6">
@@ -215,7 +221,7 @@ export function ProviderExplorer({
           </Button>
         </div>
       ) : (
-        <div className="mt-6 grid gap-4 lg:grid-cols-2">
+        <div className="mt-5 grid gap-5 lg:grid-cols-2">
           {results.map((provider) => (
             <ProviderCard key={provider.id} provider={provider} />
           ))}

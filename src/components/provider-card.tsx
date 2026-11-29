@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink } from "lucide-react";
+import { Check, ChevronDown, ExternalLink, ThumbsUp, TriangleExclamationPoint } from "lucide-react";
 import { useCompare } from "@/components/compare-context";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -32,23 +32,23 @@ export function ProviderCard({ provider }: { provider: Provider }) {
 
   return (
     <article
-      className={`flex h-full flex-col rounded-xl border bg-card p-5 ${
+      className={`flex h-full flex-col rounded-xl border bg-card p-5 sm:p-6 ${
         selected ? "border-primary shadow-[inset_3px_0_0_0_var(--primary)]" : "border-border"
       }`}
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="flex items-start gap-3">
+        <div className="flex min-w-0 items-start gap-3">
           <span
             aria-hidden
-            className="grid size-11 shrink-0 place-items-center rounded-lg bg-good-soft font-heading text-sm text-primary"
+            className="grid size-10 shrink-0 place-items-center rounded-lg bg-good-soft font-heading text-sm text-primary"
           >
             {monogram(provider.name)}
           </span>
-          <div>
-            <h3 className="font-heading text-2xl leading-none tracking-tight text-foreground">
+          <div className="min-w-0">
+            <h3 className="font-heading text-xl leading-tight tracking-tight text-foreground sm:text-2xl">
               {provider.name}
             </h3>
-            <p className="mt-1.5 text-sm text-muted-foreground">
+            <p className="mt-0.5 text-sm text-muted-foreground">
               {audienceLabel(provider.audiences)}
               {provider.foreignProperty ? " · Foreign property listed" : ""}
             </p>
@@ -63,16 +63,16 @@ export function ProviderCard({ provider }: { provider: Provider }) {
           onClick={() => toggle(provider.id)}
           className="shrink-0"
         >
+          {selected ? <Check aria-hidden /> : null}
           {selected ? "Added" : "Compare"}
         </Button>
       </div>
 
-      <p className="mt-5 font-heading text-3xl leading-none tracking-tight text-foreground">
+      <p className="mt-5 font-heading text-2xl leading-tight tracking-tight text-balance text-foreground sm:text-3xl">
         {provider.priceLabel}
       </p>
-      <p className="mt-3 text-sm leading-6 text-muted-foreground">{provider.priceDetail}</p>
 
-      <ul className="mt-4 flex flex-wrap gap-2">
+      <ul className="mt-3 flex flex-wrap gap-2" aria-label="Key features">
         <li>
           <Badge
             variant="outline"
@@ -110,6 +110,23 @@ export function ProviderCard({ provider }: { provider: Provider }) {
         ) : null}
       </ul>
 
+      <dl className="mt-5 grid gap-3 text-[0.9375rem] leading-6">
+        <div className="rounded-lg bg-good-soft/70 px-4 py-3">
+          <dt className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-primary uppercase">
+            <ThumbsUp aria-hidden className="size-3.5" />
+            Best for
+          </dt>
+          <dd className="mt-1 text-foreground">{provider.bestFor}</dd>
+        </div>
+        <div className="rounded-lg bg-warning-soft px-4 py-3">
+          <dt className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-warning uppercase">
+            <TriangleExclamationPoint aria-hidden className="size-3.5" />
+            Watch out for
+          </dt>
+          <dd className="mt-1 text-foreground">{provider.watchOut}</dd>
+        </div>
+      </dl>
+
       {provider.bankOffer ? (
         <p className="mt-4 text-sm leading-6 text-foreground">
           <span className="font-semibold">Free via a bank. </span>
@@ -117,18 +134,30 @@ export function ProviderCard({ provider }: { provider: Provider }) {
         </p>
       ) : null}
 
-      <dl className="mt-4 space-y-3 text-sm leading-6">
-        <div>
-          <dt className="font-semibold text-foreground">Best for</dt>
-          <dd className="text-muted-foreground">{provider.bestFor}</dd>
+      <details className="group mt-4 rounded-lg border border-border text-sm">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 font-medium text-foreground hover:text-primary [&::-webkit-details-marker]:hidden">
+          Price details, HMRC listing and sources
+          <ChevronDown aria-hidden className="size-4 shrink-0 transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="space-y-3 border-t border-border px-4 py-3 leading-6 text-muted-foreground">
+          <p>{provider.priceDetail}</p>
+          <p>{provider.hmrc}</p>
+          <ul className="space-y-1">
+            {provider.sources.map((source) => (
+              <li key={source.url}>
+                <a
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-border underline-offset-4 hover:text-primary"
+                >
+                  {source.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div>
-          <dt className="font-semibold text-foreground">Watch out for</dt>
-          <dd className="text-muted-foreground">{provider.watchOut}</dd>
-        </div>
-      </dl>
-
-      <p className="mt-4 text-xs leading-5 text-muted-foreground">{provider.hmrc}</p>
+      </details>
 
       <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
         <Button
@@ -149,24 +178,6 @@ export function ProviderCard({ provider }: { provider: Provider }) {
           {affiliate ? "Affiliate link" : "Direct link"}
         </span>
       </div>
-
-      <details className="mt-4 text-xs text-muted-foreground">
-        <summary className="cursor-pointer font-medium text-foreground">Sources</summary>
-        <ul className="mt-2 space-y-1">
-          {provider.sources.map((source) => (
-            <li key={source.url}>
-              <a
-                href={source.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-border underline-offset-4 hover:text-primary"
-              >
-                {source.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </details>
     </article>
   );
 }
