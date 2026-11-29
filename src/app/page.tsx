@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { ProviderExplorer } from "@/components/provider-explorer";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { comparisonPages, guidePages, homeFaqs, segmentPages } from "@/data/launch-pages";
+import { providers } from "@/data/providers";
 import { faqJsonLd, websiteJsonLd } from "@/lib/seo";
 
 export default function HomePage() {
@@ -13,27 +14,27 @@ export default function HomePage() {
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <JsonLd data={websiteJsonLd()} />
       <JsonLd data={faqJsonLd(homeFaqs)} />
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-start lg:gap-12 lg:pt-6">
-        <header className="max-w-3xl pt-2 sm:pt-6 lg:pt-0">
-          <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
-            Making Tax Digital for Income Tax
-          </p>
-          <h1 className="mt-3 font-heading text-4xl leading-[1.08] tracking-tight text-balance text-foreground sm:text-6xl lg:text-[3.5rem]">
-            Find MTD software that files what you actually have to send.
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-7 text-muted-foreground sm:text-xl sm:leading-8">
-            An independent UK comparison of HMRC-recognised tools for sole traders and landlords. Verified prices, year-end filing, and which “free” offers depend on a bank account.
-          </p>
-          <VerifiedStamp className="mt-4" />
-        </header>
+      <header className="pt-2 sm:pt-6">
+        <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
+          Making Tax Digital for Income Tax
+        </p>
+        <h1 className="mt-3 font-heading text-4xl leading-[1.08] tracking-tight text-balance text-foreground sm:text-6xl">
+          Find MTD software that files what you actually have to send.
+        </h1>
+        <p className="mt-5 text-lg leading-7 text-muted-foreground sm:text-xl sm:leading-8">
+          An independent UK comparison of HMRC-recognised tools for sole traders and landlords. Verified prices, year-end filing, and which “free” offers depend on a bank account.
+        </p>
+        <VerifiedStamp className="mt-4" />
+      </header>
 
+      <div className="mt-8">
         <DeadlineChecker />
       </div>
 
       <div className="mt-14">
         <ProviderExplorer
           title="The shortlist"
-          intro="Fifteen HMRC-recognised products a sole trader or landlord actually has to choose between. The full finder has more than 170. This one is priced."
+          intro={`${providers.length} HMRC-recognised products that sole traders and landlords actually choose between. HMRC’s full finder lists more than 170. Every one here is priced.`}
         />
       </div>
 
