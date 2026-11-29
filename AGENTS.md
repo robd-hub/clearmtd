@@ -7,3 +7,50 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# ClearMTD agent guide
+
+ClearMTD is an independent UK guide to Making Tax Digital for Income Tax software for sole traders and landlords, funded by affiliate links with honest rankings. Read [`HANDOVER.md`](HANDOVER.md) for context, deployment and next steps.
+
+## Stack
+
+Next.js 16 App Router (statically rendered, `cacheComponents` on), React 19, TypeScript, Tailwind CSS 4, shadcn components on Base UI (`src/components/ui/`). npm is the package manager.
+
+## Commands
+
+- `npm install`: install dependencies.
+- `npm run dev`: dev server on port 38471.
+- `npm run lint`: ESLint.
+- `npm run typecheck`: `tsc --noEmit`. It needs generated route types (`LayoutProps`), so run `npx next typegen` or `npm run build` first on a fresh clone.
+- `npm run build`: production build. It must pass before a change is done.
+
+There are no tests. Before finishing, run lint, typecheck and build.
+
+## Where content lives
+
+- `src/config/site.ts`: the only place for brand name, canonical URL, verified label, disclosure, legal and contact details, and affiliate URLs.
+- `src/data/providers.ts`: all provider facts (prices, year-end filing, free via bank, bridging, HMRC notes, sources).
+- `src/data/launch-pages.ts`: segment pages, comparisons and guides.
+- `src/lib/deadlines.ts`: MTD start dates and deadlines.
+- `src/lib/filters.ts`: filters and the "Recommended" sort.
+
+Keep content in these data files rather than hard-coding it in components.
+
+## Conventions
+
+- TypeScript throughout, `@/` imports from `src/`, `cn()` from `src/lib/utils.ts` for class names.
+- Server components by default; add `"use client"` only where state or events need it.
+- Pages must stay static. Do not remove `ensureStatic` from the root layout or add per-request data.
+- UK English, plain language, short sentences. Prices in pounds, and say whether VAT is included.
+
+## Rules
+
+- **Layout:** keep the centred layout (`mx-auto max-w-6xl` with side padding). Nothing sticks to the top of the page: no sticky or fixed headers or bars at the top.
+- **No invented facts.** Never make up prices, plan limits, HMRC status or other claims. If a figure cannot be checked on the provider's own site, show "Check provider site" or "Pricing varies" and set `sortMonthlyExVat` to `null`.
+- **Cite the provider.** Every provider fact needs a `sources` entry pointing to the provider's own page (or HMRC/GOV.UK for HMRC status), not a third-party site.
+- **Update the verified date.** When provider data changes, update the check date in the provider's text and sources, and `verifiedLabel` in `src/config/site.ts`.
+- **Honest rankings.** Affiliate URLs must never change sort order, badges or which providers appear. Affiliate links use `rel="sponsored"` and are labelled.
+- **Never fabricate contact or legal details** (names, emails, addresses, ICO numbers). Leave a value empty and ask the owner.
+- **Not HMRC.** Keep the "not HMRC, not GOV.UK" disclosure. Check MTD thresholds and dates against GOV.UK before changing them.
+- **Deploys.** Do not deploy from a local machine. Changes go through a pull request to `main`; putting a build live needs a manual promote in Vercel by the owner.
+- Do not show code, file paths or config names in user-facing copy.
