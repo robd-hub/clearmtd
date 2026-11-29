@@ -71,7 +71,7 @@ function FilterControls({
   setFilters: React.Dispatch<React.SetStateAction<Filters>>;
 }) {
   return (
-    <div className="grid gap-4 lg:grid-cols-[auto_1fr] lg:gap-8">
+    <div className="grid gap-4 lg:flex lg:flex-wrap lg:gap-x-10 lg:gap-y-4">
       <fieldset>
         <legend className="mb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
           User type
