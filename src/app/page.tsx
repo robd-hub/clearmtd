@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { ProviderExplorer } from "@/components/provider-explorer";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { comparisonPages, guidePages, homeFaqs, segmentPages } from "@/data/launch-pages";
+import { providers } from "@/data/providers";
 import { faqJsonLd, websiteJsonLd } from "@/lib/seo";
 
 export default function HomePage() {
@@ -33,7 +34,7 @@ export default function HomePage() {
       <div className="mt-14">
         <ProviderExplorer
           title="The shortlist"
-          intro="Fifteen HMRC-recognised products a sole trader or landlord actually has to choose between. The full finder has more than 170. This one is priced."
+          intro={`${providers.length} HMRC-recognised products that sole traders and landlords actually choose between. HMRC’s full finder lists more than 170. Every one here is priced.`}
         />
       </div>
 
