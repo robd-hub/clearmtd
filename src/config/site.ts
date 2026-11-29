@@ -28,7 +28,7 @@ export const siteConfig = {
     /** Registered or correspondence address. Leave empty to leave it off the pages. */
     operatorAddress: "",
     /** Inbox for corrections, privacy requests and general contact. */
-    contactEmail: "rob.doughty@ymail.com",
+    contactEmail: "rob@designimp.com",
     /** ICO data protection fee reference, if you pay the fee. Leave empty to leave it off. */
     icoRegistration: "",
     /** Date the privacy notice and terms were last reviewed. */
