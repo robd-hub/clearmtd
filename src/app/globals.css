@@ -143,3 +143,86 @@
     font-optical-sizing: auto;
   }
 }
+/* Badger mascot motion. Small, and off for people who prefer reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .badger-mascot {
+    animation: badger-pop 420ms ease-out both;
+    transform-origin: 50% 100%;
+  }
+  .badger-mascot .badger-eyes {
+    animation: badger-blink 5.5s ease-in-out 1.2s infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .badger-mascot .badger-arms {
+    animation: badger-wave 700ms ease-in-out 2;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .badger-mascot .badger-sweat {
+    animation: badger-sweat 2.6s ease-in infinite;
+  }
+  .badger-mascot[data-mood="worried"] {
+    animation: badger-pop 420ms ease-out both, badger-fidget 600ms ease-in-out 420ms 2;
+  }
+}
+
+@keyframes badger-pop {
+  from {
+    transform: translateY(6px) scale(0.94);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes badger-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes badger-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-4deg) translateY(-2px);
+  }
+}
+
+@keyframes badger-sweat {
+  0% {
+    opacity: 0;
+    transform: translateY(-1px);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+@keyframes badger-fidget {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-2deg);
+  }
+  75% {
+    transform: rotate(2deg);
+  }
+}

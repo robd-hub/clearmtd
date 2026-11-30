@@ -21,8 +21,14 @@ export const quarterlyDeadlines = [
   { period: "6 January – 5 April", due: "7 May" },
 ];
 
+/** What the badger says before anyone has used the checker. */
+export const badgerIdleLine = "Let’s dig into your deadline.";
+
 export type DeadlineResult = {
   status: string;
+  /** The mascot's mood and its short line for this result. */
+  mood: "worried" | "happy" | "cheering";
+  badgerLine: string;
   when: string;
   test: string;
   steps: string[];
@@ -59,6 +65,8 @@ export function deadlineResult(band: IncomeBand, person: PersonType): DeadlineRe
   if (band === "over50") {
     return {
       status: "April 2026",
+      mood: "worried",
+      badgerLine: "You’re already in. Let’s get your next update sorted.",
       when: "You should already be using MTD for Income Tax. It started on 6 April 2026 for this band.",
       test: "HMRC uses qualifying income on the 2024 to 2025 tax return. More than £50,000 means you started on 6 April 2026.",
       steps: [
@@ -76,6 +84,8 @@ export function deadlineResult(band: IncomeBand, person: PersonType): DeadlineRe
   if (band === "30to50") {
     return {
       status: "April 2027",
+      mood: "worried",
+      badgerLine: "April 2027 is closer than it looks. Time to start digging.",
       when: "Your start date is 6 April 2027, if this band matches the 2025 to 2026 return.",
       test: "HMRC looks at qualifying income on the 2025 to 2026 tax return. More than £30,000, and not already over the £50,000 test, means you start on 6 April 2027.",
       steps: [
@@ -95,6 +105,8 @@ export function deadlineResult(band: IncomeBand, person: PersonType): DeadlineRe
   if (band === "20to30") {
     return {
       status: "April 2028",
+      mood: "happy",
+      badgerLine: "Plenty of time. Get your records tidy and you’ll be ready.",
       when: "Your start date is 6 April 2028, if this band matches the 2026 to 2027 return.",
       test: "HMRC looks at qualifying income on the 2026 to 2027 tax return. More than £20,000, and not already over an earlier threshold, means you start on 6 April 2028.",
       steps: [
@@ -113,6 +125,8 @@ export function deadlineResult(band: IncomeBand, person: PersonType): DeadlineRe
 
   return {
     status: "Not yet required",
+    mood: "cheering",
+    badgerLine: "Nothing to send yet. Check again with each return.",
     when: "HMRC has not set a start date for qualifying income of £20,000 or less.",
     test: "The lowest threshold announced so far is more than £20,000 of gross self-employment and property income. At £20,000 or below, MTD for Income Tax is not yet required.",
     steps: [
