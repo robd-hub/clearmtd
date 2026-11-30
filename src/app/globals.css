@@ -143,185 +143,100 @@
     font-optical-sizing: auto;
   }
 }
-/* Badger mascot motion. Plays for a few seconds when the mood changes, keeps
-   going while hovered, and is off for people who prefer reduced motion. */
-.badger-mascot .b-dirt {
-  opacity: 0;
-}
+/* Badger mascot motion. Plays briefly when the mood changes, keeps going
+   while hovered, and is off for people who prefer reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   .badger-mascot * {
     transform-box: fill-box;
   }
-  .badger-mascot .b-leg {
-    transform-origin: 50% 0;
-  }
-  .badger-mascot .b-tail {
-    transform-origin: 100% 50%;
-    animation: b-wag 0.5s ease-in-out 6 alternate;
-  }
   .badger-mascot .b-head {
-    transform-origin: 0% 60%;
-  }
-  .badger-mascot .b-whole {
-    transform-origin: 50% 100%;
+    transform-origin: 30% 90%;
+    animation: b-pop 450ms ease-out both, b-breathe 2.4s ease-in-out 450ms 2;
   }
   .badger-mascot .b-eye {
     transform-origin: center;
-    animation: b-blink 4.5s ease-in-out 1s infinite;
-  }
-  .badger-mascot:hover *,
-  .badger-mascot:hover .b-dirt circle {
-    animation-iteration-count: infinite !important;
-  }
-
-  /* Digging: nose down, front paws scrabbling, soil flying back */
-  .badger-mascot[data-mood="neutral"] .b-whole {
-    transform: rotate(4deg);
-  }
-  .badger-mascot[data-mood="neutral"] .b-head {
-    animation: b-nod 0.36s ease-in-out 10 alternate;
-  }
-  .badger-mascot[data-mood="neutral"] .b-leg-fn {
-    animation: b-dig 0.36s ease-in-out 10 alternate;
-  }
-  .badger-mascot[data-mood="neutral"] .b-leg-ff {
-    animation: b-dig 0.36s ease-in-out -0.18s 10 alternate;
-  }
-  .badger-mascot[data-mood="neutral"] .b-dirt {
-    opacity: 1;
-  }
-  .badger-mascot[data-mood="neutral"] .b-dirt circle {
-    opacity: 0;
-    animation: b-fling 0.72s ease-out 5;
-  }
-  .badger-mascot[data-mood="neutral"] .b-dirt circle:nth-child(2) {
-    animation-delay: 0.18s;
-    --b-fx: -22px;
-  }
-  .badger-mascot[data-mood="neutral"] .b-dirt circle:nth-child(3) {
-    animation-delay: 0.36s;
-    --b-fx: 30px;
-  }
-  .badger-mascot[data-mood="neutral"] .b-dirt circle:nth-child(4) {
-    animation-delay: 0.54s;
-    --b-fx: -10px;
-  }
-
-  /* Worried: quick trot on the spot, sweat flying */
-  .badger-mascot[data-mood="worried"] .b-leg-fn,
-  .badger-mascot[data-mood="worried"] .b-leg-bf {
-    animation: b-step 0.3s ease-in-out 14 alternate;
-  }
-  .badger-mascot[data-mood="worried"] .b-leg-ff,
-  .badger-mascot[data-mood="worried"] .b-leg-bn {
-    animation: b-step 0.3s ease-in-out -0.3s 14 alternate;
-  }
-  .badger-mascot[data-mood="worried"] .b-whole {
-    animation: b-bob 0.3s ease-in-out 14 alternate;
+    animation: b-blink 4.5s ease-in-out 1.2s infinite;
   }
   .badger-mascot[data-mood="worried"] .b-head {
-    animation: b-glance 1.4s ease-in-out 3;
+    animation: b-pop 450ms ease-out both, b-fret 0.5s ease-in-out 450ms 4;
   }
   .badger-mascot[data-mood="worried"] .b-sweat {
-    animation: b-sweat 1.1s ease-in 4;
-  }
-  .badger-mascot[data-mood="worried"] .b-sweat-2 {
-    animation-delay: 0.5s;
-  }
-
-  /* Happy: an easy stroll with a waggy tail */
-  .badger-mascot[data-mood="happy"] .b-leg-fn,
-  .badger-mascot[data-mood="happy"] .b-leg-bf {
-    animation: b-step 0.55s ease-in-out 8 alternate;
-  }
-  .badger-mascot[data-mood="happy"] .b-leg-ff,
-  .badger-mascot[data-mood="happy"] .b-leg-bn {
-    animation: b-step 0.55s ease-in-out -0.55s 8 alternate;
-  }
-  .badger-mascot[data-mood="happy"] .b-whole {
-    animation: b-bob 0.55s ease-in-out 8 alternate;
+    animation: b-sweat 1.6s ease-in 3;
   }
   .badger-mascot[data-mood="happy"] .b-head {
-    animation: b-nod 1.1s ease-in-out 4 alternate;
+    animation: b-pop 450ms ease-out both, b-tilt 1.2s ease-in-out 450ms 3;
   }
-
-  /* Cheering: hops for joy */
-  .badger-mascot[data-mood="cheering"] .b-whole {
-    animation: b-hop 0.62s cubic-bezier(0.3, 0, 0.4, 1) 5;
-  }
-  .badger-mascot[data-mood="cheering"] .b-shadow {
-    transform-origin: center;
-    animation: b-shadow 0.62s cubic-bezier(0.3, 0, 0.4, 1) 5;
-  }
-  .badger-mascot[data-mood="cheering"] .b-leg {
-    animation: b-tuck 0.62s ease-in-out 5;
+  .badger-mascot[data-mood="cheering"] .b-head {
+    animation: b-pop 450ms ease-out both, b-bounce 0.55s ease-in-out 450ms 5;
   }
   .badger-mascot[data-mood="cheering"] .b-sparkles path {
     transform-origin: center;
-    animation: b-twinkle 0.9s ease-in-out 4 alternate;
+    animation: b-twinkle 0.8s ease-in-out 5 alternate;
   }
   .badger-mascot[data-mood="cheering"] .b-sparkles path:nth-child(2) {
-    animation-delay: 0.3s;
+    animation-delay: 0.27s;
   }
   .badger-mascot[data-mood="cheering"] .b-sparkles path:nth-child(3) {
-    animation-delay: 0.6s;
+    animation-delay: 0.54s;
+  }
+  .badger-mascot:hover * {
+    animation-iteration-count: 1, infinite !important;
+  }
+  .badger-mascot:hover .b-sweat,
+  .badger-mascot:hover .b-sparkles path {
+    animation-iteration-count: infinite !important;
   }
 }
 
-@keyframes b-step {
+@keyframes b-pop {
   from {
-    transform: rotate(18deg);
+    transform: translateY(6px) scale(0.92);
   }
   to {
-    transform: rotate(-18deg);
+    transform: none;
   }
 }
 
-@keyframes b-dig {
-  from {
-    transform: rotate(-40deg);
-  }
-  to {
-    transform: rotate(25deg);
-  }
-}
-
-@keyframes b-bob {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-2px);
-  }
-}
-
-@keyframes b-nod {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(5deg);
-  }
-}
-
-@keyframes b-glance {
+@keyframes b-breathe {
   0%,
-  40%,
   100% {
-    transform: rotate(0deg);
+    transform: none;
   }
-  55%,
-  80% {
-    transform: rotate(-7deg);
+  50% {
+    transform: rotate(-2deg) translateY(-1px);
   }
 }
 
-@keyframes b-wag {
-  from {
-    transform: rotate(-12deg);
+@keyframes b-tilt {
+  0%,
+  100% {
+    transform: none;
   }
-  to {
-    transform: rotate(14deg);
+  50% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes b-fret {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: rotate(-2.5deg);
+  }
+  75% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes b-bounce {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: translateY(-6px) rotate(-3deg);
   }
 }
 
@@ -336,69 +251,17 @@
   }
 }
 
-@keyframes b-fling {
-  0% {
-    opacity: 1;
-    transform: translate(0, 0);
-  }
-  45% {
-    transform: translate(calc(var(--b-fx, 16px) * 0.6), -28px);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--b-fx, 16px), 6px);
-  }
-}
-
 @keyframes b-sweat {
   0% {
     opacity: 0;
-    transform: translate(0, 0);
+    transform: translateY(-2px);
   }
   25% {
     opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translate(-8px, 6px);
-  }
-}
-
-@keyframes b-hop {
-  0%,
-  100% {
-    transform: translateY(0) scale(1.03, 0.97);
-  }
-  15% {
-    transform: translateY(0) scale(1, 1);
-  }
-  50% {
-    transform: translateY(-14px) rotate(-3deg);
-  }
-  85% {
-    transform: translateY(0) scale(1, 1);
-  }
-}
-
-@keyframes b-shadow {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.13;
-  }
-  50% {
-    transform: scale(0.7);
-    opacity: 0.07;
-  }
-}
-
-@keyframes b-tuck {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  50% {
-    transform: rotate(-22deg);
+    transform: translateY(8px);
   }
 }
 
