@@ -27,7 +27,7 @@ export const badgerIdleLine = "Let’s dig into your deadline.";
 export type DeadlineResult = {
   status: string;
   /** The mascot's mood and its short line for this result. */
-  mood: "worried" | "happy" | "cheering";
+  mood: "focused" | "happy" | "cheering";
   badgerLine: string;
   when: string;
   test: string;
@@ -65,7 +65,7 @@ export function deadlineResult(band: IncomeBand, person: PersonType): DeadlineRe
   if (band === "over50") {
     return {
       status: "April 2026",
-      mood: "worried",
+      mood: "focused",
       badgerLine: "You’re already in. Let’s get your next update sorted.",
       when: "You should already be using MTD for Income Tax. It started on 6 April 2026 for this band.",
       test: "HMRC uses qualifying income on the 2024 to 2025 tax return. More than £50,000 means you started on 6 April 2026.",
@@ -84,8 +84,8 @@ export function deadlineResult(band: IncomeBand, person: PersonType): DeadlineRe
   if (band === "30to50") {
     return {
       status: "April 2027",
-      mood: "worried",
-      badgerLine: "April 2027 is closer than it looks. Time to start digging.",
+      mood: "focused",
+      badgerLine: "You’ve got time to get set up. Let’s dig in together.",
       when: "Your start date is 6 April 2027, if this band matches the 2025 to 2026 return.",
       test: "HMRC looks at qualifying income on the 2025 to 2026 tax return. More than £30,000, and not already over the £50,000 test, means you start on 6 April 2027.",
       steps: [

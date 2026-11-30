@@ -1,10 +1,10 @@
 import { cn } from "@/lib/utils";
 
-export type BadgerMood = "neutral" | "worried" | "happy" | "cheering";
+export type BadgerMood = "neutral" | "focused" | "happy" | "cheering";
 
 const moodLabels: Record<BadgerMood, string> = {
   neutral: "The MTDbadger badger in a smart suit, smiling",
-  worried: "The MTDbadger badger in a smart suit, looking worried",
+  focused: "The MTDbadger badger in a smart suit, giving a reassuring wink",
   happy: "The MTDbadger badger in a smart suit, looking happy",
   cheering: "The MTDbadger badger in a smart suit, beaming with joy",
 };
@@ -18,18 +18,16 @@ const LAPEL = "#252b30";
 const WAISTCOAT = "#efe6d6";
 const BLUSH = "#f2a7a0";
 
-function Eye({ x, mood }: { x: number; mood: BadgerMood }) {
-  if (mood === "happy" || mood === "cheering") {
+function Eye({ x, mood, wink }: { x: number; mood: BadgerMood; wink?: boolean }) {
+  if (mood === "happy" || mood === "cheering" || wink) {
     return <path d={`M${x - 5} 55q5-6 10 0`} stroke={FUR} strokeWidth="2.6" strokeLinecap="round" fill="none" />;
   }
-  const worried = mood === "worried";
-  const r = worried ? 5.4 : 4.8;
   return (
     <g className="b-eye">
-      <circle cx={x} cy="53" r={r + 1.2} fill="#6d767c" />
-      <circle cx={x} cy={worried ? 52.4 : 53} r={r} fill="#0b0f12" />
-      <circle cx={x + 1.6} cy={worried ? 50.4 : 51.2} r="1.7" fill="#fff" />
-      <circle cx={x - 1.6} cy={worried ? 54.4 : 55} r="0.8" fill="#fff" />
+      <circle cx={x} cy="53" r="6" fill="#6d767c" />
+      <circle cx={x} cy="53" r="4.8" fill="#0b0f12" />
+      <circle cx={x + 1.6} cy="51.2" r="1.7" fill="#fff" />
+      <circle cx={x - 1.6} cy="55" r="0.8" fill="#fff" />
     </g>
   );
 }
@@ -88,19 +86,11 @@ export function BadgerMascot({
         <path d="M91 30c-8-7-16-6-19.5 1-2.5 7-4 22-4 33 0 5 5 6 8 2 6-9 14-18 20-26 2-3 1-7-4.5-10z" fill={STRIPE} />
 
         {/* Cheeks */}
-        <ellipse cx="34" cy="72" rx="6.5" ry="4" fill={BLUSH} opacity={mood === "worried" ? 0 : smiling ? 0.75 : 0.45} />
-        <ellipse cx="86" cy="72" rx="6.5" ry="4" fill={BLUSH} opacity={mood === "worried" ? 0 : smiling ? 0.75 : 0.45} />
+        <ellipse cx="34" cy="72" rx="6.5" ry="4" fill={BLUSH} opacity={smiling ? 0.75 : 0.5} />
+        <ellipse cx="86" cy="72" rx="6.5" ry="4" fill={BLUSH} opacity={smiling ? 0.75 : 0.5} />
 
         <Eye x={43} mood={mood} />
-        <Eye x={77} mood={mood} />
-
-        {/* Worried brows */}
-        {mood === "worried" ? (
-          <g stroke={FUR} strokeWidth="2.2" strokeLinecap="round">
-            <path d="M37 43.5l9-3.5" />
-            <path d="M83 43.5l-9-3.5" />
-          </g>
-        ) : null}
+        <Eye x={77} mood={mood} wink={mood === "focused"} />
 
         {/* Nose */}
         <path d="M51 70c0-4 4-6 9-6s9 2 9 6c0 4-5 8-9 8s-9-4-9-8z" fill={DARK} />
@@ -113,8 +103,8 @@ export function BadgerMascot({
         {mood === "happy" ? (
           <path d="M60 78v2m-8 0q4 5 8 0q4 5 8 0" stroke={DARK} strokeWidth="1.9" strokeLinecap="round" fill="none" />
         ) : null}
-        {mood === "worried" ? (
-          <path d="M53 85q1.75-2 3.5 0t3.5 0t3.5 0t3.5 0" stroke={DARK} strokeWidth="1.8" strokeLinecap="round" fill="none" />
+        {mood === "focused" ? (
+          <path d="M60 78v2m-7 .5q4 3 7-.5q4 5.5 9.5 0" stroke={DARK} strokeWidth="1.9" strokeLinecap="round" fill="none" />
         ) : null}
         {mood === "cheering" ? (
           <g>
@@ -123,15 +113,6 @@ export function BadgerMascot({
           </g>
         ) : null}
       </g>
-
-      {/* Sweat drop when worried */}
-      {mood === "worried" ? (
-        <path
-          className="b-sweat"
-          d="M101 40c2.4 3.6 3.8 6 3.8 7.8a3.8 3.8 0 0 1-7.6 0c0-1.8 1.4-4.2 3.8-7.8z"
-          fill="#8ec1e0"
-        />
-      ) : null}
 
       {/* Sparkles when cheering */}
       {mood === "cheering" ? (

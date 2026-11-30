@@ -157,11 +157,8 @@
     transform-origin: center;
     animation: b-blink 4.5s ease-in-out 1.2s infinite;
   }
-  .badger-mascot[data-mood="worried"] .b-head {
-    animation: b-pop 450ms ease-out both, b-fret 0.5s ease-in-out 450ms 4;
-  }
-  .badger-mascot[data-mood="worried"] .b-sweat {
-    animation: b-sweat 1.6s ease-in 3;
+  .badger-mascot[data-mood="focused"] .b-head {
+    animation: b-pop 450ms ease-out both, b-tilt 1.2s ease-in-out 450ms 2;
   }
   .badger-mascot[data-mood="happy"] .b-head {
     animation: b-pop 450ms ease-out both, b-tilt 1.2s ease-in-out 450ms 3;
@@ -182,7 +179,6 @@
   .badger-mascot:hover * {
     animation-iteration-count: 1, infinite !important;
   }
-  .badger-mascot:hover .b-sweat,
   .badger-mascot:hover .b-sparkles path {
     animation-iteration-count: infinite !important;
   }
@@ -217,19 +213,6 @@
   }
 }
 
-@keyframes b-fret {
-  0%,
-  100% {
-    transform: none;
-  }
-  25% {
-    transform: rotate(-2.5deg);
-  }
-  75% {
-    transform: rotate(2.5deg);
-  }
-}
-
 @keyframes b-bounce {
   0%,
   100% {
@@ -248,20 +231,6 @@
   }
   96% {
     transform: scaleY(0.1);
-  }
-}
-
-@keyframes b-sweat {
-  0% {
-    opacity: 0;
-    transform: translateY(-2px);
-  }
-  25% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(8px);
   }
 }
 
