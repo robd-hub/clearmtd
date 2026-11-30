@@ -1200,6 +1200,262 @@ export const comparisonPages: ComparisonPage[] = [
       },
     ],
   },
+  {
+    slug: "quickbooks-vs-freeagent",
+    title: "QuickBooks vs FreeAgent for MTD",
+    description:
+      "QuickBooks vs FreeAgent for MTD for Income Tax: £10 + VAT against £19 or £10 + VAT, the NatWest free deal, and why mixed income means two accounts on both.",
+    h1: "QuickBooks vs FreeAgent",
+    lede:
+      "HMRC lists both for quarterly updates and the tax return, for sole traders and UK property. QuickBooks Sole Trader Plus is £10 + VAT a month. FreeAgent is £19 + VAT for sole traders, £10 + VAT for landlords, or £0 if you bank with NatWest Group or Mettle.",
+    paragraphs: [
+      "QuickBooks Sole Trader Plus is £10 a month excluding VAT, with a 30-day trial and no free plan. The “90% off for six months” offer is introductory, not the ongoing price. VAT-registered businesses need a higher plan. Intuit’s UK pricing page often loads prices in the browser, so confirm the live figure before you buy.",
+      "FreeAgent’s sole trader plan is £19 + VAT a month or £190 + VAT a year. The unincorporated landlord plan is £10 + VAT a month or £100 + VAT a year. Both are £0 with a NatWest, Royal Bank of Scotland or Ulster Bank business current account, or with Mettle if you make at least one transaction a month.",
+      "Mixed income costs more on both. QuickBooks says you need a separate account for each business income source, and FreeAgent needs a second account for property income. Neither was listed for foreign property or as spreadsheet bridging software.",
+    ],
+    pick: [
+      {
+        name: "Choose QuickBooks",
+        text: "You are a sole trader without a NatWest Group or Mettle account, and £10 + VAT a month beats FreeAgent’s £19 + VAT sole trader plan.",
+      },
+      {
+        name: "Choose FreeAgent",
+        text: "You bank with NatWest, RBS, Ulster Bank or Mettle, so it is free, or you are a landlord, where its £10 + VAT plan matches QuickBooks.",
+      },
+    ],
+    ids: ["quickbooks", "freeagent"],
+    faqs: [
+      {
+        question: "Is QuickBooks or FreeAgent cheaper for MTD?",
+        answer:
+          "For a sole trader at list price, QuickBooks Sole Trader Plus at £10 + VAT a month is cheaper than FreeAgent’s £19 + VAT. For a landlord both are £10 + VAT a month. FreeAgent is £0 with a qualifying NatWest, RBS, Ulster Bank or Mettle account.",
+      },
+      {
+        question: "Do both file the MTD tax return?",
+        answer:
+          "Yes. HMRC lists both for quarterly updates and the tax return, for sole traders and UK property. FreeAgent says it files the final declaration from the same account.",
+      },
+      {
+        question: "I am a sole trader with a rental. Can one account cover both?",
+        answer:
+          "Not on either. QuickBooks says you need a separate account for each business income source, and FreeAgent needs a second account for property income.",
+      },
+      {
+        question: "Do QuickBooks or FreeAgent cover foreign property?",
+        answer:
+          "Neither was listed for foreign property in the HMRC checks we used. Look at Xero, Hammock or Landlord Vision if you let property abroad.",
+      },
+    ],
+    related: [
+      {
+        href: "/compare/freeagent-vs-xero",
+        title: "FreeAgent vs Xero",
+        description: "FreeAgent against the cheapest big-brand plan.",
+      },
+      {
+        href: "/compare/xero-vs-quickbooks-mtd",
+        title: "Xero vs QuickBooks",
+        description: "The two big accounting brands side by side.",
+      },
+      {
+        href: "/free-mtd-software-via-uk-banks",
+        title: "Free via a UK bank",
+        description: "Every bank deal that makes MTD software free.",
+      },
+    ],
+  },
+  {
+    slug: "hammock-vs-landlord-vision",
+    title: "Hammock vs Landlord Vision for MTD",
+    description:
+      "Hammock vs Landlord Vision for MTD for Income Tax: from £8 + VAT against from £21.97 + VAT, foreign property on both, and which covers self-employment too.",
+    h1: "Hammock vs Landlord Vision",
+    lede:
+      "Both are landlord tools that HMRC lists for quarterly updates and the tax return, including foreign property. Hammock starts at £8 + VAT a month and can bridge spreadsheets. Landlord Vision starts at £21.97 + VAT and also covers self-employment income.",
+    paragraphs: [
+      "Hammock is priced by the number of properties: £8 + VAT a month for 1 to 3, £15 for 4 to 10, £25 for 11 to 20 and £31.50 for 21 or more, all plus VAT, with 20% off for annual billing. Every tier lists quarterly updates and the final declaration. There is a 30-day free trial. HMRC listed it as both record-keeping and bridging software.",
+      "Landlord Vision is property-management software with plans sized by active tenancies. A check of its pricing page on 1 November 2026 read Starter as £21.97 + VAT a month, though the page has also shown £19.97, so confirm the live figure. It says every plan includes MTD for Income Tax at no extra cost. There is a two-week trial.",
+      "The deciding question is usually whether you also trade. Hammock was not listed for sole trader income, so a landlord who is also self-employed needs a second product. Landlord Vision was listed for sole traders, UK property and foreign property in one place, but it was not listed as bridging software.",
+    ],
+    pick: [
+      {
+        name: "Choose Hammock",
+        text: "You only let property, you want the lowest price for a small or mid-sized portfolio, or you want to keep your spreadsheet and bridge it.",
+      },
+      {
+        name: "Choose Landlord Vision",
+        text: "You also have self-employment income, or you want tenancy and property management in the same tool and will pay more for it.",
+      },
+    ],
+    ids: ["hammock", "landlord-vision"],
+    faqs: [
+      {
+        question: "Is Hammock or Landlord Vision cheaper?",
+        answer:
+          "Hammock. It starts at £8 + VAT a month for 1 to 3 properties, against £21.97 + VAT a month for Landlord Vision Starter on the 1 November 2026 check.",
+      },
+      {
+        question: "Do both cover foreign property?",
+        answer:
+          "Yes. On 14 November 2026 HMRC’s finder listed both for UK property and foreign property, for quarterly updates and the tax return.",
+      },
+      {
+        question: "Which one covers self-employment income as well?",
+        answer:
+          "Landlord Vision was listed for sole traders as well as property. Hammock was not listed for sole trader income, so you would need another product for that.",
+      },
+      {
+        question: "Can I keep using a spreadsheet?",
+        answer:
+          "With Hammock, yes: HMRC listed it as bridging software. Landlord Vision was not listed as bridging, so you keep records inside it.",
+      },
+    ],
+    related: [
+      {
+        href: "/compare/hammock-vs-landlord-studio",
+        title: "Hammock vs Landlord Studio",
+        description: "Hammock against a landlord app listed for quarterly updates only.",
+      },
+      {
+        href: "/compare/landlord-vision-vs-landlord-studio",
+        title: "Landlord Vision vs Landlord Studio",
+        description: "Two property-management tools compared.",
+      },
+      {
+        href: "/best-mtd-software-for-landlords",
+        title: "Landlord software",
+        description: "The full landlord shortlist.",
+      },
+    ],
+  },
+  {
+    slug: "tide-vs-starling",
+    title: "Tide vs Starling for MTD",
+    description:
+      "Tide vs Starling for MTD for Income Tax: both free with the bank account, both listed for quarterly updates only, and which one covers rental income.",
+    h1: "Tide vs Starling",
+    lede:
+      "Both banks include MTD tools at no extra cost with a business account. On 29 November 2026 HMRC listed both for quarterly updates only, not the tax return, so you need a second product for the final declaration. Starling also covers UK property income. Tide is for sole traders only.",
+    paragraphs: [
+      "Tide lists free MTD tools on every plan, including Lite, which has no plan fee. Paid plans start at £12.49 a month if you want the wider banking package. “Tide Accounting” as a named product sits on the Pro plan at £27.49 a month, separately from the free MTD tools, so confirm which one you are being offered.",
+      "Starling includes its accounting tools, Accounting Essentials, with a Starling business account. No separate software price was published in the sources we checked.",
+      "Neither was listed for the tax return. Tide’s MTD page says the app helps you submit the final declaration, and Starling’s page said end-of-year declarations are coming soon, but until HMRC lists them, plan to file the return with another recognised product. Neither was listed for foreign property or as bridging software.",
+    ],
+    pick: [
+      {
+        name: "Choose Tide",
+        text: "You are a sole trader with no rental income who already banks with Tide, or wants a business account with no plan fee.",
+      },
+      {
+        name: "Choose Starling",
+        text: "You bank with Starling, or you have UK rental income as well as, or instead of, a trade.",
+      },
+    ],
+    ids: ["tide", "starling"],
+    faqs: [
+      {
+        question: "Are Tide and Starling MTD tools really free?",
+        answer:
+          "They come at no extra cost with the business account. Tide includes them on every plan, including Lite with no plan fee. Starling includes them with its business account. Neither is sold as a standalone free app.",
+      },
+      {
+        question: "Can Tide or Starling file my MTD tax return?",
+        answer:
+          "Not according to HMRC’s finder on 29 November 2026, which listed both for quarterly updates only. Plan to file the final declaration with a second recognised product.",
+      },
+      {
+        question: "Which one works for landlords?",
+        answer:
+          "Starling was listed for sole traders and UK property. Tide was listed for sole traders only, so it does not cover rental income.",
+      },
+      {
+        question: "Can I use Tide’s free MTD tools on the Construction Industry Scheme?",
+        answer:
+          "A 16 October 2026 review of Tide’s pages said the free tools are not for sole traders on the Construction Industry Scheme. Check with Tide.",
+      },
+    ],
+    related: [
+      {
+        href: "/free-mtd-software-via-uk-banks",
+        title: "Free via a UK bank",
+        description: "Every bank deal, including ones that file the return.",
+      },
+      {
+        href: "/mtd-software-with-year-end-filing",
+        title: "Year-end filing",
+        description: "Products listed for the final declaration.",
+      },
+      {
+        href: "/guides/mtd-quarterly-updates-vs-year-end-tax-return",
+        title: "Quarterly updates vs the tax return",
+        description: "Why a quarterly-only tool needs a partner.",
+      },
+    ],
+  },
+  {
+    slug: "pandle-vs-quickfile",
+    title: "Pandle vs QuickFile for MTD",
+    description:
+      "Pandle vs QuickFile for MTD for Income Tax: two free plans that file the tax return, Pandle Pro at £5 + VAT a month against QuickFile at £60 + VAT a year.",
+    h1: "Pandle vs QuickFile",
+    lede:
+      "Both have a free plan and both are listed by HMRC for quarterly updates and the tax return, for sole traders and UK property. Pandle can also bridge a spreadsheet. QuickFile charges extra for bank feeds.",
+    paragraphs: [
+      "Pandle’s free plan is £0 with no time limit. Pandle Pro is £5 + VAT a month. HMRC’s finder on 29 November 2026 listed Pandle’s free version for digital records and bridging, quarterly updates and the tax return. Check which features are on the free plan and which need Pro before you rely on it.",
+      "QuickFile has a free plan. Power User is £60 + VAT a year, which works out at £5 + VAT a month. Bank feeds are an extra £15 + VAT a year. HMRC’s finder on 29 November 2026 listed QuickFile for digital records, quarterly updates and the tax return. It was not listed as bridging software.",
+      "Neither was listed for foreign property. On price they are close: £5 + VAT a month for Pandle Pro, and the same for QuickFile Power User billed yearly, plus £15 + VAT a year if you want bank feeds.",
+    ],
+    pick: [
+      {
+        name: "Choose Pandle",
+        text: "You want to keep a spreadsheet and bridge it, or you want to start free and pay monthly only if you need Pro.",
+      },
+      {
+        name: "Choose QuickFile",
+        text: "You want long-standing free UK accounting software that files the return, and you are happy to enter transactions or pay for bank feeds.",
+      },
+    ],
+    ids: ["pandle", "quickfile"],
+    faqs: [
+      {
+        question: "Are Pandle and QuickFile free for MTD?",
+        answer:
+          "Both have a free plan, and HMRC lists both for quarterly updates and the tax return. Check which features each free plan includes before you rely on it.",
+      },
+      {
+        question: "Which one can bridge a spreadsheet?",
+        answer:
+          "Pandle. HMRC listed it for digital records and bridging. QuickFile was not listed as bridging software.",
+      },
+      {
+        question: "Does QuickFile charge for bank feeds?",
+        answer:
+          "Yes. Bank feeds are an extra £15 + VAT a year. The Power User plan is £60 + VAT a year.",
+      },
+      {
+        question: "Do Pandle or QuickFile cover foreign property?",
+        answer:
+          "Neither was listed for foreign property in the HMRC checks we used.",
+      },
+    ],
+    related: [
+      {
+        href: "/free-mtd-software",
+        title: "Free MTD software",
+        description: "Every tool with a free route, and its limits.",
+      },
+      {
+        href: "/mtd-bridging-software-for-spreadsheets",
+        title: "Bridging software",
+        description: "Tools that send updates from a spreadsheet.",
+      },
+      {
+        href: "/best-mtd-software-for-sole-traders",
+        title: "Sole trader software",
+        description: "The full sole trader shortlist.",
+      },
+    ],
+  },
 ];
 
 export const guidePages: LaunchPage[] = [
