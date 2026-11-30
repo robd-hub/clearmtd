@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { BadgerMascot, type BadgerMood } from "@/components/badger-mascot";
 import {
+  badgerIdleLine,
   deadlineResult,
   incomeBands,
   personTypes,
@@ -34,6 +36,17 @@ function Choice({
     >
       {children}
     </button>
+  );
+}
+
+function BadgerSays({ mood, line }: { mood: BadgerMood; line: string }) {
+  return (
+    <div className="flex items-center gap-3">
+      <BadgerMascot mood={mood} className="w-28 sm:w-32" />
+      <p className="relative rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground shadow-xs before:absolute before:top-1/2 before:-left-[5px] before:size-2.5 before:-translate-y-1/2 before:rotate-45 before:border-b before:border-l before:border-border before:bg-card">
+        {line}
+      </p>
+    </div>
   );
 }
 
@@ -101,8 +114,13 @@ export function DeadlineChecker({ variant = "compact" }: { variant?: "compact" |
 
       {result ? (
         <div className="mt-4 rounded-lg border border-primary/20 bg-good-soft p-4">
-          <p className="text-xs font-semibold tracking-wide text-primary uppercase">Start date</p>
-          <p className="mt-1 font-heading text-4xl tracking-tight text-foreground">{result.status}</p>
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+            <div>
+              <p className="text-xs font-semibold tracking-wide text-primary uppercase">Start date</p>
+              <p className="mt-1 font-heading text-4xl tracking-tight text-foreground">{result.status}</p>
+            </div>
+            <BadgerSays mood={result.mood} line={result.badgerLine} />
+          </div>
           <p className="mt-2 text-sm leading-6 text-foreground">{result.when}</p>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">{result.test}</p>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-foreground">
@@ -130,9 +148,12 @@ export function DeadlineChecker({ variant = "compact" }: { variant?: "compact" |
           </div>
         </div>
       ) : (
-        <p className="mt-4 text-sm text-muted-foreground">
-          Choose an income band and whether you are a sole trader, a landlord, or both. The date uses the band. The next steps follow the type of income.
-        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <BadgerSays mood="neutral" line={badgerIdleLine} />
+          <p className="max-w-xl flex-1 basis-64 text-sm text-muted-foreground">
+            Choose an income band and whether you are a sole trader, a landlord, or both. The date uses the band. The next steps follow the type of income.
+          </p>
+        </div>
       )}
     </section>
   );
