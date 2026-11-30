@@ -10,6 +10,7 @@ export function SiteFooter() {
         { href: "/", label: "Software finder" },
         { href: "/deadline-checker", label: "Start-date checker" },
         { href: "/compare", label: "Compare up to 3" },
+        { href: "/software", label: "Software A to Z" },
         { href: "/how-we-test", label: "How we test" },
         { href: "/guides", label: "All guides" },
       ],
