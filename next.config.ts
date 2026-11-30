@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { siteConfig } from "./src/config/site";
+import { renamedProviderIds } from "./src/data/providers";
 
 /**
  * Old addresses that still point at this project. Each one redirects
@@ -11,12 +12,18 @@ const legacyHosts = ["clearmtd.designimp.com"];
 const nextConfig: NextConfig = {
   cacheComponents: true,
   async redirects() {
-    return legacyHosts.map((host) => ({
+    const hostRedirects = legacyHosts.map((host) => ({
       source: "/:path*",
       has: [{ type: "host" as const, value: host }],
       destination: `${siteConfig.url}/:path*`,
       permanent: true,
     }));
+    const providerRedirects = Object.entries(renamedProviderIds).map(([from, to]) => ({
+      source: `/software/${from}`,
+      destination: `/software/${to}`,
+      permanent: true,
+    }));
+    return [...hostRedirects, ...providerRedirects];
   },
   partialPrefetching: true,
   turbopack: {

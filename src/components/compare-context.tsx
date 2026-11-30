@@ -8,6 +8,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { resolveProviderId } from "@/data/providers";
 
 const STORAGE_KEY = "mtdbadger-compare";
 const MAX_COMPARE = 3;
@@ -33,7 +34,11 @@ function getServerSnapshot() {
 
 function sanitise(value: unknown) {
   if (!Array.isArray(value)) return [];
-  return value.filter((item): item is string => typeof item === "string").slice(0, MAX_COMPARE);
+  const ids = value
+    .filter((item): item is string => typeof item === "string")
+    .map(resolveProviderId)
+    .filter((item): item is string => item !== null);
+  return Array.from(new Set(ids)).slice(0, MAX_COMPARE);
 }
 
 function parse(raw: string) {

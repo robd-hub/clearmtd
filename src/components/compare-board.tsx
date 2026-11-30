@@ -5,16 +5,14 @@ import { useSearchParams } from "next/navigation";
 import { ComparisonTable } from "@/components/comparison-table";
 import { useCompare } from "@/components/compare-context";
 import { Button } from "@/components/ui/button";
-import { providers } from "@/data/providers";
-
-const known = new Set(providers.map((provider) => provider.id));
+import { resolveProviderId } from "@/data/providers";
 
 function parseIds(value: string | null) {
   if (!value) return [];
   return value
     .split(",")
-    .map((item) => item.trim())
-    .filter((item) => known.has(item))
+    .map((item) => resolveProviderId(item.trim()))
+    .filter((item): item is string => item !== null)
     .slice(0, 3);
 }
 
