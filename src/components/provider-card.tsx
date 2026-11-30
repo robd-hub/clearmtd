@@ -156,6 +156,8 @@ export function ProviderCard({
               href={outbound}
               target="_blank"
               rel={affiliate ? "noopener noreferrer sponsored" : "noopener noreferrer"}
+              data-provider={provider.id}
+              data-link={affiliate ? "affiliate" : "direct"}
             />
           }
           size="touch"

@@ -40,7 +40,7 @@ export const siteConfig = {
     /** ICO data protection fee reference, if you pay the fee. Leave empty to leave it off. */
     icoRegistration: "",
     /** Date the privacy notice and terms were last reviewed. */
-    lastUpdated: "28 November 2026",
+    lastUpdated: "30 November 2026",
   },
   /**
    * Optional affiliate or campaign URLs, keyed by provider id from
