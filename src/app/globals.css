@@ -150,12 +150,8 @@
     transform-box: fill-box;
   }
   .badger-mascot .b-head {
-    transform-origin: 50% 95%;
+    transform-origin: 50% 100%;
     animation: b-pop 450ms ease-out both, b-breathe 2.4s ease-in-out 450ms 2;
-  }
-  .badger-mascot .b-eye {
-    transform-origin: center;
-    animation: b-blink 4.5s ease-in-out 1.2s infinite;
   }
   .badger-mascot[data-mood="focused"] .b-head {
     animation: b-pop 450ms ease-out both, b-tilt 1.2s ease-in-out 450ms 2;
@@ -220,17 +216,6 @@
   }
   45% {
     transform: translateY(-6px) rotate(-3deg);
-  }
-}
-
-@keyframes b-blink {
-  0%,
-  92%,
-  100% {
-    transform: scaleY(1);
-  }
-  96% {
-    transform: scaleY(0.1);
   }
 }
 
