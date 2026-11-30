@@ -7,9 +7,9 @@ import { providers, yearEndLabel } from "@/data/providers";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "How ClearMTD tests and ranks MTD software",
+  title: "How MTDbadger tests and ranks MTD software",
   description:
-    "How ClearMTD checks HMRC status, prices, year-end filing and free bank deals, and why free tools are not ranked below paid ones.",
+    "How MTDbadger checks HMRC status, prices, year-end filing and free bank deals, and why free tools are not ranked below paid ones.",
   path: "/how-we-test",
 });
 
@@ -47,7 +47,7 @@ export default function HowWeTestPage() {
           How we test
         </h1>
         <p className="mt-4 text-lg leading-8 text-muted-foreground">
-          ClearMTD is an independent guide. HMRC recognition is a technical listing, not a recommendation, and it is not an endorsement of this website.
+          MTDbadger is an independent guide. HMRC recognition is a technical listing, not a recommendation, and it is not an endorsement of this website.
         </p>
         <VerifiedStamp className="mt-4" />
       </header>

@@ -5,9 +5,9 @@ import { siteConfig } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Contact ClearMTD",
+  title: "Contact MTDbadger",
   description:
-    "How to contact ClearMTD about corrections, privacy requests or providers. We cannot give personal tax advice.",
+    "How to contact MTDbadger about corrections, privacy requests or providers. We cannot give personal tax advice.",
   path: "/contact",
 });
 

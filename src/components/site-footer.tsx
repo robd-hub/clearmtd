@@ -17,7 +17,7 @@ export function SiteFooter() {
     {
       title: "About",
       links: [
-        { href: "/about", label: "About ClearMTD" },
+        { href: "/about", label: "About MTDbadger" },
         { href: "/contact", label: "Contact and corrections" },
         { href: "/privacy", label: "Privacy and cookies" },
         { href: "/terms", label: "Terms of use" },

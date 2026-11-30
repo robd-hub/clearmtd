@@ -29,7 +29,7 @@ export function MobileNav() {
       </SheetTrigger>
       <SheetContent side="right">
         <SheetHeader>
-          <SheetTitle>ClearMTD</SheetTitle>
+          <SheetTitle>MTDbadger</SheetTitle>
         </SheetHeader>
         <nav className="flex flex-col gap-1 px-4">
           {links.map((link) => (

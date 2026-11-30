@@ -22,8 +22,8 @@ export const ensureStatic = "navigation";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "ClearMTD — independent UK MTD software finder",
-    template: "%s · ClearMTD",
+    default: "MTDbadger — independent UK MTD software finder",
+    template: "%s · MTDbadger",
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: siteConfig.locale,
     siteName: siteConfig.name,
-    title: "ClearMTD — independent UK MTD software finder",
+    title: "MTDbadger — independent UK MTD software finder",
     description: siteConfig.description,
     url: siteConfig.url,
   },

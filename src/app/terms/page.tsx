@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Terms of use",
   description:
-    "The terms for using ClearMTD: general information only, not tax advice, prices can change, and affiliate links are labelled.",
+    "The terms for using MTDbadger: general information only, not tax advice, prices can change, and affiliate links are labelled.",
   path: "/terms",
 });
 

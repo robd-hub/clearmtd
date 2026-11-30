@@ -5,9 +5,9 @@ import { siteConfig } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "About ClearMTD",
+  title: "About MTDbadger",
   description:
-    "Who runs ClearMTD, how it makes money, and why its rankings do not depend on affiliate deals.",
+    "Who runs MTDbadger, how it makes money, and why its rankings do not depend on affiliate deals.",
   path: "/about",
 });
 
@@ -15,7 +15,7 @@ export default function AboutPage() {
   const { legal } = siteConfig;
   return (
     <LegalPage
-      title="About ClearMTD"
+      title="About MTDbadger"
       path="/about"
       intro={
         <p>

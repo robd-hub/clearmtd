@@ -8,9 +8,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# ClearMTD agent guide
+# MTDbadger agent guide
 
-ClearMTD is an independent UK guide to Making Tax Digital for Income Tax software for sole traders and landlords, funded by affiliate links with honest rankings. Read [`HANDOVER.md`](HANDOVER.md) for context, deployment and next steps.
+MTDbadger is an independent UK guide to Making Tax Digital for Income Tax software for sole traders and landlords, funded by affiliate links with honest rankings. Read [`HANDOVER.md`](HANDOVER.md) for context, deployment and next steps.
 
 ## Stack
 

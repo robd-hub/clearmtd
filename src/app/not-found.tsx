@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <div className="mx-auto max-w-xl px-4 py-20 text-center">
       <p className="text-xs font-semibold tracking-wide text-primary uppercase">404</p>
-      <h1 className="mt-2 font-heading text-4xl text-foreground">That page is not on ClearMTD</h1>
+      <h1 className="mt-2 font-heading text-4xl text-foreground">That page is not on MTDbadger</h1>
       <p className="mt-3 text-muted-foreground">
         The finder, the start-date checker and the guides are still here.
       </p>
