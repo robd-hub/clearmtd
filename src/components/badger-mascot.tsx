@@ -3,10 +3,10 @@ import { cn } from "@/lib/utils";
 export type BadgerMood = "neutral" | "worried" | "happy" | "cheering";
 
 const moodLabels: Record<BadgerMood, string> = {
-  neutral: "The MTDbadger badger in a suit and bow tie, smiling",
-  worried: "The MTDbadger badger in a suit and bow tie, looking worried",
-  happy: "The MTDbadger badger in a suit and bow tie, looking happy",
-  cheering: "The MTDbadger badger in a suit and bow tie, beaming with joy",
+  neutral: "The MTDbadger badger in a smart suit, smiling",
+  worried: "The MTDbadger badger in a smart suit, looking worried",
+  happy: "The MTDbadger badger in a smart suit, looking happy",
+  cheering: "The MTDbadger badger in a smart suit, beaming with joy",
 };
 
 const FUR = "#fbf7f0";
@@ -15,7 +15,7 @@ const EAR = "#5a636a";
 const DARK = "#1f2629";
 const SUIT = "#2f363c";
 const LAPEL = "#252b30";
-const TIE = "#0e4f46";
+const WAISTCOAT = "#efe6d6";
 const BLUSH = "#f2a7a0";
 
 function Eye({ x, mood }: { x: number; mood: BadgerMood }) {
@@ -35,8 +35,8 @@ function Eye({ x, mood }: { x: number; mood: BadgerMood }) {
 }
 
 /**
- * The MTDbadger mascot: a cuddly, plush-style badger head in a suit and bow
- * tie, facing forward. Its expression follows its mood. Inline SVG at a fixed
+ * The MTDbadger mascot: a cuddly, plush-style badger head in a smart
+ * suit, facing forward. Its expression follows its mood. Inline SVG at a fixed
  * size, so it never shifts the layout. Motion is CSS only, plays briefly (and
  * again on hover), and is off for people who prefer reduced motion.
  */
@@ -61,16 +61,14 @@ export function BadgerMascot({
       className={cn("badger-mascot block shrink-0 overflow-visible", className)}
       data-mood={mood}
     >
-      {/* Suit: jacket, shirt, lapels and a bow tie */}
+      {/* Suit: dark jacket open over a cream crossover waistcoat */}
       <path d="M12 120c0-19 16-30 48-30s48 11 48 30z" fill={SUIT} />
-      <path d="M46 90h28l-14 24z" fill={FUR} />
-      <path d="M44 90l16 26-9 4-14-25z" fill={LAPEL} />
-      <path d="M76 90l-16 26 9 4 14-25z" fill={LAPEL} />
-      <g fill={TIE}>
-        <path d="M60 99l-11-6v12z" />
-        <path d="M60 99l11-6v12z" />
-        <circle cx="60" cy="99" r="3.2" />
-      </g>
+      <path d="M43 90h34l-4 30H47z" fill={LAPEL} />
+      <path d="M45 91c6 8 13 15 22 22l-3 7c-9-6-16-14-21-24z" fill={WAISTCOAT} />
+      <path d="M75 91c-6 8-13 15-22 22l3 7c9-6 16-14 21-24z" fill={WAISTCOAT} />
+      <circle cx="60" cy="112" r="1.6" fill="#c9bfae" />
+      <path d="M41 90l14 25-6 5-15-24z" fill={LAPEL} />
+      <path d="M79 90l-14 25 6 5 15-24z" fill={LAPEL} />
 
       <g className="b-head">
         {/* Ears */}
