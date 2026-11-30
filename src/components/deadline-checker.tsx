@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { BadgerBurrow } from "@/components/badger-burrow";
 import { BadgerMascot, type BadgerMood } from "@/components/badger-mascot";
+import { DeadlineCountdown } from "@/components/deadline-countdown";
 import {
   badgerIdleLine,
   deadlineResult,
@@ -39,10 +41,22 @@ function Choice({
   );
 }
 
-function BadgerSays({ mood, line }: { mood: BadgerMood; line: string }) {
+function BadgerSays({
+  mood,
+  line,
+  burrow = false,
+}: {
+  mood: BadgerMood;
+  line: string;
+  burrow?: boolean;
+}) {
   return (
     <div className="flex items-center gap-3">
-      <BadgerMascot mood={mood} className="w-28 sm:w-32" />
+      {burrow ? (
+        <BadgerBurrow className="w-28 sm:w-32" />
+      ) : (
+        <BadgerMascot mood={mood} className="w-28 sm:w-32" />
+      )}
       <p className="relative rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground shadow-xs before:absolute before:top-1/2 before:-left-[5px] before:size-2.5 before:-translate-y-1/2 before:rotate-45 before:border-b before:border-l before:border-border before:bg-card">
         {line}
       </p>
@@ -112,14 +126,25 @@ export function DeadlineChecker({ variant = "compact" }: { variant?: "compact" |
         </fieldset>
       </div>
 
-      {result ? (
-        <div className="mt-4 rounded-lg border border-primary/20 bg-good-soft p-4">
+      {result && band ? (
+        <div
+          key={`${band}:${person}`}
+          className="verdict-in mt-4 rounded-lg border border-primary/20 bg-good-soft p-4"
+        >
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
             <div>
               <p className="text-xs font-semibold tracking-wide text-primary uppercase">Start date</p>
-              <p className="mt-1 font-heading text-4xl tracking-tight text-foreground">{result.status}</p>
+              <p className="relative mt-1 inline-block font-heading text-4xl tracking-tight text-foreground">
+                {result.status}
+                <span aria-hidden className="verdict-burst">
+                  <i /><i /><i /><i /><i /><i />
+                </span>
+              </p>
+              <DeadlineCountdown band={band} />
             </div>
-            <BadgerSays mood={result.mood} line={result.badgerLine} />
+            <div aria-live="polite">
+              <BadgerSays mood={result.mood} line={result.badgerLine} burrow={band !== "under20"} />
+            </div>
           </div>
           <p className="mt-2 text-sm leading-6 text-foreground">{result.when}</p>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">{result.test}</p>

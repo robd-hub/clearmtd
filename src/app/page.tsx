@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BadgerPicks } from "@/components/badger-picks";
 import { DeadlineChecker } from "@/components/deadline-checker";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
@@ -43,6 +44,10 @@ export default function HomePage() {
 
       <div className="mt-8">
         <DeadlineChecker />
+      </div>
+
+      <div className="mt-14">
+        <BadgerPicks />
       </div>
 
       <div className="mt-14">

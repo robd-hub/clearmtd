@@ -21,6 +21,77 @@ export const quarterlyDeadlines = [
   { period: "6 January – 5 April", due: "7 May" },
 ];
 
+/**
+ * Quarterly update due dates, as [month (1-12), day], with the months each
+ * standard quarter covers. Used for the countdown.
+ */
+const quarterDue: { month: number; period: (year: number) => string }[] = [
+  { month: 8, period: (y) => `6 April to 5 July ${y}` },
+  { month: 11, period: (y) => `6 July to 5 October ${y}` },
+  { month: 2, period: (y) => `6 October ${y - 1} to 5 January ${y}` },
+  { month: 5, period: (y) => `6 January to 5 April ${y}` },
+];
+
+/** First standard-quarter due date for each band that has not started yet. */
+export const firstUpdateDue: Partial<Record<IncomeBand, string>> = {
+  "30to50": "2027-08-07",
+  "20to30": "2028-08-07",
+};
+
+export type Countdown = {
+  /** "first" before the person joins, "next" once they are in. */
+  kind: "first" | "next";
+  days: number;
+  /** For example "7 August 2027". */
+  dueLabel: string;
+  /** The quarter the update covers. */
+  period: string;
+};
+
+const monthNames = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+function dayNumber(year: number, month: number, day: number) {
+  return Math.round(Date.UTC(year, month - 1, day) / 86_400_000);
+}
+
+function periodFor(year: number, month: number) {
+  return quarterDue.find((q) => q.month === month)!.period(year);
+}
+
+/**
+ * Days from `today` (a "YYYY-MM-DD" date in the visitor's own calendar) to the
+ * first quarterly update for this band, or to the next one if they are
+ * already in. Null when no start date has been set.
+ */
+export function countdownFor(band: IncomeBand, today: string): Countdown | null {
+  if (band === "under20") return null;
+  const [ty, tm, td] = today.split("-").map(Number);
+  const now = dayNumber(ty, tm, td);
+
+  const first = firstUpdateDue[band];
+  if (first) {
+    const [y, m, d] = first.split("-").map(Number);
+    const days = dayNumber(y, m, d) - now;
+    if (days >= 0) {
+      return { kind: "first", days, dueLabel: `${d} ${monthNames[m - 1]} ${y}`, period: periodFor(y, m) };
+    }
+  }
+
+  // Already in: the next 7th of February, May, August or November.
+  for (let year = ty; year <= ty + 1; year += 1) {
+    for (const month of [2, 5, 8, 11]) {
+      const days = dayNumber(year, month, 7) - now;
+      if (days >= 0) {
+        return { kind: "next", days, dueLabel: `7 ${monthNames[month - 1]} ${year}`, period: periodFor(year, month) };
+      }
+    }
+  }
+  return null;
+}
+
 /** What the badger says before anyone has used the checker. */
 export const badgerIdleLine = "Let’s dig into your deadline.";
 
@@ -66,7 +137,7 @@ export function deadlineResult(band: IncomeBand, person: PersonType): DeadlineRe
     return {
       status: "April 2026",
       mood: "focused",
-      badgerLine: "You’re already in. Let’s get your next update sorted.",
+      badgerLine: "You’re already in. Let’s keep your next update on track.",
       when: "You should already be using MTD for Income Tax. It started on 6 April 2026 for this band.",
       test: "HMRC uses qualifying income on the 2024 to 2025 tax return. More than £50,000 means you started on 6 April 2026.",
       steps: [
@@ -85,7 +156,7 @@ export function deadlineResult(band: IncomeBand, person: PersonType): DeadlineRe
     return {
       status: "April 2027",
       mood: "focused",
-      badgerLine: "You’ve got time to get set up. Let’s dig in together.",
+      badgerLine: "You’re in from April 2027. Plenty of time to dig in.",
       when: "Your start date is 6 April 2027, if this band matches the 2025 to 2026 return.",
       test: "HMRC looks at qualifying income on the 2025 to 2026 tax return. More than £30,000, and not already over the £50,000 test, means you start on 6 April 2027.",
       steps: [
@@ -106,7 +177,7 @@ export function deadlineResult(band: IncomeBand, person: PersonType): DeadlineRe
     return {
       status: "April 2028",
       mood: "happy",
-      badgerLine: "Plenty of time. Get your records tidy and you’ll be ready.",
+      badgerLine: "You’re in from April 2028. Lots of time to get your records tidy.",
       when: "Your start date is 6 April 2028, if this band matches the 2026 to 2027 return.",
       test: "HMRC looks at qualifying income on the 2026 to 2027 tax return. More than £20,000, and not already over an earlier threshold, means you start on 6 April 2028.",
       steps: [

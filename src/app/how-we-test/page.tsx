@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { PickRules } from "@/components/badger-picks";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { scoreCheckedLabel, scoreCriteria } from "@/data/badger-scores";
 import { providers, yearEndLabel } from "@/data/providers";
+import { badgerPicks } from "@/lib/picks";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -95,6 +98,28 @@ export default function HowWeTestPage() {
           </ul>
           <p className="mt-3">
             Each software profile shows the marks and the pages we used. Affiliate links never change a mark. When we test a tool hands-on, or a provider changes its plans, we will update the score and its date.
+          </p>
+        </section>
+        <section id="badgers-picks" className="scroll-mt-6">
+          <h2 className="font-heading text-3xl tracking-tight">How Badger’s picks are chosen</h2>
+          <p className="mt-3">
+            A Badger’s pick tag marks one tool for each kind of user: landlords, sole traders, people who are both, and people who want software free through their bank. Today’s picks are{" "}
+            {badgerPicks.map((pick, index) => (
+              <span key={pick.group.id}>
+                {index > 0 ? (index === badgerPicks.length - 1 ? " and " : ", ") : ""}
+                <Link href={`/software/${pick.provider.id}`} className="font-medium text-primary hover:underline">
+                  {pick.provider.name}
+                </Link>{" "}
+                ({pick.group.heading.toLowerCase()})
+              </span>
+            ))}
+            . The rules are:
+          </p>
+          <div className="mt-3">
+            <PickRules />
+          </div>
+          <p className="mt-3">
+            When a score or a price changes, the picks are worked out again from the same rules.
           </p>
         </section>
         <section>
