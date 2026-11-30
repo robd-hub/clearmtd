@@ -81,6 +81,13 @@ export default function DeadlinePage() {
       </header>
       <div className="mt-6">
         <DeadlineChecker variant="full" />
+        <p className="mt-3 text-sm text-muted-foreground">
+          Accountant or landlord site?{" "}
+          <Link href="/embed" className="font-medium text-primary hover:underline">
+            Put this checker on your website for free
+          </Link>
+          .
+        </p>
       </div>
 
       <section className="mt-10 max-w-3xl">

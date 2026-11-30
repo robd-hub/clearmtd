@@ -12,6 +12,7 @@ export function SiteFooter() {
         { href: "/compare", label: "Compare up to 3" },
         { href: "/software", label: "Software A to Z" },
         { href: "/how-we-test", label: "How we test" },
+        { href: "/embed", label: "Embed the checker" },
         { href: "/guides", label: "All guides" },
       ],
     },
