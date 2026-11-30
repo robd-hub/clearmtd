@@ -19,7 +19,7 @@ export default function PrivacyPage() {
       updated={legal.lastUpdated}
       intro={
         <p>
-          We collect as little as we can. You do not need an account, and the start-date checker and software finder work in your browser without sending your answers to us.
+          We collect as little as we can. You do not need an account, and the start-date checker and software finder work in your browser without sending your answers to us. We count visits to the site without cookies.
         </p>
       }
       sections={[
@@ -40,6 +40,10 @@ export default function PrivacyPage() {
             <ul>
               <li>
                 <strong>Server logs.</strong> Our hosting provider, Vercel, records technical details of each request, such as IP address, browser type, the page requested and the time. These are used to run the site securely and fix faults.
+              </li>
+              <li>
+                <strong>Visit statistics.</strong> We count page views, and clicks on links to software providers, without cookies and without knowing who you are. See{" "}
+                <a href="#visit-statistics">Visit statistics</a> below.
               </li>
               <li>
                 <strong>Emails you send us.</strong> If you email us, we keep your address and message so we can reply and act on it.
@@ -86,10 +90,30 @@ export default function PrivacyPage() {
           ),
         },
         {
+          heading: "Visit statistics",
+          id: "visit-statistics",
+          body: (
+            <>
+              <p>
+                We use Vercel Web Analytics to see which pages people read, how they found us and which software providers they go on to visit. This helps us decide what to write and check next, and shows us roughly how much our affiliate links are used.
+              </p>
+              <p>
+                For each page you view, a small script sends Vercel the page address, the site you came from (if your browser shares it), your country or region worked out from your connection, your browser, operating system and type of device, and the time. When you click a link to a software provider, it also sends which provider it was and whether the link was an affiliate link. It does not send the income band, filters or other answers you choose.
+              </p>
+              <p>
+                The script does not use cookies to recognise you. Vercel tells repeat page views apart using a code made from your request, which it throws away after 24 hours, so it cannot follow you from one day to the next or across other websites. We only ever see totals, such as how many people visited a page. We cannot pick out you or your IP address.
+              </p>
+              <p>
+                If your browser sends a Global Privacy Control or Do Not Track signal, the script sends nothing at all. Content and ad blockers will usually block it too.
+              </p>
+            </>
+          ),
+        },
+        {
           heading: "Why we use it",
           body: (
             <p>
-              We rely on legitimate interests under UK GDPR: keeping the site running and secure, and answering messages you send us. For the waiting list we rely on your consent. We do not sell your data, and we do not use it for advertising profiles.
+              We rely on legitimate interests under UK GDPR: keeping the site running and secure, understanding how the site is used so we can improve it, and answering messages you send us. For the waiting list we rely on your consent. We do not sell your data, and we do not use it for advertising profiles.
             </p>
           ),
         },
@@ -97,7 +121,7 @@ export default function PrivacyPage() {
           heading: "How long we keep it",
           body: (
             <p>
-              Hosting logs are kept for the short period set by Vercel and are then deleted. We keep emails for up to two years after the conversation ends, unless you ask us to delete them sooner.
+              Hosting logs are kept for the short period set by Vercel and are then deleted. Visit statistics are totals that cannot identify you; Vercel shows them to us for 12 months. We keep emails for up to two years after the conversation ends, unless you ask us to delete them sooner.
             </p>
           ),
         },
@@ -105,7 +129,7 @@ export default function PrivacyPage() {
           heading: "Who we share it with",
           body: (
             <p>
-              Only with the services that run the site, mainly Vercel for hosting, which may process data outside the UK under approved safeguards{waitlist.formAction ? `, and ${waitlist.provider} for the waiting list` : ""}. We do not share it with software providers.
+              Only with the services that run the site, mainly Vercel for hosting and visit statistics, which may process data outside the UK under approved safeguards{waitlist.formAction ? `, and ${waitlist.provider} for the waiting list` : ""}. We do not share it with software providers.
             </p>
           ),
         },
@@ -114,7 +138,7 @@ export default function PrivacyPage() {
           body: (
             <>
               <p>
-                {siteConfig.name} does not set advertising or tracking cookies. If you add tools to the comparison tray, your browser’s local storage remembers which ones you picked, so the tray survives a page reload. That stays on your device, and you can clear it in your browser settings.
+                {siteConfig.name} does not set advertising or tracking cookies, and our visit statistics work without cookies. If you add tools to the comparison tray, your browser’s local storage remembers which ones you picked, so the tray survives a page reload. That stays on your device, and you can clear it in your browser settings.
               </p>
               <p>
                 When you follow a link to a provider, including an affiliate link, that provider’s site may set its own cookies. Its own privacy notice covers those.
@@ -139,7 +163,7 @@ export default function PrivacyPage() {
           heading: "Changes",
           body: (
             <p>
-              If we add analytics or anything else that collects more data, we will update this page first and change the date at the top.
+              If we start collecting anything more, or change the services we use, we will update this page first and change the date at the top.
             </p>
           ),
         },

@@ -90,6 +90,7 @@ export default function EmbedPage() {
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-foreground">
             <li>The same answers as our own <Link href="/deadline-checker" className="font-medium text-primary hover:underline">start-date checker</Link>, updated whenever we update it.</li>
             <li>The April 2026, April 2027 and April 2028 thresholds, and the under-£20,000 case.</li>
+            <li>A friendly verdict and a countdown to the first (or next) quarterly update, worked out from your visitor’s own date.</li>
             <li>Links to GOV.UK’s eligibility guidance in every answer.</li>
             <li>No cookies, no analytics and no adverts inside the frame.</li>
           </ul>

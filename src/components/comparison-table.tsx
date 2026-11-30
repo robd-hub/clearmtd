@@ -95,6 +95,8 @@ export function ComparisonTable({ ids }: { ids: string[] }) {
                             ? "noopener noreferrer sponsored"
                             : "noopener noreferrer"
                         }
+                        data-provider={provider.id}
+                        data-link={affiliate ? "affiliate" : "direct"}
                       />
                     }
                     size="touch"
