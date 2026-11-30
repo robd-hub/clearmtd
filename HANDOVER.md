@@ -16,8 +16,8 @@ MTDbadger is an independent UK guide to Making Tax Digital (MTD) for Income Tax 
 
 - Next.js 16 (App Router, statically rendered), React 19, TypeScript, Tailwind CSS 4, shadcn components on Base UI.
 - 15 providers in the finder, with prices and HMRC status checked in November 2026.
-- Pages: home finder (start-date checker, filters, cards, compare tray), deadline checker, compare board and 5 head-to-head comparisons, How we test, 4 threshold and date guides, 6 "best for" segment pages, and About, Contact, Privacy and Terms.
-- SEO basics in place: sitemap, robots, canonical tags, Open Graph image, FAQPage, BreadcrumbList and WebSite JSON-LD, and a "verified" stamp on pages.
+- Pages: home finder (start-date checker, filters, cards, compare tray), deadline checker, compare board and 7 head-to-head comparisons, How we test, 5 threshold and date guides, 8 "best for" segment pages (including landlords with 1 to 3 properties and free MTD software), and About, Contact, Privacy and Terms.
+- SEO basics in place: sitemap, robots, canonical tags, a share image on every page, Organization, WebSite, WebPage (with `dateModified`), BreadcrumbList, FAQPage, ItemList of SoftwareApplication and a WebApplication entry for the checker in JSON-LD, and a "verified" stamp on pages. The 404 page is `noindex` with no canonical. `lastReviewed` in `src/config/site.ts` drives the sitemap dates and `dateModified`; update it with `verifiedLabel`.
 - `npm run lint` and `npm run build` pass. There are no automated tests and no CI.
 - No affiliate links yet: `affiliateUrls` in `src/config/site.ts` is empty, so every button is a direct link.
 - No analytics and no Search Console yet.
@@ -60,5 +60,5 @@ The canonical URL in `src/config/site.ts` is `https://mtdbadger.co.uk`.
 3. **Analytics and Search Console.** Add privacy-friendly analytics (update the privacy page to match) and verify the domain in Google Search Console, then submit the sitemap.
 4. **Price recheck process.** Prices go stale. Recheck every provider against its own pricing page on a regular schedule (at least monthly, and before January 2027), update `sources`, and update `verifiedLabel` in `src/config/site.ts`.
 5. **Sage data is unverified.** Sage's pages could not be fetched automatically. Check the Sage Sole Trader figures by hand on sage.com.
-6. **SEO additions.** SoftwareApplication and ItemList schema, the embeddable checker widget, and author or testing detail for trust.
+6. **SEO additions.** The embeddable checker widget for accountants, author or hands-on testing detail for trust, and backlink outreach. SoftwareApplication entries carry no prices or ratings on purpose: add ratings only from real reviews.
 7. **Housekeeping.** Remove the default Next.js SVGs in `public/`, and consider a basic CI check (lint, typecheck, build).
