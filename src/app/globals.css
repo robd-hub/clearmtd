@@ -150,7 +150,7 @@
     transform-box: fill-box;
   }
   .badger-mascot .b-head {
-    transform-origin: 30% 90%;
+    transform-origin: 50% 95%;
     animation: b-pop 450ms ease-out both, b-breathe 2.4s ease-in-out 450ms 2;
   }
   .badger-mascot .b-eye {
