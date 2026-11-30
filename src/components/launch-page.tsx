@@ -6,12 +6,16 @@ import { JsonLd } from "@/components/json-ld";
 import { ProviderExplorer } from "@/components/provider-explorer";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import type { LaunchPage } from "@/data/launch-pages";
-import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
+import { defaultFilters, filterProviders } from "@/lib/filters";
+import { breadcrumbJsonLd, faqJsonLd, softwareListJsonLd, webPageJsonLd } from "@/lib/seo";
 
 export function LaunchArticle({ page }: { page: LaunchPage }) {
+  const listed = filterProviders({ ...defaultFilters, ...page.preset }, page.onlyIds);
   return (
     <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <JsonLd data={webPageJsonLd({ name: page.h1, description: page.description, path: page.path })} />
       <JsonLd data={breadcrumbJsonLd(page.crumbs)} />
+      <JsonLd data={softwareListJsonLd(page.explorerTitle, listed)} />
       <JsonLd data={faqJsonLd(page.faqs)} />
       <Breadcrumbs items={page.crumbs} />
       <header className="mt-6 max-w-3xl">

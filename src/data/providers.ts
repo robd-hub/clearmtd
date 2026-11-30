@@ -743,7 +743,7 @@ export const providers: Provider[] = [
     ],
   },
   {
-    id: "kashflow",
+    id: "iris-kashflow",
     name: "IRIS KashFlow",
     url: "https://www.kashflow.com/pricing/",
     audiences: ["sole"],
@@ -807,6 +807,24 @@ export const providers: Provider[] = [
     ],
   },
 ];
+
+/**
+ * Provider ids that have changed, old to new. The id is the provider's web
+ * address (/software/<id>), so each entry also gets a permanent redirect in
+ * next.config.ts, and old ids saved in a visitor's compare tray are mapped
+ * to the new one.
+ */
+export const renamedProviderIds: Record<string, string> = {
+  kashflow: "iris-kashflow",
+};
+
+const knownIds = new Set(providers.map((provider) => provider.id));
+
+/** The current id for a saved or linked id, or null if it is not a provider. */
+export function resolveProviderId(id: string): string | null {
+  const current = renamedProviderIds[id] ?? id;
+  return knownIds.has(current) ? current : null;
+}
 
 export function getProvider(id: string): Provider {
   const provider = providers.find((item) => item.id === id);

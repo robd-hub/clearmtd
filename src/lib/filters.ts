@@ -3,6 +3,7 @@ import {
   type Provider,
   type YearEnd,
 } from "@/data/providers";
+import { badgerTotal, getBadgerScore } from "@/data/badger-scores";
 
 export type UserTypeFilter = "all" | "sole" | "landlord" | "both";
 export type SortKey = "recommended" | "price" | "landlord";
@@ -29,6 +30,26 @@ function yearEndRank(yearEnd: YearEnd) {
   if (yearEnd === "yes") return 0;
   if (yearEnd === "confirm") return 1;
   return 2;
+}
+
+// Tie-break for Recommended: one point for each extra shown on the card.
+// Uses provider facts only, never affiliate status.
+function scoreFor(provider: Provider) {
+  const score = getBadgerScore(provider.id);
+  return score ? badgerTotal(score) : 0;
+}
+
+export function extrasScore(provider: Provider) {
+  let score = 0;
+  if (provider.bridging) score += 1;
+  if (provider.freeViaBank) score += 1;
+  if (
+    provider.audiences.includes("sole") &&
+    provider.audiences.includes("landlord")
+  ) {
+    score += 1;
+  }
+  return score;
 }
 
 function monthly(provider: Provider) {
@@ -93,8 +114,12 @@ export function sortProviders(list: Provider[], sort: SortKey) {
 
     const filing = yearEndRank(a.yearEnd) - yearEndRank(b.yearEnd);
     if (filing !== 0) return filing;
+    const score = scoreFor(b) - scoreFor(a);
+    if (score !== 0) return score;
     const price = monthly(a) - monthly(b);
     if (price !== 0) return price;
+    const extras = extrasScore(b) - extrasScore(a);
+    if (extras !== 0) return extras;
     return a.name.localeCompare(b.name, "en-GB");
   });
 }

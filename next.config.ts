@@ -1,17 +1,29 @@
 import type { NextConfig } from "next";
+import { siteConfig } from "./src/config/site";
+import { renamedProviderIds } from "./src/data/providers";
+
+/**
+ * Old addresses that still point at this project. Each one redirects
+ * permanently to the same path on the canonical domain, so search engines
+ * only ever see one copy of the site.
+ */
+const legacyHosts = ["clearmtd.designimp.com"];
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
-  // The site moved from clearmtd.designimp.com to mtdbadger.co.uk on 30 November 2026.
   async redirects() {
-    return [
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "clearmtd.designimp.com" }],
-        destination: "https://mtdbadger.co.uk/:path*",
-        permanent: true,
-      },
-    ];
+    const hostRedirects = legacyHosts.map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: `${siteConfig.url}/:path*`,
+      permanent: true,
+    }));
+    const providerRedirects = Object.entries(renamedProviderIds).map(([from, to]) => ({
+      source: `/software/${from}`,
+      destination: `/software/${to}`,
+      permanent: true,
+    }));
+    return [...hostRedirects, ...providerRedirects];
   },
   partialPrefetching: true,
   turbopack: {

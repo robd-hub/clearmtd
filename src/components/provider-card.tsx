@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Check, ChevronDown, ExternalLink, ThumbsUp, TriangleExclamationPoint } from "lucide-react";
 import { useCompare } from "@/components/compare-context";
 import { Badge } from "@/components/ui/badge";
@@ -9,6 +10,7 @@ import {
   yearEndLabel,
   type Provider,
 } from "@/data/providers";
+import { badgerTotal, getBadgerScore, scoreCheckedShort } from "@/data/badger-scores";
 import { getOutboundUrl, isAffiliateLink } from "@/lib/links";
 
 function monogram(name: string) {
@@ -23,9 +25,16 @@ function monogram(name: string) {
     .toUpperCase();
 }
 
-export function ProviderCard({ provider }: { provider: Provider }) {
+export function ProviderCard({
+  provider,
+  showProfileLink = true,
+}: {
+  provider: Provider;
+  showProfileLink?: boolean;
+}) {
   const { has, toggle, ids } = useCompare();
   const selected = has(provider.id);
+  const score = getBadgerScore(provider.id);
   const full = ids.length >= 3 && !selected;
   const outbound = getOutboundUrl(provider.id, provider.url);
   const affiliate = isAffiliateLink(provider.id);
@@ -71,6 +80,16 @@ export function ProviderCard({ provider }: { provider: Provider }) {
       <p className="mt-5 font-heading text-2xl leading-tight tracking-tight text-balance text-foreground sm:text-3xl">
         {provider.priceLabel}
       </p>
+
+      {score ? (
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          <span className="font-semibold text-foreground">Badger Score {badgerTotal(score)}/100</span>
+          {" · "}
+          <Link href="/how-we-test#badger-score" className="underline decoration-border underline-offset-4 hover:text-foreground">
+            desk score from published information, {scoreCheckedShort}
+          </Link>
+        </p>
+      ) : null}
 
       <ul className="mt-3 flex flex-wrap gap-2" aria-label="Key features">
         <li>
@@ -177,6 +196,15 @@ export function ProviderCard({ provider }: { provider: Provider }) {
         <span className="text-xs text-muted-foreground">
           {affiliate ? "Affiliate link" : "Direct link"}
         </span>
+        {showProfileLink ? (
+          <Link
+            href={`/software/${provider.id}`}
+            className="ml-auto text-sm font-medium text-primary hover:underline"
+          >
+            Full profile
+            <span className="sr-only"> for {provider.name}</span>
+          </Link>
+        ) : null}
       </div>
     </article>
   );

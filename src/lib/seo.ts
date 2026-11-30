@@ -1,5 +1,21 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import type { Provider } from "@/data/providers";
+
+/** The site-wide share image, served by `src/app/opengraph-image.tsx`. */
+const shareImage = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: `${siteConfig.name} — independent UK MTD software finder`,
+};
+
+const organizationId = `${siteConfig.url}/#organization`;
+const websiteId = `${siteConfig.url}/#website`;
+
+function absolute(path: string) {
+  return path === "/" ? siteConfig.url : `${siteConfig.url}${path}`;
+}
 
 export function pageMeta({
   title,
@@ -10,11 +26,13 @@ export function pageMeta({
   description: string;
   path: string;
 }): Metadata {
-  const url = `${siteConfig.url}${path}`;
+  const url = absolute(path);
   return {
     title,
     description,
     alternates: { canonical: url },
+    // Page-level openGraph replaces the layout's, so the share image is set
+    // again here. Without it, inner pages had no preview image.
     openGraph: {
       title,
       description,
@@ -22,11 +40,13 @@ export function pageMeta({
       siteName: siteConfig.name,
       type: "website",
       locale: siteConfig.locale,
+      images: [shareImage],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [shareImage.url],
     },
   };
 }
@@ -39,7 +59,7 @@ export function breadcrumbJsonLd(crumbs: { name: string; path: string }[]) {
       "@type": "ListItem",
       position: index + 1,
       name: crumb.name,
-      item: `${siteConfig.url}${crumb.path === "/" ? "" : crumb.path}`,
+      item: absolute(crumb.path),
     })),
   };
 }
@@ -59,13 +79,81 @@ export function faqJsonLd(faqs: { question: string; answer: string }[]) {
   };
 }
 
+export function organizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": organizationId,
+    name: siteConfig.name,
+    url: siteConfig.url,
+    logo: `${siteConfig.url}/icon.png`,
+    email: siteConfig.legal.contactEmail || undefined,
+    description: siteConfig.description,
+  };
+}
+
 export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": websiteId,
     name: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.description,
     inLanguage: "en-GB",
+    publisher: { "@id": organizationId },
+  };
+}
+
+/**
+ * A page with its last-reviewed date, so search engines can see the
+ * "verified" stamp as structured data too.
+ */
+export function webPageJsonLd({
+  name,
+  description,
+  path,
+}: {
+  name: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${absolute(path)}#webpage`,
+    url: absolute(path),
+    name,
+    description,
+    inLanguage: "en-GB",
+    dateModified: siteConfig.lastReviewed,
+    isPartOf: { "@id": websiteId },
+    publisher: { "@id": organizationId },
+  };
+}
+
+/**
+ * The providers shown on a page, in the order the page shows them. Only facts
+ * already on the cards are used: no prices or ratings are added, so nothing
+ * here can claim more than the page does.
+ */
+export function softwareListJsonLd(name: string, list: Provider[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: list.length,
+    itemListElement: list.map((provider, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "SoftwareApplication",
+        name: provider.name,
+        url: provider.url,
+        applicationCategory: "FinanceApplication",
+        operatingSystem: "Web",
+        description: provider.bestFor,
+      },
+    })),
   };
 }

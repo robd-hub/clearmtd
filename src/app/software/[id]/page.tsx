@@ -1,0 +1,243 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { FaqList } from "@/components/faq-list";
+import { JsonLd } from "@/components/json-ld";
+import { ProviderCard } from "@/components/provider-card";
+import { VerifiedStamp } from "@/components/verified-stamp";
+import {
+  profileAlternatives,
+  profileComparisons,
+  profileFacts,
+  profileFaqs,
+  profileLede,
+  profileMeta,
+  profilePath,
+} from "@/data/provider-profiles";
+import {
+  badgerTotal,
+  getBadgerScore,
+  scoreCheckedLabel,
+  scoreCriteria,
+} from "@/data/badger-scores";
+import { providers, yearEndLabel } from "@/data/providers";
+import {
+  breadcrumbJsonLd,
+  faqJsonLd,
+  pageMeta,
+  softwareListJsonLd,
+  webPageJsonLd,
+} from "@/lib/seo";
+
+export function generateStaticParams() {
+  return providers.map((provider) => ({ id: provider.id }));
+}
+
+function findProvider(id: string) {
+  return providers.find((provider) => provider.id === id);
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const provider = findProvider(id);
+  if (!provider) return {};
+  return pageMeta({ ...profileMeta(provider), path: profilePath(provider) });
+}
+
+export default async function SoftwareProfilePage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const provider = findProvider(id);
+  if (!provider) notFound();
+
+  const path = profilePath(provider);
+  const meta = profileMeta(provider);
+  const faqs = profileFaqs(provider);
+  const comparisons = profileComparisons(provider);
+  const alternatives = profileAlternatives(provider);
+  const score = getBadgerScore(provider.id);
+  const sources = [
+    ...provider.sources,
+    ...(score?.sources ?? []).filter(
+      (extra) => !provider.sources.some((source) => source.url === extra.url),
+    ),
+  ];
+  const crumbs = [
+    { name: "Home", path: "/" },
+    { name: "Software A to Z", path: "/software" },
+    { name: provider.name, path },
+  ];
+
+  return (
+    <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <JsonLd data={webPageJsonLd({ name: meta.title, description: meta.description, path })} />
+      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd data={softwareListJsonLd(provider.name, [provider])} />
+      <JsonLd data={faqJsonLd(faqs)} />
+      <Breadcrumbs items={crumbs} />
+
+      <header className="mt-6 max-w-3xl">
+        <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">Software profile</p>
+        <h1 className="mt-2 font-heading text-4xl tracking-tight text-balance text-foreground sm:text-5xl">
+          {provider.name} for MTD for Income Tax
+        </h1>
+        <p className="mt-4 text-lg leading-8 text-muted-foreground">{profileLede(provider)}</p>
+        <VerifiedStamp className="mt-4" />
+      </header>
+
+      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="space-y-8">
+          <section>
+            <h2 className="font-heading text-3xl tracking-tight">At a glance</h2>
+            <dl className="mt-4 divide-y divide-border rounded-xl border border-border bg-card">
+              {profileFacts(provider).map((fact) => (
+                <div key={fact.label} className="grid gap-1 px-4 py-3 sm:grid-cols-[12rem_1fr]">
+                  <dt className="text-sm font-medium text-muted-foreground">{fact.label}</dt>
+                  <dd className="text-sm text-foreground">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section className="max-w-3xl space-y-3">
+            <h2 className="font-heading text-3xl tracking-tight">Price</h2>
+            <p className="text-base leading-7 text-foreground">{provider.priceDetail}</p>
+            {provider.bankOffer ? (
+              <p className="text-base leading-7 text-foreground">
+                <span className="font-semibold">Free via a bank. </span>
+                {provider.bankOffer}
+              </p>
+            ) : null}
+          </section>
+
+          <section className="max-w-3xl space-y-3">
+            <h2 className="font-heading text-3xl tracking-tight">HMRC listing</h2>
+            <p className="text-base leading-7 text-foreground">{provider.hmrc}</p>
+            <p className="text-sm leading-6 text-muted-foreground">
+              HMRC recognition is a technical listing, not a recommendation.
+            </p>
+          </section>
+
+          {score ? (
+            <section className="max-w-3xl space-y-3">
+              <h2 className="font-heading text-3xl tracking-tight">
+                Badger Score: {badgerTotal(score)}/100
+              </h2>
+              <p className="text-sm leading-6 text-muted-foreground">
+                A desk score from {provider.name}’s published information and HMRC’s listing, checked on {scoreCheckedLabel}. We have not tested it hands-on yet.{" "}
+                <Link href="/how-we-test#badger-score" className="font-medium text-primary hover:underline">
+                  How the score works
+                </Link>
+              </p>
+              <dl className="divide-y divide-border rounded-xl border border-border bg-card">
+                {scoreCriteria.map((criterion) => (
+                  <div key={criterion.id} className="grid gap-1 px-4 py-3 sm:grid-cols-[12rem_1fr]">
+                    <dt className="text-sm font-medium text-muted-foreground">
+                      {criterion.label}
+                      <span className="block text-foreground">
+                        {score.marks[criterion.id]}/5 · {criterion.weight} points
+                      </span>
+                    </dt>
+                    <dd className="text-sm leading-6 text-foreground">{score.reasons[criterion.id]}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ) : null}
+
+          <section className="grid max-w-3xl gap-3 sm:grid-cols-2">
+            <div className="rounded-xl bg-good-soft/70 p-4">
+              <h2 className="text-xs font-semibold tracking-wide text-primary uppercase">Best for</h2>
+              <p className="mt-2 text-base leading-7 text-foreground">{provider.bestFor}</p>
+            </div>
+            <div className="rounded-xl bg-warning-soft p-4">
+              <h2 className="text-xs font-semibold tracking-wide text-warning uppercase">Watch out for</h2>
+              <p className="mt-2 text-base leading-7 text-foreground">{provider.watchOut}</p>
+            </div>
+          </section>
+
+          <section className="max-w-3xl">
+            <h2 className="font-heading text-3xl tracking-tight">Sources</h2>
+            <ul className="mt-3 space-y-2 text-sm leading-6">
+              {sources.map((source) => (
+                <li key={source.url}>
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
+                  >
+                    {source.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <aside className="lg:pt-14">
+          <ProviderCard provider={provider} showProfileLink={false} />
+        </aside>
+      </div>
+
+      {comparisons.length > 0 ? (
+        <section className="mt-12">
+          <h2 className="font-heading text-3xl tracking-tight">Head to head</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            {comparisons.map((page) => (
+              <Link
+                key={page.slug}
+                href={`/compare/${page.slug}`}
+                className="rounded-xl border border-border bg-card p-4 hover:border-primary/40"
+              >
+                <span className="font-medium text-foreground">{page.h1}</span>
+                <span className="mt-1 block text-sm leading-6 text-muted-foreground">{page.description}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <section className="mt-12">
+        <h2 className="font-heading text-3xl tracking-tight">Other tools to consider</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+          Tools that cover at least one of the same income types, in our usual Recommended order: year-end filing first, then the Badger Score.
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {alternatives.map((other) => (
+            <Link
+              key={other.id}
+              href={profilePath(other)}
+              className="rounded-xl border border-border bg-card p-4 hover:border-primary/40"
+            >
+              <span className="font-medium text-foreground">{other.name}</span>
+              <span className="mt-1 block text-sm leading-6 text-muted-foreground">
+                {other.priceLabel} · {yearEndLabel(other.yearEnd)}
+              </span>
+            </Link>
+          ))}
+        </div>
+        <p className="mt-4 text-sm">
+          <Link href="/" className="font-medium text-primary hover:underline">
+            Filter the full shortlist in the software finder
+          </Link>
+        </p>
+      </section>
+
+      <section className="mt-12 max-w-3xl">
+        <h2 className="font-heading text-3xl tracking-tight">Questions</h2>
+        <div className="mt-4">
+          <FaqList faqs={faqs} />
+        </div>
+      </section>
+    </article>
+  );
+}

@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { DeadlineChecker } from "@/components/deadline-checker";
 import { FaqList } from "@/components/faq-list";
@@ -6,13 +7,26 @@ import { JsonLd } from "@/components/json-ld";
 import { ProviderExplorer } from "@/components/provider-explorer";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { comparisonPages, guidePages, homeFaqs, segmentPages } from "@/data/launch-pages";
+import { siteConfig } from "@/config/site";
 import { providers } from "@/data/providers";
-import { faqJsonLd, websiteJsonLd } from "@/lib/seo";
+import { defaultFilters, filterProviders } from "@/lib/filters";
+import {
+  faqJsonLd,
+  organizationJsonLd,
+  softwareListJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo";
+
+export const metadata: Metadata = {
+  alternates: { canonical: siteConfig.url },
+};
 
 export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <JsonLd data={organizationJsonLd()} />
       <JsonLd data={websiteJsonLd()} />
+      <JsonLd data={softwareListJsonLd("MTD for Income Tax software shortlist", filterProviders(defaultFilters))} />
       <JsonLd data={faqJsonLd(homeFaqs)} />
       <header className="pt-2 sm:pt-6">
         <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
