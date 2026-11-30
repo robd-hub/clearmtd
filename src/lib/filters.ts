@@ -3,6 +3,7 @@ import {
   type Provider,
   type YearEnd,
 } from "@/data/providers";
+import { badgerTotal, getBadgerScore } from "@/data/badger-scores";
 
 export type UserTypeFilter = "all" | "sole" | "landlord" | "both";
 export type SortKey = "recommended" | "price" | "landlord";
@@ -33,6 +34,11 @@ function yearEndRank(yearEnd: YearEnd) {
 
 // Tie-break for Recommended: one point for each extra shown on the card.
 // Uses provider facts only, never affiliate status.
+function scoreFor(provider: Provider) {
+  const score = getBadgerScore(provider.id);
+  return score ? badgerTotal(score) : 0;
+}
+
 export function extrasScore(provider: Provider) {
   let score = 0;
   if (provider.bridging) score += 1;
@@ -108,6 +114,8 @@ export function sortProviders(list: Provider[], sort: SortKey) {
 
     const filing = yearEndRank(a.yearEnd) - yearEndRank(b.yearEnd);
     if (filing !== 0) return filing;
+    const score = scoreFor(b) - scoreFor(a);
+    if (score !== 0) return score;
     const price = monthly(a) - monthly(b);
     if (price !== 0) return price;
     const extras = extrasScore(b) - extrasScore(a);

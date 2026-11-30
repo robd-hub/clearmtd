@@ -30,6 +30,7 @@ There are no tests. Before finishing, run lint, typecheck and build.
 
 - `src/config/site.ts`: the only place for brand name, canonical URL, verified label, disclosure, legal and contact details, and affiliate URLs.
 - `src/data/providers.ts`: all provider facts (prices, year-end filing, free via bank, bridging, HMRC notes, sources).
+- `src/data/badger-scores.ts`: Badger Scores (marks out of 5 per criterion, reasons, sources and check date). Every mark must come from the provider's own published pages or HMRC.
 - `src/data/launch-pages.ts`: segment pages, comparisons and guides.
 - `src/lib/deadlines.ts`: MTD start dates and deadlines.
 - `src/lib/filters.ts`: filters and the "Recommended" sort.
