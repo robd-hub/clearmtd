@@ -42,7 +42,7 @@ function Choice({
 function BadgerSays({ mood, line }: { mood: BadgerMood; line: string }) {
   return (
     <div className="flex items-center gap-3">
-      <BadgerMascot mood={mood} className="size-20 sm:size-24" />
+      <BadgerMascot mood={mood} className="h-auto w-32 sm:w-40" />
       <p className="relative rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground shadow-xs before:absolute before:top-1/2 before:-left-[5px] before:size-2.5 before:-translate-y-1/2 before:rotate-45 before:border-b before:border-l before:border-border before:bg-card">
         {line}
       </p>
