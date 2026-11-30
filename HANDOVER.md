@@ -16,7 +16,7 @@ MTDbadger is an independent UK guide to Making Tax Digital (MTD) for Income Tax 
 
 - Next.js 16 (App Router, statically rendered), React 19, TypeScript, Tailwind CSS 4, shadcn components on Base UI.
 - 15 providers in the finder, with prices and HMRC status checked in November 2026.
-- Pages: home finder (start-date checker, filters, cards, compare tray), deadline checker, compare board and 7 head-to-head comparisons, How we test, 5 threshold and date guides, 8 "best for" segment pages (including landlords with 1 to 3 properties and free MTD software), and About, Contact, Privacy and Terms.
+- Pages: home finder (start-date checker, filters, cards, compare tray), deadline checker, compare board and 7 head-to-head comparisons, How we test, 9 guides (thresholds, deadlines, combined and jointly owned income, penalties, exemptions and signing up), 8 "best for" segment pages (including landlords with 1 to 3 properties and free MTD software), and About, Contact, Privacy and Terms.
 - SEO basics in place: sitemap, robots, canonical tags, a share image on every page, Organization, WebSite, WebPage (with `dateModified`), BreadcrumbList, FAQPage, ItemList of SoftwareApplication and a WebApplication entry for the checker in JSON-LD, and a "verified" stamp on pages. The 404 page is `noindex` with no canonical. `lastReviewed` in `src/config/site.ts` drives the sitemap dates and `dateModified`; update it with `verifiedLabel`.
 - `npm run lint` and `npm run build` pass. There are no automated tests and no CI; the only GitHub Action submits URLs to IndexNow after a deploy.
 - No affiliate links yet: `affiliateUrls` in `src/config/site.ts` is empty, so every button is a direct link.

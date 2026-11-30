@@ -1229,7 +1229,7 @@ export const guidePages: LaunchPage[] = [
       {
         heading: "Checklist before 6 April 2027",
         paragraphs: [
-          "You still send a normal Self Assessment return for the year before you join. Signing up needs a Self Assessment registration and a return filed in the last two years. HMRC says it will write to people it identifies, and that you must check even if the letter does not arrive.",
+          "You still send a normal Self Assessment return for the year before you join. Signing up needs a Self Assessment registration and a return filed in the last two years. HMRC says it will write to people it identifies, and that you must check even if the letter does not arrive. [How to sign up](/guides/sign-up-for-mtd-income-tax) lists what you need.",
         ],
         bullets: [
           "Work out qualifying income from the 2025 to 2026 return as soon as it is filed.",
@@ -1316,7 +1316,7 @@ export const guidePages: LaunchPage[] = [
       {
         heading: "Who is not required yet",
         paragraphs: [
-          "Qualifying income of £20,000 or less is outside every threshold HMRC has dated. That is not a personal exemption you apply for, and it is not a promise about later years. Partnerships are due to join on a timetable HMRC has not set. Employment income on its own never enters this calculation.",
+          "Qualifying income of £20,000 or less is outside every threshold HMRC has dated. That is not a personal exemption you apply for, and it is not a promise about later years. [The exemptions guide](/guides/mtd-exemptions) covers the ones that are. Partnerships are due to join on a timetable HMRC has not set. Employment income on its own never enters this calculation.",
           "If you are close to the line, keep the gross figures, not the taxable profit. A furnished let that “only makes £6,000” can still contribute £18,000 of gross rent.",
         ],
       },
@@ -1606,7 +1606,7 @@ export const guidePages: LaunchPage[] = [
         heading: "Calendar update periods and late updates",
         paragraphs: [
           "Some software lets you use calendar update periods, which start on 1 April instead of 6 April. Not every product supports them. If you choose them, check the dates in your software and on GOV.UK.",
-          "HMRC uses penalty points for late quarterly updates. The amounts and the number of points that lead to a penalty are on GOV.UK and can change, so this guide does not repeat them. Each quarter has its own deadline, so a tool with reminders helps.",
+          "HMRC uses penalty points for late quarterly updates and tax returns, and four points means a £200 penalty. [The penalties guide](/guides/mtd-penalties) explains the points, the first-year grace period and late payment. Each quarter has its own deadline, so a tool with reminders helps.",
         ],
       },
     ],
@@ -1656,6 +1656,407 @@ export const guidePages: LaunchPage[] = [
     ],
     preset: { yearEnd: true, sort: "recommended" },
     explorerTitle: "Software listed for both submissions",
+    explorerIntro:
+      "Filtered to tools listed for quarterly updates and the year-end return. Turn the filter off to see quarterly-only tools too.",
+  },
+  {
+    path: "/guides/mtd-exemptions",
+    title: "MTD Exemptions: Who Is Exempt and How to Apply",
+    description:
+      "Who is exempt from Making Tax Digital for Income Tax, which exemptions are automatic, what counts as digitally excluded, and how to apply to HMRC.",
+    eyebrow: "Exemptions",
+    h1: "Who is exempt from MTD for Income Tax, and how to apply",
+    lede:
+      "Some people never need Making Tax Digital for Income Tax, some are exempt for a while, and some must apply to HMRC. Exempt or not, you still send a Self Assessment tax return as normal.",
+    sections: [
+      {
+        heading: "Automatic exemptions: no need to apply",
+        paragraphs: [
+          "HMRC gives these exemptions from the information it already holds. You do not contact HMRC or fill in anything. [GOV.UK lists every exemption](https://www.gov.uk/guidance/find-out-if-you-can-get-an-exemption-from-making-tax-digital-for-income-tax).",
+        ],
+        bullets: [
+          "Qualifying income of £20,000 or less. That is gross self-employment and property income, before expenses.",
+          "No National Insurance number before the start of the tax year.",
+          "Partnerships, for now. HMRC will set a timetable for them later.",
+          "Trustees filing a trust return (SA900), non-resident companies (SA700), and personal representatives of someone who has died. Your own trading or rental income can still bring you in.",
+          "Your 2024 to 2025 return said you cannot deal with HMRC because of physical or mental incapacity, and a power of attorney, deputy, controller or guardian is in place.",
+        ],
+      },
+      {
+        heading: "Exemptions linked to your 2024 to 2025 return",
+        paragraphs: [
+          "Some claims or pages on the 2024 to 2025 return give an automatic exemption. A few last only until April 2027. Others last longer, and HMRC says it will publish a timetable for them later.",
+        ],
+        bullets: [
+          "Until April 2027: averaging relief (farmers, market gardeners, and people who create literary or artistic work), qualifying care relief (for example foster or kinship carers), the trusts page (SA107) and the residence page (SA109).",
+          "Beyond April 2027: ministers of religion (SA102M), Lloyd’s members (SA103L), and anyone who received or transferred Married Couple’s Allowance or Blind Person’s Allowance.",
+          "Not on your 2024 to 2025 return, but you reasonably expect it on the 2025 to 2026 or 2026 to 2027 return? Then you have to apply.",
+        ],
+      },
+      {
+        heading: "The digitally excluded exemption",
+        paragraphs: [
+          "You apply for this one. It means it is not reasonable for you to use software to keep digital records, send quarterly updates or submit your return. HMRC decides each case on its own facts. Its examples:",
+        ],
+        bullets: [
+          "Your age, a health condition or a disability stops you using a computer, tablet or smartphone to keep or send records.",
+          "You belong to a religious society whose beliefs rule out digital records, and you do not use these devices for business or personal use.",
+          "You cannot get internet access at home or at work because of where you are, and there is no suitable alternative.",
+        ],
+      },
+      {
+        heading: "Reasons HMRC will not accept on their own",
+        paragraphs: [
+          "HMRC says it will refuse an application if the only reason is that you filed on paper before, you are not familiar with accounting software, you have only a few records each year, or MTD will cost you extra time or money.",
+          "If an accountant keeps your records in compatible software and sends them for you, that meets the rules, so you may not need an exemption at all. If HMRC already accepted you as digitally excluded for VAT, contact HMRC to have that confirmed for Income Tax.",
+        ],
+      },
+      {
+        heading: "How to apply",
+        paragraphs: [
+          "Call or write to HMRC using the [Self Assessment general enquiries contacts](https://www.gov.uk/find-hmrc-contacts/self-assessment-general-enquiries). An agent, or a friend or family member you have authorised, can apply for you. If you write, use the subject “Making Tax Digital for Income Tax — digitally excluded application”, or “Making Tax Digital for Income Tax — exemption application” for any other reason. [GOV.UK sets out the steps](https://www.gov.uk/guidance/apply-for-an-exemption-from-making-tax-digital-for-income-tax).",
+        ],
+        bullets: [
+          "Your National Insurance number, name and address.",
+          "Why you think you are exempt, with anything that supports it.",
+          "For digital exclusion, also: how you file now and who helps, whether you have an agent and what they do, and any extra support you need.",
+          "Timing: for an April 2026 or April 2027 start you can apply now. For an April 2028 start, HMRC says apply from summer 2027.",
+          "HMRC aims to reply within 28 days. If it refuses, you can appeal within 30 days of the letter. Keep your records as normal while you wait.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is everyone under £20,000 exempt from MTD?",
+        answer:
+          "Yes, for now. GOV.UK lists qualifying income of £20,000 or less as an automatic exemption, and HMRC has not set a start date below that line. Check each year, because a later return can put you over.",
+      },
+      {
+        question: "Can I get an exemption because I have always filed on paper?",
+        answer:
+          "Not for that reason alone. HMRC says it will not accept an application whose only reason is paper filing, being unfamiliar with software, having few records, or the extra time or cost.",
+      },
+      {
+        question: "Do I still send a tax return if I am exempt?",
+        answer:
+          "Yes. An exemption removes digital records and quarterly updates. You still report your income and gains on a Self Assessment return.",
+      },
+      {
+        question: "How long does HMRC take to decide an exemption?",
+        answer:
+          "HMRC aims to respond within 28 calendar days, longer if it needs more information. If it refuses, the letter explains how to appeal, and you have 30 days.",
+      },
+    ],
+    related: [
+      {
+        href: "/guides/mtd-20000-threshold-april-2028",
+        title: "The £20,000 threshold",
+        description: "The last published step, and who is still outside MTD.",
+      },
+      {
+        href: "/guides/sign-up-for-mtd-income-tax",
+        title: "How to sign up",
+        description: "What you need if you are not exempt.",
+      },
+      {
+        href: "/deadline-checker",
+        title: "Start-date checker",
+        description: "Find your start date from your qualifying income.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Exemptions", path: "/guides/mtd-exemptions" },
+    ],
+    preset: { yearEnd: true, sort: "recommended" },
+    explorerTitle: "Not exempt? Software that files both submissions",
+    explorerIntro:
+      "Filtered to tools listed for quarterly updates and the year-end return. Turn the filter off to see quarterly-only tools too.",
+  },
+  {
+    path: "/guides/mtd-penalties",
+    title: "MTD Penalties: Points, £200 Fines and Late Payment",
+    description:
+      "How the new MTD for Income Tax penalties work: one point per missed deadline, £200 at four points, the first-year grace period, and late payment rates.",
+    eyebrow: "Penalties",
+    h1: "MTD for Income Tax penalties: points, £200 fines and late payment",
+    lede:
+      "When you join Making Tax Digital for Income Tax, new penalties replace the old Self Assessment ones. Each missed deadline earns a point, and four points means a £200 penalty. Late payment penalties grow the longer tax stays unpaid.",
+    sections: [
+      {
+        heading: "When the new penalties start",
+        paragraphs: [
+          "They apply from the tax year you join. Earlier years keep the old Self Assessment penalties. [GOV.UK explains the changes](https://www.gov.uk/guidance/penalties-for-making-tax-digital-for-income-tax).",
+        ],
+        bullets: [
+          "Joined 6 April 2026: new penalties from the 2026 to 2027 return, due 31 January 2028. The 2025 to 2026 return, due 31 January 2027, stays on the old rules.",
+          "Joining 6 April 2027: new penalties from the 2027 to 2028 return, due 31 January 2029. The 2026 to 2027 return, due 31 January 2028, stays on the old rules.",
+          "Partnership, trust and non-resident company returns stay on the old penalties.",
+          "How late payment interest works does not change.",
+        ],
+      },
+      {
+        heading: "Late submission: the points system",
+        paragraphs: [
+          "Each missed deadline, for a quarterly update or the tax return, earns one point. At four points you get a £200 penalty, then another £200 for each further missed deadline. You get one point per deadline at most, even if you have several businesses and send several updates late.",
+          "There is a first-year grace period. If you join from 6 April 2026 or 6 April 2027, late quarterly updates in your first tax year earn no points. You still have to send them before you can submit the return, and a late return still earns a point. For a 6 April 2026 start, the first quarterly deadline that can earn a point is 7 August 2027.",
+          "MTD points are kept separately from any VAT penalty points.",
+        ],
+      },
+      {
+        heading: "Late payment penalties",
+        paragraphs: [
+          "These are not points based. They apply each time a balancing payment, or an amount due after an amendment or assessment, is not paid in full by the due date. They do not apply to payments on account. Late payment interest is charged from the first day late as well.",
+        ],
+        bullets: [
+          "Up to 15 days late: no penalty.",
+          "16 to 30 days late: 3% of the tax owed at day 15 for 2026 to 2027, or 4% for 2027 to 2028.",
+          "31 days or more late: a further 3% (4% for 2027 to 2028) of the tax owed at day 30, plus 10% a year on the unpaid amount, charged daily from day 31 for up to 2 years.",
+          "In your first year on the new penalties you have 30 days, not 15, to pay in full or set up a payment plan before penalties start.",
+          "If you agree a payment plan and keep to it, penalties pause from the date you contacted HMRC.",
+        ],
+      },
+      {
+        heading: "Getting points removed",
+        paragraphs: [
+          "Below four points, each point is removed 24 months after the deadline you missed. At four points they stop expiring one by one. To clear them all, meet every deadline for 12 months and send anything outstanding from the previous 24 months.",
+          "HMRC writes to you about each point and penalty, and the letter explains how to appeal. If you volunteered for MTD before you had to, [different penalty rules apply](https://www.gov.uk/guidance/penalties-for-income-tax-self-assessment-volunteers).",
+          "From April 2027 the new penalties apply to everyone who sends a personal Self Assessment return. If you become exempt from MTD in 2027 to 2028, you stay on them, but the threshold drops from four points to two.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the MTD late submission penalty?",
+        answer:
+          "A £200 penalty once you reach four points, and £200 for each missed deadline after that. Each missed quarterly update or tax return deadline adds one point.",
+      },
+      {
+        question: "Is there a penalty for a late quarterly update in my first year?",
+        answer:
+          "Not if you join from 6 April 2026 or 6 April 2027. Late quarterly updates in your first tax year earn no points. A late tax return still earns a point, and late payment penalties still apply.",
+      },
+      {
+        question: "Do I get more than one point if I have two businesses?",
+        answer:
+          "No. You can only get one point per deadline, even if you send more than one quarterly update late.",
+      },
+      {
+        question: "When do MTD penalty points expire?",
+        answer:
+          "Below four points, each one goes 24 months after the missed deadline. At four points, you clear them all by meeting every deadline for 12 months and sending anything outstanding from the last 24 months.",
+      },
+    ],
+    related: [
+      {
+        href: "/guides/mtd-quarterly-deadlines",
+        title: "Quarterly deadlines",
+        description: "Every date for 2026/27 and 2027/28.",
+      },
+      {
+        href: "/guides/mtd-exemptions",
+        title: "Exemptions",
+        description: "Who does not need MTD, and how to apply.",
+      },
+      {
+        href: "/mtd-software-with-year-end-filing",
+        title: "Software that files both",
+        description: "Quarterly updates and the tax return in one product.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Penalties", path: "/guides/mtd-penalties" },
+    ],
+    preset: { yearEnd: true, sort: "recommended" },
+    explorerTitle: "Software listed for both submissions",
+    explorerIntro:
+      "Filtered to tools listed for quarterly updates and the year-end return, so both deadlines sit in one product. Turn the filter off to see quarterly-only tools too.",
+  },
+  {
+    path: "/guides/mtd-jointly-owned-property",
+    title: "MTD for Jointly Owned Rental Property",
+    description:
+      "For MTD, only your share of jointly owned rental income counts towards qualifying income. See GOV.UK’s example, and what else is in or out of the total.",
+    eyebrow: "Joint ownership",
+    h1: "Jointly owned property and the MTD threshold",
+    lede:
+      "If you own a rental property with someone else, only your share of the income counts towards your qualifying income for Making Tax Digital. A property with £50,000 of income, owned equally, is £25,000 each.",
+    sections: [
+      {
+        heading: "How HMRC counts a joint let",
+        paragraphs: [
+          "Qualifying income is gross self-employment and property income before expenses. For a jointly owned property, your share is what counts. GOV.UK’s example is a property with £50,000 of income, owned equally with a sibling, by someone with no self-employment income. Their qualifying income is £25,000. [GOV.UK’s qualifying income guidance](https://www.gov.uk/guidance/work-out-your-qualifying-income-for-making-tax-digital-for-income-tax) has the detail.",
+          "There is one exception to “before expenses”. If you only receive notice of your share after expenses have been taken off, HMRC uses that figure.",
+          "Your share is then added to the rest. Rent from properties you own alone and any self-employment turnover go on top. For example, a £25,000 share plus £8,000 of sole trader sales is £33,000, which is over £30,000.",
+        ],
+      },
+      {
+        heading: "Each owner is tested separately",
+        paragraphs: [
+          "The threshold applies to each person’s own qualifying income. One joint owner can be over the line and need MTD while the other is under it. Check your own total each year from your own return.",
+          "Someone who joins keeps digital records and sends quarterly updates for their own property income, including their share of the joint let. [The combined income guide](/guides/mtd-combined-rental-and-self-employed-income) shows how property and trading income add up.",
+        ],
+      },
+      {
+        heading: "What else counts, and what does not",
+        paragraphs: [],
+        bullets: [
+          "Counts: UK property income, foreign property income if you were UK resident, every self-employment, and property or trading income you are entitled to from a bare trust.",
+          "Does not count: wages, dividends, pensions, your share of partnership profit, and income from UK REITs or property authorised investment funds.",
+          "Sold a property? Its income still counts if you still have another self-employment or property source.",
+          "New letting? HMRC scales up a short first period for sole traders, but landlords must annualise property income themselves.",
+        ],
+      },
+      {
+        heading: "Joint ownership is not the partnership rule",
+        paragraphs: [
+          "Your share of profit from a partnership does not count towards qualifying income, and partnerships do not need MTD yet. That is a separate rule from owning a property jointly. If you are not sure whether your arrangement is a partnership, ask HMRC or an accountant before you rely on either.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Does jointly owned rental income count in full for MTD?",
+        answer:
+          "No. Only your share counts. GOV.UK’s example is £50,000 of income split equally, giving £25,000 of qualifying income each.",
+      },
+      {
+        question: "Is my share counted before or after expenses?",
+        answer:
+          "Before expenses, as with all qualifying income. The exception is if you only receive notice of your share after expenses are deducted. Then HMRC uses that figure.",
+      },
+      {
+        question: "My partner and I own a flat together. Do we both need MTD?",
+        answer:
+          "It depends on each person’s own qualifying income. Your share of the rent is added to your other self-employment and property income. One owner can be over the threshold while the other is under.",
+      },
+      {
+        question: "Does income from a property partnership count?",
+        answer:
+          "Your share of profit from a partnership as an individual partner does not count towards qualifying income, and partnerships do not currently need to use MTD.",
+      },
+    ],
+    related: [
+      {
+        href: "/best-mtd-software-for-small-landlords",
+        title: "Landlords with 1 to 3 properties",
+        description: "Simple, low-cost tools for a small portfolio.",
+      },
+      {
+        href: "/guides/mtd-30000-threshold-april-2027",
+        title: "The £30,000 threshold",
+        description: "Who starts on 6 April 2027.",
+      },
+      {
+        href: "/best-mtd-software-for-landlords",
+        title: "Landlord software",
+        description: "The full landlord shortlist.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Joint property", path: "/guides/mtd-jointly-owned-property" },
+    ],
+    preset: { userType: "landlord", sort: "recommended" },
+    explorerTitle: "Software for landlords",
+    explorerIntro:
+      "Filtered to tools listed for property income. Check with the provider how it records a share of a jointly owned property before you buy.",
+  },
+  {
+    path: "/guides/sign-up-for-mtd-income-tax",
+    title: "How to Sign Up for MTD for Income Tax",
+    description:
+      "When and how to sign up for Making Tax Digital for Income Tax, what you need, what happens if HMRC signs you up, and when you can opt out.",
+    eyebrow: "Signing up",
+    h1: "How to sign up for MTD for Income Tax",
+    lede:
+      "If you start on 6 April 2027, sign up before that date. You need your Self Assessment sign-in details and a tax return sent in the last two years. HMRC has also started signing people up itself, using only what it already holds.",
+    sections: [
+      {
+        heading: "Before you start",
+        paragraphs: [],
+        bullets: [
+          "You must be registered for Self Assessment and have sent a return in the last 2 years.",
+          "Sign in with the same user ID and password you use for Self Assessment. You may be asked to prove your identity with a phone app and your passport or driving licence.",
+          "Check you are not [exempt](/guides/mtd-exemptions). If you are, you do not sign up.",
+          "Choose your software. GOV.UK says to check with the provider that it covers what you need.",
+          "You still send a normal Self Assessment return for the year before you join.",
+        ],
+      },
+      {
+        heading: "What the sign-up asks for",
+        paragraphs: [
+          "Other income, such as wages or dividends, is not asked for here. You add it in your software before you send the tax return. [Sign up on GOV.UK](https://www.gov.uk/guidance/sign-up-for-making-tax-digital-for-income-tax).",
+        ],
+        bullets: [
+          "Every self-employment and property income source, including any that have stopped since your last return.",
+          "The start date of a business or letting, if it began in the last 2 tax years.",
+          "The tax year you will start using MTD.",
+          "For sole traders: your business name as it appears on invoices, your business address and your trade.",
+        ],
+      },
+      {
+        heading: "If HMRC signs you up",
+        paragraphs: [
+          "From September 2026, HMRC began signing up people who need MTD for 2026 to 2027 and had not done it themselves. It uses only the information it holds, which may miss recent changes, so check your income sources afterwards. [GOV.UK explains what to do next](https://www.gov.uk/guidance/check-what-to-do-if-hmrc-has-signed-you-up-for-making-tax-digital-for-income-tax).",
+          "If all your self-employment and property income has stopped since your last return, tell HMRC before the next tax year starts. Otherwise you will still be expected to use MTD.",
+        ],
+      },
+      {
+        heading: "Signing up early, and opting out",
+        paragraphs: [
+          "You can volunteer for the current or the next tax year. If you join part way through a year, you send the quarterly updates you have missed so far. Volunteers have [their own penalty rules](https://www.gov.uk/guidance/penalties-for-income-tax-self-assessment-volunteers).",
+          "Once you are in, you can opt out only if an amended return takes you under the threshold, or your qualifying income has been under it for 3 tax years in a row. The option appears in your HMRC online account only when you qualify. [GOV.UK covers changes of circumstance](https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/if-your-circumstances-change).",
+          "You can change software at any time, though GOV.UK says the end of a tax year is easier. Keep your digital records for at least 5 years from each year’s submission deadline.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "When should I sign up for MTD if I start in April 2027?",
+        answer:
+          "Before 6 April 2027. You still send your 2026 to 2027 return the normal way first.",
+      },
+      {
+        question: "What do I need to sign up for MTD?",
+        answer:
+          "Your Self Assessment sign-in details, all your self-employment and property income sources (including any that have stopped since your last return), start dates for anything begun in the last 2 tax years, and, for sole traders, your business name, address and trade.",
+      },
+      {
+        question: "Can HMRC sign me up without asking?",
+        answer:
+          "Yes. From September 2026, HMRC started signing up people who need MTD for 2026 to 2027 and had not signed up. It uses the information it already holds, so check the details afterwards.",
+      },
+      {
+        question: "Can I leave MTD once I have joined?",
+        answer:
+          "Only in set cases: an amended return that takes you under the threshold, or qualifying income under the threshold for 3 tax years in a row. Otherwise you stay in, or carry on voluntarily.",
+      },
+    ],
+    related: [
+      {
+        href: "/guides/mtd-exemptions",
+        title: "Exemptions",
+        description: "Check whether you need to sign up at all.",
+      },
+      {
+        href: "/guides/mtd-30000-threshold-april-2027",
+        title: "The £30,000 threshold",
+        description: "The April 2027 group and its checklist.",
+      },
+      home,
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Signing up", path: "/guides/sign-up-for-mtd-income-tax" },
+    ],
+    preset: { yearEnd: true, sort: "recommended" },
+    explorerTitle: "Choose software before you sign up",
     explorerIntro:
       "Filtered to tools listed for quarterly updates and the year-end return. Turn the filter off to see quarterly-only tools too.",
   },

@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "MTD for Income Tax guides",
   description:
-    "Plain-English guides to the MTD £30,000 and £20,000 thresholds, combined rental and self-employed income, and quarterly updates versus the final declaration.",
+    "Plain-English guides to MTD for Income Tax: the £30,000 and £20,000 thresholds, deadlines, penalties, exemptions, signing up, and joint or combined income.",
   path: "/guides",
 });
 
