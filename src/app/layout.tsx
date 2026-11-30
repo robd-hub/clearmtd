@@ -3,6 +3,7 @@ import { Fraunces, Outfit } from "next/font/google";
 import { CompareProvider } from "@/components/compare-context";
 import { CompareTray } from "@/components/compare-tray";
 import { SiteFooter } from "@/components/site-footer";
+import { SiteAnalytics } from "@/components/site-analytics";
 import { SiteHeader } from "@/components/site-header";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteFooter />
           <CompareTray />
         </CompareProvider>
+        <SiteAnalytics />
       </body>
     </html>
   );

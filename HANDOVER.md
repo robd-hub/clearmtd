@@ -20,7 +20,7 @@ MTDbadger is an independent UK guide to Making Tax Digital (MTD) for Income Tax 
 - SEO basics in place: sitemap, robots, canonical tags, a share image on every page, Organization, WebSite, WebPage (with `dateModified`), BreadcrumbList, FAQPage, ItemList of SoftwareApplication and a WebApplication entry for the checker in JSON-LD, and a "verified" stamp on pages. The 404 page is `noindex` with no canonical. `lastReviewed` in `src/config/site.ts` drives the sitemap dates and `dateModified`; update it with `verifiedLabel`.
 - `npm run lint` and `npm run build` pass. There are no automated tests and no CI; the only GitHub Action submits URLs to IndexNow after a deploy.
 - No affiliate links yet: `affiliateUrls` in `src/config/site.ts` is empty, so every button is a direct link.
-- No analytics and no Search Console yet.
+- Analytics: Vercel Web Analytics (cookieless) in `src/components/site-analytics.tsx`, loaded from the root layout. It records page views and a "Provider click" event (provider id, affiliate or direct) from links that carry `data-provider` and `data-link`. It sends nothing when the browser has Global Privacy Control or Do Not Track on. Web Analytics must be turned on in the Vercel project's Analytics tab or no data is collected. The privacy page's "Visit statistics" section describes it; update both together. No Search Console yet.
 
 ## How it is deployed
 
@@ -58,7 +58,7 @@ The canonical URL in `src/config/site.ts` is `https://mtdbadger.co.uk`.
 
 1. **Domain checks.** Check `/sitemap.xml` and `/robots.txt` on `mtdbadger.co.uk` after changes. `clearmtd.designimp.com` now redirects to it; add any other old hostname to `legacyHosts` in `next.config.ts`.
 2. **Affiliate programmes.** Apply to provider programmes and add approved URLs to `affiliateUrls`. Ranking rules must not change.
-3. **Analytics and Search Console.** Add privacy-friendly analytics (update the privacy page to match) and verify the domain in Google Search Console, then submit the sitemap.
+3. **Search Console.** Verify the domain in Google Search Console, then submit the sitemap. (Analytics is in; turn on Web Analytics in Vercel if it is not on yet.)
 4. **Price recheck process.** Prices go stale. Recheck every provider against its own pricing page on a regular schedule (at least monthly, and before January 2027), update `sources`, and update `verifiedLabel` in `src/config/site.ts`.
 5. **Sage data is unverified.** Sage's pages could not be fetched automatically. Check the Sage Sole Trader figures by hand on sage.com.
 6. **SEO additions.** Author or hands-on testing detail for trust, and backlink outreach. The embeddable checker is live: `/embed` has the copy-and-paste code, and `/embed/checker` (a route handler in `src/app/embed/checker/route.ts`, `noindex`, no cookies) serves the frame from the same `deadlineResult()` as the site checker. Offer it to accountants in outreach. SoftwareApplication entries carry no prices or ratings on purpose: add ratings only from real reviews.
