@@ -6,6 +6,8 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 export type LegalSection = {
   heading: string;
   body: ReactNode;
+  /** Optional anchor, so other pages can link to this section. */
+  id?: string;
 };
 
 export function LegalPage({
@@ -41,7 +43,7 @@ export function LegalPage({
       </header>
       <div className="mt-8 space-y-8 text-base leading-7">
         {sections.map((section) => (
-          <section key={section.heading}>
+          <section key={section.heading} id={section.id} className="scroll-mt-6">
             <h2 className="font-heading text-3xl tracking-tight">{section.heading}</h2>
             <div className="mt-3 space-y-3 [&_a]:font-medium [&_a]:text-primary [&_a]:underline [&_a]:decoration-primary/30 [&_a]:underline-offset-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
               {section.body}

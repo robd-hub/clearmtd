@@ -40,7 +40,28 @@ export const siteConfig = {
     /** ICO data protection fee reference, if you pay the fee. Leave empty to leave it off. */
     icoRegistration: "",
     /** Date the privacy notice and terms were last reviewed. */
-    lastUpdated: "28 November 2026",
+    lastUpdated: "30 November 2026",
+  },
+  /**
+   * Waiting list for a possible MTDbadger filing tool, shown on /waiting-list.
+   *
+   * The form is a plain HTML form that posts straight to an email list
+   * service, so the site stays static and sets no cookies. It is built for
+   * Buttondown: set `formAction` to
+   * "https://buttondown.com/api/emails/embed-subscribe/<your-username>".
+   * While `formAction` is empty, the page asks people to email `contactEmail`
+   * instead, and the privacy page describes that.
+   *
+   * Before turning the form on: pay the ICO data protection fee (and add the
+   * reference to `legal.icoRegistration`), and check `provider` and
+   * `providerPrivacyUrl` below, which the privacy page shows.
+   */
+  waitlist: {
+    formAction: "",
+    /** The email list service, as named on the privacy page. */
+    provider: "Buttondown",
+    /** That service's own privacy notice. */
+    providerPrivacyUrl: "https://buttondown.com/legal/privacy",
   },
   /**
    * Optional affiliate or campaign URLs, keyed by provider id from
