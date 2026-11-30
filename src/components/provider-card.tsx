@@ -3,15 +3,16 @@
 import Link from "next/link";
 import { Check, ChevronDown, ExternalLink, ThumbsUp, TriangleExclamationPoint } from "lucide-react";
 import { useCompare } from "@/components/compare-context";
-import { Badge } from "@/components/ui/badge";
+import { FeatureBadges } from "@/components/feature-badges";
+import { PickTag } from "@/components/pick-tag";
 import { Button } from "@/components/ui/button";
 import {
   audienceLabel,
-  yearEndLabel,
   type Provider,
 } from "@/data/providers";
 import { badgerTotal, getBadgerScore, scoreCheckedShort } from "@/data/badger-scores";
 import { getOutboundUrl, isAffiliateLink } from "@/lib/links";
+import { getPickFor } from "@/lib/picks";
 
 function monogram(name: string) {
   const words = name
@@ -35,6 +36,7 @@ export function ProviderCard({
   const { has, toggle, ids } = useCompare();
   const selected = has(provider.id);
   const score = getBadgerScore(provider.id);
+  const pick = getPickFor(provider.id);
   const full = ids.length >= 3 && !selected;
   const outbound = getOutboundUrl(provider.id, provider.url);
   const affiliate = isAffiliateLink(provider.id);
@@ -45,6 +47,7 @@ export function ProviderCard({
         selected ? "border-primary shadow-[inset_3px_0_0_0_var(--primary)]" : "border-border"
       }`}
     >
+      {pick ? <PickTag pick={pick} className="mb-3" /> : null}
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
           <span
@@ -91,43 +94,10 @@ export function ProviderCard({
         </p>
       ) : null}
 
-      <ul className="mt-3 flex flex-wrap gap-2" aria-label="Key features">
-        <li>
-          <Badge
-            variant="outline"
-            className={
-              provider.yearEnd === "yes"
-                ? "h-auto border-primary/25 bg-good-soft px-2 py-1 text-primary"
-                : provider.yearEnd === "quarterly-only"
-                  ? "h-auto border-warning/30 bg-warning-soft px-2 py-1 text-warning"
-                  : "h-auto px-2 py-1"
-            }
-          >
-            {yearEndLabel(provider.yearEnd)}
-          </Badge>
-        </li>
-        {provider.freeViaBank ? (
-          <li>
-            <Badge variant="outline" className="h-auto border-primary/25 bg-good-soft px-2 py-1 text-primary">
-              Free via UK bank
-            </Badge>
-          </li>
-        ) : null}
-        {provider.bridging ? (
-          <li>
-            <Badge variant="outline" className="h-auto px-2 py-1">
-              Spreadsheet bridging
-            </Badge>
-          </li>
-        ) : null}
-        {provider.priceVerified === "check" ? (
-          <li>
-            <Badge variant="outline" className="h-auto px-2 py-1">
-              Pricing varies
-            </Badge>
-          </li>
-        ) : null}
-      </ul>
+      <FeatureBadges provider={provider} className="mt-3" />
+      {provider.priceVerified === "check" ? (
+        <p className="mt-2 text-xs text-muted-foreground">Pricing varies: check the provider’s site.</p>
+      ) : null}
 
       <dl className="mt-5 grid gap-3 text-[0.9375rem] leading-6">
         <div className="rounded-lg bg-good-soft/70 px-4 py-3">

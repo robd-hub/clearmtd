@@ -10,6 +10,7 @@
 import { siteConfig } from "@/config/site";
 import {
   deadlineResult,
+  firstUpdateDue,
   incomeBands,
   personTypes,
   type DeadlineResult,
@@ -31,8 +32,12 @@ function escapeHtml(text: string) {
 }
 
 type EmbedResult = Pick<DeadlineResult, "status" | "when" | "test" | "steps"> & {
+  verdict: string;
+  /** First quarterly due date ("YYYY-MM-DD") before joining, or "next" once in, or null. */
+  due: string | null;
   links: { href: string; label: string }[];
 };
+
 
 function buildResults() {
   const results: Record<string, EmbedResult> = {};
@@ -46,6 +51,8 @@ function buildResults() {
       links.push({ href: govUkUrl, label: "GOV.UK eligibility guidance" });
       results[`${band.id}:${person.id}`] = {
         status: result.status,
+        verdict: result.badgerLine,
+        due: band.id === "under20" ? null : (firstUpdateDue[band.id] ?? "next"),
         when: result.when,
         test: result.test,
         steps: result.steps,
@@ -90,6 +97,10 @@ li+li{margin-top:6px}
 .links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.875rem;font-weight:500}
 a{color:#1f5c52}
 .credit{margin-top:14px;font-size:.75rem;color:#5b6470}
+.verdict{font-weight:600;color:#1f5c52;margin-top:6px}
+.count{font:600 1.2rem/1.3 Georgia,"Times New Roman",serif;margin-top:8px}
+.count b{color:#1f5c52}
+@media (prefers-reduced-motion:no-preference){.result{animation:pop .38s ease-out both}@keyframes pop{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
 `;
 
 const script = `
@@ -98,14 +109,41 @@ const script = `
   var chosen = { band: null, person: null };
   var out = document.getElementById("result");
   function el(tag, cls, text){ var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+  var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function dayNo(y, m, d){ return Math.round(Date.UTC(y, m - 1, d) / 86400000); }
+  function countdown(due){
+    if (!due) return null;
+    var t = new Date(), now = dayNo(t.getFullYear(), t.getMonth() + 1, t.getDate());
+    if (due !== "next") {
+      var p = due.split("-").map(Number), days = dayNo(p[0], p[1], p[2]) - now;
+      if (days >= 0) return { which: "first", days: days, label: p[2] + " " + months[p[1] - 1] + " " + p[0] };
+    }
+    for (var y = t.getFullYear(); y <= t.getFullYear() + 1; y++) {
+      for (var i = 0, ms = [2, 5, 8, 11]; i < ms.length; i++) {
+        var n = dayNo(y, ms[i], 7) - now;
+        if (n >= 0) return { which: "next", days: n, label: "7 " + months[ms[i] - 1] + " " + y };
+      }
+    }
+    return null;
+  }
   function postHeight(){ try { parent.postMessage({ mtdbadgerHeight: document.documentElement.scrollHeight }, "*"); } catch (e) {} }
   function render(){
     out.textContent = "";
+    out.style.animation = "none"; void out.offsetWidth; out.style.animation = "";
     var r = chosen.band && chosen.person ? data[chosen.band + ":" + chosen.person] : null;
     if (!r) { out.hidden = true; postHeight(); return; }
     out.hidden = false;
     out.appendChild(el("p", "label", "Start date"));
     out.appendChild(el("p", "status", r.status));
+    out.appendChild(el("p", "verdict", r.verdict));
+    var c = countdown(r.due);
+    if (c) {
+      var cp = el("p", "count");
+      if (c.days === 0) { cp.textContent = "Your " + c.which + " quarterly update is due today"; }
+      else { var b = el("b", null, c.days.toLocaleString("en-GB") + (c.days === 1 ? " day" : " days")); cp.appendChild(b); cp.appendChild(document.createTextNode(" to your " + c.which + " quarterly update")); }
+      out.appendChild(cp);
+      out.appendChild(el("p", "muted", "Due " + c.label + "."));
+    }
     out.appendChild(el("p", null, r.when));
     out.appendChild(el("p", "muted", r.test));
     var ol = el("ol");

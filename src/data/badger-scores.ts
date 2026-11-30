@@ -13,7 +13,18 @@ export type ScoreCriterion =
   | "support"
   | "transparency";
 
+/**
+ * How bank transactions get in, from the "Getting records in" reasons:
+ * "feeds" connects to your bank (bank feeds or Open Banking), "own-bank" is
+ * an app inside a bank account and uses that account's transactions, and
+ * "none" means no bank connection was found (bridging tools).
+ */
+export type BankFeeds = "feeds" | "own-bank" | "none";
+
 export type BadgerScore = {
+  bankFeeds: BankFeeds;
+  /** When bank feeds need a paid plan, which one, as shown on the card. */
+  bankFeedsNote?: string;
   marks: Record<ScoreCriterion, number>;
   reasons: Record<ScoreCriterion, string>;
   sources: { label: string; url: string }[];
@@ -42,6 +53,7 @@ export function badgerTotal(score: BadgerScore) {
 
 export const badgerScores: Record<string, BadgerScore> = {
   "pandle": {
+    bankFeeds: "feeds",
     marks: { filing: 5, records: 5, value: 5, fit: 3, support: 4, transparency: 5 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
@@ -57,6 +69,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "zoho-books": {
+    bankFeeds: "feeds",
     marks: { filing: 5, records: 5, value: 5, fit: 3, support: 4, transparency: 4 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
@@ -72,6 +85,8 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "clear-books": {
+    bankFeeds: "feeds",
+    bankFeedsNote: "on the £5 plan",
     marks: { filing: 5, records: 4, value: 5, fit: 4, support: 4, transparency: 4 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return, on the free plan too.",
@@ -88,6 +103,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "monzo": {
+    bankFeeds: "own-bank",
     marks: { filing: 5, records: 4, value: 5, fit: 3, support: 5, transparency: 4 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
@@ -103,6 +119,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "quickfile": {
+    bankFeeds: "feeds",
     marks: { filing: 5, records: 4, value: 5, fit: 5, support: 3, transparency: 4 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
@@ -118,6 +135,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "quickbooks": {
+    bankFeeds: "feeds",
     marks: { filing: 5, records: 5, value: 3, fit: 3, support: 5, transparency: 5 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
@@ -133,6 +151,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "sage-sole-trader": {
+    bankFeeds: "feeds",
     marks: { filing: 5, records: 4, value: 5, fit: 3, support: 4, transparency: 4 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
@@ -147,6 +166,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "taxfix": {
+    bankFeeds: "feeds",
     marks: { filing: 5, records: 5, value: 4, fit: 3, support: 4, transparency: 4 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
@@ -161,6 +181,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "flonancial": {
+    bankFeeds: "none",
     marks: { filing: 5, records: 3, value: 5, fit: 5, support: 3, transparency: 5 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
@@ -176,6 +197,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "hammock": {
+    bankFeeds: "feeds",
     marks: { filing: 5, records: 5, value: 3, fit: 5, support: 4, transparency: 3 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
@@ -191,6 +213,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "landlord-studio": {
+    bankFeeds: "feeds",
     marks: { filing: 3, records: 5, value: 4, fit: 5, support: 4, transparency: 5 },
     reasons: {
       filing: "HMRC lists it for quarterly updates only, so you need a second tool for the tax return.",
@@ -205,6 +228,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "coconut": {
+    bankFeeds: "feeds",
     marks: { filing: 5, records: 5, value: 2, fit: 3, support: 4, transparency: 3 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
@@ -220,6 +244,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "patma": {
+    bankFeeds: "feeds",
     marks: { filing: 3, records: 4, value: 5, fit: 5, support: 4, transparency: 3 },
     reasons: {
       filing: "HMRC lists the tax return as intended, not available, so you need a second tool.",
@@ -235,6 +260,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "xero": {
+    bankFeeds: "feeds",
     marks: { filing: 5, records: 4, value: 3, fit: 3, support: 4, transparency: 3 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
@@ -250,6 +276,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "anna": {
+    bankFeeds: "own-bank",
     marks: { filing: 5, records: 5, value: 2, fit: 3, support: 4, transparency: 2 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
@@ -265,6 +292,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "freeagent": {
+    bankFeeds: "feeds",
     marks: { filing: 5, records: 4, value: 3, fit: 3, support: 3, transparency: 3 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
@@ -280,6 +308,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "landlord-vision": {
+    bankFeeds: "feeds",
     marks: { filing: 5, records: 4, value: 1, fit: 5, support: 5, transparency: 3 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
@@ -295,6 +324,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "123-sheets": {
+    bankFeeds: "none",
     marks: { filing: 5, records: 3, value: 4, fit: 3, support: 2, transparency: 3 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
@@ -309,6 +339,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "starling": {
+    bankFeeds: "own-bank",
     marks: { filing: 3, records: 3, value: 5, fit: 3, support: 5, transparency: 4 },
     reasons: {
       filing: "HMRC lists it for quarterly updates only, so you need a second tool for the tax return.",
@@ -323,6 +354,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "getground": {
+    bankFeeds: "none",
     marks: { filing: 3, records: 3, value: 5, fit: 4, support: 4, transparency: 3 },
     reasons: {
       filing: "HMRC lists it for quarterly updates only, so you need a second tool for the tax return.",
@@ -337,7 +369,8 @@ export const badgerScores: Record<string, BadgerScore> = {
       { label: "GetGround home page (checked 30 November 2026)", url: "https://www.getground.co.uk/" },
     ],
   },
-  "kashflow": {
+  "iris-kashflow": {
+    bankFeeds: "feeds",
     marks: { filing: 5, records: 4, value: 2, fit: 3, support: 3, transparency: 3 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
@@ -353,6 +386,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "vitaltax": {
+    bankFeeds: "none",
     marks: { filing: 5, records: 3, value: 2, fit: 3, support: 5, transparency: 3 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
@@ -367,6 +401,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "lloyds-bank": {
+    bankFeeds: "own-bank",
     marks: { filing: 3, records: 3, value: 5, fit: 3, support: 3, transparency: 3 },
     reasons: {
       filing: "HMRC lists it for quarterly updates only, so you need a second tool for the tax return.",
@@ -381,6 +416,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "provestor": {
+    bankFeeds: "none",
     marks: { filing: 4, records: 3, value: 2, fit: 5, support: 5, transparency: 2 },
     reasons: {
       filing: "Its accountants prepare and file your property tax return for you.",
@@ -396,6 +432,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "tide": {
+    bankFeeds: "own-bank",
     marks: { filing: 3, records: 3, value: 5, fit: 2, support: 4, transparency: 3 },
     reasons: {
       filing: "HMRC lists it for quarterly updates only, so you need a second tool for the tax return.",
