@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <div className="mx-auto max-w-xl px-4 py-16 text-center sm:py-20">
       <div className="relative mx-auto w-40 sm:w-48">
-        <BadgerMascot mood="worried" className="h-auto w-full" />
+        <BadgerMascot mood="neutral" className="h-auto w-full" />
         <span
           aria-hidden="true"
           className="absolute -top-6 -right-6 font-heading text-4xl font-bold text-primary sm:text-5xl"
