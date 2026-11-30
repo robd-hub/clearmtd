@@ -4,11 +4,11 @@ import { BadgerMascot } from "@/components/badger-mascot";
 export default function NotFound() {
   return (
     <div className="mx-auto max-w-xl px-4 py-16 text-center sm:py-20">
-      <div className="relative mx-auto w-56 sm:w-72">
-        <BadgerMascot mood="neutral" className="h-auto w-full" />
+      <div className="relative mx-auto w-40 sm:w-48">
+        <BadgerMascot mood="worried" className="h-auto w-full" />
         <span
           aria-hidden="true"
-          className="absolute -top-4 right-2 font-heading text-4xl font-bold text-primary sm:text-5xl"
+          className="absolute -top-6 -right-6 font-heading text-4xl font-bold text-primary sm:text-5xl"
         >
           ?
         </span>
