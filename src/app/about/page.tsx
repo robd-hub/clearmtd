@@ -28,7 +28,7 @@ export default function AboutPage() {
           body: (
             <>
               <p>
-                {siteConfig.name} is run by {legal.operatorName}. You can reach us at{" "}
+                {siteConfig.name} is run by <a href={legal.runBy.url}>{legal.runBy.label}</a>. You can reach us at{" "}
                 <a href={`mailto:${legal.contactEmail}`}>{legal.contactEmail}</a>.
               </p>
               <p>

@@ -66,7 +66,13 @@ export function SiteFooter() {
           <p>
             {siteConfig.verifiedLabel}. Figures are list prices from provider pages and from HMRC software-finder checks published in November 2026. They are not a quote. This is general information, not tax advice. HMRC does not endorse {siteConfig.name}.
           </p>
-          <p>© {siteConfig.name}, run by {siteConfig.legal.operatorName}.</p>
+          <p>
+            © {siteConfig.name}, run by{" "}
+            <a href={siteConfig.legal.runBy.url} className="underline underline-offset-2 hover:text-foreground">
+              {siteConfig.legal.runBy.label}
+            </a>
+            .
+          </p>
         </div>
       </div>
     </footer>

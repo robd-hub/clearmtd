@@ -20,7 +20,7 @@ export default function TermsPage() {
       updated={legal.lastUpdated}
       intro={
         <p>
-          By using {siteConfig.name} you agree to these terms. The site is run by {legal.operatorName}.
+          By using {siteConfig.name} you agree to these terms. The site is run by <a href={legal.runBy.url}>{legal.runBy.label}</a>.
         </p>
       }
       sections={[
