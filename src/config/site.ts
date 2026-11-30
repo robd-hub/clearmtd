@@ -25,6 +25,8 @@ export const siteConfig = {
   legal: {
     /** The person or company that runs the site, as it should appear publicly. */
     operatorName: "Rob Doughty",
+    /** The name shown in "run by" credits across the site, and where it links. */
+    runBy: { label: "Designimp.com", url: "https://designimp.com" },
     /** Registered or correspondence address. Leave empty to leave it off the pages. */
     operatorAddress: "",
     /** Inbox for corrections, privacy requests and general contact. */

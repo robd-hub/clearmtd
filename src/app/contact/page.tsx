@@ -63,7 +63,7 @@ export default function ContactPage() {
           heading: "Who we are",
           body: (
             <p>
-              {siteConfig.name} is run by {legal.operatorName}
+              {siteConfig.name} is run by <a href={legal.runBy.url}>{legal.runBy.label}</a>
               {legal.operatorAddress ? `, ${legal.operatorAddress}` : ""}.
             </p>
           ),
