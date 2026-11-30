@@ -2,27 +2,41 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { comparisonPages, guidePages, segmentPages } from "@/data/launch-pages";
 
+type Entry = { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" };
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-11-26");
-  const paths = [
-    "/",
-    "/deadline-checker",
-    "/compare",
-    "/how-we-test",
-    "/guides",
-    "/about",
-    "/contact",
-    "/privacy",
-    "/terms",
-    ...segmentPages.map((page) => page.path),
-    ...comparisonPages.map((page) => `/compare/${page.slug}`),
-    ...guidePages.map((page) => page.path),
+  const lastModified = new Date(siteConfig.lastReviewed);
+  const entries: Entry[] = [
+    { path: "/", priority: 1, changeFrequency: "weekly" },
+    { path: "/deadline-checker", priority: 0.9, changeFrequency: "monthly" },
+    ...segmentPages.map((page) => ({
+      path: page.path,
+      priority: 0.8,
+      changeFrequency: "monthly" as const,
+    })),
+    ...comparisonPages.map((page) => ({
+      path: `/compare/${page.slug}`,
+      priority: 0.8,
+      changeFrequency: "monthly" as const,
+    })),
+    ...guidePages.map((page) => ({
+      path: page.path,
+      priority: 0.8,
+      changeFrequency: "monthly" as const,
+    })),
+    { path: "/compare", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/guides", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/how-we-test", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/about", priority: 0.4, changeFrequency: "yearly" },
+    { path: "/contact", priority: 0.3, changeFrequency: "yearly" },
+    { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },
+    { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
   ];
 
-  return paths.map((path) => ({
-    url: path === "/" ? siteConfig.url : `${siteConfig.url}${path}`,
+  return entries.map((entry) => ({
+    url: entry.path === "/" ? siteConfig.url : `${siteConfig.url}${entry.path}`,
     lastModified,
-    changeFrequency: path === "/" ? "weekly" : "monthly",
-    priority: path === "/" ? 1 : 0.7,
+    changeFrequency: entry.changeFrequency,
+    priority: entry.priority,
   }));
 }

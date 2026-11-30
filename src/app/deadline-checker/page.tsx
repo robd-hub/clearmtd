@@ -6,14 +6,31 @@ import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { quarterlyDeadlines } from "@/lib/deadlines";
-import { breadcrumbJsonLd, faqJsonLd, pageMeta } from "@/lib/seo";
+import { siteConfig } from "@/config/site";
+import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
+
+const description =
+  "Check whether MTD for Income Tax starts in April 2026, April 2027, April 2028, or is not yet required. Based on HMRC’s qualifying-income thresholds.";
 
 export const metadata: Metadata = pageMeta({
-  title: "MTD start-date checker",
-  description:
-    "Check whether MTD for Income Tax starts in April 2026, April 2027, April 2028, or is not yet required. Based on HMRC’s qualifying-income thresholds.",
+  title: "MTD for Income Tax start-date checker",
+  description,
   path: "/deadline-checker",
 });
+
+/** The checker itself, described as a free web tool. */
+const checkerJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "MTD for Income Tax start-date checker",
+  url: `${siteConfig.url}/deadline-checker`,
+  description,
+  applicationCategory: "FinanceApplication",
+  operatingSystem: "Any",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
+  publisher: { "@id": `${siteConfig.url}/#organization` },
+};
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -46,6 +63,10 @@ const faqs = [
 export default function DeadlinePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <JsonLd
+        data={webPageJsonLd({ name: "MTD start-date checker", description, path: "/deadline-checker" })}
+      />
+      <JsonLd data={checkerJsonLd} />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <JsonLd data={faqJsonLd(faqs)} />
       <Breadcrumbs items={crumbs} />

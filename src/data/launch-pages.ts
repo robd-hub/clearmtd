@@ -210,7 +210,7 @@ export const segmentPages: LaunchPage[] = [
   },
   {
     path: "/best-mtd-software-for-landlord-and-sole-trader",
-    title: "Best MTD Software for Mixed Income: Sole Trader + Landlord",
+    title: "Best MTD Software for Sole Trader + Landlord Income",
     description:
       "MTD software for people with both self-employed and rental income. See which tools need two accounts, which cover both in one subscription, and what they cost.",
     eyebrow: "Mixed income",
@@ -292,7 +292,7 @@ export const segmentPages: LaunchPage[] = [
     path: "/free-mtd-software-via-uk-banks",
     title: "Free MTD Software via UK Business Bank Accounts",
     description:
-      "FreeAgent with NatWest, RBS, Ulster Bank and Mettle; Coconut with Zempler; Monzo, Lloyds, Tide and Starling. The conditions, and whether the year-end return is included.",
+      "Free MTD software with NatWest, RBS, Ulster Bank, Mettle, Zempler, Monzo, Lloyds, Tide and Starling: the conditions, and whether the tax return is included.",
     eyebrow: "Free with a bank",
     h1: "Free MTD software via UK business bank accounts",
     lede:
@@ -462,7 +462,7 @@ export const segmentPages: LaunchPage[] = [
   },
   {
     path: "/mtd-software-with-year-end-filing",
-    title: "MTD Software That Handles Quarterly Updates and Year-End Tax Returns",
+    title: "MTD Software That Files the Year-End Tax Return",
     description:
       "Which HMRC-recognised MTD tools file both quarterly updates and the final declaration, and which stop at quarterly updates. Prices checked November 2026.",
     eyebrow: "Year-end filing",
@@ -1040,7 +1040,7 @@ export const guidePages: LaunchPage[] = [
   },
   {
     path: "/guides/mtd-combined-rental-and-self-employed-income",
-    title: "How HMRC Counts Combined Rental and Self-Employed Income for MTD",
+    title: "Combined Rental and Self-Employed Income for MTD",
     description:
       "Qualifying income for MTD adds gross rent to gross self-employment income. See the GOV.UK example, what is excluded, and which software covers both.",
     eyebrow: "Qualifying income",

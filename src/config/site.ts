@@ -13,6 +13,12 @@ export const siteConfig = {
     "Independent UK guide to HMRC-recognised Making Tax Digital for Income Tax software. Compare prices, year-end filing and free bank deals. Not HMRC and not GOV.UK.",
   locale: "en_GB",
   verifiedLabel: "HMRC status & pricing verified Nov 2026",
+  /**
+   * Date the site's content was last reviewed (YYYY-MM-DD). Used for the
+   * sitemap and for dateModified in structured data. Update it with
+   * verifiedLabel.
+   */
+  lastReviewed: "2026-11-30",
   disclosure:
     "MTDbadger is an independent UK guide. We are not HMRC and we are not GOV.UK. Where a button says Affiliate link, we may earn a commission if you visit that provider, at no extra cost to you. Tools with no affiliate link — including Hammock and FreeAgent — are ordered with the same rules as every other tool: year-end filing first, then a lower ongoing price.",
   /** One-line version of the disclosure, shown under the header on every page. */
