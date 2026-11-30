@@ -25,8 +25,8 @@ MTDbadger is an independent UK guide to Making Tax Digital (MTD) for Income Tax 
 ## How it is deployed
 
 - **Host:** Vercel, team `designimp-projects`, project `clearmtd` (renamed from `quick-pulsar-ydu6mtz` on 29 November 2026).
-- **Domain:** `mtdbadger.co.uk`, registered with Cloudflare, with DNS records pointing at Vercel. `www.mtdbadger.co.uk` redirects to the apex. The older addresses (`clearmtd.designimp.com`, `clearmtd-designimp-projects.vercel.app` and `quick-pulsar-ydu6mtz-designimp-projects.vercel.app`) still serve the site.
-- **Merging to `main` puts changes live.** Since 29 November 2026 a merge builds a production deployment that goes live on the custom domains and `clearmtd-designimp-projects.vercel.app` automatically. The old `quick-pulsar-ydu6mtz` address does not follow; move it with an alias if it is still needed. Check the live site after each merge.
+- **Domain:** `mtdbadger.co.uk`, registered with Cloudflare, with DNS records pointing at Vercel. `www.mtdbadger.co.uk` redirects to the apex. `clearmtd.designimp.com` redirects to it permanently (a host redirect in `next.config.ts`), and the old `quick-pulsar-ydu6mtz-designimp-projects.vercel.app` alias redirects to it as well. `clearmtd-designimp-projects.vercel.app` still serves the site directly.
+- **Merging to `main` puts changes live.** Since 29 November 2026 a merge builds a production deployment that goes live on the custom domains and `clearmtd-designimp-projects.vercel.app` automatically. Check the live site after each merge.
 - **Deploy from git only.** A past `vercel` deploy run straight from a local machine once put unpushed changes live. Always merge to `main` first, then promote the deployment Vercel built from that commit.
 - No environment variables are needed.
 
@@ -55,7 +55,7 @@ The canonical URL in `src/config/site.ts` is `https://mtdbadger.co.uk`.
 
 ## Known gaps and next steps
 
-1. **Domain checks.** Once `mtdbadger.co.uk` is live, check `/sitemap.xml` and `/robots.txt` on it, and decide whether `clearmtd.designimp.com` should redirect to it.
+1. **Domain checks.** Check `/sitemap.xml` and `/robots.txt` on `mtdbadger.co.uk`, and add the domain to Google Search Console.
 2. **Affiliate programmes.** Apply to provider programmes and add approved URLs to `affiliateUrls`. Ranking rules must not change.
 3. **Analytics and Search Console.** Add privacy-friendly analytics (update the privacy page to match) and verify the domain in Google Search Console, then submit the sitemap.
 4. **Price recheck process.** Prices go stale. Recheck every provider against its own pricing page on a regular schedule (at least monthly, and before January 2027), update `sources`, and update `verifiedLabel` in `src/config/site.ts`.
