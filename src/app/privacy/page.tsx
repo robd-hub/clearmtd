@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function PrivacyPage() {
-  const { legal } = siteConfig;
+  const { legal, waitlist } = siteConfig;
   return (
     <LegalPage
       title="Privacy and cookies"
@@ -49,9 +49,44 @@ export default function PrivacyPage() {
                 <strong>Emails you send us.</strong> If you email us, we keep your address and message so we can reply and act on it.
               </li>
               <li>
+                <strong>Waiting list.</strong> If you join the waiting list for our possible filing tool, we keep your email address and, if you tell us, whether you are a sole trader, landlord, both or an accountant. See{" "}
+                <a href="#waiting-list">The waiting list</a> below.
+              </li>
+              <li>
                 <strong>Nothing from the checker or finder.</strong> The income band and filters you choose stay in your browser. We do not receive them.
               </li>
             </ul>
+          ),
+        },
+        {
+          heading: "The waiting list",
+          id: "waiting-list",
+          body: (
+            <>
+              <p>
+                We are thinking about building a simple {siteConfig.name} tool for sending Making Tax Digital updates. The waiting list tells us whether enough people want it, and lets us tell you if it goes ahead.
+              </p>
+              {waitlist.formAction ? (
+                <p>
+                  The sign-up form sends your email address straight to{" "}
+                  <a href={waitlist.providerPrivacyUrl} target="_blank" rel="noopener noreferrer">
+                    {waitlist.provider}
+                  </a>
+                  , the email list service we use. It stores the list for us and sends our emails. {waitlist.provider} is based in the United States, so your email address is stored outside the UK. Its privacy notice explains how it handles data.
+                </p>
+              ) : (
+                <p>
+                  At the moment you join by emailing us. We keep your email address on a list in our inbox.
+                </p>
+              )}
+              <p>
+                We use your email only to tell you about the tool: if it launches, how to try it, or if we decide not to build it. We rely on your consent, and you can withdraw it at any time by using the unsubscribe link in any email or by emailing{" "}
+                <a href={`mailto:${legal.contactEmail}`}>{legal.contactEmail}</a>. We do not share the list with software providers or anyone else.
+              </p>
+              <p>
+                We delete the list once the tool launches and we have told you, or if we decide not to build it, and in any case by 31 December 2028.
+              </p>
+            </>
           ),
         },
         {
@@ -78,7 +113,7 @@ export default function PrivacyPage() {
           heading: "Why we use it",
           body: (
             <p>
-              We rely on legitimate interests under UK GDPR: keeping the site running and secure, understanding how the site is used so we can improve it, and answering messages you send us. We do not sell your data, and we do not use it for advertising profiles.
+              We rely on legitimate interests under UK GDPR: keeping the site running and secure, understanding how the site is used so we can improve it, and answering messages you send us. For the waiting list we rely on your consent. We do not sell your data, and we do not use it for advertising profiles.
             </p>
           ),
         },
@@ -94,7 +129,7 @@ export default function PrivacyPage() {
           heading: "Who we share it with",
           body: (
             <p>
-              Only with the services that run the site, mainly Vercel for hosting and visit statistics, which may process data outside the UK under approved safeguards. We do not share it with software providers.
+              Only with the services that run the site, mainly Vercel for hosting and visit statistics, which may process data outside the UK under approved safeguards{waitlist.formAction ? `, and ${waitlist.provider} for the waiting list` : ""}. We do not share it with software providers.
             </p>
           ),
         },

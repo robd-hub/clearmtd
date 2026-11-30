@@ -420,6 +420,7 @@ export const segmentPages: LaunchPage[] = [
         heading: "What the spreadsheet still has to do",
         paragraphs: [
           "Bridging does not relax the digital-record rules. Income and expenses for the self-employment or property business need to be in the spreadsheet, and the bridge has to be able to read the file you actually keep. VitalTax maps cells inside Excel. 123 Sheets links its worksheet to the file. Coconut wants its template. A private workbook that none of them can read is not “MTD ready” just because a bridge exists.",
+          "If you are starting a spreadsheet from scratch, our free [quarterly totals spreadsheet](/quarterly-totals-template) uses HMRC’s own categories and works out the running totals for each update. Check that your chosen bridge can read its layout before you rely on it.",
         ],
       },
     ],

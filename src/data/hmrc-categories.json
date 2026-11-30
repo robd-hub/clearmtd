@@ -1,0 +1,54 @@
+{
+  "checked": "2026-11-30",
+  "sources": [
+    {
+      "label": "HMRC: Making Tax Digital for Income Tax quarterly update direction (updated 27 March 2026)",
+      "url": "https://www.gov.uk/government/publications/update-notice-for-making-tax-digital-for-income-tax/making-tax-digital-for-income-tax-update-notice"
+    },
+    {
+      "label": "HMRC: Send quarterly updates (updated 18 November 2026)",
+      "url": "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates"
+    },
+    {
+      "label": "HMRC: Create digital records (updated 18 November 2026)",
+      "url": "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/create-digital-records"
+    }
+  ],
+  "selfEmployment": {
+    "income": ["Turnover", "Other business income"],
+    "expenses": [
+      "Cost of goods bought for resale or goods used",
+      "Construction industry — payments to subcontractors",
+      "Wages, salaries, and other staff costs",
+      "Car, van, and travel expenses",
+      "Rent, rates, power, and insurance costs",
+      "Repairs and maintenance of property and equipment",
+      "Phone, fax, stationery, and other office costs",
+      "Advertising",
+      "Business entertainment costs",
+      "Interest on bank and other loans",
+      "Bank, credit card and other financial charges",
+      "Accountancy, legal and other professional fees",
+      "Other business expenses"
+    ]
+  },
+  "ukProperty": {
+    "income": [
+      "Total rent",
+      "Other income from property",
+      "Premiums for the grant of a lease",
+      "Reverse premiums and inducements"
+    ],
+    "expenses": [
+      "Rent, rates, insurance and ground rents",
+      "Property repairs and maintenance",
+      "Non-residential property finance costs",
+      "Residential property finance costs",
+      "Residential finance costs brought forward",
+      "Legal, management and other professional fees",
+      "Costs of services provided, including wages",
+      "Travel expenses",
+      "Other allowable property expenses"
+    ]
+  }
+}
