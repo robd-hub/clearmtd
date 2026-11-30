@@ -2351,7 +2351,7 @@ export const homeFaqs: Faq[] = [
   {
     question: "Why are free tools at the top of Recommended?",
     answer:
-      "Recommended sorts by year-end filing first, then by the lower ongoing price. A free tool that files the return ranks above a paid tool that also files it. Affiliate links, if you add them later, do not change that order. Hammock and FreeAgent are treated the same way whether or not a commercial link exists.",
+      "Recommended sorts by year-end filing first, then by the lower ongoing price. A free tool that files the return ranks above a paid tool that also files it. When prices match, tools with more extras (bridging, free via a bank, covering sole traders and landlords) come first, then name. Affiliate links, if you add them later, do not change that order. Hammock and FreeAgent are treated the same way whether or not a commercial link exists.",
   },
   {
     question: "Do you earn money if I click through?",
