@@ -152,17 +152,19 @@ export const badgerScores: Record<string, BadgerScore> = {
   },
   "sage-sole-trader": {
     bankFeeds: "feeds",
-    marks: { filing: 5, records: 4, value: 5, fit: 3, support: 4, transparency: 4 },
+    marks: { filing: 5, records: 5, value: 5, fit: 3, support: 4, transparency: 5 },
     reasons: {
-      filing: "HMRC lists it for quarterly updates and the tax return.",
-      records: "Bank feeds and statement import; receipts recorded by hand.",
+      filing: "HMRC lists it for quarterly updates and the tax return, on the free plan too.",
+      records: "Bank feed and spreadsheet import on the free plan; receipt scanning on the £7 plan.",
       value: "£0 plan that files.",
       fit: "Records landlord income, with no landlord-specific tools found.",
-      support: "Human webchat and community.",
-      transparency: "Publishes prices, support and cancel-any-time; export not found.",
+      support: "Human webchat and community on the £7 plan; 24/7 AI help on free.",
+      transparency: "Publishes prices ex VAT, support, report export and how to cancel.",
     },
     sources: [
       { label: "Sage Sole Trader (checked 30 November 2026)", url: "https://www.sage.com/en-gb/products/sage-sole-trader/" },
+      { label: "Sage help: export reports (checked 30 November 2026)", url: "https://gb-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=251016102903167" },
+      { label: "Sage help: cancel your subscription (checked 30 November 2026)", url: "https://gb-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=222001000101018" },
     ],
   },
   "taxfix": {
