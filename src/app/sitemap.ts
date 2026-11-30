@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { comparisonPages, guidePages, segmentPages } from "@/data/launch-pages";
+import { profilePath } from "@/data/provider-profiles";
+import { providers } from "@/data/providers";
 
 type Entry = { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" };
 
@@ -24,7 +26,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       changeFrequency: "monthly" as const,
     })),
+    ...providers.map((provider) => ({
+      path: profilePath(provider),
+      priority: 0.7,
+      changeFrequency: "monthly" as const,
+    })),
+    { path: "/software", priority: 0.6, changeFrequency: "monthly" },
     { path: "/compare", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/embed", priority: 0.5, changeFrequency: "yearly" },
     { path: "/guides", priority: 0.6, changeFrequency: "monthly" },
     { path: "/how-we-test", priority: 0.6, changeFrequency: "monthly" },
     { path: "/about", priority: 0.4, changeFrequency: "yearly" },

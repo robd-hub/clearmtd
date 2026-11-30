@@ -1,0 +1,26 @@
+# After Vercel reports a successful production deploy of main, tell
+# IndexNow (Bing and others) about every URL in the live sitemap.
+name: IndexNow
+
+on:
+  status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.context == 'Vercel' &&
+       github.event.state == 'success' &&
+       contains(github.event.branches.*.name, 'main'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Submit sitemap URLs
+        run: node scripts/indexnow.mjs
