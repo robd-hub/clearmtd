@@ -27,7 +27,6 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  alternates: { canonical: siteConfig.url },
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
@@ -36,7 +35,9 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     url: siteConfig.url,
   },
-  robots: { index: true, follow: true },
+  twitter: { card: "summary_large_image" },
+  // No canonical or robots here: each page sets its own canonical, and the
+  // 404 page must not inherit "index" or the homepage canonical.
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

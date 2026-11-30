@@ -10,7 +10,14 @@ import { JsonLd } from "@/components/json-ld";
 import { ProviderExplorer } from "@/components/provider-explorer";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { comparisonPages, getComparison } from "@/data/launch-pages";
-import { breadcrumbJsonLd, faqJsonLd, pageMeta } from "@/lib/seo";
+import { getProvider } from "@/data/providers";
+import {
+  breadcrumbJsonLd,
+  faqJsonLd,
+  pageMeta,
+  softwareListJsonLd,
+  webPageJsonLd,
+} from "@/lib/seo";
 
 export function generateStaticParams() {
   return comparisonPages.map((page) => ({ slug: page.slug }));
@@ -47,7 +54,15 @@ export default async function ComparisonPage({
 
   return (
     <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <JsonLd
+        data={webPageJsonLd({
+          name: page.h1,
+          description: page.description,
+          path: `/compare/${page.slug}`,
+        })}
+      />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd data={softwareListJsonLd(page.h1, page.ids.map(getProvider))} />
       <JsonLd data={faqJsonLd(page.faqs)} />
       <Breadcrumbs items={crumbs} />
       <header className="mt-6 max-w-3xl">
