@@ -1239,9 +1239,9 @@ export function getGuide(slug: string) {
 
 export const homeFaqs: Faq[] = [
   {
-    question: "Is ClearMTD part of HMRC or GOV.UK?",
+    question: "Is MTDbadger part of HMRC or GOV.UK?",
     answer:
-      "No. ClearMTD is an independent UK guide. HMRC does not endorse this site or any product on it. Recognition in HMRC’s software finder is a technical listing, not a recommendation. The eligibility rules are summarised from GOV.UK and linked back there.",
+      "No. MTDbadger is an independent UK guide. HMRC does not endorse this site or any product on it. Recognition in HMRC’s software finder is a technical listing, not a recommendation. The eligibility rules are summarised from GOV.UK and linked back there.",
   },
   {
     question: "When do I have to start using MTD software?",

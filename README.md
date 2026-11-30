@@ -1,8 +1,8 @@
-# ClearMTD
+# MTDbadger
 
 Independent UK guide to Making Tax Digital for Income Tax software. It is a Next.js app (App Router, TypeScript, Tailwind CSS) meant to deploy on Vercel.
 
-ClearMTD is not HMRC and not GOV.UK. Prices, year-end filing, free-via-bank terms and HMRC status come from provider pages and from HMRC software-finder checks published in November 2026. If a price could not be verified, the card says **Check provider site** or **Pricing varies**.
+MTDbadger is not HMRC and not GOV.UK. Prices, year-end filing, free-via-bank terms and HMRC status come from provider pages and from HMRC software-finder checks published in November 2026. If a price could not be verified, the card says **Check provider site** or **Pricing varies**.
 
 ## Run it locally
 
@@ -28,7 +28,7 @@ Edit one file: [`src/config/site.ts`](src/config/site.ts).
 - `url` — the canonical base URL, with `https://` and no trailing slash. Sitemap, robots, Open Graph and canonical tags all use it.
 - `disclosure` — the affiliate sentence in the header and footer.
 
-The placeholder domain is `https://www.clearmtd.co.uk`. Change it before you point a real domain at the deployment.
+The live domain is `https://mtdbadger.co.uk`. If you move the site to another domain, change `url` first.
 
 ## Update software, prices and HMRC status
 
@@ -51,7 +51,7 @@ In `src/config/site.ts`, add a provider id to `affiliateUrls`:
 
 ```ts
 affiliateUrls: {
-  xero: "https://www.xero.com/uk/signup/?ref=clearmtd",
+  xero: "https://www.xero.com/uk/signup/?ref=mtdbadger",
 },
 ```
 

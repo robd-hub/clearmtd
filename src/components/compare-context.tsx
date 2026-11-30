@@ -9,7 +9,7 @@ import {
   useSyncExternalStore,
 } from "react";
 
-const STORAGE_KEY = "clearmtd-compare";
+const STORAGE_KEY = "mtdbadger-compare";
 const MAX_COMPARE = 3;
 const listeners = new Set<() => void>();
 

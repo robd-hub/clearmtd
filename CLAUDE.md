@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Instructions for Claude Code in the ClearMTD repo. The shared rules for all coding agents are in `AGENTS.md`, imported below, so this file only adds Claude-specific notes. Do not repeat or contradict `AGENTS.md` here; change the rule there instead.
+Instructions for Claude Code in the MTDbadger repo. The shared rules for all coding agents are in `AGENTS.md`, imported below, so this file only adds Claude-specific notes. Do not repeat or contradict `AGENTS.md` here; change the rule there instead.
 
 @AGENTS.md
 

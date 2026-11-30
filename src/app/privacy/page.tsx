@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Privacy and cookies",
   description:
-    "What ClearMTD collects, why, how long we keep it, and your rights under UK data protection law. The checker does not send your income anywhere.",
+    "What MTDbadger collects, why, how long we keep it, and your rights under UK data protection law. The checker does not send your income anywhere.",
   path: "/privacy",
 });
 

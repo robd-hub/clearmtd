@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BadgerMark } from "@/components/badger-mark";
 import { MobileNav } from "@/components/mobile-nav";
 import { siteConfig } from "@/config/site";
 
@@ -15,12 +16,15 @@ export function SiteHeader() {
     <header className="border-b border-border bg-card">
       <div className="h-1 bg-primary" />
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link href="/" className="group">
-          <span className="font-heading text-2xl tracking-tight text-foreground">
-            Clear<span className="text-primary">MTD</span>
-          </span>
-          <span className="mt-0.5 block text-[11px] tracking-wide text-muted-foreground uppercase">
-            Independent UK guide
+        <Link href="/" className="group flex items-center gap-2.5">
+          <BadgerMark className="size-10 shrink-0" />
+          <span>
+            <span className="font-heading text-2xl tracking-tight text-foreground">
+              MTD<span className="text-primary">badger</span>
+            </span>
+            <span className="mt-0.5 block text-[11px] tracking-wide text-muted-foreground uppercase">
+              Independent UK guide
+            </span>
           </span>
         </Link>
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">

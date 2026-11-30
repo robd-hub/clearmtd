@@ -39,7 +39,7 @@ const faqs = [
   {
     question: "Does the checker store my income?",
     answer:
-      "No. It runs in the browser. You pick a band, not a figure, and nothing is sent to ClearMTD.",
+      "No. It runs in the browser. You pick a band, not a figure, and nothing is sent to MTDbadger.",
   },
 ];
 

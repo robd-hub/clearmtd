@@ -1,12 +1,12 @@
-# ClearMTD handover
+# MTDbadger handover
 
-Last updated: 28 November 2026.
+Last updated: 30 November 2026.
 
-This file is for anyone (person or coding agent) picking up ClearMTD. It explains what the site is, where it stands, how it ships and what is left to do. Coding rules live in [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md); setup steps live in [`README.md`](README.md).
+This file is for anyone (person or coding agent) picking up MTDbadger. The site was called ClearMTD until 30 November 2026, when it was renamed to avoid a clash with a similar site. The GitHub repository and the Vercel project are still named `clearmtd`. It explains what the site is, where it stands, how it ships and what is left to do. Coding rules live in [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md); setup steps live in [`README.md`](README.md).
 
-## What ClearMTD is
+## What MTDbadger is
 
-ClearMTD is an independent UK guide to Making Tax Digital (MTD) for Income Tax software. It helps sole traders and landlords work out when MTD applies to them and which HMRC-recognised software fits.
+MTDbadger is an independent UK guide to Making Tax Digital (MTD) for Income Tax software. It helps sole traders and landlords work out when MTD applies to them and which HMRC-recognised software fits.
 
 - **Audience:** UK sole traders, landlords, and people with both kinds of income.
 - **Business model:** affiliate links to software providers. Rankings must stay honest: affiliate status never changes sort order or badges, and tools without an affiliate deal (for example Hammock and FreeAgent) are ranked by the same rules as everyone else.
@@ -24,9 +24,9 @@ ClearMTD is an independent UK guide to Making Tax Digital (MTD) for Income Tax s
 
 ## How it is deployed
 
-- **Host:** Vercel, team `designimp-projects`, project `quick-pulsar-ydu6mtz`.
-- **Live URL:** https://quick-pulsar-ydu6mtz-designimp-projects.vercel.app (no custom domain yet).
-- **Merging to `main` does not put changes live.** Since an earlier rollback, a merge builds a production deployment but the production URL is not moved to it automatically. Someone has to **promote** that deployment in the Vercel dashboard (or with the Vercel CLI or API). Check the live site after promoting.
+- **Host:** Vercel, team `designimp-projects`, project `clearmtd` (renamed from `quick-pulsar-ydu6mtz` on 29 November 2026).
+- **Domain:** `mtdbadger.co.uk`, registered with Cloudflare, with DNS records pointing at Vercel. `www.mtdbadger.co.uk` redirects to the apex. The older addresses (`clearmtd.designimp.com`, `clearmtd-designimp-projects.vercel.app` and `quick-pulsar-ydu6mtz-designimp-projects.vercel.app`) still serve the site.
+- **Merging to `main` puts changes live.** Since 29 November 2026 a merge builds a production deployment that goes live on the custom domains and `clearmtd-designimp-projects.vercel.app` automatically. The old `quick-pulsar-ydu6mtz` address does not follow; move it with an alias if it is still needed. Check the live site after each merge.
 - **Deploy from git only.** A past `vercel` deploy run straight from a local machine once put unpushed changes live. Always merge to `main` first, then promote the deployment Vercel built from that commit.
 - No environment variables are needed.
 
@@ -43,7 +43,7 @@ ClearMTD is an independent UK guide to Making Tax Digital (MTD) for Income Tax s
 | JSON-LD helpers | `src/lib/seo.ts`, `src/components/json-ld.tsx` |
 | Routes | `src/app/` |
 
-The canonical URL in `src/config/site.ts` is still the placeholder `https://www.clearmtd.co.uk`. That domain is registered, so confirm who owns it before using it.
+The canonical URL in `src/config/site.ts` is `https://mtdbadger.co.uk`.
 
 ## SEO strategy
 
@@ -55,7 +55,7 @@ The canonical URL in `src/config/site.ts` is still the placeholder `https://www.
 
 ## Known gaps and next steps
 
-1. **Real domain.** Pick and connect the production domain, set `url` in `src/config/site.ts`, then check `/sitemap.xml` and `/robots.txt`.
+1. **Domain checks.** Once `mtdbadger.co.uk` is live, check `/sitemap.xml` and `/robots.txt` on it, and decide whether `clearmtd.designimp.com` should redirect to it.
 2. **Affiliate programmes.** Apply to provider programmes and add approved URLs to `affiliateUrls`. Ranking rules must not change.
 3. **Analytics and Search Console.** Add privacy-friendly analytics (update the privacy page to match) and verify the domain in Google Search Console, then submit the sitemap.
 4. **Price recheck process.** Prices go stale. Recheck every provider against its own pricing page on a regular schedule (at least monthly, and before January 2027), update `sources`, and update `verifiedLabel` in `src/config/site.ts`.
