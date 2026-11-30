@@ -18,7 +18,7 @@ MTDbadger is an independent UK guide to Making Tax Digital (MTD) for Income Tax 
 - 15 providers in the finder, with prices and HMRC status checked in November 2026.
 - Pages: home finder (start-date checker, filters, cards, compare tray), deadline checker, compare board and 7 head-to-head comparisons, How we test, 5 threshold and date guides, 8 "best for" segment pages (including landlords with 1 to 3 properties and free MTD software), and About, Contact, Privacy and Terms.
 - SEO basics in place: sitemap, robots, canonical tags, a share image on every page, Organization, WebSite, WebPage (with `dateModified`), BreadcrumbList, FAQPage, ItemList of SoftwareApplication and a WebApplication entry for the checker in JSON-LD, and a "verified" stamp on pages. The 404 page is `noindex` with no canonical. `lastReviewed` in `src/config/site.ts` drives the sitemap dates and `dateModified`; update it with `verifiedLabel`.
-- `npm run lint` and `npm run build` pass. There are no automated tests and no CI.
+- `npm run lint` and `npm run build` pass. There are no automated tests and no CI; the only GitHub Action submits URLs to IndexNow after a deploy.
 - No affiliate links yet: `affiliateUrls` in `src/config/site.ts` is empty, so every button is a direct link.
 - No analytics and no Search Console yet.
 
@@ -29,6 +29,7 @@ MTDbadger is an independent UK guide to Making Tax Digital (MTD) for Income Tax 
 - **Merging to `main` puts changes live.** Since 29 November 2026 a merge builds a production deployment that goes live on the custom domains and `clearmtd-designimp-projects.vercel.app` automatically. The old `quick-pulsar-ydu6mtz` address does not follow; move it with an alias if it is still needed. Check the live site after each merge.
 - **Deploy from git only.** A past `vercel` deploy run straight from a local machine once put unpushed changes live. Always merge to `main` first, then promote the deployment Vercel built from that commit.
 - No environment variables are needed.
+- **IndexNow.** After Vercel reports a successful deploy of `main`, the `IndexNow` GitHub Action (`.github/workflows/indexnow.yml`) runs `npm run indexnow`, which sends every URL in the live sitemap to IndexNow so Bing and others recrawl quickly. The key is the `.txt` file in `public/` (it is public by design). You can also run the action by hand from the Actions tab.
 
 ## Where things live
 
