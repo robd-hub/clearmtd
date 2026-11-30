@@ -711,7 +711,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "Why do free tools rank above paid ones here?",
         answer:
-          "Recommended sorts by year-end filing first, then by the lower ongoing price. A free tool that files the return ranks above a paid tool that also files it. Affiliate links do not change that order.",
+          "Recommended sorts by year-end filing first, then by our Badger Score, which counts value for money alongside filing, records, fit, support and transparency. Affiliate links do not change that order.",
       },
     ],
     related: [
@@ -747,7 +747,7 @@ export const segmentPages: LaunchPage[] = [
     preset: { sort: "recommended" },
     explorerTitle: "Free and £0-to-start software",
     explorerIntro:
-      "Products with a £0 plan, a free bank deal, or a free offer for 2026/27, in the usual Recommended order: year-end filing first, then the lower ongoing price.",
+      "Products with a £0 plan, a free bank deal, or a free offer for 2026/27, in the usual Recommended order: year-end filing first, then the Badger Score.",
   },
 ];
 
@@ -2349,9 +2349,9 @@ export const homeFaqs: Faq[] = [
       "No. Quarterly updates and the final declaration are different submissions. Landlord Studio was listed for quarterly updates only on 14 November 2026. PaTMa’s tax return was still intended, not available. The Quarterly + year-end badge is reserved for products listed for both.",
   },
   {
-    question: "Why are free tools at the top of Recommended?",
+    question: "How is Recommended ordered?",
     answer:
-      "Recommended sorts by year-end filing first, then by the lower ongoing price. A free tool that files the return ranks above a paid tool that also files it. When prices match, tools with more extras (bridging, free via a bank, covering sole traders and landlords) come first, then name. Affiliate links, if you add them later, do not change that order. Hammock and FreeAgent are treated the same way whether or not a commercial link exists.",
+      "Recommended sorts by year-end filing first, then by our Badger Score, a desk score out of 100 from published information. Value for money is part of the score, so free tools that file the return often rank high. When scores match, the lower price comes first, then tools with more extras, then name. Affiliate links, if you add them later, do not change that order. Hammock and FreeAgent are treated the same way whether or not a commercial link exists.",
   },
   {
     question: "Do you earn money if I click through?",

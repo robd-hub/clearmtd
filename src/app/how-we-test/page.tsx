@@ -3,6 +3,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { VerifiedStamp } from "@/components/verified-stamp";
+import { scoreCheckedLabel, scoreCriteria } from "@/data/badger-scores";
 import { providers, yearEndLabel } from "@/data/providers";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta } from "@/lib/seo";
 
@@ -22,12 +23,12 @@ const faqs = [
   {
     question: "Do you test the software by filing a return?",
     answer:
-      "No. This guide does not submit updates to HMRC and does not score usability with stars. It checks whether HMRC lists the product, for which submissions and income types, and what the provider currently charges.",
+      "Not yet. The Badger Score is a desk score: we read each provider’s own pages and HMRC’s listing, and mark what they publish. We have not filed a return through each product. When we test a tool hands-on, its score will say so and may change.",
   },
   {
-    question: "Why is there no star rating?",
+    question: "Is the Badger Score a star rating?",
     answer:
-      "A star would imply a test we have not run. The order is a published sort: year-end filing, then a lower ongoing price. You can switch it to lowest price or landlord-first.",
+      "No. It is a mark out of 100 from six published criteria, based on what each provider publishes. It does not judge how easy a tool feels to use, because that needs a hands-on test we have not run yet.",
   },
   {
     question: "What if a price is wrong?",
@@ -66,19 +67,47 @@ export default function HowWeTestPage() {
         <section>
           <h2 className="font-heading text-3xl tracking-tight">What is not checked</h2>
           <p className="mt-3">
-            We have not filed a return through each product, and we do not publish a score out of ten. HMRC’s finder lists well over 170 products. This shortlist is for sole traders and landlords choosing a tool, not a dump of every name on the finder. If a price was only a third-party catalogue line and the provider sells several service levels, the card says Check provider site. Provestor is in that category.
+            We have not filed a return through each product, so the Badger Score does not yet cover ease of use. HMRC’s finder lists well over 170 products. This shortlist is for sole traders and landlords choosing a tool, not a dump of every name on the finder. If a price was only a third-party catalogue line and the provider sells several service levels, the card says Check provider site. Provestor is in that category.
+          </p>
+        </section>
+        <section id="badger-score" className="scroll-mt-6">
+          <h2 className="font-heading text-3xl tracking-tight">The Badger Score</h2>
+          <p className="mt-3">
+            The Badger Score is our own mark out of 100. Each tool is marked on what it is built for, so a spreadsheet bridging tool is not marked down for lacking bank feeds it never claims to offer. We score the tool as a whole: a feature on any plan counts, and value uses the cheapest plan that files. The card says when a feature needs a paid plan.
+          </p>
+          <p className="mt-3">
+            Today every score is a desk score from published information, checked on {scoreCheckedLabel}. We read the provider’s own pages and HMRC’s listing, not reviews or third-party sites. Each tool gets 0 to 5 on six criteria, weighted like this:
+          </p>
+          <ul className="mt-3 list-disc space-y-2 pl-5">
+            {scoreCriteria.map((criterion) => (
+              <li key={criterion.id}>
+                <span className="font-semibold">{criterion.label}</span>: {criterion.weight} points.
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-3 list-disc space-y-2 pl-5">
+            <li>Filing coverage: 5 if HMRC lists the tool for the year-end return as well as quarterly updates, 3 if it is listed for quarterly updates only.</li>
+            <li>Getting records in: bank feeds, receipt capture and spreadsheet import or bridging. A bridging-only tool gets 3.</li>
+            <li>Value for money: 5 for £0 including filing, 4 up to £5 a month, 3 up to £10, 2 up to £15 or where no clear price is published, and 1 above £15. Bank tools count as £0 for that bank’s customers.</li>
+            <li>Fit for its users: how well it suits the people it says it is for, such as per-property tracking for landlords.</li>
+            <li>Help and support: the support channels the provider publishes.</li>
+            <li>Transparency: one point each for a clear published price that says whether VAT is included, published support channels, a published way to export your data, and published cancellation terms, plus one.</li>
+          </ul>
+          <p className="mt-3">
+            Each software profile shows the marks and the pages we used. Affiliate links never change a mark. When we test a tool hands-on, or a provider changes its plans, we will update the score and its date.
           </p>
         </section>
         <section>
           <h2 className="font-heading text-3xl tracking-tight">How Recommended is ordered</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5">
             <li>Tools listed for the year-end tax return, then tools whose year-end filing we could not confirm, then quarterly-only tools.</li>
-            <li>A lower ongoing monthly price. Bank-funded “£0” is shown on the card and does not replace the published paid price in the sort, except where the product has no separate paid price.</li>
+            <li>A higher Badger Score.</li>
+            <li>If the scores match, a lower ongoing monthly price. Bank-funded “£0” is shown on the card and does not replace the published paid price in the sort, except where the product has no separate paid price.</li>
             <li>If the price is the same, more extras first. A tool gets one point each for spreadsheet bridging, being free through a UK bank, and covering both sole traders and landlords.</li>
             <li>Name, if the price and extras are the same.</li>
           </ol>
           <p className="mt-3">
-            Landlord-first puts landlord-only tools ahead of general tools that also handle property, then uses the same year-end, price and extras rules. Lowest price ignores year-end and sorts on the monthly figure. Free tools are not moved down to make room for a commercial link. Hammock and FreeAgent are in the list on these rules whether or not an affiliate URL is configured.
+            Landlord-first puts landlord-only tools ahead of general tools that also handle property, then uses the same year-end, Badger Score, price and extras rules. Lowest price ignores year-end and sorts on the monthly figure. Free tools are not moved down to make room for a commercial link. Hammock and FreeAgent are in the list on these rules whether or not an affiliate URL is configured.
           </p>
         </section>
         <section>

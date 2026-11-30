@@ -15,6 +15,12 @@ import {
   profileMeta,
   profilePath,
 } from "@/data/provider-profiles";
+import {
+  badgerTotal,
+  getBadgerScore,
+  scoreCheckedLabel,
+  scoreCriteria,
+} from "@/data/badger-scores";
 import { providers, yearEndLabel } from "@/data/providers";
 import {
   breadcrumbJsonLd,
@@ -57,6 +63,13 @@ export default async function SoftwareProfilePage({
   const faqs = profileFaqs(provider);
   const comparisons = profileComparisons(provider);
   const alternatives = profileAlternatives(provider);
+  const score = getBadgerScore(provider.id);
+  const sources = [
+    ...provider.sources,
+    ...(score?.sources ?? []).filter(
+      (extra) => !provider.sources.some((source) => source.url === extra.url),
+    ),
+  ];
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Software A to Z", path: "/software" },
@@ -113,6 +126,33 @@ export default async function SoftwareProfilePage({
             </p>
           </section>
 
+          {score ? (
+            <section className="max-w-3xl space-y-3">
+              <h2 className="font-heading text-3xl tracking-tight">
+                Badger Score: {badgerTotal(score)}/100
+              </h2>
+              <p className="text-sm leading-6 text-muted-foreground">
+                A desk score from {provider.name}’s published information and HMRC’s listing, checked on {scoreCheckedLabel}. We have not tested it hands-on yet.{" "}
+                <Link href="/how-we-test#badger-score" className="font-medium text-primary hover:underline">
+                  How the score works
+                </Link>
+              </p>
+              <dl className="divide-y divide-border rounded-xl border border-border bg-card">
+                {scoreCriteria.map((criterion) => (
+                  <div key={criterion.id} className="grid gap-1 px-4 py-3 sm:grid-cols-[12rem_1fr]">
+                    <dt className="text-sm font-medium text-muted-foreground">
+                      {criterion.label}
+                      <span className="block text-foreground">
+                        {score.marks[criterion.id]}/5 · {criterion.weight} points
+                      </span>
+                    </dt>
+                    <dd className="text-sm leading-6 text-foreground">{score.reasons[criterion.id]}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ) : null}
+
           <section className="grid max-w-3xl gap-3 sm:grid-cols-2">
             <div className="rounded-xl bg-good-soft/70 p-4">
               <h2 className="text-xs font-semibold tracking-wide text-primary uppercase">Best for</h2>
@@ -127,7 +167,7 @@ export default async function SoftwareProfilePage({
           <section className="max-w-3xl">
             <h2 className="font-heading text-3xl tracking-tight">Sources</h2>
             <ul className="mt-3 space-y-2 text-sm leading-6">
-              {provider.sources.map((source) => (
+              {sources.map((source) => (
                 <li key={source.url}>
                   <a
                     href={source.url}
@@ -169,7 +209,7 @@ export default async function SoftwareProfilePage({
       <section className="mt-12">
         <h2 className="font-heading text-3xl tracking-tight">Other tools to consider</h2>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-          Tools that cover at least one of the same income types, in our usual Recommended order: year-end filing first, then the lower ongoing price.
+          Tools that cover at least one of the same income types, in our usual Recommended order: year-end filing first, then the Badger Score.
         </p>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {alternatives.map((other) => (
