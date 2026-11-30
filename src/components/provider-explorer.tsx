@@ -1,6 +1,6 @@
 "use client";
 
-import { SlidersHorizontal } from "lucide-react";
+import { ChevronDown, SlidersHorizontal } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ProviderCard } from "@/components/provider-card";
 import { Button } from "@/components/ui/button";
@@ -143,7 +143,7 @@ export function ProviderExplorer({
         <FilterControls filters={filters} setFilters={setFilters} />
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
         <p className="text-sm text-muted-foreground" aria-live="polite">
           Showing <span className="font-semibold text-foreground">{results.length}</span> of {universe}
           {preset ? (
@@ -159,7 +159,7 @@ export function ProviderExplorer({
             </>
           ) : null}
         </p>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <div className="lg:hidden">
             <Sheet>
               <SheetTrigger render={<Button variant="outline" size="touch" />}>
@@ -179,24 +179,30 @@ export function ProviderExplorer({
               </SheetContent>
             </Sheet>
           </div>
-          <label className="flex items-center gap-2 text-sm">
+          <label className="flex items-center gap-2.5 text-sm">
             <span className="text-muted-foreground">Sort</span>
-            <select
-              value={filters.sort}
-              onChange={(event) =>
-                setFilters((current) => ({
-                  ...current,
-                  sort: event.target.value as SortKey,
-                }))
-              }
-              className="h-11 rounded-lg border border-border bg-card px-3 text-sm font-medium text-foreground"
-            >
-              {sortOptions.map((option) => (
-                <option key={option.id} value={option.id}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
+            <span className="relative inline-flex">
+              <select
+                value={filters.sort}
+                onChange={(event) =>
+                  setFilters((current) => ({
+                    ...current,
+                    sort: event.target.value as SortKey,
+                  }))
+                }
+                className="h-11 cursor-pointer appearance-none rounded-lg border border-border bg-card pr-10 pl-4 text-sm font-medium text-foreground transition-colors hover:border-primary/40 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              >
+                {sortOptions.map((option) => (
+                  <option key={option.id} value={option.id}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                aria-hidden
+                className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+              />
+            </span>
           </label>
         </div>
       </div>
