@@ -207,7 +207,7 @@ export function ProviderExplorer({
         </div>
       </div>
       <p className="mt-2 text-xs leading-5 text-muted-foreground">
-        Recommended puts year-end filing first, then a lower ongoing price. Free tools are not pushed down.
+        Recommended puts year-end filing first, then a lower ongoing price, then tools with more extras (bridging, free via a bank, sole traders and landlords). Free tools are not pushed down.
       </p>
 
       {results.length === 0 ? (

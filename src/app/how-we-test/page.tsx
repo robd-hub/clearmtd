@@ -74,10 +74,11 @@ export default function HowWeTestPage() {
           <ol className="mt-3 list-decimal space-y-2 pl-5">
             <li>Tools listed for the year-end tax return, then tools whose year-end filing we could not confirm, then quarterly-only tools.</li>
             <li>A lower ongoing monthly price. Bank-funded “£0” is shown on the card and does not replace the published paid price in the sort, except where the product has no separate paid price.</li>
-            <li>Name, if the price is the same.</li>
+            <li>If the price is the same, more extras first. A tool gets one point each for spreadsheet bridging, being free through a UK bank, and covering both sole traders and landlords.</li>
+            <li>Name, if the price and extras are the same.</li>
           </ol>
           <p className="mt-3">
-            Landlord-first puts landlord-only tools ahead of general tools that also handle property, then uses the same year-end and price rules. Lowest price ignores year-end and sorts on the monthly figure. Free tools are not moved down to make room for a commercial link. Hammock and FreeAgent are in the list on these rules whether or not an affiliate URL is configured.
+            Landlord-first puts landlord-only tools ahead of general tools that also handle property, then uses the same year-end, price and extras rules. Lowest price ignores year-end and sorts on the monthly figure. Free tools are not moved down to make room for a commercial link. Hammock and FreeAgent are in the list on these rules whether or not an affiliate URL is configured.
           </p>
         </section>
         <section>

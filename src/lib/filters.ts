@@ -31,6 +31,21 @@ function yearEndRank(yearEnd: YearEnd) {
   return 2;
 }
 
+// Tie-break for Recommended: one point for each extra shown on the card.
+// Uses provider facts only, never affiliate status.
+export function extrasScore(provider: Provider) {
+  let score = 0;
+  if (provider.bridging) score += 1;
+  if (provider.freeViaBank) score += 1;
+  if (
+    provider.audiences.includes("sole") &&
+    provider.audiences.includes("landlord")
+  ) {
+    score += 1;
+  }
+  return score;
+}
+
 function monthly(provider: Provider) {
   return provider.sortMonthlyExVat ?? Number.POSITIVE_INFINITY;
 }
@@ -95,6 +110,8 @@ export function sortProviders(list: Provider[], sort: SortKey) {
     if (filing !== 0) return filing;
     const price = monthly(a) - monthly(b);
     if (price !== 0) return price;
+    const extras = extrasScore(b) - extrasScore(a);
+    if (extras !== 0) return extras;
     return a.name.localeCompare(b.name, "en-GB");
   });
 }
