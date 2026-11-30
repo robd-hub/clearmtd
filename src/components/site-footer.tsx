@@ -11,6 +11,7 @@ export function SiteFooter() {
         { href: "/deadline-checker", label: "Start-date checker" },
         { href: "/compare", label: "Compare up to 3" },
         { href: "/how-we-test", label: "How we test" },
+        { href: "/embed", label: "Embed the checker" },
         { href: "/guides", label: "All guides" },
       ],
     },
