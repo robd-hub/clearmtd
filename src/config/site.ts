@@ -58,7 +58,7 @@ export const siteConfig = {
    */
   waitlist: {
     formOn: false,
-    buttondownUsername: "doughty",
+    buttondownUsername: "MTDbadger",
     get formAction(): string {
       return this.formOn && this.buttondownUsername
         ? `https://buttondown.com/api/emails/embed-subscribe/${this.buttondownUsername}`
