@@ -23,7 +23,9 @@ const nextConfig: NextConfig = {
       destination: `/software/${to}`,
       permanent: true,
     }));
-    return [...hostRedirects, ...providerRedirects];
+    // Short, friendly address for outreach to accountants and bookkeepers.
+    const shortLinks = [{ source: "/for-accountants", destination: "/embed", permanent: true }];
+    return [...hostRedirects, ...providerRedirects, ...shortLinks];
   },
   partialPrefetching: true,
   turbopack: {
