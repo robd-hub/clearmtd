@@ -47,17 +47,23 @@ export const siteConfig = {
    *
    * The form is a plain HTML form that posts straight to an email list
    * service, so the site stays static and sets no cookies. It is built for
-   * Buttondown: set `formAction` to
-   * "https://buttondown.com/api/emails/embed-subscribe/<your-username>".
-   * While `formAction` is empty, the page asks people to email `contactEmail`
-   * instead, and the privacy page describes that.
+   * Buttondown, using the account username in `buttondownUsername`.
+   * While `formOn` is false, `formAction` is empty and the page asks people
+   * to email `contactEmail` instead, and the privacy page describes that.
    *
-   * Before turning the form on: pay the ICO data protection fee (and add the
-   * reference to `legal.icoRegistration`), and check `provider` and
-   * `providerPrivacyUrl` below, which the privacy page shows.
+   * To turn the form on, set `formOn` to true. Before you do: pay the ICO
+   * data protection fee (and add the reference to `legal.icoRegistration`),
+   * and check `provider` and `providerPrivacyUrl` below, which the privacy
+   * page shows. If the Buttondown username changes, update it here.
    */
   waitlist: {
-    formAction: "",
+    formOn: false,
+    buttondownUsername: "doughty",
+    get formAction(): string {
+      return this.formOn && this.buttondownUsername
+        ? `https://buttondown.com/api/emails/embed-subscribe/${this.buttondownUsername}`
+        : "";
+    },
     /** The email list service, as named on the privacy page. */
     provider: "Buttondown",
     /** That service's own privacy notice. */
