@@ -43,6 +43,34 @@ export const siteConfig = {
     lastUpdated: "30 November 2026",
   },
   /**
+   * The person who writes and checks the site. Shown on /about, in the
+   * "Written by" line on guide pages, and as the author in structured data.
+   * Keep the bio to facts Rob has published or confirmed.
+   */
+  author: {
+    name: "Rob Doughty",
+    /** Rob's bio page. */
+    bioPath: "/about/rob-doughty",
+    /** Square crop, for the small "Written by" photo and structured data. */
+    photo: "/rob-doughty.jpg",
+    /** Portrait crop (4:5), for the bio page. */
+    portrait: "/rob-doughty-portrait.jpg",
+    /** Short line under the name on the bio page. */
+    role: "Founder, Designimp.com · Lincoln, UK",
+    photoAlt: "Rob Doughty",
+    /** Bio page text, in Rob's own voice. Facts only from his designimp.com About page. */
+    bio: [
+      "I’m Rob Doughty. I live in Lincoln, where I run Designimp.com, a one-person studio that builds websites for small businesses.",
+      "I started it in 2026 after working with a local boutique beauty salon. Once they had a website that showed how good they really were, their business changed completely.",
+      "That made me realise how many good businesses are held back by websites that don’t do them justice. Fixing that is what I do.",
+      "I work with people anywhere, by video call, email and screen share. Everyone works directly with me, from the first mockup to launch, with no account managers and no handoffs.",
+    ],
+    /** Rob's studio site, linked from the bio page. */
+    studioUrl: "https://www.designimp.com",
+    /** Other public profiles for the same person (used in structured data). */
+    sameAs: ["https://www.designimp.com/about"],
+  },
+  /**
    * Waiting list for a possible MTDbadger filing tool, shown on /waiting-list.
    *
    * The form is a plain HTML form that posts straight to an email list
