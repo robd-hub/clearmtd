@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddPairButton } from "@/components/add-pair-button";
+import { BadgerPointer } from "@/components/badger-pointer";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ComparisonTable } from "@/components/comparison-table";
 import { FaqList } from "@/components/faq-list";
@@ -65,16 +66,19 @@ export default async function ComparisonPage({
       <JsonLd data={softwareListJsonLd(page.h1, page.ids.map(getProvider))} />
       <JsonLd data={faqJsonLd(page.faqs)} />
       <Breadcrumbs items={crumbs} />
-      <header className="mt-6 max-w-3xl">
-        <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
-          Head to head
-        </p>
-        <h1 className="mt-2 font-heading text-4xl tracking-tight text-balance text-foreground sm:text-5xl">
-          {page.h1}
-        </h1>
-        <p className="mt-4 text-lg leading-8 text-muted-foreground">{page.lede}</p>
-        <VerifiedStamp className="mt-4" />
-      </header>
+      <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <header className="max-w-3xl">
+          <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
+            Head to head
+          </p>
+          <h1 className="mt-2 font-heading text-4xl tracking-tight text-balance text-foreground sm:text-5xl">
+            {page.h1}
+          </h1>
+          <p className="mt-4 text-lg leading-8 text-muted-foreground">{page.lede}</p>
+          <VerifiedStamp className="mt-4" />
+        </header>
+        <BadgerPointer className="w-56 self-center sm:w-64 lg:w-80" />
+      </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
         <AddPairButton ids={[...page.ids]} />
