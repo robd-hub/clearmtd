@@ -124,7 +124,16 @@ const softwareByPerson: Record<PersonType, { href: string; label: string }> = {
   },
 };
 
+/** Checked on GOV.UK on 2 December 2026. Shown to landlords and mixed income. */
+const cgtStep =
+  "Selling a rental property is separate from MTD. If there is Capital Gains Tax to pay on a UK residential property, GOV.UK says you report and pay it within 60 days of completion, in HMRC’s Capital Gains Tax on UK property account.";
+
 export function deadlineResult(band: IncomeBand, person: PersonType): DeadlineResult {
+  const result = baseResult(band, person);
+  return person === "sole" ? result : { ...result, steps: [...result.steps, cgtStep] };
+}
+
+function baseResult(band: IncomeBand, person: PersonType): DeadlineResult {
   const software = softwareByPerson[person];
   const who =
     person === "sole"
