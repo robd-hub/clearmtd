@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { JsonLd } from "@/components/json-ld";
 import { LegalPage } from "@/components/legal-page";
 import { siteConfig } from "@/config/site";
-import { pageMeta, personJsonLd } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "About MTDbadger",
@@ -17,7 +15,6 @@ export default function AboutPage() {
   const { legal, author } = siteConfig;
   return (
     <>
-      <JsonLd data={personJsonLd()} />
       <LegalPage
         title="About MTDbadger"
         path="/about"
@@ -29,30 +26,12 @@ export default function AboutPage() {
         sections={[
           {
             heading: "Who runs this site",
-            id: author.aboutAnchor,
             body: (
               <>
-                <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-                  <Image
-                    src={author.photo}
-                    alt={author.photoAlt}
-                    width={160}
-                    height={160}
-                    className="size-32 shrink-0 rounded-2xl object-cover sm:size-40"
-                  />
-                  <div className="space-y-3">
-                    <p className="font-heading text-xl tracking-tight text-foreground">{author.name}</p>
-                    {author.bio.map((line) => (
-                      <p key={line.slice(0, 40)}>{line}</p>
-                    ))}
-                    <p>
-                      {siteConfig.name} is one of my Labs projects. You can read{" "}
-                      <a href={author.labsUrl}>how I built it</a> on Designimp.com.
-                    </p>
-                  </div>
-                </div>
                 <p>
-                  {siteConfig.name} is run by <a href={legal.runBy.url}>{legal.runBy.label}</a>. You can reach Rob at{" "}
+                  {siteConfig.name} is written and checked by{" "}
+                  <Link href={author.bioPath}>{author.name}</Link>, and run by{" "}
+                  <a href={legal.runBy.url}>{legal.runBy.label}</a>. You can reach Rob at{" "}
                   <a href={`mailto:${legal.contactEmail}`}>{legal.contactEmail}</a>.
                 </p>
                 <p>

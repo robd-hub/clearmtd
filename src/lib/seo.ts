@@ -12,7 +12,7 @@ const shareImage = {
 
 const organizationId = `${siteConfig.url}/#organization`;
 const websiteId = `${siteConfig.url}/#website`;
-const authorId = `${siteConfig.url}/about#${siteConfig.author.aboutAnchor}`;
+const authorId = `${siteConfig.url}${siteConfig.author.bioPath}#person`;
 
 function absolute(path: string) {
   return path === "/" ? siteConfig.url : `${siteConfig.url}${path}`;
@@ -102,10 +102,11 @@ export function personJsonLd() {
     "@type": "Person",
     "@id": authorId,
     name: author.name,
-    url: `${siteConfig.url}/about#${author.aboutAnchor}`,
+    url: `${siteConfig.url}${author.bioPath}`,
     image: `${siteConfig.url}${author.photo}`,
     description: author.bio[0],
-    worksFor: { "@id": organizationId },
+    jobTitle: "Founder, Designimp.com",
+    homeLocation: { "@type": "Place", name: "Lincoln, UK" },
     sameAs: author.sameAs,
   };
 }

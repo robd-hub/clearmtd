@@ -3,7 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
-/** "Written by" line with a small photo, linking to the bio on /about. */
+/** "Written by" line with a small photo, linking to Rob's bio page. */
 export function AuthorByline({ className }: { className?: string }) {
   const { author } = siteConfig;
   return (
@@ -18,7 +18,7 @@ export function AuthorByline({ className }: { className?: string }) {
       <span>
         Written by{" "}
         <Link
-          href={`/about#${author.aboutAnchor}`}
+          href={author.bioPath}
           className="font-medium text-foreground underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
         >
           {author.name}
