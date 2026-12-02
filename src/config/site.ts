@@ -57,6 +57,8 @@ export const siteConfig = {
       "I’m Rob Doughty. I’m based in Lincoln, where I run Designimp.com, a one-person studio that builds websites for small businesses.",
       "I started it in 2026 after building a site for a local beauty salon and seeing how much a good website changed their business. I work directly with every client, from the first mockup to launch.",
     ],
+    /** Rob's write-up of how MTDbadger was built, on his studio's Labs page. */
+    labsUrl: "https://www.designimp.com/labs/mtdbadger",
     /** Other public profiles for the same person (used in structured data). */
     sameAs: ["https://www.designimp.com/about"],
   },

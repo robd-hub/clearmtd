@@ -45,6 +45,10 @@ export default function AboutPage() {
                     {author.bio.map((line) => (
                       <p key={line.slice(0, 40)}>{line}</p>
                     ))}
+                    <p>
+                      {siteConfig.name} is one of my Labs projects. You can read{" "}
+                      <a href={author.labsUrl}>how I built it</a> on Designimp.com.
+                    </p>
                   </div>
                 </div>
                 <p>
