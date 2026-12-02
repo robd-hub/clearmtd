@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqList } from "@/components/faq-list";
 import { InlineText } from "@/components/inline-text";
+import { AuthorByline } from "@/components/author-byline";
 import { JsonLd } from "@/components/json-ld";
 import { ProviderExplorer } from "@/components/provider-explorer";
 import { VerifiedStamp } from "@/components/verified-stamp";
@@ -13,7 +14,7 @@ export function LaunchArticle({ page }: { page: LaunchPage }) {
   const listed = filterProviders({ ...defaultFilters, ...page.preset }, page.onlyIds);
   return (
     <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <JsonLd data={webPageJsonLd({ name: page.h1, description: page.description, path: page.path })} />
+      <JsonLd data={webPageJsonLd({ name: page.h1, description: page.description, path: page.path, withAuthor: true })} />
       <JsonLd data={breadcrumbJsonLd(page.crumbs)} />
       <JsonLd data={softwareListJsonLd(page.explorerTitle, listed)} />
       <JsonLd data={faqJsonLd(page.faqs)} />
@@ -28,7 +29,10 @@ export function LaunchArticle({ page }: { page: LaunchPage }) {
         <p className="mt-4 text-lg leading-8 text-muted-foreground">
           <InlineText text={page.lede} />
         </p>
-        <VerifiedStamp className="mt-4" />
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <AuthorByline />
+          <VerifiedStamp />
+        </div>
       </header>
 
       <div className="mt-8">

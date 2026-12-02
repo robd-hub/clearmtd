@@ -43,6 +43,24 @@ export const siteConfig = {
     lastUpdated: "30 November 2026",
   },
   /**
+   * The person who writes and checks the site. Shown on /about, in the
+   * "Written by" line on guide pages, and as the author in structured data.
+   * Keep the bio to facts Rob has published or confirmed.
+   */
+  author: {
+    name: "Rob Doughty",
+    /** Anchor on /about where the bio sits. */
+    aboutAnchor: "rob-doughty",
+    photo: "/rob-doughty.jpg",
+    photoAlt: "Rob Doughty, who writes and checks MTDbadger",
+    bio: [
+      "MTDbadger is written and checked by Rob Doughty. Rob runs Designimp.com, a one-person studio in Lincoln that builds websites for small businesses.",
+      "He checks the prices and HMRC listings on this site against each provider’s own pages and GOV.UK. If you spot something out of date, it comes straight to him.",
+    ],
+    /** Other public profiles for the same person (used in structured data). */
+    sameAs: ["https://www.designimp.com/about"],
+  },
+  /**
    * Waiting list for a possible MTDbadger filing tool, shown on /waiting-list.
    *
    * The form is a plain HTML form that posts straight to an email list
