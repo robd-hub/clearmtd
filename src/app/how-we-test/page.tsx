@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PickRules } from "@/components/badger-picks";
+import { BadgerChart } from "@/components/badger-chart";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
@@ -46,15 +47,18 @@ export default function HowWeTestPage() {
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <JsonLd data={faqJsonLd(faqs)} />
       <Breadcrumbs items={crumbs} />
-      <header className="mt-6">
-        <h1 className="font-heading text-4xl tracking-tight text-foreground sm:text-5xl">
-          How we test
-        </h1>
-        <p className="mt-4 text-lg leading-8 text-muted-foreground">
-          MTDbadger is an independent guide. HMRC recognition is a technical listing, not a recommendation, and it is not an endorsement of this website.
-        </p>
-        <VerifiedStamp className="mt-4" />
-      </header>
+      <div className="mt-6 flex max-w-none! flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <header className="max-w-3xl">
+          <h1 className="font-heading text-4xl tracking-tight text-foreground sm:text-5xl">
+            How we test
+          </h1>
+          <p className="mt-4 text-lg leading-8 text-muted-foreground">
+            MTDbadger is an independent guide. HMRC recognition is a technical listing, not a recommendation, and it is not an endorsement of this website.
+          </p>
+          <VerifiedStamp className="mt-4" />
+        </header>
+        <BadgerChart className="w-40 self-center sm:w-48 lg:w-56" />
+      </div>
 
       <div className="mt-8 space-y-8 text-base leading-7">
         <section>

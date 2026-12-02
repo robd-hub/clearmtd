@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { BadgerPointer } from "@/components/badger-pointer";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CompareBoard } from "@/components/compare-board";
 import { JsonLd } from "@/components/json-ld";
@@ -25,15 +26,18 @@ export default function ComparePage() {
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <Breadcrumbs items={crumbs} />
-      <header className="mt-6 max-w-3xl">
-        <h1 className="font-heading text-4xl tracking-tight text-foreground sm:text-5xl">
-          Compare up to three tools
-        </h1>
-        <p className="mt-4 text-lg leading-8 text-muted-foreground">
-          The tray stores your picks in this browser. Prices and HMRC status are the same figures as the finder — a comparison does not invent a score.
-        </p>
-        <VerifiedStamp className="mt-4" />
-      </header>
+      <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <header className="max-w-3xl">
+          <h1 className="font-heading text-4xl tracking-tight text-foreground sm:text-5xl">
+            Compare up to three tools
+          </h1>
+          <p className="mt-4 text-lg leading-8 text-muted-foreground">
+            The tray stores your picks in this browser. Prices and HMRC status are the same figures as the finder — a comparison does not invent a score.
+          </p>
+          <VerifiedStamp className="mt-4" />
+        </header>
+        <BadgerPointer className="w-56 self-center sm:w-64 lg:w-80" />
+      </div>
       <div className="mt-6">
         <Suspense fallback={<p className="text-sm text-muted-foreground">Loading comparison…</p>}>
           <CompareBoard />
