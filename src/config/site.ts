@@ -52,10 +52,10 @@ export const siteConfig = {
     /** Anchor on /about where the bio sits. */
     aboutAnchor: "rob-doughty",
     photo: "/rob-doughty.jpg",
-    photoAlt: "Rob Doughty, who writes and checks MTDbadger",
+    photoAlt: "Rob Doughty",
     bio: [
-      "MTDbadger is written and checked by Rob Doughty. Rob runs Designimp.com, a one-person studio in Lincoln that builds websites for small businesses.",
-      "He checks the prices and HMRC listings on this site against each provider’s own pages and GOV.UK. If you spot something out of date, it comes straight to him.",
+      "I’m Rob Doughty. I’m based in Lincoln, where I run Designimp.com, a one-person studio that builds websites for small businesses.",
+      "I started it in 2026 after building a site for a local beauty salon and seeing how much a good website changed their business. I work directly with every client, from the first mockup to launch.",
     ],
     /** Other public profiles for the same person (used in structured data). */
     sameAs: ["https://www.designimp.com/about"],
