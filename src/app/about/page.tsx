@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
 import { siteConfig } from "@/config/site";
+import { affiliatePartnerNames, joinNames } from "@/lib/links";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -47,8 +48,13 @@ export default function AboutPage() {
                 <p>
                   Some buttons to providers may be affiliate links. If you follow one and buy, we may earn a commission, at no extra cost to you. Each of those buttons is labelled Affiliate link. Every other button is labelled Direct link.
                 </p>
+                {affiliatePartnerNames().length > 0 ? (
+                  <p>
+                    We currently have an affiliate link with {joinNames(affiliatePartnerNames())}. Every other provider link is a direct link that earns us nothing.
+                  </p>
+                ) : null}
                 <p>
-                  Commission never changes the order of the list, the badges, or which tools are included. No provider can pay to be listed or to move up. Some of the tools we rank highly pay us nothing.
+                  Commission never changes the order of the list, the Badger Scores, the badges, or which tools are included. No provider can pay to be listed or to move up. Some of the tools we rank highly pay us nothing.
                 </p>
               </>
             ),
