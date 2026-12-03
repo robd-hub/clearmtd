@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/json-ld";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { scoreCheckedLabel, scoreCriteria } from "@/data/badger-scores";
 import { providers, yearEndLabel } from "@/data/providers";
+import { affiliatePartnerNames, joinNames } from "@/lib/links";
 import { badgerPicks } from "@/lib/picks";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta } from "@/lib/seo";
 
@@ -160,8 +161,13 @@ export default function HowWeTestPage() {
         <section id="affiliate-links" className="scroll-mt-6">
           <h2 className="font-heading text-3xl tracking-tight">Affiliate links</h2>
           <p className="mt-3">
-            Some buttons may take you to a provider through an affiliate link. If you then buy, we may earn a commission, at no extra cost to you. Every affiliate button is labelled Affiliate link, and every other button says Direct link. Commission does not change the order, the badges, or which tools are on the list, and no provider can pay to be included or to move up.
+            Some buttons may take you to a provider through an affiliate link. If you then buy, we may earn a commission, at no extra cost to you. Every affiliate button is labelled Affiliate link, and every other button says Direct link. Commission does not change the order, the Badger Scores, the badges, or which tools are on the list, and no provider can pay to be included or to move up.
           </p>
+          {affiliatePartnerNames().length > 0 ? (
+            <p className="mt-3">
+              We currently have an affiliate link with {joinNames(affiliatePartnerNames())}. If you sign up through it, we may earn a commission. Its score and its place in the list are worked out with the same rules as every other tool, from the provider’s published pages and HMRC’s listing.
+            </p>
+          ) : null}
         </section>
       </div>
 

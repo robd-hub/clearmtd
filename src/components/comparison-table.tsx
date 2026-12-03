@@ -4,7 +4,8 @@ import {
   getProvider,
   yearEndLabel,
 } from "@/data/providers";
-import { getOutboundUrl, isAffiliateLink } from "@/lib/links";
+import { siteConfig } from "@/config/site";
+import { getOutboundUrl, isAffiliateLink, outboundRel } from "@/lib/links";
 
 export function ComparisonTable({ ids }: { ids: string[] }) {
   const rows = ids.map((id) => getProvider(id));
@@ -83,29 +84,30 @@ export function ComparisonTable({ ids }: { ids: string[] }) {
             {rows.map((provider) => {
               const affiliate = isAffiliateLink(provider.id);
               return (
-                <td key={provider.id} className="p-4">
+                <td key={provider.id} className="p-4 align-top">
                   <Button
                     nativeButton={false}
                     render={
                       <a
                         href={getOutboundUrl(provider.id, provider.url)}
                         target="_blank"
-                        rel={
-                          affiliate
-                            ? "noopener noreferrer sponsored"
-                            : "noopener noreferrer"
-                        }
+                        rel={outboundRel(provider.id)}
                         data-provider={provider.id}
                         data-link={affiliate ? "affiliate" : "direct"}
                       />
                     }
                     size="touch"
                   >
-                    {affiliate ? `Visit ${provider.name}` : `Visit ${provider.name}`}
+                    Visit {provider.name}
                   </Button>
                   <p className="mt-2 text-xs text-muted-foreground">
                     {affiliate ? "Affiliate link" : "Direct link"}
                   </p>
+                  {affiliate ? (
+                    <p className="mt-1 max-w-[16rem] text-xs leading-5 text-muted-foreground">
+                      {siteConfig.affiliateNote}
+                    </p>
+                  ) : null}
                 </td>
               );
             })}

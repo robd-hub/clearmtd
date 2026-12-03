@@ -917,7 +917,7 @@ export const comparisonPages: ComparisonPage[] = [
     paragraphs: [
       "FreeAgent’s sole trader price is £19 + VAT a month or £190 + VAT a year. The unincorporated landlord price is £10 + VAT a month or £100 + VAT a year. It is £0 with NatWest, RBS or Ulster Bank for as long as you keep the account, or with Mettle if you transact monthly. One income stream needs one account. There is no bridging and no foreign-property listing in the checks we used.",
       "Coconut MTD Filing is £129.99 a year, or up to £21.99 a month billed monthly (the pricing page does not label the two figures clearly), and includes quarterly updates and the annual submission. Whether VAT is added is not stated clearly. Bridging is £49.99 a year, with the year-end declaration shown as a £49.99 add-on on the pricing page and described as included in a help article from 23 September 2026. New Zempler customers can get two years free if they open the account through Coconut and deposit within seven days.",
-      "Neither link on this site is an affiliate link unless you add one in the config. The order of the two cards follows the same year-end-then-price rule as the rest of the finder.",
+      "Neither link on this page is an affiliate link. The order of the two cards follows the same year-end-then-price rule as the rest of the finder.",
     ],
     pick: [
       {

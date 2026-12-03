@@ -98,11 +98,17 @@ export const siteConfig = {
     providerPrivacyUrl: "https://buttondown.com/legal/privacy",
   },
   /**
-   * Optional affiliate or campaign URLs, keyed by provider id from
+   * Affiliate or campaign URLs, keyed by provider id from
    * `src/data/providers.ts`. Example:
    * freeagent: "https://www.freeagent.com/?ref=mtdbadger"
    */
-  affiliateUrls: {} as Record<string, string>,
+  affiliateUrls: {
+    /** Landlord Studio UK referral programme, approved December 2026. */
+    "landlord-studio": "https://www.landlordstudio.com/uk?refer=mtdbadger",
+  } as Record<string, string>,
+  /** Plain disclosure shown next to every affiliate button. */
+  affiliateNote:
+    "We may earn a commission if you sign up through this link. It does not change scores or rankings.",
 };
 
 export type SiteConfig = typeof siteConfig;
