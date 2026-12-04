@@ -23,8 +23,11 @@ const nextConfig: NextConfig = {
       destination: `/software/${to}`,
       permanent: true,
     }));
-    // Short, friendly address for outreach to accountants and bookkeepers.
-    const shortLinks = [{ source: "/for-accountants", destination: "/embed", permanent: true }];
+    // Short, friendly addresses for outreach to accountants, bookkeepers and letting agents.
+    const shortLinks = [
+      { source: "/for-accountants", destination: "/embed", permanent: true },
+      { source: "/for-letting-agents", destination: "/embed", permanent: true },
+    ];
     return [...hostRedirects, ...providerRedirects, ...shortLinks];
   },
   partialPrefetching: true,
