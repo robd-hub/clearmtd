@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo"
 
 const title = "Free MTD Start-Date Checker for Your Website";
 const description =
-  "For accountants and bookkeepers: add MTDbadger’s free Making Tax Digital start-date checker to your website. Copy one snippet. No sign-up, no tracking, no cost.";
+  "For accountants, bookkeepers and letting agents: add MTDbadger’s free Making Tax Digital start-date checker to your website. Copy one snippet. No sign-up, no tracking, no cost.";
 
 export const metadata: Metadata = pageMeta({ title, description, path: "/embed" });
 
@@ -60,6 +60,11 @@ const faqs = [
       "No. It gives the general start date for an income band, based on GOV.UK guidance, and links to GOV.UK in every answer. Your own advice to clients still comes first.",
   },
   {
+    question: "I’m a letting agent. Is it useful for my landlords?",
+    answer:
+      "Yes. Landlords use the same checker, and it covers people with rental income only as well as those who also have self-employed income. For landlords who want to go further, our guide to software for landlords compares the tools, and our free quarterly totals spreadsheet helps them get their figures ready. You are welcome to link to either.",
+  },
+  {
     question: "Something looks wrong. Who do I tell?",
     answer:
       "Please use our contact page. We check MTD dates and thresholds against GOV.UK and correct anything that is wrong.",
@@ -75,7 +80,7 @@ export default function EmbedPage() {
       <Breadcrumbs items={crumbs} />
 
       <header className="mt-6 max-w-3xl">
-        <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">For accountants, bookkeepers and landlord sites</p>
+        <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">For accountants, bookkeepers and letting agents</p>
         <h1 className="mt-2 font-heading text-4xl tracking-tight text-balance text-foreground sm:text-5xl">
           Put the MTD start-date checker on your website
         </h1>
@@ -128,7 +133,7 @@ export default function EmbedPage() {
       </div>
 
       <section className="mt-12 max-w-3xl">
-        <h2 className="font-heading text-3xl tracking-tight">Questions from accountants</h2>
+        <h2 className="font-heading text-3xl tracking-tight">Questions from accountants and agents</h2>
         <div className="mt-4">
           <FaqList faqs={faqs} />
         </div>
