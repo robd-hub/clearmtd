@@ -169,10 +169,10 @@ function baseResult(band: IncomeBand, person: PersonType): DeadlineResult {
       when: "Your start date is 6 April 2027, if this band matches the 2025 to 2026 return.",
       test: "HMRC looks at qualifying income on the 2025 to 2026 tax return. More than £30,000, and not already over the £50,000 test, means you start on 6 April 2027.",
       steps: [
-        "You still file a normal Self Assessment return for the year before you join. Do not wait for a letter — HMRC asks you to check the threshold yourself.",
+        "You still file a normal Self Assessment return for the year before you join. Do not wait for a letter, as HMRC asks you to check the threshold yourself.",
         `Choose software before April 2027 that can keep digital records for you as a ${who}, and decide now whether it must also file the final declaration.`,
         "From 6 April 2027, keep digital records of self-employment and property income and expenses. The first standard quarter (6 April to 5 July 2027) is due by 7 August 2027.",
-        "Other income — wages, dividends, pensions, partnership profit — does not count towards the threshold, but it still goes on the year-end return.",
+        "Other income, wages, dividends, pension, partnership profit does not count towards the threshold, but it still goes on the year-end return.",
       ],
       ...software,
       softwareHref: software.href,
