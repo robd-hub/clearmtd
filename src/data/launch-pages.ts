@@ -92,7 +92,7 @@ export const segmentPages: LaunchPage[] = [
       {
         heading: "Foreign property and joint owners",
         paragraphs: [
-          "Hammock and Landlord Vision were listed for foreign property on 14 November 2026. Xero was listed for it too. Provestor says UK property only. Landlord Studio and PaTMa were not listed for overseas lets.",
+          "Hammock and Landlord Vision were listed for foreign property on 14 November 2026. Xero was listed for it too, and Landlord Studio was on 4 December 2026. Provestor says UK property only. PaTMa was not listed for overseas lets.",
           "Joint owners do not have to share one digital record. HMRC says you are not required to link your records to the other landlord’s. FreeAgent, Landlord Studio, Landlord Vision and PaTMa each describe a way to split or share a portfolio. Confirm the one you will actually use before you put both names on an account.",
         ],
       },
@@ -614,7 +614,7 @@ export const segmentPages: LaunchPage[] = [
         heading: "Joint owners and a let abroad",
         paragraphs: [
           "Joint owners do not have to share one digital record. HMRC says you are not required to link your records to the other landlord’s.",
-          "If one of your lets is overseas, filter for foreign property. Hammock, Xero, Clear Books, Zoho Books, Taxfix and Landlord Vision were listed for it. Clear Books’ free foreign property plan covers one property. PaTMa, Landlord Studio and GetGround were not listed for overseas lets.",
+          "If one of your lets is overseas, filter for foreign property. Hammock, Xero, Clear Books, Zoho Books, Taxfix and Landlord Vision were listed for it. Clear Books’ free foreign property plan covers one property. Landlord Studio was listed for it on 4 December 2026, for quarterly updates only. PaTMa and GetGround were not listed for overseas lets.",
         ],
       },
       cgtSection,
@@ -785,20 +785,20 @@ export const comparisonPages: ComparisonPage[] = [
       "Hammock and Landlord Studio compared for UK landlord MTD: price, year-end filing, bridging and foreign property. HMRC status checked 14 November 2026.",
     h1: "Hammock vs Landlord Studio",
     lede:
-      "Both are HMRC-recognised property tools, and both were listed as bridging software on 14 November 2026. They split on the tax return, on foreign property, and on how the entry price is built.",
+      "Both are HMRC-recognised property tools, and both were listed as bridging software on 14 November 2026. Both cover UK and foreign property. They split on the tax return and on how the entry price is built.",
     paragraphs: [
       "Hammock’s 1–3 property tier is £8 + VAT a month or £76.80 + VAT a year, and every tier lists quarterly updates and the final declaration. It was listed for UK property and foreign property. It was not listed for sole traders.",
-      "Landlord Studio MTD Go is £0 for up to three units and £5 per MTD submission, with no VAT shown on that £5. Four quarterly updates cost £20. Pro, which includes submissions, is £12 + VAT a month on an annual plan or £15 + VAT monthly. On 14 November 2026 HMRC listed it for quarterly updates only, UK property only.",
+      "Landlord Studio MTD Go is £0 for up to three units and £5 per MTD submission, with no VAT shown on that £5. Four quarterly updates cost £20. Pro, which includes submissions, is £12 + VAT a month on an annual plan or £15 + VAT monthly. On 4 December 2026 HMRC listed it for quarterly updates only, for UK and foreign property.",
       "Choose on the January problem, not the monthly headline. A £0 plan that cannot file the return is not cheaper than £8 if you then pay someone else to file.",
     ],
     pick: [
       {
         name: "Choose Hammock",
-        text: "You want the final declaration in the same product, you have foreign property, or you would rather pay £8 + VAT a month than assemble a second tool for 31 January.",
+        text: "You want the final declaration in the same product, or you would rather pay £8 + VAT a month than assemble a second tool for 31 January.",
       },
       {
         name: "Choose Landlord Studio",
-        text: "You have one to three UK lets, you will file the tax return elsewhere, and £5 per quarterly submission is acceptable. Do not buy it for overseas property or for sole-trader income.",
+        text: "You have one to three UK lets, you will file the tax return elsewhere, and £5 per quarterly submission is acceptable. Do not buy it for sole-trader income.",
       },
     ],
     ids: ["hammock", "landlord-studio"],
@@ -806,7 +806,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Does Landlord Studio file the MTD tax return?",
         answer:
-          "Not according to HMRC’s finder on 14 November 2026, which listed Landlord Studio for quarterly updates only. Hammock was listed for quarterly updates and the tax return.",
+          "Not according to HMRC’s finder on 4 December 2026, which listed Landlord Studio for quarterly updates only. Hammock was listed for quarterly updates and the tax return.",
       },
       {
         question: "Which is cheaper, Hammock or Landlord Studio?",
@@ -1041,16 +1041,16 @@ export const comparisonPages: ComparisonPage[] = [
       "Landlord Vision and Landlord Studio compared: year-end filing, sole-trader income, foreign property and verified 2026 prices for UK landlords.",
     h1: "Landlord Vision vs Landlord Studio",
     lede:
-      "Landlord Studio is the cheaper way to send UK quarterly updates. Landlord Vision is the property-management product HMRC has listed for the tax return, for sole traders and for foreign property. The price gap is the point of the comparison.",
+      "Landlord Studio is the cheaper way to send UK quarterly updates. Landlord Vision is the property-management product HMRC has listed for the tax return and for sole traders. Both were listed for foreign property. The price gap is the point of the comparison.",
     paragraphs: [
       "Landlord Vision prices by active tenancies and says every plan includes MTD submissions at no extra fee. Starter has been displayed as £19.97 and as £21.97 before VAT. A 1 November 2026 reading of the page took £21.97 + VAT. It was not listed as bridging software. There is a two-week trial.",
       "Landlord Studio MTD Go is £0 up to three units and £5 per submission. Pro is £12 + VAT a month billed annually. It was listed as bridging, for UK property, quarterly updates only, on 14 November 2026.",
-      "Pay for Vision if the return, the trade or an overseas let has to live in the property software. Stay with Studio if the portfolio is small, UK-only, and the tax return has another home.",
+      "Pay for Vision if the return or the trade has to live in the property software. Stay with Studio if the portfolio is small and the tax return has another home.",
     ],
     pick: [
       {
         name: "Choose Landlord Vision",
-        text: "You want the final declaration, self-employment income or foreign property inside the landlord product, and a price around £22 + VAT a month is acceptable.",
+        text: "You want the final declaration or self-employment income inside the landlord product, and a price around £22 + VAT a month is acceptable.",
       },
       {
         name: "Choose Landlord Studio",
@@ -1172,7 +1172,7 @@ export const comparisonPages: ComparisonPage[] = [
       "These are two of the cheapest ways for a small UK landlord to send quarterly updates. Both have a £0 plan. Neither was listed by HMRC for the tax return in November 2026, so either way you need a plan for 31 January.",
     paragraphs: [
       "PaTMa’s free plan is £0 for one rental unit, with no Open Banking. Accounts is £9 a month with unlimited units, and PaTMa describes it as the MTD-focused plan. Pro is £15 a month for 5 units. The plan prices do not say whether VAT is included. HMRC listed PaTMa for UK property and quarterly updates, with the tax return marked intended, not available. It was not listed as bridging software.",
-      "Landlord Studio MTD Go is £0 a month for up to three units, then £5 per MTD submission, with no VAT shown on the £5. Four quarterly updates cost £20 a year. Pro is £12 + VAT a month billed annually, or £15 + VAT monthly, with submissions included. On 14 November 2026 HMRC listed it for quarterly updates only, UK property only, as record-keeping and bridging software.",
+      "Landlord Studio MTD Go is £0 a month for up to three units, then £5 per MTD submission, with no VAT shown on the £5. Four quarterly updates cost £20 a year. Pro is £12 + VAT a month billed annually, or £15 + VAT monthly, with submissions included. On 4 December 2026 HMRC listed it for quarterly updates only, for UK and foreign property, as record-keeping and bridging software.",
       "For one unit, PaTMa’s free plan is £20 a year cheaper than MTD Go. For two or three units, MTD Go’s £20 a year is cheaper than PaTMa Accounts at £9 a month. If you want one product that also files the return, look at [Hammock](/compare/hammock-vs-landlord-studio) instead.",
     ],
     pick: [
