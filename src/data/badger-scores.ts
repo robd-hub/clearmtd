@@ -295,18 +295,19 @@ export const badgerScores: Record<string, BadgerScore> = {
   },
   "freeagent": {
     bankFeeds: "feeds",
-    marks: { filing: 5, records: 4, value: 3, fit: 3, support: 3, transparency: 3 },
+    marks: { filing: 5, records: 4, value: 3, fit: 3, support: 4, transparency: 4 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
       records: "Bank feeds and receipt capture.",
       value: "£10–£19 + VAT a month, or £0 with some banks.",
       fit: "Sole traders and landlords, with no landlord-specific tools found.",
-      support: "Help centre; contact channels not stated on the pages we read.",
-      transparency: "Publishes prices and cancel-any-time; export not found.",
+      support: "Help centre, plus UK phone and email support on weekdays.",
+      transparency: "Publishes prices, support channels and cancel-any-time; export not found.",
     },
     sources: [
       { label: "FreeAgent pricing (checked 30 November 2026)", url: "https://www.freeagent.com/pricing/" },
       { label: "FreeAgent support (checked 30 November 2026)", url: "https://support.freeagent.com/hc/en-gb" },
+      { label: "FreeAgent contact page (checked 4 December 2026)", url: "https://www.freeagent.com/company/contact-us/" },
     ],
   },
   "landlord-vision": {
