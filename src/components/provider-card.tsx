@@ -11,6 +11,7 @@ import {
   type Provider,
 } from "@/data/providers";
 import { badgerTotal, getBadgerScore, scoreCheckedShort } from "@/data/badger-scores";
+import { audienceWord, getBadgerTest, testedScores, testKindDetail, testKindLabel } from "@/data/badger-tests";
 import { getOutboundUrl, isAffiliateLink } from "@/lib/links";
 import { getPickFor } from "@/lib/picks";
 
@@ -36,6 +37,8 @@ export function ProviderCard({
   const { has, toggle, ids } = useCompare();
   const selected = has(provider.id);
   const score = getBadgerScore(provider.id);
+  const test = getBadgerTest(provider.id);
+  const tested = testedScores(provider.id);
   const pick = getPickFor(provider.id);
   const full = ids.length >= 3 && !selected;
   const outbound = getOutboundUrl(provider.id, provider.url);
@@ -84,7 +87,20 @@ export function ProviderCard({
         {provider.priceLabel}
       </p>
 
-      {score ? (
+      {test && tested.length > 0 ? (
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          <span className="font-semibold text-foreground">
+            Badger Score{" "}
+            {tested.length === 1 || tested.every((entry) => entry.total === tested[0].total)
+              ? `${tested[0].total}/100${provider.audiences.length > 1 && tested.length === 1 ? ` for ${audienceWord[tested[0].audience]}` : ""}`
+              : tested.map((entry) => `${entry.total} for ${audienceWord[entry.audience]}`).join(" · ")}
+          </span>
+          {" · "}
+          <Link href="/how-we-test#badger-score" className="underline decoration-border underline-offset-4 hover:text-foreground">
+            {testKindLabel[test.kind]}, {test.short}: {testKindDetail[test.kind]}
+          </Link>
+        </p>
+      ) : score ? (
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           <span className="font-semibold text-foreground">Badger Score {badgerTotal(score)}/100</span>
           {" · "}

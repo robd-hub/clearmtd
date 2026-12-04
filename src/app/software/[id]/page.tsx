@@ -21,6 +21,15 @@ import {
   scoreCheckedLabel,
   scoreCriteria,
 } from "@/data/badger-scores";
+import {
+  audienceWord,
+  getBadgerTest,
+  testedCriteria,
+  testedTotal,
+  testKindDetail,
+  testKindLabel,
+  type TestAudience,
+} from "@/data/badger-tests";
 import { providers, yearEndLabel } from "@/data/providers";
 import {
   breadcrumbJsonLd,
@@ -64,12 +73,17 @@ export default async function SoftwareProfilePage({
   const comparisons = profileComparisons(provider);
   const alternatives = profileAlternatives(provider);
   const score = getBadgerScore(provider.id);
-  const sources = [
-    ...provider.sources,
-    ...(score?.sources ?? []).filter(
-      (extra) => !provider.sources.some((source) => source.url === extra.url),
-    ),
-  ];
+  const test = getBadgerTest(provider.id);
+  const testedAudiences: { audience: TestAudience; result: NonNullable<typeof test>["sole"] }[] = test
+    ? [
+        ...(test.sole ? [{ audience: "sole" as const, result: test.sole }] : []),
+        ...(test.landlord ? [{ audience: "landlord" as const, result: test.landlord }] : []),
+      ]
+    : [];
+  const sources = [...provider.sources];
+  for (const extra of [...(test?.sources ?? []), ...(score?.sources ?? [])]) {
+    if (!sources.some((source) => source.url === extra.url)) sources.push(extra);
+  }
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Software A to Z", path: "/software" },
@@ -126,13 +140,76 @@ export default async function SoftwareProfilePage({
             </p>
           </section>
 
+          {test && testedAudiences.length > 0 ? (
+            <section className="max-w-3xl space-y-4">
+              <h2 className="font-heading text-3xl tracking-tight">
+                Badger Score:{" "}
+                {testedAudiences
+                  .map(({ audience, result }) =>
+                    testedAudiences.length > 1 || provider.audiences.length > 1
+                      ? `${testedTotal(result!)} for ${audienceWord[audience]}`
+                      : `${testedTotal(result!)}/100`,
+                  )
+                  .join(", ")}
+              </h2>
+              <p className="text-sm leading-6 text-muted-foreground">
+                {testKindLabel[test.kind]} on {test.date}: {testKindDetail[test.kind]}. {test.howFar} We never connect to HMRC or link a bank account.{" "}
+                <Link href="/how-we-test#badger-score" className="font-medium text-primary hover:underline">
+                  How the score works
+                </Link>
+              </p>
+              <div className="rounded-xl bg-warning-soft p-4">
+                <h3 className="text-xs font-semibold tracking-wide text-warning uppercase">Found when we {test.kind === "tested" ? "tested it" : "checked it"}</h3>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-foreground">
+                  {test.foundInTesting.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              {testedAudiences.map(({ audience, result }) => (
+                <div key={audience} className="space-y-2">
+                  {testedAudiences.length > 1 || provider.audiences.length > 1 ? (
+                    <h3 className="font-heading text-xl tracking-tight">
+                      For {audienceWord[audience]}: {testedTotal(result!)}/100
+                    </h3>
+                  ) : null}
+                  <dl className="divide-y divide-border rounded-xl border border-border bg-card">
+                    {testedCriteria.map((criterion) => (
+                      <div key={criterion.id} className="grid gap-1 px-4 py-3 sm:grid-cols-[12rem_1fr]">
+                        <dt className="text-sm font-medium text-muted-foreground">
+                          {criterion.label}
+                          <span className="block text-foreground">
+                            {result!.marks[criterion.id]}/5 · {criterion.weight} points
+                          </span>
+                        </dt>
+                        <dd className="text-sm leading-6 text-foreground">{result!.reasons[criterion.id]}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))}
+              {provider.audiences.some(
+                (audience) => !testedAudiences.some((entry) => entry.audience === audience),
+              ) ? (
+                <p className="text-sm leading-6 text-muted-foreground">
+                  We have not tested it for{" "}
+                  {provider.audiences
+                    .filter((audience) => !testedAudiences.some((entry) => entry.audience === audience))
+                    .map((audience) => audienceWord[audience as TestAudience] ?? audience)
+                    .join(" or ")}{" "}
+                  yet, so that view uses the desk score below.
+                </p>
+              ) : null}
+            </section>
+          ) : null}
+
           {score ? (
             <section className="max-w-3xl space-y-3">
               <h2 className="font-heading text-3xl tracking-tight">
-                Badger Score: {badgerTotal(score)}/100
+                {test ? "Desk score before testing" : "Badger Score"}: {badgerTotal(score)}/100
               </h2>
               <p className="text-sm leading-6 text-muted-foreground">
-                A desk score from {provider.name}’s published information and HMRC’s listing, checked on {scoreCheckedLabel}. We have not tested it hands-on yet.{" "}
+                A desk score from {provider.name}’s published information and HMRC’s listing, checked on {scoreCheckedLabel}.{test ? " It used different weights, with no mark for ease of use." : " We have not tested it hands-on yet."}{" "}
                 <Link href="/how-we-test#badger-score" className="font-medium text-primary hover:underline">
                   How the score works
                 </Link>

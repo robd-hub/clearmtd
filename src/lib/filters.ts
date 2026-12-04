@@ -3,7 +3,7 @@ import {
   type Provider,
   type YearEnd,
 } from "@/data/providers";
-import { badgerTotal, getBadgerScore } from "@/data/badger-scores";
+import { rankingScore } from "@/data/badger-tests";
 
 export type UserTypeFilter = "all" | "sole" | "landlord" | "both";
 export type SortKey = "recommended" | "price" | "landlord";
@@ -34,11 +34,6 @@ function yearEndRank(yearEnd: YearEnd) {
 
 // Tie-break for Recommended: one point for each extra shown on the card.
 // Uses provider facts only, never affiliate status.
-function scoreFor(provider: Provider) {
-  const score = getBadgerScore(provider.id);
-  return score ? badgerTotal(score) : 0;
-}
-
 export function extrasScore(provider: Provider) {
   let score = 0;
   if (provider.bridging) score += 1;
@@ -93,7 +88,11 @@ export function matchesFilters(provider: Provider, filters: Filters) {
   return true;
 }
 
-export function sortProviders(list: Provider[], sort: SortKey) {
+export function sortProviders(
+  list: Provider[],
+  sort: SortKey,
+  view: UserTypeFilter = "all",
+) {
   return [...list].sort((a, b) => {
     if (sort === "price") {
       const price = monthly(a) - monthly(b);
@@ -114,7 +113,12 @@ export function sortProviders(list: Provider[], sort: SortKey) {
 
     const filing = yearEndRank(a.yearEnd) - yearEndRank(b.yearEnd);
     if (filing !== 0) return filing;
-    const score = scoreFor(b) - scoreFor(a);
+    // Tools we have tested or checked come before desk-scored ones, because
+    // the two scores use different weights.
+    const aScore = rankingScore(a.id, view);
+    const bScore = rankingScore(b.id, view);
+    if (aScore.tested !== bScore.tested) return aScore.tested ? -1 : 1;
+    const score = bScore.total - aScore.total;
     if (score !== 0) return score;
     const price = monthly(a) - monthly(b);
     if (price !== 0) return price;
@@ -133,7 +137,7 @@ export function filterProviders(
     if (allowed && !allowed.has(provider.id)) return false;
     return matchesFilters(provider, filters);
   });
-  return sortProviders(matched, filters.sort);
+  return sortProviders(matched, filters.sort, filters.userType);
 }
 
 export const sortOptions: { id: SortKey; label: string }[] = [

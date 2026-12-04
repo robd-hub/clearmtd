@@ -6,6 +6,7 @@ import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { scoreCheckedLabel, scoreCriteria } from "@/data/badger-scores";
+import { badgerTests, testedCriteria } from "@/data/badger-tests";
 import { providers, yearEndLabel } from "@/data/providers";
 import { badgerPicks } from "@/lib/picks";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta } from "@/lib/seo";
@@ -26,12 +27,12 @@ const faqs = [
   {
     question: "Do you test the software by filing a return?",
     answer:
-      "Not yet. The Badger Score is a desk score: we read each provider’s own pages and HMRC’s listing, and mark what they publish. We have not filed a return through each product. When we test a tool hands-on, its score will say so and may change.",
+      "No. We never connect a tool to HMRC or send a return, and we never link a bank account. In December 2026 we signed up to the most-viewed tools and used them up to the HMRC connection step. Filing coverage still comes from HMRC’s listing and the provider’s own pages.",
   },
   {
     question: "Is the Badger Score a star rating?",
     answer:
-      "No. It is a mark out of 100 from six published criteria, based on what each provider publishes. It does not judge how easy a tool feels to use, because that needs a hands-on test we have not run yet.",
+      "No. It is a mark out of 100 from fixed criteria. Tools we have tested or checked are marked on seven criteria, including ease of setup and use. The rest have a desk score from what each provider publishes.",
   },
   {
     question: "What if a price is wrong?",
@@ -70,7 +71,7 @@ export default function HowWeTestPage() {
         <section>
           <h2 className="font-heading text-3xl tracking-tight">What is not checked</h2>
           <p className="mt-3">
-            We have not filed a return through each product, so the Badger Score does not yet cover ease of use. HMRC’s finder lists well over 170 products. This shortlist is for sole traders and landlords choosing a tool, not a dump of every name on the finder. If a price was only a third-party catalogue line and the provider sells several service levels, the card says Check provider site. Provestor is in that category.
+            We do not file returns, connect to HMRC or link bank accounts, so filing coverage always comes from HMRC’s listing and the provider’s own pages. HMRC’s finder lists well over 170 products. This shortlist is for sole traders and landlords choosing a tool, not a dump of every name on the finder. If a price was only a third-party catalogue line and the provider sells several service levels, the card says Check provider site. Provestor is in that category.
           </p>
         </section>
         <section id="badger-score" className="scroll-mt-6">
@@ -79,7 +80,34 @@ export default function HowWeTestPage() {
             The Badger Score is our own mark out of 100. Each tool is marked on what it is built for, so a spreadsheet bridging tool is not marked down for lacking bank feeds it never claims to offer. We score the tool as a whole: a feature on any plan counts, and value uses the cheapest plan that files. The card says when a feature needs a paid plan.
           </p>
           <p className="mt-3">
-            Today every score is a desk score from published information, checked on {scoreCheckedLabel}. We read the provider’s own pages and HMRC’s listing, not reviews or third-party sites. Each tool gets 0 to 5 on six criteria, weighted like this:
+            Scores come in three kinds, and each card says which one it shows:
+          </p>
+          <ul className="mt-3 list-disc space-y-2 pl-5">
+            <li>
+              <span className="font-semibold">Badger tested</span>: we signed up and used the app, up to the point where it asks to connect to HMRC.
+            </li>
+            <li>
+              <span className="font-semibold">Badger checked</span>: we went through the website, pricing and help pages and started sign-up, but did not get inside the app. Ease of use gets a cautious 3 out of 5.
+            </li>
+            <li>
+              <span className="font-semibold">Desk score</span>: marked only from published information, with no mark for ease of use.
+            </li>
+          </ul>
+          <p className="mt-3">
+            In December 2026 we tested or checked {Object.keys(badgerTests).length} tools. A tool built for both sole traders and landlords gets a score for each, and the finder uses the one that matches your choice. Tested and checked tools are marked 0 to 5 on seven criteria, weighted like this:
+          </p>
+          <ul className="mt-3 list-disc space-y-2 pl-5">
+            {testedCriteria.map((criterion) => (
+              <li key={criterion.id}>
+                <span className="font-semibold">{criterion.label}</span>: {criterion.weight} points.
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3">
+            A 0 for filing coverage caps the total at 40. Because the weights differ from the desk score, tested and checked tools are listed before desk-scored ones.
+          </p>
+          <p className="mt-3">
+            The other tools have a desk score from published information, checked on {scoreCheckedLabel}. We read the provider’s own pages and HMRC’s listing, not reviews or third-party sites. Each tool gets 0 to 5 on six criteria, weighted like this:
           </p>
           <ul className="mt-3 list-disc space-y-2 pl-5">
             {scoreCriteria.map((criterion) => (
@@ -97,7 +125,7 @@ export default function HowWeTestPage() {
             <li>Transparency: one point each for a clear published price that says whether VAT is included, published support channels, a published way to export your data, and published cancellation terms, plus one.</li>
           </ul>
           <p className="mt-3">
-            Each software profile shows the marks and the pages we used. Affiliate links never change a mark. When we test a tool hands-on, or a provider changes its plans, we will update the score and its date.
+            Each software profile shows the marks, what we found and the pages we used. Affiliate links never change a mark. When we test another tool, or a provider changes its plans, we update the score and its date.
           </p>
         </section>
         <section id="badgers-picks" className="scroll-mt-6">
@@ -126,7 +154,8 @@ export default function HowWeTestPage() {
           <h2 className="font-heading text-3xl tracking-tight">How Recommended is ordered</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5">
             <li>Tools listed for the year-end tax return, then tools whose year-end filing we could not confirm, then quarterly-only tools.</li>
-            <li>A higher Badger Score.</li>
+            <li>Tools we have tested or checked, then tools with a desk score.</li>
+            <li>A higher Badger Score, using the sole trader or landlord score that matches your choice. With no choice, a tool’s lower score counts.</li>
             <li>If the scores match, a lower ongoing monthly price. Bank-funded “£0” is shown on the card and does not replace the published paid price in the sort, except where the product has no separate paid price.</li>
             <li>If the price is the same, more extras first. A tool gets one point each for spreadsheet bridging, being free through a UK bank, and covering both sole traders and landlords.</li>
             <li>Name, if the price and extras are the same.</li>

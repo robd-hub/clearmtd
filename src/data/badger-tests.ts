@@ -1,0 +1,480 @@
+/**
+ * Hands-on Badger Scores, from wave 1 of our testing (3 and 4 December 2026).
+ *
+ * We never connect a tool to HMRC or link a bank account, so filing coverage
+ * still comes from HMRC's listing and the provider's own pages. "tested"
+ * means we signed up and used the app up to the HMRC connection step.
+ * "checked" means we went through the website, pricing and help pages but did
+ * not get inside the app. Affiliate links never change a mark.
+ */
+import { badgerTotal, getBadgerScore } from "@/data/badger-scores";
+
+export type TestedCriterion =
+  | "filing"
+  | "ease"
+  | "records"
+  | "value"
+  | "fit"
+  | "support"
+  | "transparency";
+
+export type TestKind = "tested" | "checked";
+export type TestAudience = "sole" | "landlord";
+
+export type TestedScore = {
+  marks: Record<TestedCriterion, number>;
+  reasons: Record<TestedCriterion, string>;
+};
+
+export type HandsOnTest = {
+  kind: TestKind;
+  /** Long date, for profiles. */
+  date: string;
+  /** Month and year, for cards. */
+  short: string;
+  /** How far the test went, in one or two sentences. */
+  howFar: string;
+  /** Things we found in testing that a buyer should know. */
+  foundInTesting: string[];
+  sole?: TestedScore;
+  landlord?: TestedScore;
+  sources: { label: string; url: string }[];
+};
+
+export const testedCriteria: { id: TestedCriterion; label: string; weight: number }[] = [
+  { id: "filing", label: "Filing coverage", weight: 25 },
+  { id: "ease", label: "Ease of setup and use", weight: 15 },
+  { id: "records", label: "Getting records in", weight: 15 },
+  { id: "value", label: "Value for money", weight: 15 },
+  { id: "fit", label: "Fit for its users", weight: 10 },
+  { id: "support", label: "Help and support", weight: 10 },
+  { id: "transparency", label: "Transparency", weight: 10 },
+];
+
+export const testKindLabel: Record<TestKind, string> = {
+  tested: "Badger tested",
+  checked: "Badger checked",
+};
+
+export const testKindDetail: Record<TestKind, string> = {
+  tested: "used in the app, up to connecting to HMRC",
+  checked: "from its website and help pages, not inside the app",
+};
+
+export const audienceWord: Record<TestAudience, string> = {
+  sole: "sole traders",
+  landlord: "landlords",
+};
+
+/** A 0 on filing caps the total at 40. */
+export function testedTotal(score: TestedScore) {
+  const total = Math.round(
+    testedCriteria.reduce(
+      (sum, criterion) => sum + (score.marks[criterion.id] / 5) * criterion.weight,
+      0,
+    ),
+  );
+  return score.marks.filing === 0 ? Math.min(total, 40) : total;
+}
+
+const notConnected = "We don't connect to HMRC, so this is from HMRC's listing and the provider's own pages.";
+
+const sharedFlonancial = {
+  filing: `HMRC lists it for quarterly updates and the tax return. ${notConnected}`,
+  ease: "Sign-up and the template are clear, but after sign-up the dashboard is only a \"connect to HMRC\" card, so you can't try anything before handing over your Government Gateway login.",
+  records: "Spreadsheet bridging only, by design. The uploader reads fixed cells in its own template, so your own layout won't upload as it is.",
+  value: "Free.",
+  support: "Email and FAQs only, and the FAQs are not grouped.",
+  transparency: "Price, privacy terms, company and ICO numbers are published, and data export and account deletion are in settings.",
+};
+
+export const badgerTests: Record<string, HandsOnTest> = {
+  "flonancial": {
+    kind: "tested",
+    date: "3 December 2026",
+    short: "Dec 2026",
+    howFar: "We signed up, confirmed the account, read the template and tried the demo. We stopped at connecting to HMRC.",
+    foundInTesting: [
+      "You can't upload or review anything until you connect to HMRC with your National Insurance number and Government Gateway.",
+      "The uploader only reads its own template, so copy your figures into it.",
+      "Only for incomes under £90,000 and simple businesses.",
+    ],
+    sole: {
+      marks: { filing: 5, ease: 3, records: 3, value: 5, fit: 5, support: 3, transparency: 5 },
+      reasons: { ...sharedFlonancial, fit: "Covers what a simple sole trader needs, and the FAQ answers real questions such as monthly columns." },
+    },
+    landlord: {
+      marks: { filing: 5, ease: 3, records: 3, value: 5, fit: 5, support: 3, transparency: 5 },
+      reasons: { ...sharedFlonancial, fit: "The demo handles a 50% share of a jointly owned rental, and the FAQ covers mortgage interest." },
+    },
+    sources: [{ label: "flonancial (tested 3 December 2026)", url: "https://www.flonancial.co.uk/" }],
+  },
+  "pandle": {
+    kind: "tested",
+    date: "3 December 2026",
+    short: "Dec 2026",
+    howFar: "We signed up for the free plan, ran the setup wizard and recorded a test income. MTD needs a National Insurance number to unlock, so we stopped there.",
+    foundInTesting: [
+      "MTD is not in the main menus, and it needs your National Insurance number before you see any quarterly update screen.",
+      "No property list or landlord categories inside the app, despite the landlord marketing.",
+      "A long product tour can get in the way of the first transaction.",
+    ],
+    sole: {
+      marks: { filing: 5, ease: 3, records: 5, value: 5, fit: 3, support: 4, transparency: 5 },
+      reasons: {
+        filing: `HMRC lists it for quarterly updates and the tax return. ${notConnected}`,
+        ease: "Easy sign-up with no card and a short setup wizard, but MTD is hidden and a 37-step tour blocked the transaction form.",
+        records: "Bank imports on the free plan, and a test income showed on the profit and loss straight away.",
+        value: "The free plan is genuinely usable. Pro is £5 + VAT a month.",
+        fit: "Solid general bookkeeping for a simple sole trader.",
+        support: "Live chat with bookkeepers is published. We did not contact support.",
+        transparency: "Clear prices with VAT stated, and free and Pro features clearly marked.",
+      },
+    },
+    landlord: {
+      marks: { filing: 5, ease: 3, records: 5, value: 5, fit: 2, support: 4, transparency: 5 },
+      reasons: {
+        filing: `HMRC lists it for quarterly updates and the tax return. ${notConnected}`,
+        ease: "Easy sign-up with no card and a short setup wizard, but MTD is hidden and a 37-step tour blocked the transaction form.",
+        records: "Bank imports on the free plan, and a test income showed on the profit and loss straight away.",
+        value: "The free plan is genuinely usable. Pro is £5 + VAT a month.",
+        fit: "No property list and no landlord categories inside the app, just general sales and rent.",
+        support: "Live chat with bookkeepers is published. We did not contact support.",
+        transparency: "Clear prices with VAT stated, and free and Pro features clearly marked.",
+      },
+    },
+    sources: [{ label: "Pandle (tested 3 December 2026)", url: "https://www.pandle.com/" }],
+  },
+  "zoho-books": {
+    kind: "tested",
+    date: "3 December 2026",
+    short: "Dec 2026",
+    howFar: "We signed up and reached the dashboard. Our test account then hit a \"contact support\" error, so we stopped.",
+    foundInTesting: [
+      "Sign-up defaults to the US, ticks the marketing box for you and needs a real mobile number.",
+      "Bank feeds start on paid plans, from £10 a month billed yearly.",
+      "It feels like a general small-business app, with nothing aimed at landlords up front.",
+    ],
+    sole: {
+      marks: { filing: 5, ease: 2, records: 5, value: 4, fit: 3, support: 4, transparency: 4 },
+      reasons: {
+        filing: `HMRC lists it, and the free plan claims quarterly updates and the tax return. ${notConnected}`,
+        ease: "The hardest sign-up we tried, ending in a support error, though the dashboard does put MTD up front.",
+        records: "Bank feeds and receipt scanning, on paid plans.",
+        value: "A real £0 plan that files, but bank feeds need a paid plan.",
+        fit: "A general small-business app with MTD added: items, projects and time tracking come first.",
+        support: "UK phone and email support are published. We did not contact support.",
+        transparency: "Paid plans are clearly priced.",
+      },
+    },
+    landlord: {
+      marks: { filing: 5, ease: 2, records: 5, value: 4, fit: 2, support: 4, transparency: 4 },
+      reasons: {
+        filing: `HMRC lists it, and the free plan claims quarterly updates and the tax return. ${notConnected}`,
+        ease: "The hardest sign-up we tried, ending in a support error, though the dashboard does put MTD up front.",
+        records: "Bank feeds and receipt scanning, on paid plans.",
+        value: "A real £0 plan that files, but bank feeds need a paid plan.",
+        fit: "It claims UK and foreign property, but nothing landlord-specific shows up in the app.",
+        support: "UK phone and email support are published. We did not contact support.",
+        transparency: "Paid plans are clearly priced.",
+      },
+    },
+    sources: [{ label: "Zoho Books UK (tested 3 December 2026)", url: "https://www.zoho.com/uk/books/" }],
+  },
+  "clear-books": {
+    kind: "tested",
+    date: "3 December 2026",
+    short: "Dec 2026",
+    howFar: "We signed up for the free property plan, added a test property and recorded test rent. MTD needs a National Insurance number and HMRC permission, so we stopped there. We have not tested the sole trader plan yet.",
+    foundInTesting: [
+      "MTD stops at a setup screen until you enter your National Insurance number and authorise HMRC.",
+      "Money, contacts, bill uploads and the in-app assistant need the £5 + VAT plan, and an upgrade banner stays on screen.",
+      "Recording income means creating a contact first.",
+    ],
+    landlord: {
+      marks: { filing: 5, ease: 3, records: 4, value: 4, fit: 4, support: 4, transparency: 4 },
+      reasons: {
+        filing: `HMRC lists it for quarterly updates and the tax return. ${notConnected}`,
+        ease: "Straightforward sign-up and a clear setup checklist, but MTD is locked until you connect, income needs a contact first, and a £ sign came out garbled.",
+        records: "Test rent showed on the dashboard and profit and loss at once, and there's a bills inbox. Bank feeds and uploads need the £5 plan.",
+        value: "The free property plan works, but key features need the £5 + VAT plan.",
+        fit: "Properties come first. The reports list is full of accountant terms such as trial balance and CIS.",
+        support: "Email and phone on paid plans; the in-app assistant is paid only. We did not contact support.",
+        transparency: "Free and paid features are clearly marked in the app.",
+      },
+    },
+    sources: [{ label: "Clear Books (tested 3 December 2026)", url: "https://www.clearbooks.co.uk/" }],
+  },
+  "quickfile": {
+    kind: "checked",
+    date: "4 December 2026",
+    short: "Dec 2026",
+    howFar: "We went through the website, pricing and help pages and started sign-up, but did not use the app.",
+    foundInTesting: [
+      "MTD filing needs the Power User plan, £60 + VAT a year (£72), even on a small free account. It doesn't renew automatically.",
+      "The landlord page says it's free for small to medium portfolios, which is easy to misread.",
+      "Sign-up defaults to Limited Company and you can't change the business type later.",
+    ],
+    sole: {
+      marks: { filing: 5, ease: 3, records: 4, value: 3, fit: 5, support: 3, transparency: 3 },
+      reasons: {
+        filing: `On HMRC's list for quarterly updates and the tax return. ${notConnected}`,
+        ease: "One short sign-up page with no card, but it asks for a company number and you can't change the business type later. We did not use the app.",
+        records: "Bank feeds and a receipt capture app are published. Not tried.",
+        value: "Bookkeeping is free under 1,000 entries a year, but MTD filing needs Power User at £60 + VAT a year.",
+        fit: "An MTD page with thresholds and a join-date checker.",
+        support: "A contact form, forum and knowledge base. No phone or chat.",
+        transparency: "The pricing page doesn't make clear that MTD needs Power User, and VAT is shown differently on different pages.",
+      },
+    },
+    landlord: {
+      marks: { filing: 5, ease: 3, records: 4, value: 3, fit: 5, support: 3, transparency: 3 },
+      reasons: {
+        filing: `On HMRC's list for quarterly updates and the tax return. ${notConnected}`,
+        ease: "One short sign-up page with no card, and the landlord link picks the right business type, but you can't change it later. We did not use the app.",
+        records: "Bank feeds and a receipt capture app are published. Not tried.",
+        value: "Bookkeeping is free under 1,000 entries a year, but MTD filing needs Power User at £60 + VAT a year.",
+        fit: "Per-property profit and loss, joint ownership, and UK and foreign property are published.",
+        support: "A contact form, forum and knowledge base. No phone or chat.",
+        transparency: "\"Free for small to medium portfolios\" sits next to MTD filing, which needs a paid plan, and VAT is shown differently on different pages.",
+      },
+    },
+    sources: [
+      { label: "QuickFile pricing (checked 4 December 2026)", url: "https://www.quickfile.co.uk/home/pricing" },
+      { label: "QuickFile MTD for Income Tax step-by-step guide (checked 4 December 2026)", url: "https://support.quickfile.co.uk/t/mtd-for-income-tax-in-quickfile-step-by-step-guide/66541" },
+      { label: "QuickFile landlord software (checked 4 December 2026)", url: "https://www.quickfile.co.uk/landlord-accounting-software" },
+    ],
+  },
+  "hammock": {
+    kind: "tested",
+    date: "4 December 2026",
+    short: "Dec 2026",
+    howFar: "We signed up for the 30-day trial and used the overview, transactions, MTD, tax statement and reports screens. We did not connect to HMRC.",
+    foundInTesting: [
+      "No free plan, only a 30-day trial. It doesn't say whether the trial needs a card or what happens when it ends.",
+      "You only see a price after choosing a property count, and only excluding VAT.",
+      "The MTD screen shows the HMRC connection but not quarterly deadlines or what you've sent.",
+    ],
+    landlord: {
+      marks: { filing: 5, ease: 4, records: 5, value: 3, fit: 5, support: 4, transparency: 3 },
+      reasons: {
+        filing: `On HMRC's list; quarterly filings are included. ${notConnected}`,
+        ease: "Short sign-up with no card, a clean dashboard and clear menus. The MTD screen doesn't show deadlines, and banners and offers add clutter.",
+        records: "Bank feeds, CSV import, mileage and documents, plus personal bank feeds so you can leave out personal spending.",
+        value: "No free plan. Basic is £8 + VAT a month for 1 to 3 properties.",
+        fit: "A proper landlord tool: occupancy, arrears, rent roll, property cashflow and an SA105-style tax statement. Covers joint ownership, HMOs, and holiday and student lets.",
+        support: "A well-organised help centre and weekday live chat. We did not contact support.",
+        transparency: "Prices are hidden behind a property picker and shown without VAT, and trial terms aren't stated.",
+      },
+    },
+    sources: [{ label: "Hammock pricing (tested 4 December 2026)", url: "https://www.usehammock.com/pricing/" }],
+  },
+  "landlord-studio": {
+    kind: "tested",
+    date: "4 December 2026",
+    short: "Dec 2026",
+    howFar: "We signed up for the 14-day Pro trial and looked through the sidebar, reports, integrations and settings. We did not open the organisation menu.",
+    foundInTesting: [
+      "We couldn't find MTD, HMRC or any UK tax page inside the app.",
+      "The app feels American: a Schedule E report and a January to December cashflow year.",
+      "The free plan charges £5 per submission, has a 10-document limit and no bank feeds.",
+    ],
+    landlord: {
+      marks: { filing: 3, ease: 2, records: 5, value: 3, fit: 3, support: 4, transparency: 4 },
+      reasons: {
+        filing: `HMRC lists it for quarterly updates only, so you need a second tool for the tax return. ${notConnected}`,
+        ease: "Easy sign-up with no card and tidy menus, but we couldn't find MTD anywhere in the app.",
+        records: "Bank feeds and receipt scanning on Pro, and a rent ledger in the app.",
+        value: "Free to start, but £5 per submission and no bank feeds. Pro is £12 + VAT a month billed yearly.",
+        fit: "A proper landlord toolkit, but built around US tax rather than the UK tax year.",
+        support: "Email and UK phone are published. We did not contact support.",
+        transparency: "The Pro price differs between pages, and a \"get started for free\" button sits on a plan with no trial.",
+      },
+    },
+    sources: [{ label: "Landlord Studio UK (tested 4 December 2026)", url: "https://www.landlordstudio.com/uk/" }],
+  },
+  "freeagent": {
+    kind: "tested",
+    date: "4 December 2026",
+    short: "Dec 2026",
+    howFar: "We started the 30-day trial, ran the setup wizard and looked through the dashboard, property, reports and tax screens. We stopped at the HMRC connect button.",
+    foundInTesting: [
+      "The tax screen offers MTD or Self Assessment with little guidance on which to pick.",
+      "No quarterly deadlines showed before connecting to HMRC.",
+      "Built around invoices and projects, so landlords get less than sole traders.",
+    ],
+    sole: {
+      marks: { filing: 5, ease: 4, records: 4, value: 3, fit: 4, support: 3, transparency: 4 },
+      reasons: {
+        filing: `HMRC lists it for quarterly updates and the tax return. ${notConnected}`,
+        ease: "The setup wizard gets UK tax-year dates, cash basis and VAT right, and MTD is easy to find under Taxes. A trial banner and nudges stay on screen.",
+        records: "Receipt capture and mileage, with bank feeds optional.",
+        value: "We scored its own price; it's free with NatWest, RBS, Mettle or Ulster.",
+        fit: "A solid small-business package with reports, a cashflow forecast and a tax timeline.",
+        support: "Support channels are not clearly published. We did not contact support.",
+        transparency: "One-click Excel export, and cancel any time.",
+      },
+    },
+    landlord: {
+      marks: { filing: 5, ease: 4, records: 4, value: 3, fit: 3, support: 3, transparency: 4 },
+      reasons: {
+        filing: `HMRC lists it for quarterly updates and the tax return. ${notConnected}`,
+        ease: "The setup wizard gets UK tax-year dates, cash basis and VAT right, and MTD is easy to find under Taxes. A trial banner and nudges stay on screen.",
+        records: "Receipt capture and mileage, with bank feeds optional.",
+        value: "We scored its own price; it's free with NatWest, RBS, Mettle or Ulster.",
+        fit: "A property section for income and costs per property, but the dashboard is built around invoices, and we saw no joint ownership or property tax report.",
+        support: "Support channels are not clearly published. We did not contact support.",
+        transparency: "One-click Excel export, and cancel any time.",
+      },
+    },
+    sources: [{ label: "FreeAgent (tested 4 December 2026)", url: "https://www.freeagent.com/" }],
+  },
+  "coconut": {
+    kind: "checked",
+    date: "4 December 2026",
+    short: "Dec 2026",
+    howFar: "We went through the website and pricing. Sign-up needs a mobile number and passcode, so we did not use the app.",
+    foundInTesting: [
+      "The plan that files MTD is £129.99 a year. The £99.99 Bookkeeping plan is for Self Assessment only.",
+      "Prices mix monthly and yearly figures with no VAT note.",
+    ],
+    sole: {
+      marks: { filing: 5, ease: 3, records: 5, value: 3, fit: 4, support: 4, transparency: 2 },
+      reasons: {
+        filing: `On HMRC's list; the full MTD plan covers quarterly updates and the year-end declaration. ${notConnected}`,
+        ease: "A 14-day trial with no card, but sign-up needs a mobile number and passcode. We did not use the app.",
+        records: "Bank connection, receipt photos and a spreadsheet bridging plan are published. Not tried.",
+        value: "Bridging is £49.99 a year; full MTD filing is £12.99 a month or £129.99 a year.",
+        fit: "Built for the self-employed.",
+        support: "In-app chat and email are published. We did not contact support.",
+        transparency: "Mixed monthly and yearly prices with no VAT note, and no export or cancel terms found.",
+      },
+    },
+    landlord: {
+      marks: { filing: 5, ease: 3, records: 5, value: 3, fit: 3, support: 4, transparency: 2 },
+      reasons: {
+        filing: `On HMRC's list; the full MTD plan covers quarterly updates and the year-end declaration. ${notConnected}`,
+        ease: "A 14-day trial with no card, but sign-up needs a mobile number and passcode. We did not use the app.",
+        records: "Bank connection, receipt photos and a spreadsheet bridging plan are published. Not tried.",
+        value: "Bridging is £49.99 a year; full MTD filing is £12.99 a month or £129.99 a year.",
+        fit: "UK property income is supported, but landlords come second to the self-employed.",
+        support: "In-app chat and email are published. We did not contact support.",
+        transparency: "Mixed monthly and yearly prices with no VAT note, and no export or cancel terms found.",
+      },
+    },
+    sources: [{ label: "Coconut pricing (checked 4 December 2026)", url: "https://www.getcoconut.com/pricing" }],
+  },
+  "xero": {
+    kind: "checked",
+    date: "4 December 2026",
+    short: "Dec 2026",
+    howFar: "We went through the website, pricing and Xero Central help pages. The trial sign-up page didn't load, so we did not use the app.",
+    foundInTesting: [
+      "The Simple plan only shows when you switch the pricing page to non-VAT registered.",
+      "Cancelling a paid plan has a month's notice you still pay for, and your data is deleted after a while, so export it first.",
+    ],
+    sole: {
+      marks: { filing: 5, ease: 3, records: 4, value: 3, fit: 4, support: 4, transparency: 4 },
+      reasons: {
+        filing: `Quarterly updates and the final declaration on the Simple plan. ${notConnected}`,
+        ease: "The trial sign-up page didn't load. Xero's help shows MTD under Tax, but you can't use it until you connect to HMRC.",
+        records: "Bank feeds and Hubdoc capture are published. Not tried.",
+        value: "Simple is £7 + VAT a month after a 90% off offer for six months.",
+        fit: "Xero says Simple is built for sole traders and landlords.",
+        support: "24/7 online support and Xero Central. We did not contact support.",
+        transparency: "Export and cancel steps are in its help pages, but the Simple plan is hidden on the default pricing view.",
+      },
+    },
+    landlord: {
+      marks: { filing: 5, ease: 3, records: 4, value: 3, fit: 4, support: 4, transparency: 4 },
+      reasons: {
+        filing: `Quarterly updates and the final declaration on the Simple plan. ${notConnected}`,
+        ease: "The trial sign-up page didn't load. Xero's help shows MTD under Tax, but you can't use it until you connect to HMRC.",
+        records: "Bank feeds and Hubdoc capture are published. Not tried.",
+        value: "Simple is £7 + VAT a month after a 90% off offer for six months.",
+        fit: "A landlord page covers property tracking, joint ownership splits and rent collection, though it doesn't say which of these are on Simple.",
+        support: "24/7 online support and Xero Central. We did not contact support.",
+        transparency: "Export and cancel steps are in its help pages, but the Simple plan is hidden on the default pricing view.",
+      },
+    },
+    sources: [
+      { label: "Xero pricing (checked 4 December 2026)", url: "https://www.xero.com/uk/pricing/" },
+      { label: "Xero landlords (checked 4 December 2026)", url: "https://www.xero.com/uk/small-businesses/landlords/" },
+      { label: "Xero Central: cancel a subscription (checked 4 December 2026)", url: "https://central.xero.com/0/article/Cancel-a-subscription" },
+    ],
+  },
+  "quickbooks": {
+    kind: "checked",
+    date: "4 December 2026",
+    short: "Dec 2026",
+    howFar: "We went through the website, pricing and help pages. The trial needs a phone number for a text code, so we did not use the app.",
+    foundInTesting: [
+      "Sole Trader Plus only shows when you switch the pricing page to non-VAT registered.",
+      "Offers clash: 90% off for six months on most pages, a 50% yearly deal on the MTD page.",
+      "No UK landlord page, and no property tracking or joint ownership that we could find.",
+    ],
+    sole: {
+      marks: { filing: 5, ease: 3, records: 5, value: 3, fit: 4, support: 5, transparency: 4 },
+      reasons: {
+        filing: `Every plan sends quarterly updates and the final declaration. ${notConnected}`,
+        ease: "A 30-day trial with no card, but it needs a phone number for a text code. We did not use the app.",
+        records: "Bank feeds and receipt capture are published. Not tried.",
+        value: "Sole Trader Plus is £10 + VAT a month after £1 a month for six months.",
+        fit: "Sole Trader Plus is aimed at sole traders.",
+        support: "Phone, live chat and screen sharing are published. We did not contact support.",
+        transparency: "Export to Excel and a year of read-only access after cancelling are in its help, but offers clash and some pages are out of date.",
+      },
+    },
+    landlord: {
+      marks: { filing: 5, ease: 3, records: 5, value: 3, fit: 2, support: 5, transparency: 4 },
+      reasons: {
+        filing: `Every plan sends quarterly updates and the final declaration. ${notConnected}`,
+        ease: "A 30-day trial with no card, but it needs a phone number for a text code. We did not use the app.",
+        records: "Bank feeds and receipt capture are published. Not tried.",
+        value: "Sole Trader Plus is £10 + VAT a month after £1 a month for six months.",
+        fit: "Only \"single property landlords\" are mentioned, with no property tracking or joint ownership found.",
+        support: "Phone, live chat and screen sharing are published. We did not contact support.",
+        transparency: "Export to Excel and a year of read-only access after cancelling are in its help, but offers clash and some pages are out of date.",
+      },
+    },
+    sources: [
+      { label: "QuickBooks pricing (checked 4 December 2026)", url: "https://quickbooks.intuit.com/uk/pricing/" },
+      { label: "QuickBooks: export data (checked 4 December 2026)", url: "https://quickbooks.intuit.com/learn-support/en-uk/help-article/list-management/export-data-reports-lists-quickbooks-online/L1xleDrLp_GB_en_GB" },
+      { label: "QuickBooks: cancel a subscription (checked 4 December 2026)", url: "https://quickbooks.intuit.com/learn-support/en-uk/help-article/cancel-products-services/cancel-quickbooks-online-subscription/L0MFTXlbw_GB_en_GB" },
+    ],
+  },
+};
+
+export function getBadgerTest(id: string): HandsOnTest | null {
+  return badgerTests[id] ?? null;
+}
+
+/** The tested scores a tool has, in the order sole traders, landlords. */
+export function testedScores(id: string): { audience: TestAudience; total: number }[] {
+  const test = getBadgerTest(id);
+  if (!test) return [];
+  const list: { audience: TestAudience; total: number }[] = [];
+  if (test.sole) list.push({ audience: "sole", total: testedTotal(test.sole) });
+  if (test.landlord) list.push({ audience: "landlord", total: testedTotal(test.landlord) });
+  return list;
+}
+
+export type ScoreView = "all" | "sole" | "landlord" | "both";
+
+/**
+ * The score a tool ranks on for a view of the finder. A tested score is used
+ * when the tool has one for that view; with no audience chosen, the lower of
+ * its tested scores counts. Otherwise the desk score is used.
+ */
+export function rankingScore(id: string, view: ScoreView = "all"): { tested: boolean; total: number } {
+  const scores = testedScores(id);
+  const forView =
+    view === "sole" || view === "landlord"
+      ? scores.filter((score) => score.audience === view)
+      : scores;
+  if (forView.length > 0) {
+    return { tested: true, total: Math.min(...forView.map((score) => score.total)) };
+  }
+  const desk = getBadgerScore(id);
+  return { tested: false, total: desk ? badgerTotal(desk) : 0 };
+}

@@ -1,5 +1,6 @@
 import type { Provider } from "@/data/providers";
-import { badgerTotal, getBadgerScore } from "@/data/badger-scores";
+import { getBadgerScore } from "@/data/badger-scores";
+import { rankingScore } from "@/data/badger-tests";
 import { defaultFilters, filterProviders, type Filters } from "@/lib/filters";
 
 /**
@@ -50,7 +51,7 @@ export const pickGroups: GroupDefinition[] = [
 
 export const pickRules: string[] = [
   "Only tools that HMRC lists for the year-end tax return as well as quarterly updates can be picked.",
-  "Within each group, the highest Badger Score wins. For landlords, tools built only for landlords come first, because they track each property.",
+  "Within each group, the highest Badger Score wins, and tools we have tested or checked come before ones with only a desk score. For landlords, tools built only for landlords come first, because they track each property.",
   "If scores match, the lower ongoing price wins, then the tool with more extras (spreadsheet bridging, free via a UK bank, covering both sole traders and landlords), then the name A to Z.",
   "A tool can be Badger’s pick only once, so each group points somewhere useful. We pick in this order: landlords, sole traders, sole traders who are also landlords, then free via a UK bank. If the top tool is already picked, the next one down gets it.",
   "Affiliate links never change a pick.",
@@ -78,7 +79,7 @@ function choosePicks(): BadgerPick[] {
     picks.push({
       group,
       provider: winner,
-      score: badgerTotal(getBadgerScore(winner.id)!),
+      score: rankingScore(winner.id, group.filters.userType ?? "all").total,
     });
   }
   return picks;
