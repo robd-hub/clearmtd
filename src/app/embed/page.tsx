@@ -21,7 +21,7 @@ const crumbs = [
 const embedUrl = `${siteConfig.url}/embed/checker`;
 
 const snippet = `<iframe src="${embedUrl}" title="MTD start-date checker" width="100%" height="780" style="border:0;max-width:720px" loading="lazy"></iframe>
-<p>by <a href="${siteConfig.url}/deadline-checker">${siteConfig.name}</a></p>`;
+<p>by <a href="${siteConfig.url}/">${siteConfig.name}</a></p>`;
 
 const resizeSnippet = `<script>
 addEventListener("message", function (e) {
