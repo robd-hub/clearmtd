@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Award, ChevronDown } from "lucide-react";
-import { scoreCheckedShort } from "@/data/badger-scores";
 import { badgerPicks, pickRules } from "@/lib/picks";
 
 export function PickRules() {
@@ -25,7 +24,7 @@ export function BadgerPicks() {
           Badger’s picks
         </h2>
         <p className="mt-2 text-base leading-7 text-muted-foreground">
-          One tool for each kind of user, chosen by fixed rules from the Badger Score ({scoreCheckedShort} desk score) and the facts on each card.
+          One tool for each kind of user, chosen by fixed rules from the Badger Score and the facts on each card. Scores come from our December 2026 tests where we have them, and from our November desk scores otherwise.
         </p>
       </div>
       <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

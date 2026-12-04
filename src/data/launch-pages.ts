@@ -200,7 +200,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "Is there free MTD software for freelancers?",
         answer:
-          "Yes. Sage Sole Trader, Pandle, Clear Books, Zoho Books and QuickFile have free plans that file the tax return. flonancial says its bridging software stays free. FreeAgent, Coconut, Monzo, Lloyds, Tide and Starling can be free through a bank, with conditions that are spelled out on the free-via-bank page.",
+          "Yes. Sage Sole Trader, Pandle, Clear Books and Zoho Books have free plans that file the tax return. QuickFile’s bookkeeping is free, but MTD filing needs its £60 + VAT a year Power User plan. flonancial says its bridging software stays free. FreeAgent, Coconut, Monzo, Lloyds, Tide and Starling can be free through a bank, with conditions that are spelled out on the free-via-bank page.",
       },
       {
         question: "Do I have to leave my spreadsheet?",
@@ -358,7 +358,7 @@ export const segmentPages: LaunchPage[] = [
       {
         heading: "Free without a bank",
         paragraphs: [
-          "Sage Sole Trader Free, Pandle, Clear Books, Zoho Books, QuickFile, GetGround’s Basic plan, PaTMa’s one-unit plan and flonancial do not require a new current account. They are excluded by the “Free via UK bank” filter on purpose, so a bank deal is not confused with a free app. Clear that filter on the [main finder](/) if you want both.",
+          "Sage Sole Trader Free, Pandle, Clear Books, Zoho Books, GetGround’s Basic plan, PaTMa’s one-unit plan and flonancial do not require a new current account. They are excluded by the “Free via UK bank” filter on purpose, so a bank deal is not confused with a free app. Clear that filter on the [main finder](/) if you want both.",
         ],
       },
     ],
@@ -599,7 +599,7 @@ export const segmentPages: LaunchPage[] = [
           "PaTMa: £0 for one rental unit. Accounts, which PaTMa calls its MTD-focused plan, is £9 a month with unlimited units. In November 2026 HMRC showed PaTMa’s tax return as intended, not available.",
           "Landlord Studio MTD Go: £0 a month for up to three units, then £5 per MTD submission, so four quarterly updates cost £20 a year. HMRC listed it for quarterly updates only on 14 November 2026.",
           "GetGround Basic: £0. HMRC listed it for quarterly updates only on 29 November 2026, and GetGround says you still file the year-end return yourself.",
-          "Clear Books, Pandle, QuickFile, Zoho Books and Sage Sole Trader each have a £0 plan, and HMRC lists each product for quarterly updates and the tax return. Free plans have limits. Check them on the provider’s pricing page before you rely on one.",
+          "Clear Books, Pandle, Zoho Books and Sage Sole Trader each have a £0 plan, and HMRC lists each product for quarterly updates and the tax return. QuickFile’s bookkeeping is free, but filing needs its £60 + VAT a year Power User plan. Free plans have limits. Check them on the provider’s pricing page before you rely on one.",
           "flonancial: £0 for quarterly updates and the tax return, for straightforward cases under £90,000 a year before expenses. It is a spreadsheet bridge, so your spreadsheet stays the record.",
         ],
       },
@@ -623,7 +623,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "What is the cheapest MTD software for one rental property?",
         answer:
-          "Several plans are £0. PaTMa is free for one unit, GetGround Basic is free, and Landlord Studio MTD Go is £0 a month plus £5 per submission. In November 2026 HMRC listed all three for quarterly updates only. Clear Books, Pandle, QuickFile, Zoho Books and Sage Sole Trader have £0 plans and are listed for the tax return too, and flonancial is a free bridge that files both.",
+          "Several plans are £0. PaTMa is free for one unit, GetGround Basic is free, and Landlord Studio MTD Go is £0 a month plus £5 per submission. In November 2026 HMRC listed all three for quarterly updates only. Clear Books, Pandle, Zoho Books and Sage Sole Trader have £0 plans and are listed for the tax return too, and flonancial is a free bridge that files both.",
       },
       {
         question: "Do I need MTD software if I only have one buy-to-let?",
@@ -689,7 +689,7 @@ export const segmentPages: LaunchPage[] = [
           "Pandle: £0 with no time limit. Pandle Pro is £5 + VAT a month. Also listed as bridging software.",
           "Clear Books: free plans for sole traders, UK property and foreign property (one property). Paid plans start at £5 a month.",
           "Zoho Books Free: £0, and Zoho lists MTD for Income Tax for sole traders and landlords on it. Listed for foreign property. Add-ons are not available on the free plan.",
-          "QuickFile: a free plan, with Power User at £60 + VAT a year. Bank feeds are an extra £15 + VAT a year.",
+          "QuickFile: bookkeeping is free under 1,000 entries a year, but MTD filing needs Power User at £60 + VAT a year (checked 4 December 2026). Bank feeds are an extra £15 + VAT a year.",
           "flonancial: a free spreadsheet bridge that files quarterly updates and the tax return, for straightforward cases under £90,000 a year before expenses.",
         ],
       },
@@ -722,7 +722,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "Which free MTD software files the tax return?",
         answer:
-          "On our shortlist: Sage Sole Trader Free, Pandle, Clear Books, Zoho Books, QuickFile and flonancial, plus FreeAgent and Monzo when you have the qualifying bank account. Each free plan has limits, so check them on the provider’s site.",
+          "On our shortlist: Sage Sole Trader Free, Pandle, Clear Books, Zoho Books and flonancial, plus FreeAgent and Monzo when you have the qualifying bank account. Each free plan has limits, so check them on the provider’s site.",
       },
       {
         question: "What is the catch with free MTD software?",
@@ -1422,14 +1422,14 @@ export const comparisonPages: ComparisonPage[] = [
     slug: "pandle-vs-quickfile",
     title: "Pandle vs QuickFile for MTD",
     description:
-      "Pandle vs QuickFile for MTD for Income Tax: two free plans that file the tax return, Pandle Pro at £5 + VAT a month against QuickFile at £60 + VAT a year.",
+      "Pandle vs QuickFile for MTD for Income Tax: Pandle’s free plan files the tax return, while QuickFile needs its £60 + VAT a year Power User plan to file.",
     h1: "Pandle vs QuickFile",
     lede:
-      "Both have a free plan and both are listed by HMRC for quarterly updates and the tax return, for sole traders and UK property. Pandle can also bridge a spreadsheet. QuickFile charges extra for bank feeds.",
+      "Both are listed by HMRC for quarterly updates and the tax return, for sole traders and UK property. Pandle files on its free plan; QuickFile needs Power User to file. Pandle can also bridge a spreadsheet. QuickFile charges extra for bank feeds.",
     paragraphs: [
       "Pandle’s free plan is £0 with no time limit. Pandle Pro is £5 + VAT a month. HMRC’s finder on 29 November 2026 listed Pandle’s free version for digital records and bridging, quarterly updates and the tax return. Check which features are on the free plan and which need Pro before you rely on it.",
-      "QuickFile has a free plan. Power User is £60 + VAT a year, which works out at £5 + VAT a month. Bank feeds are an extra £15 + VAT a year. HMRC’s finder on 29 November 2026 listed QuickFile for digital records, quarterly updates and the tax return. It was not listed as bridging software.",
-      "Neither was listed for foreign property. On price they are close: £5 + VAT a month for Pandle Pro, and the same for QuickFile Power User billed yearly, plus £15 + VAT a year if you want bank feeds.",
+      "QuickFile’s bookkeeping is free under 1,000 entries a year, but its own MTD guide says you cannot submit MTD updates on the free plan (checked 4 December 2026). Power User is £60 + VAT a year, which works out at £5 + VAT a month, and does not renew automatically. Bank feeds are an extra £15 + VAT a year. HMRC’s finder on 29 November 2026 listed QuickFile for digital records, quarterly updates and the tax return. It was not listed as bridging software.",
+      "Neither was listed for foreign property. To file, Pandle is £0, and Pandle Pro is £5 + VAT a month. QuickFile is £60 + VAT a year for Power User, plus £15 + VAT a year if you want bank feeds.",
     ],
     pick: [
       {
@@ -1438,7 +1438,7 @@ export const comparisonPages: ComparisonPage[] = [
       },
       {
         name: "Choose QuickFile",
-        text: "You want long-standing free UK accounting software that files the return, and you are happy to enter transactions or pay for bank feeds.",
+        text: "You want long-standing UK accounting software at £60 + VAT a year to file, and you are happy to enter transactions or pay for bank feeds.",
       },
     ],
     ids: ["pandle", "quickfile"],
@@ -1446,7 +1446,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Are Pandle and QuickFile free for MTD?",
         answer:
-          "Both have a free plan, and HMRC lists both for quarterly updates and the tax return. Check which features each free plan includes before you rely on it.",
+          "Pandle files on its free plan. QuickFile’s bookkeeping is free, but MTD filing needs Power User at £60 + VAT a year. HMRC lists both for quarterly updates and the tax return.",
       },
       {
         question: "Which one can bridge a spreadsheet?",

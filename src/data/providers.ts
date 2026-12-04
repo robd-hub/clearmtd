@@ -688,21 +688,25 @@ export const providers: Provider[] = [
     freeViaBank: false,
     bankOffer: null,
     foreignProperty: false,
-    priceLabel: "£0, or £60 + VAT/year",
+    priceLabel: "£60 + VAT/year to file MTD",
     priceDetail:
-      "QuickFile has a free plan. Power User is £60 + VAT a year (£5 + VAT a month). Bank feeds are an extra £15 + VAT a year.",
-    sortMonthlyExVat: 0,
+      "Bookkeeping is free under 1,000 ledger entries a year, but MTD for Income Tax filing needs Power User, £60 + VAT a year (£72 including VAT), which covers quarterly updates and the final declaration. QuickFile’s own MTD guide says you cannot submit on the free plan. Power User does not renew automatically. Bank feeds are an extra £15 + VAT a year. Checked 4 December 2026.",
+    sortMonthlyExVat: 5,
     under15: true,
     priceVerified: "provider",
     bestFor:
-      "Sole traders and UK landlords who want long-standing free UK accounting software that files the tax return.",
+      "Sole traders and UK landlords who want low-cost UK accounting software that files the tax return.",
     watchOut:
-      "Bank feeds cost extra. Not listed for foreign property or as bridging software.",
+      "MTD filing needs the £60 + VAT a year Power User plan, even on a small free account, and it does not renew automatically. Bank feeds cost extra. Not listed for foreign property or as bridging software.",
     hmrc: "HMRC finder, 29 November 2026: QuickFile Accounting Software, paid version, digital records, quarterly updates and the tax return, for sole traders and UK property.",
     sources: [
       {
         label: "QuickFile pricing (checked 29 November 2026)",
         url: "https://www.quickfile.co.uk/home/pricing",
+      },
+      {
+        label: "QuickFile MTD for Income Tax step-by-step guide (checked 4 December 2026)",
+        url: "https://support.quickfile.co.uk/t/mtd-for-income-tax-in-quickfile-step-by-step-guide/66541",
       },
       {
         label: "HMRC software finder (checked 29 November 2026)",
