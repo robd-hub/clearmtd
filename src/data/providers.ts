@@ -471,8 +471,8 @@ export const providers: Provider[] = [
     hmrc: "HMRC finder, 4 December 2026: Landlord Studio, paid version, digital records and bridging, quarterly updates, UK and foreign property.",
     sources: [
       {
-        label: "HMRC software finder (checked 4 December 2026)",
-        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+        label: "HMRC software finder: Landlord Studio (checked 4 December 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3336",
       },
       {
         label: "Landlord Studio pricing",
