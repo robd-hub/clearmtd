@@ -457,7 +457,7 @@ export const providers: Provider[] = [
     bridging: true,
     freeViaBank: false,
     bankOffer: null,
-    foreignProperty: false,
+    foreignProperty: true,
     priceLabel: "£0 + £5 per submission, or Pro from £12 + VAT/month",
     priceDetail:
       "MTD Go is £0 a month for up to 3 units, then £5 per MTD submission. The pricing page does not add VAT to that £5 fee. Four quarterly updates are £20 in a tax year. Pro is £15 + VAT a month, or £12 + VAT a month billed annually (£144 + VAT a year), with submissions included, 3 units, then £1.20 + VAT per extra unit. Pro Plus is £30 + VAT a month, or £24 + VAT a month billed annually (£288 + VAT a year). 14-day Pro trial, no card to start.",
@@ -467,9 +467,13 @@ export const providers: Provider[] = [
     bestFor:
       "Landlords with one to three UK properties who want a free-to-start record and will pay £5 each time they send a quarterly update.",
     watchOut:
-      "On 14 November 2026 HMRC’s finder listed Landlord Studio for quarterly updates only, not the tax return. Landlord Studio’s own pages talk about keeping records ready for the final declaration — that is not the same as HMRC listing the product to submit it. Not listed for sole-trader income or foreign property. Budget a second tool for 31 January.",
-    hmrc: "HMRC finder, 14 November 2026: Landlord Studio, paid version, digital records and bridging, quarterly updates, UK property only.",
+      "On 4 December 2026 HMRC’s finder listed Landlord Studio for quarterly updates only, not the tax return. Landlord Studio’s own pages talk about keeping records ready for the final declaration — that is not the same as HMRC listing the product to submit it. Not listed for sole-trader income. Budget a second tool for 31 January.",
+    hmrc: "HMRC finder, 4 December 2026: Landlord Studio, paid version, digital records and bridging, quarterly updates, UK and foreign property.",
     sources: [
+      {
+        label: "HMRC software finder (checked 4 December 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
       {
         label: "Landlord Studio pricing",
         url: "https://www.landlordstudio.com/uk/pricing",
