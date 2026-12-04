@@ -81,7 +81,7 @@ export function DeadlineChecker({ variant = "compact" }: { variant?: "compact" |
           </h2>
           <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
             Qualifying income is gross self-employment plus property income, before expenses.
-            HMRC’s test is “more than” the threshold, on an earlier tax return — not profit, and not a guess about this year.
+            HMRC’s test is “more than” the threshold, on an earlier tax return. It is not profit, and not a guess about this year.
           </p>
         </div>
         {variant === "compact" ? (
