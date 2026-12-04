@@ -12,6 +12,7 @@ export function SiteFooter() {
         { href: "/compare", label: "Compare up to 3" },
         { href: "/software", label: "Software A to Z" },
         { href: "/how-we-test", label: "How we test" },
+        { href: "/badger-score", label: "How the Badger Score works" },
         { href: "/quarterly-totals-template", label: "Free quarterly spreadsheet" },
         { href: "/embed", label: "Embed the checker" },
         { href: "/guides", label: "All guides" },

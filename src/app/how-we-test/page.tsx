@@ -82,7 +82,7 @@ export default function HowWeTestPage() {
         <section id="badger-score" className="scroll-mt-6">
           <h2 className="font-heading text-3xl tracking-tight">The Badger Score</h2>
           <p className="mt-3">
-            The Badger Score is our own mark out of 100. Each tool is marked on what it is built for, so a spreadsheet bridging tool is not marked down for lacking bank feeds it never claims to offer. We score the tool as a whole: a feature on any plan counts, and value uses the cheapest plan that files. The card says when a feature needs a paid plan.
+            The Badger Score is our own mark out of 100. The full marking guide, with what earns each mark and how software providers can send corrections, is on <Link href="/badger-score" className="font-medium text-primary hover:underline">How the Badger Score works</Link>. Each tool is marked on what it is built for, so a spreadsheet bridging tool is not marked down for lacking bank feeds it never claims to offer. We score the tool as a whole: a feature on any plan counts, and value uses the cheapest plan that files. The card says when a feature needs a paid plan.
           </p>
           <p className="mt-3">
             Scores come in three kinds, and each card says which one it shows:

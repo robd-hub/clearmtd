@@ -154,7 +154,7 @@ export default async function SoftwareProfilePage({
               </h2>
               <p className="text-sm leading-6 text-muted-foreground">
                 {testKindLabel[test.kind]} on {test.date}: {testKindDetail[test.kind]}. {test.howFar} We never connect to HMRC or link a bank account.{" "}
-                <Link href="/how-we-test#badger-score" className="font-medium text-primary hover:underline">
+                <Link href="/badger-score" className="font-medium text-primary hover:underline">
                   How the score works
                 </Link>
               </p>
