@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PickRules } from "@/components/badger-picks";
+import { BadgerChart } from "@/components/badger-chart";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
@@ -8,6 +9,7 @@ import { VerifiedStamp } from "@/components/verified-stamp";
 import { scoreCheckedLabel, scoreCriteria } from "@/data/badger-scores";
 import { badgerTests, testedCriteria } from "@/data/badger-tests";
 import { providers, yearEndLabel } from "@/data/providers";
+import { affiliatePartnerNames, joinNames } from "@/lib/links";
 import { badgerPicks } from "@/lib/picks";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta } from "@/lib/seo";
 
@@ -47,15 +49,18 @@ export default function HowWeTestPage() {
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <JsonLd data={faqJsonLd(faqs)} />
       <Breadcrumbs items={crumbs} />
-      <header className="mt-6">
-        <h1 className="font-heading text-4xl tracking-tight text-foreground sm:text-5xl">
-          How we test
-        </h1>
-        <p className="mt-4 text-lg leading-8 text-muted-foreground">
-          MTDbadger is an independent guide. HMRC recognition is a technical listing, not a recommendation, and it is not an endorsement of this website.
-        </p>
-        <VerifiedStamp className="mt-4" />
-      </header>
+      <div className="mt-6 flex max-w-none! flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <header className="max-w-3xl">
+          <h1 className="font-heading text-4xl tracking-tight text-foreground sm:text-5xl">
+            How we test
+          </h1>
+          <p className="mt-4 text-lg leading-8 text-muted-foreground">
+            MTDbadger is an independent guide. HMRC recognition is a technical listing, not a recommendation, and it is not an endorsement of this website.
+          </p>
+          <VerifiedStamp className="mt-4" />
+        </header>
+        <BadgerChart className="w-40 self-center sm:w-48 lg:w-56" />
+      </div>
 
       <div className="mt-8 space-y-8 text-base leading-7">
         <section>
@@ -185,8 +190,13 @@ export default function HowWeTestPage() {
         <section id="affiliate-links" className="scroll-mt-6">
           <h2 className="font-heading text-3xl tracking-tight">Affiliate links</h2>
           <p className="mt-3">
-            Some buttons may take you to a provider through an affiliate link. If you then buy, we may earn a commission, at no extra cost to you. Every affiliate button is labelled Affiliate link, and every other button says Direct link. Commission does not change the order, the badges, or which tools are on the list, and no provider can pay to be included or to move up.
+            Some buttons may take you to a provider through an affiliate link. If you then buy, we may earn a commission, at no extra cost to you. Every affiliate button is labelled Affiliate link, and every other button says Direct link. Commission does not change the order, the Badger Scores, the badges, or which tools are on the list, and no provider can pay to be included or to move up.
           </p>
+          {affiliatePartnerNames().length > 0 ? (
+            <p className="mt-3">
+              We currently have an affiliate link with {joinNames(affiliatePartnerNames())}. If you sign up through it, we may earn a commission. Its score and its place in the list are worked out with the same rules as every other tool, from the provider’s published pages and HMRC’s listing.
+            </p>
+          ) : null}
         </section>
       </div>
 

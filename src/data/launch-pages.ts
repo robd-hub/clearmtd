@@ -45,6 +45,25 @@ const home: RelatedLink = {
   description: "Filter the full shortlist by income type, year-end filing, bank deals and price.",
 };
 
+/** Capital Gains Tax on selling a rental. Checked on GOV.UK on 2 December 2026. */
+const cgtGovUk =
+  "https://www.gov.uk/report-and-pay-your-capital-gains-tax/if-you-sold-a-property-in-the-uk-on-or-after-6-april-2020";
+const cgtAccount = "https://www.tax.service.gov.uk/capital-gains-tax-uk-property/start";
+
+const cgtSection: Section = {
+  heading: "Selling a rental property is a separate return",
+  paragraphs: [
+    `If you sell a UK residential property, such as a buy-to-let, and there is Capital Gains Tax to pay, GOV.UK says you must report and pay it within 60 days of completing the sale. You may have to pay interest and a penalty if you are late. [Read HMRC’s rules on GOV.UK](${cgtGovUk}).`,
+    `This is not part of Making Tax Digital. It is not a quarterly update and it is not the year-end return. You report it in HMRC’s own [Capital Gains Tax on UK property account](${cgtAccount}), so do not expect your MTD software to send it. GOV.UK says a UK resident does not need to report online if their total gains are less than the tax-free allowance. [Work out your gain](https://www.gov.uk/tax-sell-property/work-out-your-gain) first. Checked on GOV.UK on 2 December 2026.`,
+  ],
+};
+
+const cgtFaq: Faq = {
+  question: "Do I report Capital Gains Tax on a rental sale through MTD?",
+  answer:
+    "No. Selling a UK residential property with Capital Gains Tax to pay needs a separate report, and the tax paid, within 60 days of completion. You do it in HMRC’s Capital Gains Tax on UK property account, not in your MTD software. Checked on GOV.UK on 2 December 2026.",
+};
+
 export const segmentPages: LaunchPage[] = [
   {
     path: "/best-mtd-software-for-landlords",
@@ -84,6 +103,7 @@ export const segmentPages: LaunchPage[] = [
           "Landlord Vision’s Starter price has been shown as both £19.97 and £21.97 before VAT. Treat anything above that as “check the live page”. Provestor’s service levels change the price — this site will not pretend the October catalogue figure is today’s rate.",
         ],
       },
+      cgtSection,
     ],
     faqs: [
       {
@@ -106,6 +126,7 @@ export const segmentPages: LaunchPage[] = [
         answer:
           "Employment income does not count towards the threshold. If the only qualifying income is the rent, compare that gross rent with the thresholds. You still report the job on the year-end return. If the rent is over the threshold that applies to you, you need recognised software for the property records and quarterly updates.",
       },
+      cgtFaq,
     ],
     related: [
       {
@@ -245,6 +266,7 @@ export const segmentPages: LaunchPage[] = [
           "£25,000 of gross rent plus £27,000 of gross freelance income is £52,000 of qualifying income. On the 2024 to 2025 return, that is the April 2026 group. Employment, dividends, pensions and a partnership profit share are not in the sum. [The worked example and the exclusions are in the combined-income guide](/guides/mtd-combined-rental-and-self-employed-income).",
         ],
       },
+      cgtSection,
     ],
     faqs: [
       {
@@ -267,6 +289,7 @@ export const segmentPages: LaunchPage[] = [
         answer:
           "Sage Sole Trader Free can record landlord income and self-employment, with one business on the free plan and others on the £7 + VAT plan. FreeAgent can be free for one income stream per qualifying NatWest Group or Mettle account. Coconut can be free for two years with a new Zempler account opened through Coconut.",
       },
+      cgtFaq,
     ],
     related: [
       {
@@ -420,6 +443,7 @@ export const segmentPages: LaunchPage[] = [
         heading: "What the spreadsheet still has to do",
         paragraphs: [
           "Bridging does not relax the digital-record rules. Income and expenses for the self-employment or property business need to be in the spreadsheet, and the bridge has to be able to read the file you actually keep. VitalTax maps cells inside Excel. 123 Sheets links its worksheet to the file. Coconut wants its template. A private workbook that none of them can read is not “MTD ready” just because a bridge exists.",
+          "If you are starting a spreadsheet from scratch, our free [quarterly totals spreadsheet](/quarterly-totals-template) uses HMRC’s own categories and works out the running totals for each update. Check that your chosen bridge can read its layout before you rely on it.",
         ],
       },
     ],
@@ -593,6 +617,7 @@ export const segmentPages: LaunchPage[] = [
           "If one of your lets is overseas, filter for foreign property. Hammock, Xero, Clear Books, Zoho Books, Taxfix and Landlord Vision were listed for it. Clear Books’ free foreign property plan covers one property. PaTMa, Landlord Studio and GetGround were not listed for overseas lets.",
         ],
       },
+      cgtSection,
     ],
     faqs: [
       {
@@ -615,6 +640,7 @@ export const segmentPages: LaunchPage[] = [
         answer:
           "Yes, if bridging software sends the figures. Hammock, Landlord Studio, GetGround and flonancial were listed as bridging software. The [bridging page](/mtd-bridging-software-for-spreadsheets) has the full list.",
       },
+      cgtFaq,
     ],
     related: [
       {
@@ -891,7 +917,7 @@ export const comparisonPages: ComparisonPage[] = [
     paragraphs: [
       "FreeAgent’s sole trader price is £19 + VAT a month or £190 + VAT a year. The unincorporated landlord price is £10 + VAT a month or £100 + VAT a year. It is £0 with NatWest, RBS or Ulster Bank for as long as you keep the account, or with Mettle if you transact monthly. One income stream needs one account. There is no bridging and no foreign-property listing in the checks we used.",
       "Coconut MTD Filing is £129.99 a year, or up to £21.99 a month billed monthly (the pricing page does not label the two figures clearly), and includes quarterly updates and the annual submission. Whether VAT is added is not stated clearly. Bridging is £49.99 a year, with the year-end declaration shown as a £49.99 add-on on the pricing page and described as included in a help article from 23 September 2026. New Zempler customers can get two years free if they open the account through Coconut and deposit within seven days.",
-      "Neither link on this site is an affiliate link unless you add one in the config. The order of the two cards follows the same year-end-then-price rule as the rest of the finder.",
+      "Neither link on this page is an affiliate link. The order of the two cards follows the same year-end-then-price rule as the rest of the finder.",
     ],
     pick: [
       {

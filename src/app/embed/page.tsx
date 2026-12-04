@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { CopyCode } from "@/components/copy-code";
+import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { siteConfig } from "@/config/site";
-import { breadcrumbJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
 
 const title = "Free MTD Start-Date Checker for Your Website";
 const description =
-  "Add MTDbadger’s free Making Tax Digital start-date checker to your accountancy or landlord website. Copy one snippet. No sign-up, no tracking, no cost.";
+  "For accountants and bookkeepers: add MTDbadger’s free Making Tax Digital start-date checker to your website. Copy one snippet. No sign-up, no tracking, no cost.";
 
 export const metadata: Metadata = pageMeta({ title, description, path: "/embed" });
 
@@ -30,30 +32,50 @@ addEventListener("message", function (e) {
 });
 </script>`;
 
-function CodeBox({ label, code, rows }: { label: string; code: string; rows: number }) {
-  return (
-    <label className="mt-3 block">
-      <span className="sr-only">{label}</span>
-      <textarea
-        readOnly
-        rows={rows}
-        value={code}
-        spellCheck={false}
-        className="w-full rounded-lg border border-border bg-card p-3 font-mono text-xs leading-5 text-foreground"
-      />
-    </label>
-  );
-}
+const steps = [
+  "Press “Copy code” under the embed code.",
+  "On your website, open the page you want it on and add an HTML or “embed code” block. In WordPress this is the Custom HTML block.",
+  "Paste the code into that block, keep the credit line under the checker, and publish.",
+];
+
+const faqs = [
+  {
+    question: "Does it cost anything?",
+    answer:
+      "No. The checker is free to embed and there is nothing to sign up for. We only ask that you keep the short credit line under it.",
+  },
+  {
+    question: "Does it collect my clients’ details?",
+    answer:
+      "No. Your visitors only press two buttons, and nothing they choose is sent anywhere. The frame sets no cookies and runs no analytics or adverts.",
+  },
+  {
+    question: "Will the answers stay up to date?",
+    answer:
+      "Yes. The frame loads from our site, so when HMRC dates or guidance change and we update our own checker, your copy changes too. You do not need to re-copy anything.",
+  },
+  {
+    question: "Is it tax advice?",
+    answer:
+      "No. It gives the general start date for an income band, based on GOV.UK guidance, and links to GOV.UK in every answer. Your own advice to clients still comes first.",
+  },
+  {
+    question: "Something looks wrong. Who do I tell?",
+    answer:
+      "Please use our contact page. We check MTD dates and thresholds against GOV.UK and correct anything that is wrong.",
+  },
+];
 
 export default function EmbedPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <JsonLd data={webPageJsonLd({ name: title, description, path: "/embed" })} />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd data={faqJsonLd(faqs)} />
       <Breadcrumbs items={crumbs} />
 
       <header className="mt-6 max-w-3xl">
-        <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">For accountants and landlord sites</p>
+        <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">For accountants, bookkeepers and landlord sites</p>
         <h1 className="mt-2 font-heading text-4xl tracking-tight text-balance text-foreground sm:text-5xl">
           Put the MTD start-date checker on your website
         </h1>
@@ -76,15 +98,20 @@ export default function EmbedPage() {
         <section>
           <h2 className="font-heading text-3xl tracking-tight">Add it to your site</h2>
           <p className="mt-3 text-base leading-7 text-foreground">
-            Copy this into any page that accepts HTML, such as a WordPress Custom HTML block. Please keep the credit line under the checker.
+            It takes about two minutes, and you do not need a developer.
           </p>
-          <CodeBox label="Embed code" code={snippet} rows={6} />
+          <ol className="mt-3 list-decimal space-y-1 pl-5 text-base leading-7 text-foreground">
+            {steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+          <CopyCode label="Embed code" code={snippet} rows={6} />
 
           <h3 className="mt-6 font-heading text-xl tracking-tight">Optional: fit the height automatically</h3>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
             The answer is longer than the empty checker. If your site allows scripts, add this once on the same page and the frame will grow to fit. Without it, the frame scrolls.
           </p>
-          <CodeBox label="Auto-height code" code={resizeSnippet} rows={10} />
+          <CopyCode label="Auto-height code" code={resizeSnippet} rows={10} />
 
           <h3 className="mt-6 font-heading text-xl tracking-tight">What you get</h3>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-foreground">
@@ -99,6 +126,13 @@ export default function EmbedPage() {
           </p>
         </section>
       </div>
+
+      <section className="mt-12 max-w-3xl">
+        <h2 className="font-heading text-3xl tracking-tight">Questions from accountants</h2>
+        <div className="mt-4">
+          <FaqList faqs={faqs} />
+        </div>
+      </section>
     </div>
   );
 }

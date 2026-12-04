@@ -12,6 +12,7 @@ const shareImage = {
 
 const organizationId = `${siteConfig.url}/#organization`;
 const websiteId = `${siteConfig.url}/#website`;
+const authorId = `${siteConfig.url}${siteConfig.author.bioPath}#person`;
 
 function absolute(path: string) {
   return path === "/" ? siteConfig.url : `${siteConfig.url}${path}`;
@@ -89,6 +90,24 @@ export function organizationJsonLd() {
     logo: `${siteConfig.url}/icon.png`,
     email: siteConfig.legal.contactEmail || undefined,
     description: siteConfig.description,
+    founder: { "@id": authorId },
+  };
+}
+
+/** The person who writes and checks the site, shown on /about. */
+export function personJsonLd() {
+  const { author } = siteConfig;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": authorId,
+    name: author.name,
+    url: `${siteConfig.url}${author.bioPath}`,
+    image: `${siteConfig.url}${author.photo}`,
+    description: author.bio[0],
+    jobTitle: "Founder, Designimp.com",
+    homeLocation: { "@type": "Place", name: "Lincoln, UK" },
+    sameAs: author.sameAs,
   };
 }
 
@@ -113,10 +132,13 @@ export function webPageJsonLd({
   name,
   description,
   path,
+  withAuthor = false,
 }: {
   name: string;
   description: string;
   path: string;
+  /** Set on pages that show the "Written by" line. */
+  withAuthor?: boolean;
 }) {
   return {
     "@context": "https://schema.org",
@@ -129,6 +151,7 @@ export function webPageJsonLd({
     dateModified: siteConfig.lastReviewed,
     isPartOf: { "@id": websiteId },
     publisher: { "@id": organizationId },
+    author: withAuthor ? { "@id": authorId } : undefined,
   };
 }
 

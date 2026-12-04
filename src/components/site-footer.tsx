@@ -12,6 +12,7 @@ export function SiteFooter() {
         { href: "/compare", label: "Compare up to 3" },
         { href: "/software", label: "Software A to Z" },
         { href: "/how-we-test", label: "How we test" },
+        { href: "/quarterly-totals-template", label: "Free quarterly spreadsheet" },
         { href: "/embed", label: "Embed the checker" },
         { href: "/guides", label: "All guides" },
       ],
@@ -20,6 +21,7 @@ export function SiteFooter() {
       title: "About",
       links: [
         { href: "/about", label: "About MTDbadger" },
+        { href: "/waiting-list", label: "Tool waiting list" },
         { href: "/contact", label: "Contact and corrections" },
         { href: "/privacy", label: "Privacy and cookies" },
         { href: "/terms", label: "Terms of use" },
