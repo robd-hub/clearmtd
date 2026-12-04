@@ -97,7 +97,7 @@ export function ProviderCard({
               : tested.map((entry) => `${entry.total} for ${audienceWord[entry.audience]}`).join(" · ")}
           </span>
           {" · "}
-          <Link href="/how-we-test#badger-score" className="underline decoration-border underline-offset-4 hover:text-foreground">
+          <Link href="/badger-score" className="underline decoration-border underline-offset-4 hover:text-foreground">
             {testKindLabel[test.kind]}, {test.short}: {testKindDetail[test.kind]}
           </Link>
         </p>
@@ -105,7 +105,7 @@ export function ProviderCard({
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           <span className="font-semibold text-foreground">Badger Score {badgerTotal(score)}/100</span>
           {" · "}
-          <Link href="/how-we-test#badger-score" className="underline decoration-border underline-offset-4 hover:text-foreground">
+          <Link href="/badger-score" className="underline decoration-border underline-offset-4 hover:text-foreground">
             desk score from published information, {scoreCheckedShort}
           </Link>
         </p>

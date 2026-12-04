@@ -38,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/embed", priority: 0.5, changeFrequency: "yearly" },
     { path: "/guides", priority: 0.6, changeFrequency: "monthly" },
     { path: "/how-we-test", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/badger-score", priority: 0.6, changeFrequency: "monthly" },
     { path: "/about", priority: 0.4, changeFrequency: "yearly" },
     { path: siteConfig.author.bioPath, priority: 0.3, changeFrequency: "yearly" },
     { path: "/contact", priority: 0.3, changeFrequency: "yearly" },
