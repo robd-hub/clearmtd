@@ -190,7 +190,7 @@ export default function HowWeTestPage() {
         <section id="affiliate-links" className="scroll-mt-6">
           <h2 className="font-heading text-3xl tracking-tight">Affiliate links</h2>
           <p className="mt-3">
-            Some buttons may take you to a provider through an affiliate link. If you then buy, we may earn a commission, at no extra cost to you. Every affiliate button is labelled Affiliate link, and every other button says Direct link. Commission does not change the order, the Badger Scores, the badges, or which tools are on the list, and no provider can pay to be included or to move up.
+            Some buttons may take you to a provider through an affiliate link. If you then buy, we may earn a commission, at no extra cost to you. Commission does not change the order, the Badger Scores, the badges, or which tools are on the list, and no provider can pay to be included or to move up.
           </p>
           {affiliatePartnerNames().length > 0 ? (
             <p className="mt-3">

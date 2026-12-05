@@ -50,7 +50,7 @@ Keep content in these data files rather than hard-coding it in components.
 - **No invented facts.** Never make up prices, plan limits, HMRC status or other claims. If a figure cannot be checked on the provider's own site, show "Check provider site" or "Pricing varies" and set `sortMonthlyExVat` to `null`.
 - **Cite the provider.** Every provider fact needs a `sources` entry pointing to the provider's own page (or HMRC/GOV.UK for HMRC status), not a third-party site.
 - **Update the verified date.** When provider data changes, update the check date in the provider's text and sources, and `verifiedLabel` in `src/config/site.ts`.
-- **Honest rankings.** Affiliate URLs must never change sort order, badges or which providers appear. Affiliate links use `rel="sponsored"` and are labelled.
+- **Honest rankings.** Affiliate URLs must never change sort order, badges or which providers appear. Affiliate links use `rel="sponsored"`. The owner decided (Dec 2026) not to label buttons; the footer, About, How we test and Terms carry the affiliate disclosure.
 - **Never fabricate contact or legal details** (names, emails, addresses, ICO numbers). Leave a value empty and ask the owner.
 - **Not HMRC.** Keep the "not HMRC, not GOV.UK" disclosure. Check MTD thresholds and dates against GOV.UK before changing them.
 - **Deploys.** Do not deploy from a local machine. Changes go through a pull request to `main`; putting a build live needs a manual promote in Vercel by the owner.

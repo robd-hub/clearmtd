@@ -20,7 +20,7 @@ export const siteConfig = {
    */
   lastReviewed: "2026-12-04",
   disclosure:
-    "MTDbadger is an independent UK guide. We are not HMRC and we are not GOV.UK. Where a button says Affiliate link, we may earn a commission if you visit that provider, at no extra cost to you. Tools with no affiliate link — including Hammock and FreeAgent — are ordered with the same rules as every other tool: year-end filing first, then a lower ongoing price.",
+    "MTDbadger is an independent UK guide. We are not HMRC and we are not GOV.UK. Some buttons to providers are affiliate links. If you visit a provider through one, we may earn a commission, at no extra cost to you. Tools with no affiliate link — including Hammock and FreeAgent — are ordered with the same rules as every other tool: year-end filing first, then a lower ongoing price.",
   /**
    * Legal and contact details shown on /about, /contact, /privacy and /terms.
    * Empty optional values are left off the pages.
@@ -103,9 +103,6 @@ export const siteConfig = {
     /** Landlord Studio UK referral programme, approved December 2026. */
     "landlord-studio": "https://www.landlordstudio.com/uk?refer=mtdbadger",
   } as Record<string, string>,
-  /** Plain disclosure shown next to every affiliate button. */
-  affiliateNote:
-    "We may earn a commission if you sign up through this link. It does not change scores or rankings.",
 };
 
 export type SiteConfig = typeof siteConfig;
