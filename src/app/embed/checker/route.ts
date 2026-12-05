@@ -126,7 +126,14 @@ const script = `
     }
     return null;
   }
-  function postHeight(){ try { parent.postMessage({ mtdbadgerHeight: document.documentElement.scrollHeight }, "*"); } catch (e) {} }
+  // Report the height of the checker itself. The page's scrollHeight is never less than the frame, so it could not shrink.
+  var lastHeight = 0;
+  function postHeight(){
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
+    if (!h || h === lastHeight) return;
+    lastHeight = h;
+    try { parent.postMessage({ mtdbadgerHeight: h }, "*"); } catch (e) {}
+  }
   function render(){
     out.textContent = "";
     out.style.animation = "none"; void out.offsetWidth; out.style.animation = "";
@@ -162,6 +169,7 @@ const script = `
       render();
     });
   });
+  if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
   addEventListener("load", postHeight);
   addEventListener("resize", postHeight);
   postHeight();

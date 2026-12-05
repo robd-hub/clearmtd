@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CopyCode } from "@/components/copy-code";
+import { EmbedPreview } from "@/components/embed-preview";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { siteConfig } from "@/config/site";
@@ -20,14 +21,17 @@ const crumbs = [
 
 const embedUrl = `${siteConfig.url}/embed/checker`;
 
-const snippet = `<iframe src="${embedUrl}" title="MTD start-date checker" width="100%" height="780" style="border:0;max-width:720px" loading="lazy"></iframe>
-<p>by <a href="${siteConfig.url}/">${siteConfig.name}</a></p>`;
+// Tall enough for the longest answer in a frame 600px or wider, so nothing is cut off
+// on sites that strip the script. With the script, the frame fits each answer exactly.
+const fallbackHeight = 1100;
 
-const resizeSnippet = `<script>
+const snippet = `<iframe src="${embedUrl}" title="MTD start-date checker" width="100%" height="${fallbackHeight}" style="border:0;max-width:720px" loading="lazy"></iframe>
+<p>by <a href="${siteConfig.url}/">${siteConfig.name}</a></p>
+<script>
 addEventListener("message", function (e) {
   if (e.origin !== "${siteConfig.url}" || !e.data || !e.data.mtdbadgerHeight) return;
-  document.querySelectorAll('iframe[src^="${embedUrl}"]').forEach(function (f) {
-    f.style.height = e.data.mtdbadgerHeight + "px";
+  document.querySelectorAll("iframe").forEach(function (f) {
+    if (f.contentWindow === e.source) f.style.height = e.data.mtdbadgerHeight + "px";
   });
 });
 </script>`;
@@ -92,12 +96,7 @@ export default function EmbedPage() {
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
         <section>
           <h2 className="font-heading text-3xl tracking-tight">Preview</h2>
-          <iframe
-            src="/embed/checker"
-            title="MTD start-date checker preview"
-            className="mt-3 h-[780px] w-full rounded-xl border-0"
-            loading="lazy"
-          />
+          <EmbedPreview src="/embed/checker" title="MTD start-date checker preview" initialHeight={780} />
         </section>
 
         <section>
@@ -110,13 +109,10 @@ export default function EmbedPage() {
               <li key={step}>{step}</li>
             ))}
           </ol>
-          <CopyCode label="Embed code" code={snippet} rows={6} />
-
-          <h3 className="mt-6 font-heading text-xl tracking-tight">Optional: fit the height automatically</h3>
+          <CopyCode label="Embed code" code={snippet} rows={12} />
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            The answer is longer than the empty checker. If your site allows scripts, add this once on the same page and the frame will grow to fit. Without it, the frame scrolls.
+            The short script in the code makes the checker grow and shrink to fit each answer. If your site removes scripts, the checker still works: it is tall enough for the longest answer on most screens, and scrolls on small phones.
           </p>
-          <CopyCode label="Auto-height code" code={resizeSnippet} rows={10} />
 
           <h3 className="mt-6 font-heading text-xl tracking-tight">What you get</h3>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-foreground">
