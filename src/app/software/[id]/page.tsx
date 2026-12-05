@@ -6,6 +6,7 @@ import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { ProviderCard } from "@/components/provider-card";
 import { VerifiedStamp } from "@/components/verified-stamp";
+import { VisitProviderButton } from "@/components/visit-provider-button";
 import {
   profileAlternatives,
   profileComparisons,
@@ -104,6 +105,7 @@ export default async function SoftwareProfilePage({
           {provider.name} for MTD for Income Tax
         </h1>
         <p className="mt-4 text-lg leading-8 text-muted-foreground">{profileLede(provider)}</p>
+        <VisitProviderButton provider={provider} className="mt-6" />
         <VerifiedStamp className="mt-4" />
       </header>
 
@@ -260,7 +262,7 @@ export default async function SoftwareProfilePage({
           </section>
         </div>
 
-        <aside className="lg:pt-14">
+        <aside className="lg:self-start lg:pt-14">
           <ProviderCard provider={provider} showProfileLink={false} />
         </aside>
       </div>
