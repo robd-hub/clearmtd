@@ -1,7 +1,5 @@
-import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/config/site";
 import type { Provider } from "@/data/providers";
 import { getOutboundUrl, isAffiliateLink, outboundRel } from "@/lib/links";
 import { cn } from "@/lib/utils";
@@ -34,15 +32,6 @@ export function VisitProviderButton({
         Visit {provider.name}
         <ExternalLink aria-hidden />
       </Button>
-      <span className="text-xs text-muted-foreground">{affiliate ? "Affiliate link" : "Direct link"}</span>
-      {affiliate ? (
-        <p className="w-full text-xs leading-5 text-muted-foreground">
-          {siteConfig.affiliateNote}{" "}
-          <Link href="/how-we-test#affiliate-links" className="font-medium text-primary hover:underline">
-            How we rank
-          </Link>
-        </p>
-      ) : null}
     </div>
   );
 }

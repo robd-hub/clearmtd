@@ -12,7 +12,6 @@ import {
 } from "@/data/providers";
 import { badgerTotal, getBadgerScore, scoreCheckedShort } from "@/data/badger-scores";
 import { audienceWord, getBadgerTest, testedScores, testKindDetail, testKindLabel } from "@/data/badger-tests";
-import { siteConfig } from "@/config/site";
 import { getOutboundUrl, isAffiliateLink, outboundRel } from "@/lib/links";
 import { getPickFor } from "@/lib/picks";
 
@@ -182,17 +181,6 @@ export function ProviderCard({
           Visit {provider.name}
           <ExternalLink aria-hidden />
         </Button>
-        <span className="text-xs text-muted-foreground">
-          {affiliate ? "Affiliate link" : "Direct link"}
-        </span>
-        {affiliate ? (
-          <p className="w-full text-xs leading-5 text-muted-foreground">
-            {siteConfig.affiliateNote}{" "}
-            <Link href="/how-we-test#affiliate-links" className="font-medium text-primary hover:underline">
-              How we rank
-            </Link>
-          </p>
-        ) : null}
         {showProfileLink ? (
           <Link
             href={`/software/${provider.id}`}

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { BadgerMark } from "@/components/badger-mark";
 import { MobileNav } from "@/components/mobile-nav";
-import { siteConfig } from "@/config/site";
 
 const links = [
   { href: "/", label: "Finder" },
@@ -39,17 +38,6 @@ export function SiteHeader() {
           ))}
         </nav>
         <MobileNav />
-      </div>
-      <div className="border-t border-border">
-        <p className="mx-auto max-w-6xl px-4 py-2 text-xs leading-5 text-muted-foreground sm:px-6">
-          {siteConfig.shortDisclosure}{" "}
-          <Link
-            href="/how-we-test#affiliate-links"
-            className="font-medium whitespace-nowrap text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
-          >
-            How we rank
-          </Link>
-        </p>
       </div>
     </header>
   );

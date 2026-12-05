@@ -2382,6 +2382,6 @@ export const homeFaqs: Faq[] = [
   {
     question: "Do you earn money if I click through?",
     answer:
-      "Only if that provider’s button says Affiliate link. Those URLs are set in one config file and are off until you add them. A direct link goes to the provider’s own site and pays this guide nothing. The click does not change the price you are charged.",
+      "Only if that provider’s button is an affiliate link. A direct link goes to the provider’s own site and pays this guide nothing. The click does not change the price you are charged.",
   },
 ];

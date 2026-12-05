@@ -4,7 +4,6 @@ import {
   getProvider,
   yearEndLabel,
 } from "@/data/providers";
-import { siteConfig } from "@/config/site";
 import { getOutboundUrl, isAffiliateLink, outboundRel } from "@/lib/links";
 
 export function ComparisonTable({ ids }: { ids: string[] }) {
@@ -100,14 +99,6 @@ export function ComparisonTable({ ids }: { ids: string[] }) {
                   >
                     Visit {provider.name}
                   </Button>
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    {affiliate ? "Affiliate link" : "Direct link"}
-                  </p>
-                  {affiliate ? (
-                    <p className="mt-1 max-w-[16rem] text-xs leading-5 text-muted-foreground">
-                      {siteConfig.affiliateNote}
-                    </p>
-                  ) : null}
                 </td>
               );
             })}

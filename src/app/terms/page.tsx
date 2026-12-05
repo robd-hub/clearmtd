@@ -48,7 +48,7 @@ export default function TermsPage() {
           heading: "Affiliate links",
           body: (
             <p>
-              Some links to providers may be affiliate links, and we may earn a commission if you buy. They are labelled Affiliate link, and they do not affect our rankings. See <Link href="/about">About</Link> for how the site makes money.
+              Some links to providers may be affiliate links, and we may earn a commission if you buy. They do not affect our rankings. See <Link href="/about">About</Link> for how the site makes money.
             </p>
           ),
         },

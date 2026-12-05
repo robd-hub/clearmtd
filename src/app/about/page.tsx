@@ -46,7 +46,7 @@ export default function AboutPage() {
             body: (
               <>
                 <p>
-                  Some buttons to providers may be affiliate links. If you follow one and buy, we may earn a commission, at no extra cost to you. Each of those buttons is labelled Affiliate link. Every other button is labelled Direct link.
+                  Some buttons to providers may be affiliate links. If you follow one and buy, we may earn a commission, at no extra cost to you.
                 </p>
                 {affiliatePartnerNames().length > 0 ? (
                   <p>
