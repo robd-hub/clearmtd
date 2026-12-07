@@ -99,6 +99,127 @@ export const siteVideos: SiteVideo[] = [
     seconds: 41,
     uploadDate: "2026-12-07",
   },
+  {
+    id: "how-the-badger-score-works",
+    path: "/badger-score",
+    title: "How the Badger Score works",
+    description:
+      "The seven things the Badger Score marks, how many points each is worth, and where the marks come from.",
+    width: 1280,
+    height: 720,
+    seconds: 52,
+    uploadDate: "2026-12-07",
+  },
+  {
+    id: "hammock-vs-landlord-studio",
+    path: "/compare/hammock-vs-landlord-studio",
+    title: "Hammock or Landlord Studio for Making Tax Digital?",
+    description:
+      "Price, HMRC listing and Badger Score for Hammock and Landlord Studio, and who each one suits.",
+    width: 720,
+    height: 1280,
+    seconds: 52,
+    uploadDate: "2026-12-07",
+  },
+  {
+    id: "hammock-vs-patma",
+    path: "/compare/hammock-vs-patma",
+    title: "Hammock or PaTMa for Making Tax Digital?",
+    description:
+      "Price, HMRC listing and Badger Score for Hammock and PaTMa, and who each one suits.",
+    width: 720,
+    height: 1280,
+    seconds: 47,
+    uploadDate: "2026-12-07",
+  },
+  {
+    id: "freeagent-vs-coconut",
+    path: "/compare/freeagent-vs-coconut",
+    title: "FreeAgent or Coconut for Making Tax Digital?",
+    description:
+      "Price, HMRC listing and Badger Score for FreeAgent and Coconut, and who each one suits.",
+    width: 720,
+    height: 1280,
+    seconds: 61,
+    uploadDate: "2026-12-07",
+  },
+  {
+    id: "xero-vs-quickbooks-mtd",
+    path: "/compare/xero-vs-quickbooks-mtd",
+    title: "Xero or QuickBooks for Making Tax Digital?",
+    description:
+      "Price, HMRC listing and Badger Score for Xero and QuickBooks, and who each one suits.",
+    width: 720,
+    height: 1280,
+    seconds: 52,
+    uploadDate: "2026-12-07",
+  },
+  {
+    id: "landlord-vision-vs-landlord-studio",
+    path: "/compare/landlord-vision-vs-landlord-studio",
+    title: "Landlord Vision or Landlord Studio for Making Tax Digital?",
+    description:
+      "Price, HMRC listing and Badger Score for Landlord Vision and Landlord Studio, and who each one suits.",
+    width: 720,
+    height: 1280,
+    seconds: 54,
+    uploadDate: "2026-12-07",
+  },
+  {
+    id: "freeagent-vs-xero",
+    path: "/compare/freeagent-vs-xero",
+    title: "FreeAgent or Xero for Making Tax Digital?",
+    description:
+      "Price, HMRC listing and Badger Score for FreeAgent and Xero, and who each one suits.",
+    width: 720,
+    height: 1280,
+    seconds: 55,
+    uploadDate: "2026-12-07",
+  },
+  {
+    id: "patma-vs-landlord-studio",
+    path: "/compare/patma-vs-landlord-studio",
+    title: "PaTMa or Landlord Studio for Making Tax Digital?",
+    description:
+      "Price, HMRC listing and Badger Score for PaTMa and Landlord Studio, and who each one suits.",
+    width: 720,
+    height: 1280,
+    seconds: 52,
+    uploadDate: "2026-12-07",
+  },
+  {
+    id: "quickbooks-vs-freeagent",
+    path: "/compare/quickbooks-vs-freeagent",
+    title: "QuickBooks or FreeAgent for Making Tax Digital?",
+    description:
+      "Price, HMRC listing and Badger Score for QuickBooks and FreeAgent, and who each one suits.",
+    width: 720,
+    height: 1280,
+    seconds: 57,
+    uploadDate: "2026-12-07",
+  },
+  {
+    id: "hammock-vs-landlord-vision",
+    path: "/compare/hammock-vs-landlord-vision",
+    title: "Hammock or Landlord Vision for Making Tax Digital?",
+    description:
+      "Price, HMRC listing and Badger Score for Hammock and Landlord Vision, and who each one suits.",
+    width: 720,
+    height: 1280,
+    seconds: 48,
+    uploadDate: "2026-12-07",
+  },
+  {
+    id: "pandle-vs-quickfile",
+    path: "/compare/pandle-vs-quickfile",
+    title: "Pandle or QuickFile for Making Tax Digital?",
+    description:
+      "Price, HMRC listing and Badger Score for Pandle and QuickFile, and who each one suits.",
+    width: 720,
+    height: 1280,
+    seconds: 53,
+    uploadDate: "2026-12-07",
+  },
 ];
 
 export function videoForPath(path: string) {
