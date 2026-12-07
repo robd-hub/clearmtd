@@ -5,7 +5,9 @@ import { CopyCode } from "@/components/copy-code";
 import { EmbedPreview } from "@/components/embed-preview";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
+import { SiteVideo } from "@/components/site-video";
 import { siteConfig } from "@/config/site";
+import { videoForPath } from "@/data/videos";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
 
 const title = "Free MTD Start-Date Checker for Your Website";
@@ -76,6 +78,7 @@ const faqs = [
 ];
 
 export default function EmbedPage() {
+  const video = videoForPath("/embed");
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <JsonLd data={webPageJsonLd({ name: title, description, path: "/embed" })} />
@@ -83,15 +86,18 @@ export default function EmbedPage() {
       <JsonLd data={faqJsonLd(faqs)} />
       <Breadcrumbs items={crumbs} />
 
-      <header className="mt-6 max-w-3xl">
-        <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">For accountants, bookkeepers and letting agents</p>
-        <h1 className="mt-2 font-heading text-4xl tracking-tight text-balance text-foreground sm:text-5xl">
-          Put the MTD start-date checker on your website
-        </h1>
-        <p className="mt-4 text-lg leading-8 text-muted-foreground">
-          Your clients pick an income band and whether they are a sole trader, a landlord or both. The checker shows their Making Tax Digital start date, the test HMRC uses, and what to do next. It is free, needs no sign-up, and sets no cookies.
-        </p>
-      </header>
+      <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <header className="max-w-3xl">
+          <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">For accountants, bookkeepers and letting agents</p>
+          <h1 className="mt-2 font-heading text-4xl tracking-tight text-balance text-foreground sm:text-5xl">
+            Put the MTD start-date checker on your website
+          </h1>
+          <p className="mt-4 text-lg leading-8 text-muted-foreground">
+            Your clients pick an income band and whether they are a sole trader, a landlord or both. The checker shows their Making Tax Digital start date, the test HMRC uses, and what to do next. It is free, needs no sign-up, and sets no cookies.
+          </p>
+        </header>
+        {video ? <SiteVideo video={video} className="lg:w-80" /> : null}
+      </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
         <section>

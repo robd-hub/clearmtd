@@ -9,9 +9,11 @@ import { FaqList } from "@/components/faq-list";
 import { InlineText } from "@/components/inline-text";
 import { JsonLd } from "@/components/json-ld";
 import { ProviderExplorer } from "@/components/provider-explorer";
+import { SiteVideo } from "@/components/site-video";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { comparisonPages, getComparison } from "@/data/launch-pages";
 import { getProvider } from "@/data/providers";
+import { videoForPath } from "@/data/videos";
 import {
   breadcrumbJsonLd,
   faqJsonLd,
@@ -47,6 +49,7 @@ export default async function ComparisonPage({
   const { slug } = await params;
   const page = getComparison(slug);
   if (!page) notFound();
+  const video = videoForPath(`/compare/${page.slug}`);
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Compare", path: "/compare" },
@@ -77,7 +80,11 @@ export default async function ComparisonPage({
           <p className="mt-4 text-lg leading-8 text-muted-foreground">{page.lede}</p>
           <VerifiedStamp className="mt-4" />
         </header>
-        <BadgerPointer className="w-56 self-center sm:w-64 lg:w-80" />
+        {video ? (
+          <SiteVideo video={video} caption={false} className="self-center sm:w-52 sm:shrink-0 lg:w-56" />
+        ) : (
+          <BadgerPointer className="w-56 self-center sm:w-64 lg:w-80" />
+        )}
       </div>
 
       <div className="mt-6 flex flex-wrap gap-3">

@@ -4,7 +4,9 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { DeadlineChecker } from "@/components/deadline-checker";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
+import { SiteVideo } from "@/components/site-video";
 import { VerifiedStamp } from "@/components/verified-stamp";
+import { videoForPath } from "@/data/videos";
 import { quarterlyDeadlines } from "@/lib/deadlines";
 import { siteConfig } from "@/config/site";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
@@ -61,6 +63,7 @@ const faqs = [
 ];
 
 export default function DeadlinePage() {
+  const video = videoForPath("/deadline-checker");
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <JsonLd
@@ -90,49 +93,52 @@ export default function DeadlinePage() {
         </p>
       </div>
 
-      <section className="mt-10 max-w-3xl">
-        <h2 className="font-heading text-3xl tracking-tight">The three thresholds</h2>
-        <div className="mt-4 overflow-x-auto rounded-xl border border-border bg-card">
-          <table className="w-full min-w-[36rem] text-left text-sm">
-            <thead>
-              <tr className="border-b border-border">
-                <th className="p-4 font-semibold">Tax year tested</th>
-                <th className="p-4 font-semibold">Qualifying income</th>
-                <th className="p-4 font-semibold">Start using MTD</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-b border-border">
-                <td className="p-4">2024 to 2025</td>
-                <td className="p-4">More than £50,000</td>
-                <td className="p-4">6 April 2026</td>
-              </tr>
-              <tr className="border-b border-border">
-                <td className="p-4">2025 to 2026</td>
-                <td className="p-4">More than £30,000</td>
-                <td className="p-4">6 April 2027</td>
-              </tr>
-              <tr>
-                <td className="p-4">2026 to 2027</td>
-                <td className="p-4">More than £20,000</td>
-                <td className="p-4">6 April 2028</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">
-          Source:{" "}
-          <a
-            className="font-medium text-primary underline decoration-primary/30 underline-offset-4"
-            href="https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GOV.UK — find out if and when you need to use MTD for Income Tax
-          </a>
-          . This table is a summary, not a substitute for that page.
-        </p>
-      </section>
+      <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,48rem)_18rem] lg:items-start lg:justify-between">
+        <section className="max-w-3xl">
+          <h2 className="font-heading text-3xl tracking-tight">The three thresholds</h2>
+          <div className="mt-4 overflow-x-auto rounded-xl border border-border bg-card">
+            <table className="w-full min-w-[36rem] text-left text-sm">
+              <thead>
+                <tr className="border-b border-border">
+                  <th className="p-4 font-semibold">Tax year tested</th>
+                  <th className="p-4 font-semibold">Qualifying income</th>
+                  <th className="p-4 font-semibold">Start using MTD</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-border">
+                  <td className="p-4">2024 to 2025</td>
+                  <td className="p-4">More than £50,000</td>
+                  <td className="p-4">6 April 2026</td>
+                </tr>
+                <tr className="border-b border-border">
+                  <td className="p-4">2025 to 2026</td>
+                  <td className="p-4">More than £30,000</td>
+                  <td className="p-4">6 April 2027</td>
+                </tr>
+                <tr>
+                  <td className="p-4">2026 to 2027</td>
+                  <td className="p-4">More than £20,000</td>
+                  <td className="p-4">6 April 2028</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+            Source:{" "}
+            <a
+              className="font-medium text-primary underline decoration-primary/30 underline-offset-4"
+              href="https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GOV.UK — find out if and when you need to use MTD for Income Tax
+            </a>
+            . This table is a summary, not a substitute for that page.
+          </p>
+        </section>
+        {video ? <SiteVideo video={video} /> : null}
+      </div>
 
       <section className="mt-10 max-w-3xl">
         <h2 className="font-heading text-3xl tracking-tight">Standard quarterly deadlines</h2>
