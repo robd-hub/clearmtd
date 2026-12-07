@@ -33,5 +33,5 @@ export default async function GuidePage({
   const { slug } = await params;
   const page = getGuide(slug);
   if (!page) notFound();
-  return <LaunchArticle page={page} />;
+  return <LaunchArticle page={page} articleFirst />;
 }

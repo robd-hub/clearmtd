@@ -10,11 +10,91 @@ import { VerifiedStamp } from "@/components/verified-stamp";
 import type { LaunchPage } from "@/data/launch-pages";
 import { videoForPath } from "@/data/videos";
 import { defaultFilters, filterProviders } from "@/lib/filters";
+import { cn } from "@/lib/utils";
 import { breadcrumbJsonLd, faqJsonLd, softwareListJsonLd, webPageJsonLd } from "@/lib/seo";
 
-export function LaunchArticle({ page }: { page: LaunchPage }) {
+/**
+ * Guides put the article first and the software tiles after it, because
+ * people arrive to read the article. Segment pages keep the tiles first.
+ */
+export function LaunchArticle({
+  page,
+  articleFirst = false,
+}: {
+  page: LaunchPage;
+  articleFirst?: boolean;
+}) {
   const video = videoForPath(page.path);
   const listed = filterProviders({ ...defaultFilters, ...page.preset }, page.onlyIds);
+  const explorer = (
+    <div className={articleFirst ? "mt-12" : "mt-8"}>
+      <ProviderExplorer
+        preset={page.preset}
+        onlyIds={page.onlyIds}
+        title={page.explorerTitle}
+        intro={page.explorerIntro}
+      />
+    </div>
+  );
+  const body = (
+    <div className={cn(
+      "grid gap-10 lg:grid-cols-[minmax(0,42rem)_18rem] lg:items-start",
+      articleFirst ? "mt-8" : "mt-12",
+    )}>
+      <div className="max-w-3xl space-y-8">
+        {video ? (
+          <section>
+            <h2 className="font-heading text-3xl tracking-tight text-foreground">The short version</h2>
+            <SiteVideo video={video} className="mt-4" />
+          </section>
+        ) : null}
+        {page.sections.map((section) => (
+          <section key={section.heading}>
+            <h2 className="font-heading text-3xl tracking-tight text-foreground">
+              {section.heading}
+            </h2>
+            {section.paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 48)} className="mt-3 text-base leading-7 text-foreground">
+                <InlineText text={paragraph} />
+              </p>
+            ))}
+            {section.bullets ? (
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-foreground">
+                {section.bullets.map((bullet) => (
+                  <li key={bullet}>
+                    <InlineText text={bullet} />
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </section>
+        ))}
+        <section>
+          <h2 className="font-heading text-3xl tracking-tight text-foreground">Questions</h2>
+          <div className="mt-4">
+            <FaqList faqs={page.faqs} />
+          </div>
+        </section>
+      </div>
+      <aside className="space-y-3">
+        <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+          Related
+        </h2>
+        {page.related.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40"
+          >
+            <span className="font-medium text-foreground">{link.title}</span>
+            <span className="mt-1 block text-sm leading-6 text-muted-foreground">
+              {link.description}
+            </span>
+          </Link>
+        ))}
+      </aside>
+    </div>
+  );
   return (
     <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <JsonLd data={webPageJsonLd({ name: page.h1, description: page.description, path: page.path, withAuthor: true })} />
@@ -38,69 +118,8 @@ export function LaunchArticle({ page }: { page: LaunchPage }) {
         </div>
       </header>
 
-      <div className="mt-8">
-        <ProviderExplorer
-          preset={page.preset}
-          onlyIds={page.onlyIds}
-          title={page.explorerTitle}
-          intro={page.explorerIntro}
-        />
-      </div>
-
-      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,42rem)_18rem] lg:items-start">
-        <div className="max-w-3xl space-y-8">
-          {video ? (
-            <section>
-              <h2 className="font-heading text-3xl tracking-tight text-foreground">The short version</h2>
-              <SiteVideo video={video} className="mt-4" />
-            </section>
-          ) : null}
-          {page.sections.map((section) => (
-            <section key={section.heading}>
-              <h2 className="font-heading text-3xl tracking-tight text-foreground">
-                {section.heading}
-              </h2>
-              {section.paragraphs.map((paragraph) => (
-                <p key={paragraph.slice(0, 48)} className="mt-3 text-base leading-7 text-foreground">
-                  <InlineText text={paragraph} />
-                </p>
-              ))}
-              {section.bullets ? (
-                <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-foreground">
-                  {section.bullets.map((bullet) => (
-                    <li key={bullet}>
-                      <InlineText text={bullet} />
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </section>
-          ))}
-          <section>
-            <h2 className="font-heading text-3xl tracking-tight text-foreground">Questions</h2>
-            <div className="mt-4">
-              <FaqList faqs={page.faqs} />
-            </div>
-          </section>
-        </div>
-        <aside className="space-y-3">
-          <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-            Related
-          </h2>
-          {page.related.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40"
-            >
-              <span className="font-medium text-foreground">{link.title}</span>
-              <span className="mt-1 block text-sm leading-6 text-muted-foreground">
-                {link.description}
-              </span>
-            </Link>
-          ))}
-        </aside>
-      </div>
+      {articleFirst ? body : explorer}
+      {articleFirst ? explorer : body}
     </article>
   );
 }
