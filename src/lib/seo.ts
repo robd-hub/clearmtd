@@ -180,3 +180,27 @@ export function softwareListJsonLd(name: string, list: Provider[]) {
     })),
   };
 }
+
+/** A video on the page, so search engines can show it in video results. */
+export function videoJsonLd(video: {
+  id: string;
+  title: string;
+  description: string;
+  seconds: number;
+  uploadDate: string;
+}) {
+  const minutes = Math.floor(video.seconds / 60);
+  const seconds = video.seconds % 60;
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: video.title,
+    description: video.description,
+    thumbnailUrl: `${siteConfig.url}/videos/${video.id}.jpg`,
+    contentUrl: `${siteConfig.url}/videos/${video.id}.mp4`,
+    uploadDate: video.uploadDate,
+    duration: `PT${minutes ? `${minutes}M` : ""}${seconds}S`,
+    inLanguage: "en-GB",
+    publisher: { "@id": organizationId },
+  };
+}

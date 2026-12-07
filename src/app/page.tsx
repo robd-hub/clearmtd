@@ -6,7 +6,9 @@ import { DeadlineChecker } from "@/components/deadline-checker";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { ProviderExplorer } from "@/components/provider-explorer";
+import { SiteVideo } from "@/components/site-video";
 import { VerifiedStamp } from "@/components/verified-stamp";
+import { videoForPath } from "@/data/videos";
 import { comparisonPages, guidePages, homeFaqs, segmentPages } from "@/data/launch-pages";
 import { siteConfig } from "@/config/site";
 import { providers } from "@/data/providers";
@@ -23,6 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  const video = videoForPath("/");
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <JsonLd data={organizationJsonLd()} />
@@ -45,6 +48,18 @@ export default function HomePage() {
       <div className="mt-8">
         <DeadlineChecker />
       </div>
+
+      {video ? (
+        <section className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,40rem)] lg:items-center">
+          <div>
+            <h2 className="font-heading text-3xl tracking-tight text-foreground sm:text-4xl">New to Making Tax Digital?</h2>
+            <p className="mt-3 text-base leading-7 text-muted-foreground">
+              The badger explains who it applies to, when you start and how to pick software, in about a minute.
+            </p>
+          </div>
+          <SiteVideo video={video} />
+        </section>
+      ) : null}
 
       <div className="mt-14">
         <BadgerPicks />

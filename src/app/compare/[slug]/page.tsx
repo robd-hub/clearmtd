@@ -9,9 +9,11 @@ import { FaqList } from "@/components/faq-list";
 import { InlineText } from "@/components/inline-text";
 import { JsonLd } from "@/components/json-ld";
 import { ProviderExplorer } from "@/components/provider-explorer";
+import { SiteVideo } from "@/components/site-video";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { comparisonPages, getComparison } from "@/data/launch-pages";
 import { getProvider } from "@/data/providers";
+import { videoForPath } from "@/data/videos";
 import {
   breadcrumbJsonLd,
   faqJsonLd,
@@ -47,6 +49,7 @@ export default async function ComparisonPage({
   const { slug } = await params;
   const page = getComparison(slug);
   if (!page) notFound();
+  const video = videoForPath(`/compare/${page.slug}`);
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Compare", path: "/compare" },
@@ -90,21 +93,26 @@ export default async function ComparisonPage({
         </Link>
       </div>
 
-      <div className="mt-6 max-w-3xl space-y-3">
-        {page.paragraphs.map((paragraph) => (
-          <p key={paragraph.slice(0, 40)} className="text-base leading-7 text-foreground">
-            <InlineText text={paragraph} />
-          </p>
-        ))}
-      </div>
+      <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,48rem)_18rem] lg:items-start lg:justify-between">
+        <div>
+          <div className="max-w-3xl space-y-3">
+            {page.paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 40)} className="text-base leading-7 text-foreground">
+                <InlineText text={paragraph} />
+              </p>
+            ))}
+          </div>
 
-      <div className="mt-6 grid gap-3 md:grid-cols-2">
-        {page.pick.map((item) => (
-          <section key={item.name} className="rounded-xl border border-border bg-card p-4">
-            <h2 className="font-heading text-2xl text-foreground">{item.name}</h2>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.text}</p>
-          </section>
-        ))}
+          <div className="mt-6 grid gap-3 md:grid-cols-2">
+            {page.pick.map((item) => (
+              <section key={item.name} className="rounded-xl border border-border bg-card p-4">
+                <h2 className="font-heading text-2xl text-foreground">{item.name}</h2>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.text}</p>
+              </section>
+            ))}
+          </div>
+        </div>
+        {video ? <SiteVideo video={video} /> : null}
       </div>
 
       <div className="mt-8">

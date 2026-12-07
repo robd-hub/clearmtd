@@ -5,12 +5,15 @@ import { InlineText } from "@/components/inline-text";
 import { AuthorByline } from "@/components/author-byline";
 import { JsonLd } from "@/components/json-ld";
 import { ProviderExplorer } from "@/components/provider-explorer";
+import { SiteVideo } from "@/components/site-video";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import type { LaunchPage } from "@/data/launch-pages";
+import { videoForPath } from "@/data/videos";
 import { defaultFilters, filterProviders } from "@/lib/filters";
 import { breadcrumbJsonLd, faqJsonLd, softwareListJsonLd, webPageJsonLd } from "@/lib/seo";
 
 export function LaunchArticle({ page }: { page: LaunchPage }) {
+  const video = videoForPath(page.path);
   const listed = filterProviders({ ...defaultFilters, ...page.preset }, page.onlyIds);
   return (
     <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -46,6 +49,12 @@ export function LaunchArticle({ page }: { page: LaunchPage }) {
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,42rem)_18rem] lg:items-start">
         <div className="max-w-3xl space-y-8">
+          {video ? (
+            <section>
+              <h2 className="font-heading text-3xl tracking-tight text-foreground">The short version</h2>
+              <SiteVideo video={video} className="mt-4" />
+            </section>
+          ) : null}
           {page.sections.map((section) => (
             <section key={section.heading}>
               <h2 className="font-heading text-3xl tracking-tight text-foreground">
