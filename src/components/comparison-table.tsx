@@ -37,6 +37,14 @@ export function ComparisonTable({ ids }: { ids: string[] }) {
         provider.freeViaBank ? provider.bankOffer ?? "Yes" : "No",
       ),
     },
+    {
+      label: "Established",
+      values: rows.map((provider) =>
+        provider.established
+          ? String(provider.established.year)
+          : "Not verified",
+      ),
+    },
     { label: "Best for", values: rows.map((provider) => provider.bestFor) },
     {
       label: "Watch out for",

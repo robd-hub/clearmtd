@@ -73,6 +73,10 @@ export function profileFacts(provider: Provider): ProfileFact[] {
     { label: "Foreign property", value: provider.foreignProperty ? "Listed" : "Not in the HMRC check we used" },
     { label: "Free via a UK bank", value: provider.freeViaBank ? "Yes" : "Not on our bank list" },
     {
+      label: "Established",
+      value: provider.established ? String(provider.established.year) : "Not verified",
+    },
+    {
       label: "Price source",
       value: provider.priceVerified === "provider" ? "Provider’s own site" : "Check provider site",
     },
