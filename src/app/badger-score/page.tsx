@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
+import { SiteVideo } from "@/components/site-video";
 import { siteConfig } from "@/config/site";
 import {
   badgerTests,
@@ -13,6 +14,7 @@ import {
 } from "@/data/badger-tests";
 import { profilePath } from "@/data/provider-profiles";
 import { getProvider } from "@/data/providers";
+import { videoForPath } from "@/data/videos";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -72,6 +74,7 @@ const faqs = [
 ];
 
 export default function BadgerScorePage() {
+  const video = videoForPath("/badger-score");
   const tested = Object.entries(badgerTests)
     .flatMap(([id, test]) => {
       const provider = getProvider(id);
@@ -112,6 +115,8 @@ export default function BadgerScorePage() {
             <li>Affiliate links never change a mark.</li>
           </ul>
         </section>
+
+        {video ? <SiteVideo video={video} /> : null}
 
         <section>
           <h2 className="font-heading text-3xl tracking-tight">The seven criteria</h2>
