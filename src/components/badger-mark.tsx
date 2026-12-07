@@ -1,17 +1,17 @@
 import Image from "next/image";
-import badgerMark from "@/assets/badger-mark.webp";
+import badgerHead from "@/assets/badger-head.webp";
 import { cn } from "@/lib/utils";
 
-/** The MTDbadger mark: the mascot's head in a green circle. Decorative: the brand name sits next to it. */
+/** The MTDbadger header mark: the mascot's head on its own, no circle. Decorative: the brand name sits next to it. */
 export function BadgerMark({ className }: { className?: string }) {
   return (
     <Image
-      src={badgerMark}
+      src={badgerHead}
       alt=""
       aria-hidden="true"
-      sizes="40px"
+      sizes="60px"
       priority
-      className={cn("block rounded-full", className)}
+      className={cn("block h-12 w-auto", className)}
     />
   );
 }
