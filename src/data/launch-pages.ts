@@ -2342,6 +2342,109 @@ export const guidePages: LaunchPage[] = [
     explorerIntro:
       "Filtered to tools listed for quarterly updates and the year-end return. Turn the filter off to see quarterly-only tools too.",
   },
+  {
+    path: "/guides/new-mtd-apps-will-they-last",
+    title: "New MTD Apps: How to Check a Tool Will Last",
+    description:
+      "Lots of new MTD apps, some quickly built with AI. Six checks to see who runs a tool, whether you can get your records out, and what to do if it closes.",
+    eyebrow: "Choosing safely",
+    h1: "New MTD apps: how to check a tool will still be there",
+    lede:
+      "Plenty of new Making Tax Digital apps have appeared, and some are built fast, often with AI coding tools. That alone is not a problem. What matters is who runs the tool, whether you can take your records with you, and what you would do if it closed.",
+    sections: [
+      {
+        heading: "Why this matters for MTD",
+        paragraphs: [
+          "Under MTD your software holds your tax records, not just a spreadsheet you can open anywhere. GOV.UK says you must keep your digital records for at least 5 years from each year’s submission deadline. For 2026 to 2027, that means until at least 31 January 2033. [GOV.UK sets this out](https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/if-your-circumstances-change).",
+          "So the question is not only “does it work today?” It is “will I still have my records, and a way to file, in a few years?” A tool that closes is fixable. A tool that closes with your only copy of your records is harder.",
+        ],
+      },
+      {
+        heading: "What HMRC’s list does and does not tell you",
+        paragraphs: [
+          "Start with HMRC’s software finder. GOV.UK says all software listed there has been through HMRC’s recognition process. It also says HMRC does not recommend any product or software provider. [Read GOV.UK’s software page](https://www.gov.uk/guidance/find-software-thats-compatible-with-making-tax-digital-for-income-tax).",
+          "Being listed tells you the tool can send the submissions it is listed for. GOV.UK does not say the process checks how long a company has been trading, how it is funded, or how long it plans to run. Those checks are yours. Every tool in our finder was on HMRC’s list when we checked it, and each card shows which submissions it is listed for.",
+        ],
+      },
+      {
+        heading: "Six checks before you sign up",
+        paragraphs: [
+          "None of these need special knowledge. Most take a few minutes on the provider’s own website.",
+        ],
+        bullets: [
+          "It is on HMRC’s list, for the submissions you need. Check both quarterly updates and the year-end tax return. Some tools are listed for the quarters only.",
+          "You can see who runs it. Look for a company name and registered address on the website or in the terms. You can look up any UK company free on the [Companies House register](https://find-and-update.company-information.service.gov.uk/), including when it was set up and whether its accounts are filed on time.",
+          "You can get your records out. Look for an export to a spreadsheet or CSV file in the help pages. Try it in a free trial before you commit a year of records.",
+          "There is a real way to get help. A help centre, an email address or chat, and some sign of when they reply.",
+          "Prices and cancellation are published. You should be able to see what you will pay, whether VAT is included, and how to leave.",
+          "You know the plan B. If the tool closed tomorrow, which other product, or which accountant, would you move to?",
+        ],
+      },
+      {
+        heading: "Protect yourself, whichever tool you choose",
+        paragraphs: [
+          "Export your records at the end of each quarter and keep the file somewhere you control. It takes a minute and means you never depend on one company for your history.",
+          "You can change MTD software at any time. GOV.UK says the end of a tax year is easier: you do not need to import earlier years into the new product. Part way through a year, you import or recreate the current year’s records in the new software. If you used bridging software, you must remove the link between the old tool and your records. [GOV.UK explains how to switch](https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/if-your-circumstances-change).",
+          "If you keep records in a spreadsheet and use a bridging tool to send them, your records stay in your own file. Changing bridge is then mostly about the link, not the data. [Read about spreadsheet bridging](/mtd-bridging-software-for-spreadsheets).",
+        ],
+      },
+      {
+        heading: "Fair to new tools",
+        paragraphs: [
+          "New does not mean bad. Some of the most useful MTD tools are small and young, and established names have closed products before too. Being built quickly or with AI does not make a tool unsafe, and an older brand does not make it safe. The checks above work the same for both.",
+          "Our scores already look at some of this. The Badger Score marks support and transparency, including a clear price, whether you can export your data and whether cancelling is explained. [See how the Badger Score works](/badger-score).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is software on HMRC’s list safe to use?",
+        answer:
+          "It has passed HMRC’s recognition process for the submissions it is listed for. GOV.UK says HMRC does not recommend any product or provider, and it does not say the process checks how long a company will be around. Check who runs it and how to export your records too.",
+      },
+      {
+        question: "What happens to my records if my MTD software closes?",
+        answer:
+          "That depends on the provider. You still have to keep your digital records for at least 5 years from each submission deadline, so export them regularly and keep a copy you control. You can then move to other software, as GOV.UK lets you change at any time.",
+      },
+      {
+        question: "Is software built with AI a problem for MTD?",
+        answer:
+          "Not on its own. What matters is whether it is on HMRC’s list for the submissions you need, who runs it, whether you can export your records, and whether there is real support.",
+      },
+      {
+        question: "Can I switch MTD software part way through the year?",
+        answer:
+          "Yes. GOV.UK says you can change at any time, though the end of a tax year is easier. Mid-year, you import or recreate the current year’s records in the new software. Only one product can make each submission.",
+      },
+    ],
+    related: [
+      {
+        href: "/badger-score",
+        title: "The Badger Score",
+        description: "How we mark support, transparency and data export.",
+      },
+      {
+        href: "/mtd-bridging-software-for-spreadsheets",
+        title: "Spreadsheet bridging",
+        description: "Keep your records in your own file and send them through a bridge.",
+      },
+      {
+        href: "/guides/sign-up-for-mtd-income-tax",
+        title: "How to sign up",
+        description: "Choose software first, then sign up.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "New MTD apps", path: "/guides/new-mtd-apps-will-they-last" },
+    ],
+    preset: { sort: "recommended" },
+    explorerTitle: "Tools we have checked against HMRC’s list",
+    explorerIntro:
+      "Sorted by our Recommended order. Each card shows which submissions the tool is listed for. Check the six points above on the provider’s own site before you sign up.",
+  },
 ];
 
 export function requireSegment(path: string): LaunchPage {
