@@ -61,7 +61,7 @@ const faqs = [
   {
     question: "Is it tax advice?",
     answer:
-      "No. It gives the general start date for an income band, based on GOV.UK guidance, and links to GOV.UK in every answer. Your own advice to clients still comes first.",
+      "No. It gives the general start date for an income band, based on GOV.UK guidance. Your own advice to clients still comes first.",
   },
   {
     question: "I’m a letting agent. Is it useful for my landlords?",
@@ -89,7 +89,7 @@ export default function EmbedPage() {
           Put the MTD start-date checker on your website
         </h1>
         <p className="mt-4 text-lg leading-8 text-muted-foreground">
-          Your clients pick an income band and whether they are a sole trader, a landlord or both. The checker shows their Making Tax Digital start date, the test HMRC uses, and what to do next. It is free, needs no sign-up, and sets no cookies.
+          Your clients pick an income band and whether they are a sole trader, a landlord or both. The checker shows their Making Tax Digital start date and what to do next. It is free, needs no sign-up, and sets no cookies.
         </p>
       </header>
 
@@ -119,7 +119,6 @@ export default function EmbedPage() {
             <li>The same answers as our own <Link href="/deadline-checker" className="font-medium text-primary hover:underline">start-date checker</Link>, updated whenever we update it.</li>
             <li>The April 2026, April 2027 and April 2028 thresholds, and the under-£20,000 case.</li>
             <li>A friendly verdict and a countdown to the first (or next) quarterly update, worked out from your visitor’s own date.</li>
-            <li>Links to GOV.UK’s eligibility guidance in every answer.</li>
             <li>No cookies, no analytics and no adverts inside the frame.</li>
           </ul>
           <p className="mt-4 text-sm leading-6 text-muted-foreground">

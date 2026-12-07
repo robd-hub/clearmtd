@@ -16,9 +16,6 @@ import {
   type DeadlineResult,
 } from "@/lib/deadlines";
 
-const govUkUrl =
-  "https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax";
-
 function absolute(href: string) {
   return href.startsWith("/") ? `${siteConfig.url}${href}` : href;
 }
@@ -31,7 +28,9 @@ function escapeHtml(text: string) {
     .replace(/"/g, "&quot;");
 }
 
-type EmbedResult = Pick<DeadlineResult, "status" | "when" | "test" | "steps"> & {
+// The embed sits on accountants' own sites, so each answer just gives the start
+// date and next steps. It leaves out HMRC's test and does not send visitors to GOV.UK.
+type EmbedResult = Pick<DeadlineResult, "status" | "when" | "steps"> & {
   verdict: string;
   /** First quarterly due date ("YYYY-MM-DD") before joining, or "next" once in, or null. */
   due: string | null;
@@ -48,13 +47,11 @@ function buildResults() {
       if (result.guideHref && result.guideLabel) {
         links.push({ href: absolute(result.guideHref), label: result.guideLabel });
       }
-      links.push({ href: govUkUrl, label: "GOV.UK eligibility guidance" });
       results[`${band.id}:${person.id}`] = {
         status: result.status,
         verdict: result.badgerLine,
         due: band.id === "under20" ? null : (firstUpdateDue[band.id] ?? "next"),
         when: result.when,
-        test: result.test,
         steps: result.steps,
         links,
       };
@@ -152,7 +149,6 @@ const script = `
       out.appendChild(el("p", "muted", "Due " + c.label + "."));
     }
     out.appendChild(el("p", null, r.when));
-    out.appendChild(el("p", "muted", r.test));
     var ol = el("ol");
     r.steps.forEach(function(s){ ol.appendChild(el("li", null, s)); });
     out.appendChild(ol);
@@ -192,7 +188,7 @@ function page() {
 <body>
 <main class="box">
 <h1>When do you start Making Tax Digital?</h1>
-<p class="muted">Qualifying income is gross self-employment plus property income, before expenses. HMRC’s test is “more than” the threshold, on an earlier tax return.</p>
+<p class="muted">Qualifying income is gross self-employment plus property income, before expenses.</p>
 <fieldset><legend>Income band</legend><div class="grid bands">${choiceButtons("band", incomeBands)}</div></fieldset>
 <fieldset><legend>You are</legend><div class="grid people">${choiceButtons("person", personTypes)}</div></fieldset>
 <section id="result" class="result" aria-live="polite" hidden></section>
