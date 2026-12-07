@@ -123,7 +123,7 @@ export default function EmbedPage() {
             <li>No cookies, no analytics and no adverts inside the frame.</li>
           </ul>
           <p className="mt-4 text-sm leading-6 text-muted-foreground">
-            {siteConfig.name} is independent. It is not HMRC or GOV.UK, and the checker is general information, not tax advice. Spotted a problem? <Link href="/contact" className="font-medium text-primary hover:underline">Tell us</Link>.
+            The checker is general information, not tax advice. Spotted a problem? <Link href="/contact" className="font-medium text-primary hover:underline">Tell us</Link>.
           </p>
         </section>
       </div>
