@@ -95,6 +95,14 @@ export const siteConfig = {
     providerPrivacyUrl: "https://buttondown.com/legal/privacy",
   },
   /**
+   * Site-ownership meta tags that affiliate networks ask for, rendered in the
+   * <head> of every page. Key = meta name, value = content.
+   */
+  siteVerification: {
+    /** Impact (Tide, Clear Books, Sage), added 7 December 2026. */
+    "impact-site-verification": "93f0bf19-5331-4d44-8e26-2067d47326c1",
+  } as Record<string, string>,
+  /**
    * Affiliate or campaign URLs, keyed by provider id from
    * `src/data/providers.ts`. Example:
    * freeagent: "https://www.freeagent.com/?ref=mtdbadger"

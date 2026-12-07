@@ -37,6 +37,8 @@ export const metadata: Metadata = {
     url: siteConfig.url,
   },
   twitter: { card: "summary_large_image" },
+  // Ownership checks from affiliate networks (see siteVerification in site config).
+  other: { ...siteConfig.siteVerification },
   // No canonical or robots here: each page sets its own canonical, and the
   // 404 page must not inherit "index" or the homepage canonical.
 };
