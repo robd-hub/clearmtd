@@ -225,7 +225,7 @@ export default function QuarterlyTemplatePage() {
               ))}
             </ul>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              {siteConfig.name} is not HMRC and not GOV.UK. This is general information, not tax advice.
+              This is general information, not tax advice.
             </p>
           </section>
         </div>

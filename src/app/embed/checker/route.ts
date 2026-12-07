@@ -196,7 +196,7 @@ function page() {
 <fieldset><legend>Income band</legend><div class="grid bands">${choiceButtons("band", incomeBands)}</div></fieldset>
 <fieldset><legend>You are</legend><div class="grid people">${choiceButtons("person", personTypes)}</div></fieldset>
 <section id="result" class="result" aria-live="polite" hidden></section>
-<p class="credit">Checker by <a href="${siteConfig.url}/" target="_blank" rel="noopener">${name}</a>, an independent guide. Not HMRC or GOV.UK. General information, not tax advice.</p>
+<p class="credit">Checker by <a href="${siteConfig.url}/" target="_blank" rel="noopener">${name}</a>. General information, not tax advice.</p>
 </main>
 <script type="application/json" id="results">${results}</script>
 <script>${script}</script>
