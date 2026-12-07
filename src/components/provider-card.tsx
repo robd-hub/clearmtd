@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Check, ChevronDown, ExternalLink, ThumbsUp, TriangleExclamationPoint } from "lucide-react";
+import { CalendarClock, Check, ChevronDown, ExternalLink, ThumbsUp, TriangleExclamationPoint } from "lucide-react";
 import { useCompare } from "@/components/compare-context";
 import { FeatureBadges } from "@/components/feature-badges";
 import { PickTag } from "@/components/pick-tag";
@@ -67,6 +67,12 @@ export function ProviderCard({
               {audienceLabel(provider.audiences)}
               {provider.foreignProperty ? " · Foreign property listed" : ""}
             </p>
+            {provider.established ? (
+              <p className="mt-0.5 flex items-center gap-1 text-sm text-muted-foreground">
+                <CalendarClock aria-hidden className="size-3.5 shrink-0" />
+                Established {provider.established.year}
+              </p>
+            ) : null}
           </div>
         </div>
         <Button
@@ -141,12 +147,15 @@ export function ProviderCard({
 
       <details className="group mt-4 rounded-lg border border-border text-sm">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 font-medium text-foreground hover:text-primary [&::-webkit-details-marker]:hidden">
-          Price details, HMRC listing and sources
+          {provider.established
+            ? "Price details, HMRC listing, history and sources"
+            : "Price details, HMRC listing and sources"}
           <ChevronDown aria-hidden className="size-4 shrink-0 transition-transform group-open:rotate-180" />
         </summary>
         <div className="space-y-3 border-t border-border px-4 py-3 leading-6 text-muted-foreground">
           <p>{provider.priceDetail}</p>
           <p>{provider.hmrc}</p>
+          {provider.established ? <p>{provider.established.detail}</p> : null}
           <ul className="space-y-1">
             {provider.sources.map((source) => (
               <li key={source.url}>

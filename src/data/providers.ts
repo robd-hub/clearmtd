@@ -49,6 +49,16 @@ export type Provider = {
   bestFor: string;
   watchOut: string;
   hmrc: string;
+  /**
+   * When the company behind the tool was founded or incorporated, as a rough
+   * sign of how long it has been around. Only set when Companies House or the
+   * provider's own site gives the year; the matching page goes in `sources`.
+   * Leave it out rather than guess.
+   */
+  established?: {
+    year: number;
+    detail: string;
+  };
   sources: ProviderSource[];
 };
 
@@ -74,8 +84,17 @@ export const providers: Provider[] = [
     watchOut:
       "It is a smaller product than the high-street accounting brands, and it is aimed at simple cases under £90,000 a year. Foreign property was not in the finder extract we used. If you have property finance costs, read its FAQ first.",
     hmrc: "Listed in an HMRC-recognised catalogue reconciled on 26 October 2026 for self-employment, UK property and spreadsheet bridging, including the tax return.",
+    established: {
+      year: 2026,
+      detail:
+        "Companies House shows Flonancial Ltd (company 17090724), the company behind it, was incorporated on 13 March 2026. Checked on 7 December 2026.",
+    },
     sources: [
       { label: "flonancial (free terms, checked 28 November 2026)", url: "https://www.flonancial.co.uk/" },
+      {
+        label: "Companies House: Flonancial Ltd (incorporated 13 March 2026, checked 7 December 2026)",
+        url: "https://find-and-update.company-information.service.gov.uk/company/17090724",
+      },
     ],
   },
   {
@@ -99,12 +118,21 @@ export const providers: Provider[] = [
     watchOut:
       "The free plan is easy to outgrow if you have a busy bank feed or more than one income source. Sage says each income source is a separate business: one can sit on the free plan, and the others need the paid plan. Not listed for foreign property or spreadsheet bridging. Not a bank deal — it is free without opening an account.",
     hmrc: "HMRC’s finder, checked for this guide in autumn 2026, lists Sage Sole Trader (including a free version) for quarterly updates and the tax return, for sole traders and UK property.",
+    established: {
+      year: 1981,
+      detail:
+        "Sage says it was formed in 1981. Checked on 7 December 2026.",
+    },
     sources: [
       {
         label: "Sage Sole Trader",
         url: "https://www.sage.com/en-gb/products/sage-sole-trader/",
       },
       { label: "Sage pricing", url: "https://www.sage.com/en-gb/pricing/" },
+      {
+        label: "Sage: how we started (checked 7 December 2026)",
+        url: "https://www.sage.com/en-ie/company/about-sage/how-we-started/",
+      },
     ],
   },
   {
@@ -128,9 +156,18 @@ export const providers: Provider[] = [
     watchOut:
       "Treat £19.75 as a first-year price, not a promise for year two. Its landlord page still invites people to join an Income Tax beta, so confirm the product is generally available and files the year-end return before you subscribe.",
     hmrc: "Listed for self-employment, UK property, bridging and the tax return in the 26 October 2026 recognised-software catalogue.",
+    established: {
+      year: 2020,
+      detail:
+        "Companies House shows 123 Sheets UK Ltd (company 12952264), the company behind it, was incorporated on 14 October 2020. Checked on 7 December 2026.",
+    },
     sources: [
       { label: "123 Sheets pricing: self-employed", url: "https://123sheets.com/self-employed.aspx" },
       { label: "123 Sheets pricing: landlords", url: "https://123sheets.com/landlords.aspx" },
+      {
+        label: "Companies House: 123 Sheets UK Ltd (incorporated 14 October 2020, checked 7 December 2026)",
+        url: "https://find-and-update.company-information.service.gov.uk/company/12952264",
+      },
     ],
   },
   {
@@ -154,8 +191,17 @@ export const providers: Provider[] = [
     watchOut:
       "It is Excel-only, so a Google Sheets workbook needs to move. Its homepage mainly describes VAT returns, so confirm the Income Tax product and price with VitalTax before you buy. Foreign property was not in the finder extract we used.",
     hmrc: "Listed for self-employment, UK property, bridging and the tax return in the 26 October 2026 catalogue.",
+    established: {
+      year: 2015,
+      detail:
+        "Companies House shows Vital Code Ltd (company 09394521), the company behind it, was incorporated on 19 January 2015. Checked on 7 December 2026.",
+    },
     sources: [
       { label: "VitalTax", url: "https://vitaltax.uk/" },
+      {
+        label: "Companies House: Vital Code Ltd (incorporated 19 January 2015, checked 7 December 2026)",
+        url: "https://find-and-update.company-information.service.gov.uk/company/09394521",
+      },
     ],
   },
   {
@@ -179,8 +225,17 @@ export const providers: Provider[] = [
     watchOut:
       "Not listed for sole-trader income. If you also trade, you need another product for that source. Hammock is not a free-via-bank tool. We have no affiliate arrangement that changes its place in the list.",
     hmrc: "On 14 November 2026 HMRC’s finder listed “Hammock for landlords” for quarterly updates and the tax return, for UK property and foreign property, as both record-keeping and bridging software.",
+    established: {
+      year: 2019,
+      detail:
+        "Companies House shows Hammock Financial Services Ltd (company 11787213), the company behind it, was incorporated on 25 January 2019. Checked on 7 December 2026.",
+    },
     sources: [
       { label: "Hammock pricing", url: "https://www.usehammock.com/pricing/" },
+      {
+        label: "Companies House: Hammock Financial Services Ltd (incorporated 25 January 2019, checked 7 December 2026)",
+        url: "https://find-and-update.company-information.service.gov.uk/company/11787213",
+      },
     ],
   },
   {
@@ -204,6 +259,11 @@ export const providers: Provider[] = [
     watchOut:
       "Xero’s MTD page says quarterly updates and final declarations are built in. A 20 November 2026 write-up still described final declarations as beta for some users, so confirm your own eligibility when you sign up. Simple is the wrong plan if you are VAT registered. No spreadsheet bridging.",
     hmrc: "HMRC’s finder lists Xero for quarterly updates and the tax return, for sole traders, UK property and foreign property. Xero says you can report several income sources inside one subscription.",
+    established: {
+      year: 2006,
+      detail:
+        "Xero says it has been going since 2006. Checked on 7 December 2026.",
+    },
     sources: [
       {
         label: "Xero Simple",
@@ -212,6 +272,10 @@ export const providers: Provider[] = [
       {
         label: "Xero MTD for Income Tax",
         url: "https://www.xero.com/uk/accounting-software/simplify-mtd-for-it/",
+      },
+      {
+        label: "Xero: about us (checked 7 December 2026)",
+        url: "https://www.xero.com/uk/about/",
       },
     ],
   },
@@ -238,11 +302,20 @@ export const providers: Provider[] = [
     watchOut:
       "The sole trader plan is £19 + VAT/month, which is over £15. Foreign property is not on the HMRC listing we used. There is no spreadsheet bridging. Mixed income means two accounts, and the free bank perk covers one licence per business account. FreeAgent is included here with no affiliate link, on the same rules as every other tool.",
     hmrc: "HMRC lists FreeAgent, and a separate free listing for Mettle, NatWest and RBS, for quarterly updates and the tax return, for sole traders and UK property. FreeAgent says it files the final declaration from the same account.",
+    established: {
+      year: 2007,
+      detail:
+        "Companies House shows FreeAgent Central Ltd (company SC316774), the company behind it, was incorporated on 19 February 2007. Checked on 7 December 2026.",
+    },
     sources: [
       { label: "FreeAgent pricing", url: "https://www.freeagent.com/pricing/" },
       {
         label: "Free with a business account",
         url: "https://www.freeagent.com/pricing/free-accounting-software/",
+      },
+      {
+        label: "Companies House: FreeAgent Central Ltd (incorporated 19 February 2007, checked 7 December 2026)",
+        url: "https://find-and-update.company-information.service.gov.uk/company/SC316774",
       },
     ],
   },
@@ -267,8 +340,17 @@ export const providers: Provider[] = [
     watchOut:
       "QuickBooks says you need a separate account for each business income source, so a landlord who also trades pays for two. Foreign property is not supported — Intuit’s help has pointed those landlords to Hammock. Not bridging software. Confirm the live price on Intuit before you buy.",
     hmrc: "HMRC’s finder lists QuickBooks for quarterly updates and the tax return, for sole traders and UK property. It was not listed for foreign property.",
+    established: {
+      year: 1983,
+      detail:
+        "Intuit, which makes QuickBooks, says it started in 1983. Checked on 7 December 2026.",
+    },
     sources: [
       { label: "QuickBooks UK", url: "https://quickbooks.intuit.com/uk/" },
+      {
+        label: "Intuit: origins (checked 7 December 2026)",
+        url: "https://www.intuit.com/company/origins/",
+      },
     ],
   },
   {
@@ -293,6 +375,11 @@ export const providers: Provider[] = [
     watchOut:
       "Read the bridging year-end line carefully before you buy the £49.99 plan. The Zempler deal is for new Zempler customers and ends after two years. Foreign property was not part of the listing we relied on.",
     hmrc: "Coconut describes MTD Filing as HMRC-recognised for sole traders and landlords, including the annual submission. It also appears, at £129.99 a year, in the 26 October 2026 recognised-software catalogue for self-employment and property.",
+    established: {
+      year: 2015,
+      detail:
+        "Companies House shows @Coconut Platform Ltd (company 09904418), the company behind it, was incorporated on 7 December 2015. Checked on 7 December 2026.",
+    },
     sources: [
       { label: "Coconut pricing", url: "https://www.getcoconut.com/pricing" },
       {
@@ -302,6 +389,10 @@ export const providers: Provider[] = [
       {
         label: "Which MTD features each plan includes",
         url: "https://help.getcoconut.com/en/articles/16404866-which-mtd-features-are-included-in-my-coconut-plan",
+      },
+      {
+        label: "Companies House: @Coconut Platform Ltd (incorporated 7 December 2015, checked 7 December 2026)",
+        url: "https://find-and-update.company-information.service.gov.uk/company/09904418",
       },
     ],
   },
@@ -326,10 +417,19 @@ export const providers: Provider[] = [
     watchOut:
       "It is the expensive end of this shortlist, and the headline number on the pricing page has moved. Not listed as bridging software. Check the tenancy allowance on Starter before you assume a larger portfolio fits the entry price.",
     hmrc: "On 14 November 2026 HMRC’s finder listed Landlord Vision for quarterly updates and the tax return, for sole traders, UK property and foreign property. It creates digital records; it was not listed as bridging.",
+    established: {
+      year: 2013,
+      detail:
+        "Companies House shows Landlord Vision Ltd (company 08657841), the company behind it, was incorporated on 20 August 2013. Checked on 7 December 2026.",
+    },
     sources: [
       {
         label: "Landlord Vision pricing",
         url: "https://www.landlordvision.co.uk/landlord-software-pricing.html",
+      },
+      {
+        label: "Companies House: Landlord Vision Ltd (incorporated 20 August 2013, checked 7 December 2026)",
+        url: "https://find-and-update.company-information.service.gov.uk/company/08657841",
       },
     ],
   },
@@ -354,7 +454,18 @@ export const providers: Provider[] = [
     watchOut:
       "Not listed for sole-trader income. Provestor says it supports UK property only and the cash basis only, so trading income and foreign lets need another product. Do not budget using the old £99 catalogue line without opening the current pricing page.",
     hmrc: "On 14 November 2026 HMRC’s finder listed Provestor for Landlords for quarterly updates and the tax return, for UK property, as record-keeping and bridging software.",
-    sources: [{ label: "Provestor", url: "https://www.provestor.co.uk/" }],
+    established: {
+      year: 2016,
+      detail:
+        "Companies House shows Provestor Accounts Ltd (company 10510713), the company behind it, was incorporated on 5 December 2016. Checked on 7 December 2026.",
+    },
+    sources: [
+      { label: "Provestor", url: "https://www.provestor.co.uk/" },
+      {
+        label: "Companies House: Provestor Accounts Ltd (incorporated 5 December 2016, checked 7 December 2026)",
+        url: "https://find-and-update.company-information.service.gov.uk/company/10510713",
+      },
+    ],
   },
   {
     id: "tide",
@@ -378,12 +489,21 @@ export const providers: Provider[] = [
     watchOut:
       "On 29 November 2026 HMRC’s finder listed Tide Accounting for quarterly updates only, not the tax return. Tide’s own MTD page says the app helps you submit the final declaration, but until HMRC lists it, plan to file the tax return with a second recognised product. Sole traders only: not listed for UK or foreign property. A 16 October 2026 review of Tide’s pages said the free tools are not for sole traders on the Construction Industry Scheme.",
     hmrc: "HMRC finder, 29 November 2026: Tide Accounting, free version, digital records, quarterly updates, sole trader only. The tax return was not listed.",
+    established: {
+      year: 2015,
+      detail:
+        "Companies House shows Tide Platform Ltd (company 09595646), the company behind it, was incorporated on 18 May 2015. Checked on 7 December 2026.",
+    },
     sources: [
       { label: "Tide plans", url: "https://www.tide.co/pricing/" },
       { label: "Tide MTD (checked 29 November 2026)", url: "https://www.tide.co/making-tax-digital/" },
       {
         label: "HMRC software finder (checked 29 November 2026)",
         url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+      {
+        label: "Companies House: Tide Platform Ltd (incorporated 18 May 2015, checked 7 December 2026)",
+        url: "https://find-and-update.company-information.service.gov.uk/company/09595646",
       },
     ],
   },
@@ -409,6 +529,11 @@ export const providers: Provider[] = [
     watchOut:
       "On 29 November 2026 Starling’s MTD page still said end-of-year declarations are coming soon, and HMRC’s finder listed it for quarterly updates only. Plan to file the tax return with a second recognised product. Not listed for foreign property or as bridging software.",
     hmrc: "HMRC finder, 29 November 2026: Starling, free version, digital records, quarterly updates, for sole traders and UK property. The tax return was not listed.",
+    established: {
+      year: 2014,
+      detail:
+        "Companies House shows Starling Bank Ltd (company 09092149), the company behind it, was incorporated on 18 June 2014. Checked on 7 December 2026.",
+    },
     sources: [
       {
         label: "Starling MTD (checked 29 November 2026)",
@@ -417,6 +542,10 @@ export const providers: Provider[] = [
       {
         label: "HMRC software finder (checked 29 November 2026)",
         url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+      {
+        label: "Companies House: Starling Bank Ltd (incorporated 18 June 2014, checked 7 December 2026)",
+        url: "https://find-and-update.company-information.service.gov.uk/company/09092149",
       },
     ],
   },
@@ -441,10 +570,19 @@ export const providers: Provider[] = [
     watchOut:
       "HMRC’s list in November 2026 showed the year-end return as intended, not available. You need a second recognised product for the final declaration. Not listed for sole-trader income or as bridging software. No bank feed on the free plan.",
     hmrc: "On HMRC’s finder in November 2026 PaTMa Property Manager was listed for UK property and quarterly updates, with a free version. The tax return was marked intended, not ready. Checked again on public finder write-ups dated 13 November 2026.",
+    established: {
+      year: 2006,
+      detail:
+        "Companies House shows Pither Technologies Ltd (company 05892222), the company behind it, was incorporated on 31 July 2006. Checked on 7 December 2026.",
+    },
     sources: [
       {
         label: "PaTMa MTD",
         url: "https://www.patma.co.uk/property-manager/solutions/mtd-making-tax-digital/",
+      },
+      {
+        label: "Companies House: Pither Technologies Ltd (incorporated 31 July 2006, checked 7 December 2026)",
+        url: "https://find-and-update.company-information.service.gov.uk/company/05892222",
       },
     ],
   },
@@ -506,6 +644,11 @@ export const providers: Provider[] = [
     watchOut:
       "Free only while you bank with Monzo Business. Not listed for foreign property or as bridging software, so a spreadsheet keeper needs a different tool.",
     hmrc: "HMRC finder, 29 November 2026: Monzo, free version, digital records, quarterly updates and the tax return, for sole traders and UK property.",
+    established: {
+      year: 2015,
+      detail:
+        "Companies House shows Monzo Bank Ltd (company 09446231), the company behind it, was incorporated on 18 February 2015. Monzo says its MTD tool is built on Sage’s technology. Checked on 7 December 2026.",
+    },
     sources: [
       {
         label: "Monzo MTD (checked 29 November 2026)",
@@ -514,6 +657,10 @@ export const providers: Provider[] = [
       {
         label: "HMRC software finder (checked 29 November 2026)",
         url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+      {
+        label: "Companies House: Monzo Bank Ltd (incorporated 18 February 2015, checked 7 December 2026)",
+        url: "https://find-and-update.company-information.service.gov.uk/company/09446231",
       },
     ],
   },
@@ -539,6 +686,11 @@ export const providers: Provider[] = [
     watchOut:
       "On 29 November 2026 HMRC’s finder listed Lloyds Bank for quarterly updates only, not the tax return. Plan a second recognised product for the final declaration. Budget for the £10 a month account fee after the first year. Not listed for foreign property or bridging.",
     hmrc: "HMRC finder, 29 November 2026: Lloyds Bank, free version, digital records, quarterly updates, for sole traders and UK property. The tax return was not listed.",
+    established: {
+      year: 1765,
+      detail:
+        "Lloyds Banking Group says Lloyds Bank started as Taylors & Lloyds in Birmingham in 1765. Checked on 7 December 2026.",
+    },
     sources: [
       {
         label: "Lloyds Bank MTD (checked 29 November 2026)",
@@ -547,6 +699,10 @@ export const providers: Provider[] = [
       {
         label: "HMRC software finder (checked 29 November 2026)",
         url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+      {
+        label: "Lloyds Banking Group: history of Lloyds Bank (checked 7 December 2026)",
+        url: "https://www.lloydsbankinggroup.com/who-we-are/our-heritage/lloyds-bank.html",
       },
     ],
   },
@@ -571,6 +727,11 @@ export const providers: Provider[] = [
     watchOut:
       "The free price is an offer for 2026/27, not a published ongoing price. Read the offer terms on ANNA’s site before you sign up. Not listed for foreign property.",
     hmrc: "HMRC finder, 29 November 2026: ANNA Self Assessment, free version, digital records and bridging, quarterly updates and the tax return, for sole traders and UK property.",
+    established: {
+      year: 2016,
+      detail:
+        "Companies House shows Absolutely No Nonsense Admin Ltd (company 10149389), the company behind it, was incorporated on 27 April 2016. Checked on 7 December 2026.",
+    },
     sources: [
       {
         label: "ANNA MTD (checked 29 November 2026)",
@@ -579,6 +740,10 @@ export const providers: Provider[] = [
       {
         label: "HMRC software finder (checked 29 November 2026)",
         url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+      {
+        label: "Companies House: Absolutely No Nonsense Admin Ltd (incorporated 27 April 2016, checked 7 December 2026)",
+        url: "https://find-and-update.company-information.service.gov.uk/company/10149389",
       },
     ],
   },
@@ -603,6 +768,11 @@ export const providers: Provider[] = [
     watchOut:
       "Not listed for foreign property. Check which features sit on the free plan and which need Pro before you rely on it.",
     hmrc: "HMRC finder, 29 November 2026: Pandle, free version, digital records and bridging, quarterly updates and the tax return, for sole traders and UK property.",
+    established: {
+      year: 2009,
+      detail:
+        "Companies House shows Pandle Ltd (company 07083629), the company behind it, was incorporated on 23 November 2009. It was called TheAccountancyPartnership.com Ltd until 2017. Checked on 7 December 2026.",
+    },
     sources: [
       {
         label: "Pandle pricing (checked 29 November 2026)",
@@ -611,6 +781,10 @@ export const providers: Provider[] = [
       {
         label: "HMRC software finder (checked 29 November 2026)",
         url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+      {
+        label: "Companies House: Pandle Ltd (incorporated 23 November 2009, checked 7 December 2026)",
+        url: "https://find-and-update.company-information.service.gov.uk/company/07083629",
       },
     ],
   },
@@ -635,6 +809,11 @@ export const providers: Provider[] = [
     watchOut:
       "The free foreign property plan covers one property. Clear Books Free and the paid plans are listed separately by HMRC; both file the tax return. Not listed as bridging software.",
     hmrc: "HMRC finder, 29 November 2026: Clear Books Free and Clear Books, digital records, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
+    established: {
+      year: 2008,
+      detail:
+        "Companies House shows Clear Books Ltd (company 06636109), the company behind it, was incorporated on 2 July 2008. Checked on 7 December 2026.",
+    },
     sources: [
       {
         label: "Clear Books pricing (checked 29 November 2026)",
@@ -647,6 +826,10 @@ export const providers: Provider[] = [
       {
         label: "HMRC software finder (checked 29 November 2026)",
         url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+      {
+        label: "Companies House: Clear Books Ltd (incorporated 2 July 2008, checked 7 December 2026)",
+        url: "https://find-and-update.company-information.service.gov.uk/company/06636109",
       },
     ],
   },
@@ -671,6 +854,11 @@ export const providers: Provider[] = [
     watchOut:
       "Zoho is a big general business suite, so it has more settings than a simple tax app. Check the Free plan limits on Zoho’s pricing page.",
     hmrc: "HMRC finder, 29 November 2026: Zoho, free version, digital records and bridging, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
+    established: {
+      year: 1996,
+      detail:
+        "Zoho says the company began as AdventNet in 1996. Checked on 7 December 2026.",
+    },
     sources: [
       {
         label: "Zoho Books pricing (checked 29 November 2026)",
@@ -679,6 +867,10 @@ export const providers: Provider[] = [
       {
         label: "HMRC software finder (checked 29 November 2026)",
         url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+      {
+        label: "Zoho: about us (checked 7 December 2026)",
+        url: "https://www.zoho.com/aboutus.html",
       },
     ],
   },
@@ -703,6 +895,11 @@ export const providers: Provider[] = [
     watchOut:
       "MTD filing needs the £60 + VAT a year Power User plan, even on a small free account, and it does not renew automatically. Bank feeds cost extra. Not listed for foreign property or as bridging software.",
     hmrc: "HMRC finder, 29 November 2026: QuickFile Accounting Software, paid version, digital records, quarterly updates and the tax return, for sole traders and UK property.",
+    established: {
+      year: 2009,
+      detail:
+        "Companies House shows Quick File Ltd (company 07109543), the company behind it, was incorporated on 21 December 2009. Checked on 7 December 2026.",
+    },
     sources: [
       {
         label: "QuickFile pricing (checked 29 November 2026)",
@@ -715,6 +912,10 @@ export const providers: Provider[] = [
       {
         label: "HMRC software finder (checked 29 November 2026)",
         url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+      {
+        label: "Companies House: Quick File Ltd (incorporated 21 December 2009, checked 7 December 2026)",
+        url: "https://find-and-update.company-information.service.gov.uk/company/07109543",
       },
     ],
   },
@@ -739,6 +940,11 @@ export const providers: Provider[] = [
     watchOut:
       "The first 3 months free is introductory; budget for £4.99 a month after that.",
     hmrc: "HMRC finder, 29 November 2026: Taxfix, paid version, digital records and bridging, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
+    established: {
+      year: 2016,
+      detail:
+        "Taxfix says it launched in Berlin in 2016. It came to the UK by joining with TaxScouts in 2024. Checked on 7 December 2026.",
+    },
     sources: [
       {
         label: "Taxfix MTD (checked 29 November 2026)",
@@ -747,6 +953,10 @@ export const providers: Provider[] = [
       {
         label: "HMRC software finder (checked 29 November 2026)",
         url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+      {
+        label: "Taxfix: about (checked 7 December 2026)",
+        url: "https://taxfix.com/en-uk/about/",
       },
     ],
   },
@@ -771,6 +981,11 @@ export const providers: Provider[] = [
     watchOut:
       "Sole traders only: HMRC does not list it for UK or foreign property. The Starter plan caps bank transactions at 25, and the 90% discount ends after 6 months.",
     hmrc: "HMRC finder, 29 November 2026: IRIS Kashflow, paid version, digital records, quarterly updates and the tax return, sole trader only.",
+    established: {
+      year: 2005,
+      detail:
+        "KashFlow says it has provided accounting software since 2005. Checked on 7 December 2026.",
+    },
     sources: [
       {
         label: "KashFlow pricing (checked 29 November 2026)",
@@ -779,6 +994,10 @@ export const providers: Provider[] = [
       {
         label: "HMRC software finder (checked 29 November 2026)",
         url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+      {
+        label: "KashFlow: about (checked 7 December 2026)",
+        url: "https://www.kashflow.com/about/",
       },
     ],
   },
@@ -803,6 +1022,11 @@ export const providers: Provider[] = [
     watchOut:
       "On 29 November 2026 HMRC’s finder listed GetGround for quarterly updates only, and GetGround’s own page says you still file the year-end return yourself. Not listed for sole-trader income or foreign property.",
     hmrc: "HMRC finder, 29 November 2026: GetGround, free version, digital records and bridging, quarterly updates, UK property only. The tax return was not listed.",
+    established: {
+      year: 2018,
+      detail:
+        "Companies House shows Terranova.Network Ltd (trading as GetGround) (company 11273793), the company behind it, was incorporated on 26 March 2018. Checked on 7 December 2026.",
+    },
     sources: [
       {
         label: "GetGround MTD (checked 29 November 2026)",
@@ -811,6 +1035,10 @@ export const providers: Provider[] = [
       {
         label: "HMRC software finder (checked 29 November 2026)",
         url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+      },
+      {
+        label: "Companies House: Terranova.Network Ltd (trading as GetGround) (incorporated 26 March 2018, checked 7 December 2026)",
+        url: "https://find-and-update.company-information.service.gov.uk/company/11273793",
       },
     ],
   },
