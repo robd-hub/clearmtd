@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteAnalytics } from "@/components/site-analytics";
 import { SiteHeader } from "@/components/site-header";
 import { siteConfig } from "@/config/site";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -43,7 +44,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${outfit.variable} ${fraunces.variable} h-full antialiased`}>
+    <html
+      lang="en-GB"
+      className={`${outfit.variable} ${fraunces.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <CompareProvider>
           <a

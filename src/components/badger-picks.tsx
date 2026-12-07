@@ -34,7 +34,7 @@ export function BadgerPicks() {
               href={`/software/${pick.provider.id}`}
               className="group flex h-full flex-col rounded-xl border border-border bg-card p-4 transition-colors hover:border-[#c9962a]"
             >
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#6b4c0f] uppercase">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#6b4c0f] uppercase dark:text-[#f0cd7a]">
                 <Award aria-hidden className="size-3.5" />
                 {pick.group.heading}
               </span>
