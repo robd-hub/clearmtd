@@ -80,7 +80,11 @@ export default async function ComparisonPage({
           <p className="mt-4 text-lg leading-8 text-muted-foreground">{page.lede}</p>
           <VerifiedStamp className="mt-4" />
         </header>
-        <BadgerPointer className="w-56 self-center sm:w-64 lg:w-80" />
+        {video ? (
+          <SiteVideo video={video} caption={false} className="self-center sm:w-52 sm:shrink-0 lg:w-56" />
+        ) : (
+          <BadgerPointer className="w-56 self-center sm:w-64 lg:w-80" />
+        )}
       </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
@@ -93,26 +97,21 @@ export default async function ComparisonPage({
         </Link>
       </div>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,48rem)_18rem] lg:items-start lg:justify-between">
-        <div>
-          <div className="max-w-3xl space-y-3">
-            {page.paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 40)} className="text-base leading-7 text-foreground">
-                <InlineText text={paragraph} />
-              </p>
-            ))}
-          </div>
+      <div className="mt-6 max-w-3xl space-y-3">
+        {page.paragraphs.map((paragraph) => (
+          <p key={paragraph.slice(0, 40)} className="text-base leading-7 text-foreground">
+            <InlineText text={paragraph} />
+          </p>
+        ))}
+      </div>
 
-          <div className="mt-6 grid gap-3 md:grid-cols-2">
-            {page.pick.map((item) => (
-              <section key={item.name} className="rounded-xl border border-border bg-card p-4">
-                <h2 className="font-heading text-2xl text-foreground">{item.name}</h2>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.text}</p>
-              </section>
-            ))}
-          </div>
-        </div>
-        {video ? <SiteVideo video={video} /> : null}
+      <div className="mt-6 grid gap-3 md:grid-cols-2">
+        {page.pick.map((item) => (
+          <section key={item.name} className="rounded-xl border border-border bg-card p-4">
+            <h2 className="font-heading text-2xl text-foreground">{item.name}</h2>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.text}</p>
+          </section>
+        ))}
       </div>
 
       <div className="mt-8">

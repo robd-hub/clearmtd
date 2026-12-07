@@ -58,14 +58,25 @@ export function VideoPlayer({
         decoding="async"
         className="block h-auto w-full"
       />
-      <span className="absolute inset-0 grid place-items-center">
-        <span className="grid size-16 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform group-hover:scale-110 sm:size-20">
-          <Play aria-hidden className="ml-1 size-7 fill-current sm:size-9" />
+      {height > width ? (
+        <span className="absolute inset-x-0 bottom-[6%] flex justify-center">
+          <span className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-base font-semibold text-primary-foreground shadow-lg transition-transform group-hover:scale-105">
+            <Play aria-hidden className="size-5 fill-current" />
+            Watch <span className="font-medium tabular-nums opacity-80">{length}</span>
+          </span>
         </span>
-      </span>
-      <span className="absolute right-3 bottom-3 rounded-md bg-foreground/80 px-2 py-0.5 text-xs font-medium text-background tabular-nums">
-        {length}
-      </span>
+      ) : (
+        <>
+          <span className="absolute inset-0 grid place-items-center">
+            <span className="grid size-16 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform group-hover:scale-110 sm:size-20">
+              <Play aria-hidden className="ml-1 size-7 fill-current sm:size-9" />
+            </span>
+          </span>
+          <span className="absolute right-3 bottom-3 rounded-md bg-foreground/80 px-2 py-0.5 text-xs font-medium text-background tabular-nums">
+            {length}
+          </span>
+        </>
+      )}
     </button>
   );
 }
