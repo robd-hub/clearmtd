@@ -6,6 +6,7 @@ import { AuthorByline } from "@/components/author-byline";
 import { JsonLd } from "@/components/json-ld";
 import { ProviderExplorer } from "@/components/provider-explorer";
 import { SiteVideo } from "@/components/site-video";
+import { PageTips } from "@/components/tip-box";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import type { LaunchPage } from "@/data/launch-pages";
 import { videoForPath } from "@/data/videos";
@@ -117,6 +118,7 @@ export function LaunchArticle({
           <VerifiedStamp />
         </div>
       </header>
+      <PageTips path={page.path} className="mt-6" />
 
       {articleFirst ? body : explorer}
       {articleFirst ? explorer : body}

@@ -5,6 +5,7 @@ import { DeadlineChecker } from "@/components/deadline-checker";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { SiteVideo } from "@/components/site-video";
+import { PageTips } from "@/components/tip-box";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { videoForPath } from "@/data/videos";
 import { quarterlyDeadlines } from "@/lib/deadlines";
@@ -92,6 +93,8 @@ export default function DeadlinePage() {
           .
         </p>
       </div>
+
+      <PageTips path="/deadline-checker" className="mt-8" />
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,48rem)_18rem] lg:items-start lg:justify-between">
         <section className="max-w-3xl">
