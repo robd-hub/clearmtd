@@ -1,5 +1,6 @@
 import { providers } from "@/data/providers";
 import type { Filters } from "@/lib/filters";
+import type { TipId } from "@/data/tips";
 
 export type Faq = { question: string; answer: string };
 export type RelatedLink = { href: string; title: string; description: string };
@@ -24,6 +25,8 @@ export type LaunchPage = {
   onlyIds?: string[];
   explorerTitle: string;
   explorerIntro: string;
+  /** Optional tip box shown under the page header. */
+  tip?: TipId;
 };
 
 export type ComparisonPage = {
@@ -67,6 +70,7 @@ const cgtFaq: Faq = {
 export const segmentPages: LaunchPage[] = [
   {
     path: "/best-mtd-software-for-landlords",
+    tip: "mtdPaymentsTwoAccounts",
     title: "Best MTD Software for UK Landlords",
     description:
       "Compare HMRC-recognised MTD for Income Tax software for UK landlords. Year-end filing, foreign property, free plans and verified November 2026 prices.",
@@ -161,6 +165,7 @@ export const segmentPages: LaunchPage[] = [
   },
   {
     path: "/best-mtd-software-for-sole-traders",
+    tip: "mtdPaymentsTwoAccounts",
     title: "Best MTD Software for UK Sole Traders & Freelancers",
     description:
       "HMRC-recognised MTD for Income Tax software for UK sole traders and freelancers, with verified prices, free plans and year-end filing. Updated November 2026.",
@@ -237,6 +242,7 @@ export const segmentPages: LaunchPage[] = [
   },
   {
     path: "/best-mtd-software-for-landlord-and-sole-trader",
+    tip: "mtdPaymentsTwoAccounts",
     title: "Best MTD Software for Sole Trader + Landlord Income",
     description:
       "MTD software for people with both self-employed and rental income. See which tools need two accounts, which cover both in one subscription, and what they cost.",
@@ -575,6 +581,7 @@ export const segmentPages: LaunchPage[] = [
   },
   {
     path: "/best-mtd-software-for-small-landlords",
+    tip: "mtdPaymentsTwoAccounts",
     title: "Best MTD Software for Landlords with 1 to 3 Properties",
     description:
       "MTD for Income Tax software for landlords with one to three UK properties: free plans, pay-per-submission options, and which tools file the tax return.",
@@ -1749,6 +1756,7 @@ export const guidePages: LaunchPage[] = [
   },
   {
     path: "/guides/mtd-quarterly-updates-vs-year-end-tax-return",
+    tip: "mtdPaymentsTwoAccounts",
     title: "MTD Quarterly Updates vs the Year-End Final Declaration",
     description:
       "Quarterly updates are not tax returns and not tax bills. See what the final declaration adds, the deadline calendar, and which software files both.",
@@ -1844,6 +1852,7 @@ export const guidePages: LaunchPage[] = [
   },
   {
     path: "/guides/mtd-quarterly-deadlines",
+    tip: "mtdPaymentsTwoAccounts",
     title: "MTD Quarterly Deadlines for 2026/27 and 2027/28",
     description:
       "Every MTD for Income Tax deadline for 2026/27 and 2027/28: the four quarterly update dates, the 31 January final declaration, and your first due date.",

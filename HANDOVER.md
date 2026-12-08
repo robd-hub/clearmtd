@@ -59,6 +59,8 @@ The canonical URL in `src/config/site.ts` is `https://mtdbadger.co.uk`.
 
 ## Known gaps and next steps
 
+- **Remove the payments tip after 31 January 2027.** The "Badger tip" box about amounts marked "transferred to digital" (`mtdPaymentsTwoAccounts` in `src/data/tips.ts`) only matters for the 31 January 2027 payment. Delete it from `src/data/launch-pages.ts` and the deadline checker page once that date has passed.
+
 1. **Domain checks.** Check `/sitemap.xml` and `/robots.txt` on `mtdbadger.co.uk` after changes. `clearmtd.designimp.com` now redirects to it; add any other old hostname to `legacyHosts` in `next.config.ts`.
 2. **Affiliate programmes.** Apply to provider programmes and add approved URLs to `affiliateUrls`. Ranking rules must not change.
 3. **Search Console.** Verify the domain in Google Search Console, then submit the sitemap. (Analytics is in; turn on Web Analytics in Vercel if it is not on yet.)
