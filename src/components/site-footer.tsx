@@ -14,6 +14,7 @@ export function SiteFooter() {
         { href: "/how-we-test", label: "How we test" },
         { href: "/badger-score", label: "How the Badger Score works" },
         { href: "/take-home-pay-calculator", label: "Take-home pay calculator" },
+        { href: "/what-to-charge-calculator", label: "What to charge calculator" },
         { href: "/quarterly-totals-template", label: "Free quarterly spreadsheet" },
         { href: "/embed", label: "Embed the checker" },
         { href: "/guides", label: "All guides" },

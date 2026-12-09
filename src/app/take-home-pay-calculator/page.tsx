@@ -152,6 +152,10 @@ export default function TakeHomePayPage() {
           <Link href="/deadline-checker" className="font-medium text-primary hover:underline">
             Use the start-date checker
           </Link>
+          . Want to work out your day rate instead?{" "}
+          <Link href="/what-to-charge-calculator" className="font-medium text-primary hover:underline">
+            Use the what to charge calculator
+          </Link>
           .
         </p>
       </div>

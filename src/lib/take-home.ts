@@ -174,3 +174,26 @@ export function takeHome(input: TakeHomeInput): TakeHomeResult {
     belowClass2Threshold: trading > 0 && tradingAfter < class2.smallProfitsThreshold,
   };
 }
+
+/**
+ * Works backwards from a take-home target: the self-employed profit (before
+ * the software cost) that leaves `target` after Income Tax, Class 4 and the
+ * software. Take-home only ever rises with profit, so a binary search finds
+ * it to the nearest penny.
+ */
+export function profitForTakeHome(target: number, softwareYearly: number, region: Region) {
+  const goal = Math.max(0, target);
+  const software = Math.max(0, softwareYearly);
+  const at = (profit: number) =>
+    takeHome({ tradingProfit: profit, propertyProfit: 0, softwareYearly: software, region }).takeHome;
+  if (goal === 0) return software;
+  let low = 0;
+  let high = Math.max(1_000, goal * 2 + software);
+  while (at(high) < goal && high < 1e9) high *= 2;
+  for (let i = 0; i < 80 && high - low > 0.005; i += 1) {
+    const mid = (low + high) / 2;
+    if (at(mid) < goal) low = mid;
+    else high = mid;
+  }
+  return high;
+}
