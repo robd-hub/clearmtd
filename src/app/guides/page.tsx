@@ -3,15 +3,37 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { VerifiedStamp } from "@/components/verified-stamp";
-import { guidePages } from "@/data/launch-pages";
+import { guidePages, type LaunchPage } from "@/data/launch-pages";
 import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "MTD for Income Tax guides",
   description:
-    "Plain-English guides to MTD for Income Tax: the £30,000 and £20,000 thresholds, deadlines, penalties, exemptions, signing up, and joint or combined income.",
+    "Plain-English guides to MTD for Income Tax: thresholds, deadlines, penalties, exemptions, signing up, joint or combined income, and common worries like spreadsheets, a second job or a missed quarter.",
   path: "/guides",
 });
+
+const worries = guidePages.filter((page) => page.eyebrow === "Common worry");
+const rules = guidePages.filter((page) => page.eyebrow !== "Common worry");
+
+function GuideList({ pages }: { pages: LaunchPage[] }) {
+  return (
+    <ul className="mt-4 space-y-3">
+      {pages.map((page) => (
+        <li key={page.path}>
+          <Link
+            href={page.path}
+            className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40"
+          >
+            <span className="text-xs font-semibold tracking-wide text-primary uppercase">{page.eyebrow}</span>
+            <span className="mt-2 block font-heading text-2xl text-foreground">{page.h1}</span>
+            <span className="mt-2 block text-sm leading-6 text-muted-foreground">{page.lede}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -30,20 +52,10 @@ export default function GuidesIndexPage() {
         </p>
         <VerifiedStamp className="mt-4" />
       </header>
-      <ul className="mt-8 space-y-3">
-        {guidePages.map((page) => (
-          <li key={page.path}>
-            <Link
-              href={page.path}
-              className="block rounded-xl border border-border bg-card p-4 hover:border-primary/40"
-            >
-              <span className="text-xs font-semibold tracking-wide text-primary uppercase">{page.eyebrow}</span>
-              <span className="mt-2 block font-heading text-2xl text-foreground">{page.h1}</span>
-              <span className="mt-2 block text-sm leading-6 text-muted-foreground">{page.lede}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <h2 className="mt-10 font-heading text-2xl text-foreground">Common worries</h2>
+      <GuideList pages={worries} />
+      <h2 className="mt-10 font-heading text-2xl text-foreground">Dates, rules and money</h2>
+      <GuideList pages={rules} />
     </div>
   );
 }

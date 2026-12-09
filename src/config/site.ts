@@ -18,7 +18,7 @@ export const siteConfig = {
    * sitemap and for dateModified in structured data. Update it with
    * verifiedLabel.
    */
-  lastReviewed: "2026-12-07",
+  lastReviewed: "2026-12-09",
   disclosure:
     "MTDbadger is an independent UK guide. We are not HMRC and we are not GOV.UK. Some buttons to providers are affiliate links. If you visit a provider through one, we may earn a commission, at no extra cost to you. Tools with no affiliate link — including Hammock and FreeAgent — are ordered with the same rules as every other tool: year-end filing first, then a lower ongoing price.",
   /**
