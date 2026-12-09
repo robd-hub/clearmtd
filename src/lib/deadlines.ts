@@ -1,11 +1,16 @@
 export type IncomeBand = "over50" | "30to50" | "20to30" | "under20";
 export type PersonType = "sole" | "landlord" | "both";
 
-export const incomeBands: { id: IncomeBand; label: string; hint: string }[] = [
-  { id: "over50", label: "Over £50k", hint: "More than £50,000" },
-  { id: "30to50", label: "£30k to £50k", hint: "More than £30,000, up to £50,000" },
-  { id: "20to30", label: "£20k to £30k", hint: "More than £20,000, up to £30,000" },
-  { id: "under20", label: "Under £20k", hint: "£20,000 or less" },
+/**
+ * Band labels use GOV.UK's wording ("more than", "or less") so the edges are
+ * clear: exactly £30,000 is in the £20,000 band, exactly £20,000 is exempt.
+ * `detail` is a second, smaller line on the button.
+ */
+export const incomeBands: { id: IncomeBand; label: string; detail?: string }[] = [
+  { id: "over50", label: "More than £50,000" },
+  { id: "30to50", label: "More than £30,000", detail: "up to £50,000" },
+  { id: "20to30", label: "More than £20,000", detail: "up to £30,000" },
+  { id: "under20", label: "£20,000 or less" },
 ];
 
 export const personTypes: { id: PersonType; label: string }[] = [
@@ -14,22 +19,27 @@ export const personTypes: { id: PersonType; label: string }[] = [
   { id: "both", label: "Both" },
 ];
 
+/**
+ * Standard update periods as GOV.UK lists them on "Send quarterly updates"
+ * (checked 9 December 2026). Each update covers from 6 April to the end of
+ * the period.
+ */
 export const quarterlyDeadlines = [
-  { period: "6 April – 5 July", due: "7 August" },
-  { period: "6 July – 5 October", due: "7 November" },
-  { period: "6 October – 5 January", due: "7 February" },
-  { period: "6 January – 5 April", due: "7 May" },
+  { period: "6 April to 5 July", due: "7 August" },
+  { period: "6 April to 5 October", due: "7 November" },
+  { period: "6 April to 5 January", due: "7 February" },
+  { period: "6 April to 5 April", due: "7 May" },
 ];
 
 /**
- * Quarterly update due dates, as [month (1-12), day], with the months each
- * standard quarter covers. Used for the countdown.
+ * Quarterly update due months (1-12), with the period each update covers,
+ * from 6 April as GOV.UK lists them. Used for the countdown.
  */
 const quarterDue: { month: number; period: (year: number) => string }[] = [
   { month: 8, period: (y) => `6 April to 5 July ${y}` },
-  { month: 11, period: (y) => `6 July to 5 October ${y}` },
-  { month: 2, period: (y) => `6 October ${y - 1} to 5 January ${y}` },
-  { month: 5, period: (y) => `6 January to 5 April ${y}` },
+  { month: 11, period: (y) => `6 April to 5 October ${y}` },
+  { month: 2, period: (y) => `6 April ${y - 1} to 5 January ${y}` },
+  { month: 5, period: (y) => `6 April ${y - 1} to 5 April ${y}` },
 ];
 
 /** First standard-quarter due date for each band that has not started yet. */
@@ -141,6 +151,18 @@ function baseResult(band: IncomeBand, person: PersonType): DeadlineResult {
       : person === "landlord"
         ? "landlord"
         : "sole trader and landlord";
+  const records =
+    person === "sole"
+      ? "your self-employment income and expenses"
+      : person === "landlord"
+        ? "your rent and property expenses"
+        : "your self-employment and property income and expenses";
+  const income =
+    person === "sole"
+      ? "your gross self-employment income"
+      : person === "landlord"
+        ? "your gross rent"
+        : "your gross self-employment and property income added together";
 
   if (band === "over50") {
     return {
@@ -152,7 +174,7 @@ function baseResult(band: IncomeBand, person: PersonType): DeadlineResult {
       steps: [
         `Sign up for Making Tax Digital for Income Tax if you have not already. You need to be registered for Self Assessment and to have sent a return in the last two years.`,
         `Use software that covers you as a ${who}. Quarterly updates are summaries of income and expenses, not the tax bill.`,
-        "As of November 2026, the next standard-quarter deadline for people already in MTD is 7 February 2027, for 6 October 2026 to 5 January 2027. The following update (6 January to 5 April 2027) is due 7 May 2027.",
+        "As of December 2026, the next quarterly update for people already in MTD is due 7 February 2027, for 6 April 2026 to 5 January 2027. The one after that, for 6 April 2026 to 5 April 2027, is due 7 May 2027.",
         "The final declaration for the 2026 to 2027 tax year is due by 31 January 2028. Pick a tool that files it, or plan a second recognised product for that submission.",
       ],
       ...software,
@@ -171,8 +193,8 @@ function baseResult(band: IncomeBand, person: PersonType): DeadlineResult {
       steps: [
         "You still file a normal Self Assessment return for the year before you join. Do not wait for a letter, as HMRC asks you to check the threshold yourself.",
         `Choose software before April 2027 that can keep digital records for you as a ${who}, and decide now whether it must also file the final declaration.`,
-        "From 6 April 2027, keep digital records of self-employment and property income and expenses. The first standard quarter (6 April to 5 July 2027) is due by 7 August 2027.",
-        "Other income, wages, dividends, pension, partnership profit does not count towards the threshold, but it still goes on the year-end return.",
+        `From 6 April 2027, keep digital records of ${records}. The first quarterly update (6 April to 5 July 2027) is due by 7 August 2027.`,
+        "Other income (wages, dividends, pensions and partnership profit) does not count towards the threshold, but it still goes on the year-end return.",
       ],
       ...software,
       softwareHref: software.href,
@@ -190,9 +212,11 @@ function baseResult(band: IncomeBand, person: PersonType): DeadlineResult {
       when: "Your start date is 6 April 2028, if this band matches the 2026 to 2027 return.",
       test: "HMRC looks at qualifying income on the 2026 to 2027 tax return. More than £20,000, and not already over an earlier threshold, means you start on 6 April 2028.",
       steps: [
-        "You are not in MTD for Income Tax yet. Use the time to separate rental and trading records so the first quarterly update is not a reconstruction.",
+        person === "both"
+          ? "You are not in MTD for Income Tax yet. Use the time to separate rental and trading records so the first quarterly update is not a reconstruction."
+          : `You are not in MTD for Income Tax yet. Use the time to keep ${records} in one place, apart from personal spending, so the first quarterly update is not a reconstruction.`,
         `Shortlist software for a ${who}. If you use a spreadsheet, you still need bridging software to send figures to HMRC.`,
-        "The first standard quarter after 6 April 2028 (6 April to 5 July 2028) is due by 7 August 2028.",
+        "The first quarterly update (6 April to 5 July 2028) is due by 7 August 2028.",
         "If a later return goes over a threshold that already applies, the start date can move earlier. Check each return, not just this estimate.",
       ],
       ...software,
@@ -210,10 +234,10 @@ function baseResult(band: IncomeBand, person: PersonType): DeadlineResult {
     when: "HMRC has not set a start date for qualifying income of £20,000 or less.",
     test: "The lowest threshold announced so far is more than £20,000 of gross self-employment and property income. At £20,000 or below, MTD for Income Tax is not yet required.",
     steps: [
-      "This is not an exemption you apply for. It is simply outside the thresholds HMRC has set. Check again when you file each return.",
+      "You’re automatically exempt while qualifying income is £20,000 or less. GOV.UK lists this as an automatic exemption, so you do not need to apply. Check again when you file each return.",
       "Partnerships are due to join later. HMRC has not dated that stage.",
       "You can still keep digital records and use the software below. There is no requirement to wait until a mandate.",
-      `If you are a ${who} and income may cross £20,000, read the April 2028 guide so the combined total does not surprise you.`,
+      `If ${income} may go over £20,000, read the April 2028 guide so the start date does not surprise you.`,
     ],
     ...software,
     softwareHref: software.href,

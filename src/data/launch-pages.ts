@@ -210,7 +210,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "When is the first quarterly update due?",
         answer:
-          "For a standard tax year, the quarter 6 April to 5 July is due by 7 August. People already mandated from April 2026 had a 7 November 2026 deadline for the second quarter. The next one after that, 6 October 2026 to 5 January 2027, is due 7 February 2027.",
+          "For a standard tax year, the first update covers 6 April to 5 July and is due by 7 August. People already mandated from April 2026 had a 7 November 2026 deadline for the second update. The next one, for 6 April 2026 to 5 January 2027, is due 7 February 2027. Each update covers the tax year so far.",
       },
     ],
     related: [
@@ -1598,7 +1598,7 @@ export const guidePages: LaunchPage[] = [
       {
         heading: "Who is not required yet",
         paragraphs: [
-          "Qualifying income of £20,000 or less is outside every threshold HMRC has dated. That is not a personal exemption you apply for, and it is not a promise about later years. [The exemptions guide](/guides/mtd-exemptions) covers the ones that are. Partnerships are due to join on a timetable HMRC has not set. Employment income on its own never enters this calculation.",
+          "Qualifying income of £20,000 or less is an automatic exemption on GOV.UK, so you do not apply for it. It is not a promise about later years. [The exemptions guide](/guides/mtd-exemptions) covers this and the other exemptions. Partnerships are due to join on a timetable HMRC has not set. Employment income on its own never enters this calculation.",
           "If you are close to the line, keep the gross figures, not the taxable profit. A furnished let that “only makes £6,000” can still contribute £18,000 of gross rent.",
         ],
       },
@@ -1760,14 +1760,14 @@ export const guidePages: LaunchPage[] = [
       {
         heading: "What a quarterly update is",
         paragraphs: [
-          "It is a total of income and expenses for that business for that quarter. It is not a tax return, it does not calculate the bill, and it is not an opportunity for HMRC to amend your annual position early. You can keep digital records in software or in a spreadsheet linked by bridging software.",
-          "Standard quarters and their deadlines:",
+          "It is a total of income and expenses for that business for the tax year so far, from 6 April to the end of the update period. It is not a tax return, it does not calculate the bill, and it is not an opportunity for HMRC to amend your annual position early. You can keep digital records in software or in a spreadsheet linked by bridging software.",
+          "Standard update periods and their deadlines, as GOV.UK lists them:",
         ],
         bullets: [
           "6 April to 5 July — due 7 August",
-          "6 July to 5 October — due 7 November",
-          "6 October to 5 January — due 7 February",
-          "6 January to 5 April — due 7 May",
+          "6 April to 5 October — due 7 November",
+          "6 April to 5 January — due 7 February",
+          "6 April to 5 April — due 7 May",
         ],
       },
       {
@@ -1850,7 +1850,7 @@ export const guidePages: LaunchPage[] = [
     eyebrow: "Deadlines",
     h1: "MTD for Income Tax deadlines for 2026/27 and 2027/28",
     lede:
-      "Quarterly updates are due on 7 August, 7 November, 7 February and 7 May. The final declaration is due by 31 January after the end of the tax year. These are the actual dates for the first two MTD years, using the standard tax-year quarters.",
+      "Quarterly updates are due on 7 August, 7 November, 7 February and 7 May. The final declaration is due by 31 January after the end of the tax year. These are the actual dates for the first two MTD years, using the standard update periods. Each update covers the tax year so far, from 6 April.",
     sections: [
       {
         heading: "2026 to 2027: the first MTD year",
@@ -1859,9 +1859,9 @@ export const guidePages: LaunchPage[] = [
         ],
         bullets: [
           "6 April to 5 July 2026 — due 7 August 2026",
-          "6 July to 5 October 2026 — due 7 November 2026",
-          "6 October 2026 to 5 January 2027 — due 7 February 2027",
-          "6 January to 5 April 2027 — due 7 May 2027",
+          "6 April to 5 October 2026 — due 7 November 2026",
+          "6 April 2026 to 5 January 2027 — due 7 February 2027",
+          "6 April 2026 to 5 April 2027 — due 7 May 2027",
           "Final declaration for 2026 to 2027 — due 31 January 2028",
         ],
       },
@@ -1872,16 +1872,16 @@ export const guidePages: LaunchPage[] = [
         ],
         bullets: [
           "6 April to 5 July 2027 — due 7 August 2027",
-          "6 July to 5 October 2027 — due 7 November 2027",
-          "6 October 2027 to 5 January 2028 — due 7 February 2028",
-          "6 January to 5 April 2028 — due 7 May 2028",
+          "6 April to 5 October 2027 — due 7 November 2027",
+          "6 April 2027 to 5 January 2028 — due 7 February 2028",
+          "6 April 2027 to 5 April 2028 — due 7 May 2028",
           "Final declaration for 2027 to 2028 — due 31 January 2029",
         ],
       },
       {
         heading: "From April 2028: the £20,000 group",
         paragraphs: [
-          "People whose qualifying income on the 2026 to 2027 return is more than £20,000 join on 6 April 2028. Their first standard quarter, 6 April to 5 July 2028, is due by 7 August 2028. [The £20,000 guide](/guides/mtd-20000-threshold-april-2028) explains the test.",
+          "People whose qualifying income on the 2026 to 2027 return is more than £20,000 join on 6 April 2028. Their first quarterly update, for 6 April to 5 July 2028, is due by 7 August 2028. [The £20,000 guide](/guides/mtd-20000-threshold-april-2028) explains the test.",
         ],
       },
       {
