@@ -4,6 +4,7 @@ import {
   type YearEnd,
 } from "@/data/providers";
 import { rankingScore } from "@/data/badger-tests";
+import { hasFeature, type FeatureKey } from "@/data/provider-features";
 
 export type UserTypeFilter = "all" | "sole" | "landlord" | "both";
 export type SortKey = "recommended" | "price" | "landlord";
@@ -14,6 +15,8 @@ export type Filters = {
   freeBank: boolean;
   bridging: boolean;
   under15: boolean;
+  /** Day-to-day features every result must have (yes or on a higher plan). */
+  features: FeatureKey[];
   sort: SortKey;
 };
 
@@ -23,6 +26,7 @@ export const defaultFilters: Filters = {
   freeBank: false,
   bridging: false,
   under15: false,
+  features: [],
   sort: "recommended",
 };
 
@@ -84,6 +88,9 @@ export function matchesFilters(provider: Provider, filters: Filters) {
     ) {
       return false;
     }
+  }
+  for (const feature of filters.features) {
+    if (!hasFeature(provider.id, feature)) return false;
   }
   return true;
 }

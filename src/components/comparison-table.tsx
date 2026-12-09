@@ -4,6 +4,7 @@ import {
   getProvider,
   yearEndLabel,
 } from "@/data/providers";
+import { featureOptions, featureStatusLabel, getFeatureSet } from "@/data/provider-features";
 import { getOutboundUrl, isAffiliateLink, outboundRel } from "@/lib/links";
 
 export function ComparisonTable({ ids }: { ids: string[] }) {
@@ -37,6 +38,13 @@ export function ComparisonTable({ ids }: { ids: string[] }) {
         provider.freeViaBank ? provider.bankOffer ?? "Yes" : "No",
       ),
     },
+    ...featureOptions.map((option) => ({
+      label: option.label,
+      values: rows.map((provider) => {
+        const fact = getFeatureSet(provider.id)?.[option.key];
+        return fact ? featureStatusLabel[fact.status] : featureStatusLabel.unknown;
+      }),
+    })),
     {
       label: "Established",
       values: rows.map((provider) =>
