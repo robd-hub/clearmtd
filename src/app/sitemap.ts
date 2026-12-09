@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
       changeFrequency: "monthly" as const,
     })),
+    { path: "/take-home-pay-calculator", priority: 0.8, changeFrequency: "monthly" },
     { path: "/quarterly-totals-template", priority: 0.7, changeFrequency: "monthly" },
     { path: "/waiting-list", priority: 0.4, changeFrequency: "monthly" },
     { path: "/software", priority: 0.6, changeFrequency: "monthly" },
