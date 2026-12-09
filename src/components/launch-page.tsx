@@ -21,14 +21,18 @@ import { breadcrumbJsonLd, faqJsonLd, softwareListJsonLd, webPageJsonLd } from "
 export function LaunchArticle({
   page,
   articleFirst = false,
+  beforeExplorer,
 }: {
   page: LaunchPage;
   articleFirst?: boolean;
+  /** Shown just above the software tiles, such as a page-specific picker. */
+  beforeExplorer?: React.ReactNode;
 }) {
   const video = videoForPath(page.path);
   const listed = filterProviders({ ...defaultFilters, ...page.preset }, page.onlyIds);
   const explorer = (
     <div className={articleFirst ? "mt-12" : "mt-8"}>
+      {beforeExplorer ? <div className="mb-12">{beforeExplorer}</div> : null}
       <ProviderExplorer
         preset={page.preset}
         onlyIds={page.onlyIds}
