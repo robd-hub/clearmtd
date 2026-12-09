@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BankPicker } from "@/components/bank-picker";
 import { LaunchArticle } from "@/components/launch-page";
 import { requireSegment } from "@/data/launch-pages";
 import { pageMeta } from "@/lib/seo";
@@ -12,5 +13,5 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function Page() {
-  return <LaunchArticle page={page} />;
+  return <LaunchArticle page={page} beforeExplorer={<BankPicker />} />;
 }

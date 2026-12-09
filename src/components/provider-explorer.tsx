@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown, SlidersHorizontal } from "lucide-react";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ProviderCard } from "@/components/provider-card";
 import { Button } from "@/components/ui/button";
@@ -206,6 +207,15 @@ export function ProviderExplorer({
           </label>
         </div>
       </div>
+      {filters.freeBank && !preset?.freeBank ? (
+        <p className="mt-4 rounded-lg border border-primary/30 bg-primary/5 px-4 py-3 text-sm leading-6 text-foreground">
+          Already have a business account?{" "}
+          <Link href="/free-mtd-software-via-uk-banks#bank-picker" className="font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">
+            Pick your bank to see what comes free with it
+          </Link>
+          .
+        </p>
+      ) : null}
       <p className="mt-2 text-xs leading-5 text-muted-foreground">
         Recommended puts year-end filing first, then a higher Badger Score, then a lower ongoing price. Affiliate links never change the order.
       </p>
