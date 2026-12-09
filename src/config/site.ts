@@ -101,6 +101,8 @@ export const siteConfig = {
   siteVerification: {
     /** Impact (Tide, Clear Books, Sage), added 7 December 2026. */
     "impact-site-verification": "93f0bf19-5331-4d44-8e26-2067d47326c1",
+    /** FlexOffers (QuickBooks UK), added 9 December 2026. */
+    "fo-verify": "60693bf6-49c3-4ab6-8ea3-7d94850e9e6b",
   } as Record<string, string>,
   /**
    * Affiliate or campaign URLs, keyed by provider id from
