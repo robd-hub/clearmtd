@@ -10,7 +10,7 @@ export const siteConfig = {
   name: "MTDbadger",
   url: "https://mtdbadger.co.uk",
   description:
-    "Independent UK guide to HMRC-recognised Making Tax Digital for Income Tax software. Compare prices, year-end filing and free bank deals.",
+    "Check your Making Tax Digital start date free, then compare HMRC-recognised MTD software for sole traders and landlords on price, year-end filing and bank deals.",
   locale: "en_GB",
   verifiedLabel: "HMRC status & pricing verified Nov 2026, tools tested Dec 2026",
   /**

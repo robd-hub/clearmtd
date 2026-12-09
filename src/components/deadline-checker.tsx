@@ -30,7 +30,7 @@ function Choice({
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "h-11 rounded-lg border px-3 text-sm font-medium transition-colors",
+        "min-h-11 rounded-lg border px-3 py-1.5 text-sm leading-tight font-medium transition-colors",
         pressed
           ? "border-primary bg-primary text-primary-foreground"
           : "border-border bg-card text-foreground hover:border-primary/40 hover:bg-good-soft",
@@ -103,7 +103,10 @@ export function DeadlineChecker({ variant = "compact" }: { variant?: "compact" |
                 pressed={band === item.id}
                 onClick={() => setBand(item.id)}
               >
-                {item.label}
+                <span className="block">{item.label}</span>
+                {item.detail ? (
+                  <span className="block text-xs font-normal opacity-80">{item.detail}</span>
+                ) : null}
               </Choice>
             ))}
           </div>

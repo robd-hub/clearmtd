@@ -17,13 +17,14 @@ const links = [
   { href: "/compare", label: "Compare" },
   { href: "/guides", label: "Guides" },
   { href: "/how-we-test", label: "How we test" },
+  { href: "/embed", label: "For accountants" },
 ];
 
 export function MobileNav() {
   return (
     <Sheet>
       <SheetTrigger
-        render={<Button variant="outline" size="icon" className="md:hidden" aria-label="Open menu" />}
+        render={<Button variant="outline" size="icon" className="lg:hidden" aria-label="Open menu" />}
       >
         <Menu />
       </SheetTrigger>

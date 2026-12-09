@@ -63,11 +63,11 @@ function buildResults() {
   return results;
 }
 
-function choiceButtons(group: string, items: { id: string; label: string }[]) {
+function choiceButtons(group: string, items: { id: string; label: string; detail?: string }[]) {
   return items
     .map(
       (item) =>
-        `<button type="button" data-group="${group}" data-id="${escapeHtml(item.id)}" aria-pressed="false">${escapeHtml(item.label)}</button>`,
+        `<button type="button" data-group="${group}" data-id="${escapeHtml(item.id)}" aria-pressed="false">${escapeHtml(item.label)}${item.detail ? `<small>${escapeHtml(item.detail)}</small>` : ""}</button>`,
     )
     .join("");
 }
@@ -85,7 +85,8 @@ legend{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppe
 .grid{display:grid;gap:8px}
 .bands{grid-template-columns:repeat(2,minmax(0,1fr))}
 .people{grid-template-columns:repeat(3,minmax(0,1fr))}
-button{height:44px;border-radius:8px;border:1px solid #ddd5c6;background:#fff;color:#2b3440;font:500 .875rem system-ui,sans-serif;cursor:pointer}
+button{min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid #ddd5c6;background:#fff;color:#2b3440;font:500 .875rem/1.25 system-ui,sans-serif;cursor:pointer}
+button small{display:block;font-size:.75rem;font-weight:400;opacity:.8}
 button:hover{border-color:#1f5c52}
 button[aria-pressed="true"]{background:#1f5c52;border-color:#1f5c52;color:#fbf9f3}
 button:focus-visible,a:focus-visible{outline:2px solid #1f5c52;outline-offset:2px}

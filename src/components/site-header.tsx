@@ -9,6 +9,7 @@ const links = [
   { href: "/compare", label: "Compare" },
   { href: "/guides", label: "Guides" },
   { href: "/how-we-test", label: "How we test" },
+  { href: "/embed", label: "For accountants" },
 ];
 
 export function SiteHeader() {
@@ -28,12 +29,12 @@ export function SiteHeader() {
           </span>
         </Link>
         <div className="flex items-center gap-1">
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-muted"
+                className="rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap text-foreground hover:bg-muted"
               >
                 {link.label}
               </Link>

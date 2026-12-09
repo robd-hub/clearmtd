@@ -97,32 +97,32 @@ export default function DeadlinePage() {
       <PageTips path="/deadline-checker" className="mt-8" />
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,48rem)_18rem] lg:items-start lg:justify-between">
-        <section className="max-w-3xl">
+        <section className="max-w-3xl min-w-0">
           <h2 className="font-heading text-3xl tracking-tight">The three thresholds</h2>
           <div className="mt-4 overflow-x-auto rounded-xl border border-border bg-card">
-            <table className="w-full min-w-[36rem] text-left text-sm">
+            <table className="w-full text-left text-sm [&_td]:p-3 [&_th]:p-3 sm:[&_td]:p-4 sm:[&_th]:p-4">
               <thead>
                 <tr className="border-b border-border">
-                  <th className="p-4 font-semibold">Tax year tested</th>
-                  <th className="p-4 font-semibold">Qualifying income</th>
-                  <th className="p-4 font-semibold">Start using MTD</th>
+                  <th className="font-semibold">Tax year tested</th>
+                  <th className="font-semibold">Qualifying income</th>
+                  <th className="font-semibold">Start using MTD</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-b border-border">
-                  <td className="p-4">2024 to 2025</td>
-                  <td className="p-4">More than £50,000</td>
-                  <td className="p-4">6 April 2026</td>
+                  <td>2024 to 2025</td>
+                  <td>More than £50,000</td>
+                  <td>6 April 2026</td>
                 </tr>
                 <tr className="border-b border-border">
-                  <td className="p-4">2025 to 2026</td>
-                  <td className="p-4">More than £30,000</td>
-                  <td className="p-4">6 April 2027</td>
+                  <td>2025 to 2026</td>
+                  <td>More than £30,000</td>
+                  <td>6 April 2027</td>
                 </tr>
                 <tr>
-                  <td className="p-4">2026 to 2027</td>
-                  <td className="p-4">More than £20,000</td>
-                  <td className="p-4">6 April 2028</td>
+                  <td>2026 to 2027</td>
+                  <td>More than £20,000</td>
+                  <td>6 April 2028</td>
                 </tr>
               </tbody>
             </table>
@@ -146,7 +146,7 @@ export default function DeadlinePage() {
       <section className="mt-10 max-w-3xl">
         <h2 className="font-heading text-3xl tracking-tight">Standard quarterly deadlines</h2>
         <p className="mt-3 text-base leading-7">
-          These are the standard tax-year quarters. Some software also offers calendar quarters from 1 April. The final declaration is due by 31 January after the tax year, which is a different submission from these four updates.
+          These are the standard update periods, as GOV.UK lists them. Each update covers the tax year so far, from 6 April to the end of the period. Some software also offers calendar periods from 1 April. The final declaration is due by 31 January after the tax year, which is a different submission from these four updates.
         </p>
         <ul className="mt-4 divide-y divide-border rounded-xl border border-border bg-card">
           {quarterlyDeadlines.map((row) => (
@@ -160,6 +160,15 @@ export default function DeadlinePage() {
           <Link className="font-medium text-primary hover:underline" href="/guides/mtd-quarterly-updates-vs-year-end-tax-return">
             Quarterly updates versus the year-end return
           </Link>
+          {" · "}
+          <a
+            className="font-medium text-primary hover:underline"
+            href="https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GOV.UK — send quarterly updates
+          </a>
         </p>
       </section>
 
