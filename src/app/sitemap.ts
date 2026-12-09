@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { comparisonPages, guidePages, segmentPages } from "@/data/launch-pages";
+import { audiencePages, comparisonPages, guidePages, segmentPages } from "@/data/launch-pages";
 import { profilePath } from "@/data/provider-profiles";
 import { providers } from "@/data/providers";
 
@@ -11,6 +11,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: Entry[] = [
     { path: "/", priority: 1, changeFrequency: "weekly" },
     { path: "/deadline-checker", priority: 0.9, changeFrequency: "monthly" },
+    ...audiencePages.map((page) => ({
+      path: page.path,
+      priority: 0.9,
+      changeFrequency: "monthly" as const,
+    })),
     ...segmentPages.map((page) => ({
       path: page.path,
       priority: 0.8,
@@ -32,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
     })),
     { path: "/take-home-pay-calculator", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/what-to-charge-calculator", priority: 0.8, changeFrequency: "monthly" },
     { path: "/quarterly-totals-template", priority: 0.7, changeFrequency: "monthly" },
     { path: "/waiting-list", priority: 0.4, changeFrequency: "monthly" },
     { path: "/software", priority: 0.6, changeFrequency: "monthly" },

@@ -13,6 +13,8 @@ import {
 
 const links = [
   { href: "/", label: "Finder" },
+  { href: "/making-tax-digital-for-sole-traders", label: "Sole traders" },
+  { href: "/making-tax-digital-for-landlords", label: "Landlords" },
   { href: "/deadline-checker", label: "Deadlines" },
   { href: "/compare", label: "Compare" },
   { href: "/guides", label: "Guides" },
