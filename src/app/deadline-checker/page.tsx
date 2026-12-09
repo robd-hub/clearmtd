@@ -96,7 +96,7 @@ export default function DeadlinePage() {
 
       <PageTips path="/deadline-checker" className="mt-8" />
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,48rem)_18rem] lg:items-start lg:justify-between">
+      <div className="mt-10 grid gap-x-8 gap-y-10 lg:grid-cols-[minmax(0,48rem)_18rem] lg:items-start lg:justify-between">
         <section className="max-w-3xl min-w-0">
           <h2 className="font-heading text-3xl tracking-tight">The three thresholds</h2>
           <div className="mt-4 overflow-x-auto rounded-xl border border-border bg-card">
@@ -140,37 +140,37 @@ export default function DeadlinePage() {
             . This table is a summary, not a substitute for that page.
           </p>
         </section>
-        {video ? <SiteVideo video={video} /> : null}
-      </div>
+        {video ? <SiteVideo video={video} className="lg:col-start-2 lg:row-span-2 lg:row-start-1" /> : null}
 
-      <section className="mt-10 max-w-3xl">
-        <h2 className="font-heading text-3xl tracking-tight">Standard quarterly deadlines</h2>
-        <p className="mt-3 text-base leading-7">
-          These are the standard update periods, as GOV.UK lists them. Each update covers the tax year so far, from 6 April to the end of the period. Some software also offers calendar periods from 1 April. The final declaration is due by 31 January after the tax year, which is a different submission from these four updates.
-        </p>
-        <ul className="mt-4 divide-y divide-border rounded-xl border border-border bg-card">
-          {quarterlyDeadlines.map((row) => (
-            <li key={row.period} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
-              <span>{row.period}</span>
-              <span className="font-semibold">Due {row.due}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-sm leading-6">
-          <Link className="font-medium text-primary hover:underline" href="/guides/mtd-quarterly-updates-vs-year-end-tax-return">
-            Quarterly updates versus the year-end return
-          </Link>
-          {" · "}
-          <a
-            className="font-medium text-primary hover:underline"
-            href="https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GOV.UK — send quarterly updates
-          </a>
-        </p>
-      </section>
+        <section className="max-w-3xl min-w-0 lg:col-start-1">
+          <h2 className="font-heading text-3xl tracking-tight">Standard quarterly deadlines</h2>
+          <p className="mt-3 text-base leading-7">
+            These are the standard update periods, as GOV.UK lists them. Each update covers the tax year so far, from 6 April to the end of the period. Some software also offers calendar periods from 1 April. The final declaration is due by 31 January after the tax year, which is a different submission from these four updates.
+          </p>
+          <ul className="mt-4 divide-y divide-border rounded-xl border border-border bg-card">
+            {quarterlyDeadlines.map((row) => (
+              <li key={row.period} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
+                <span>{row.period}</span>
+                <span className="font-semibold">Due {row.due}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm leading-6">
+            <Link className="font-medium text-primary hover:underline" href="/guides/mtd-quarterly-updates-vs-year-end-tax-return">
+              Quarterly updates versus the year-end return
+            </Link>
+            {" · "}
+            <a
+              className="font-medium text-primary hover:underline"
+              href="https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GOV.UK — send quarterly updates
+            </a>
+          </p>
+        </section>
+      </div>
 
       <section className="mt-10 max-w-3xl">
         <h2 className="font-heading text-3xl tracking-tight">Questions</h2>
