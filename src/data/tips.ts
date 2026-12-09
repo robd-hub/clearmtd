@@ -31,6 +31,8 @@ export const twoAccountsTip: Tip = {
     "/best-mtd-software-for-landlords",
     "/best-mtd-software-for-small-landlords",
     "/best-mtd-software-for-sole-traders",
+    "/making-tax-digital-for-sole-traders",
+    "/making-tax-digital-for-landlords",
     "/best-mtd-software-for-landlord-and-sole-trader",
     "/guides/mtd-quarterly-deadlines",
     "/guides/mtd-quarterly-updates-vs-year-end-tax-return",

@@ -64,6 +64,307 @@ const cgtFaq: Faq = {
     "No. Selling a UK residential property with Capital Gains Tax to pay needs a separate report, and the tax paid, within 60 days of completion. You do it in HMRC’s Capital Gains Tax on UK property account, not in your MTD software. Checked on GOV.UK on 2 December 2026.",
 };
 
+/**
+ * Plain-English MTD sections for sole traders and landlords. Every fact is
+ * from GOV.UK, linked inline, and was checked on 9 December 2026.
+ */
+const govUk = {
+  qualifying:
+    "https://www.gov.uk/guidance/work-out-your-qualifying-income-for-making-tax-digital-for-income-tax",
+  records: "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/create-digital-records",
+  quarterly: "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates",
+  vehicles: "https://www.gov.uk/simpler-income-tax-simplified-expenses/vehicles",
+  allowances: "https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income",
+  rentalIncome:
+    "https://www.gov.uk/guidance/income-tax-when-you-rent-out-a-property-working-out-your-rental-income",
+};
+
+const checkedOn = "Checked on GOV.UK on 9 December 2026.";
+
+const calculatorLink: RelatedLink = {
+  href: "/take-home-pay-calculator",
+  title: "Take-home pay calculator",
+  description: "Income Tax and National Insurance on your profit, with 2026 to 2027 rates.",
+};
+
+const checkerLink: RelatedLink = {
+  href: "/deadline-checker",
+  title: "Start-date checker",
+  description: "Pick your income band and see when MTD starts for you.",
+};
+
+const sendSection: Section = {
+  heading: "What you send, and when",
+  paragraphs: [
+    `You send a quarterly update for each self-employment and property business you have. Each one covers the tax year so far and holds totals for each category, not individual receipts or invoices. [GOV.UK lists the periods](${govUk.quarterly}). ${checkedOn}`,
+    "The year-end tax return is still due by 31 January after the tax year ends. You cannot submit it through software until all four quarterly updates are in. [The quarterly updates and the tax return are different submissions](/guides/mtd-quarterly-updates-vs-year-end-tax-return).",
+  ],
+  bullets: [
+    "6 April to 5 July: due 7 August.",
+    "6 April to 5 October: due 7 November.",
+    "6 April to 5 January: due 7 February.",
+    "6 April to 5 April: due 7 May.",
+  ],
+};
+
+export const audiencePages: LaunchPage[] = [
+  {
+    path: "/making-tax-digital-for-sole-traders",
+    title: "Making Tax Digital for Sole Traders, in Plain English",
+    description:
+      "MTD for Income Tax in sole trader terms: what counts as qualifying income, and what to record for invoices, expenses and mileage. Checked on GOV.UK.",
+    eyebrow: "Sole traders",
+    h1: "Making Tax Digital for sole traders, in plain English",
+    lede:
+      "If you are self-employed, MTD for Income Tax changes how you keep your records and how often you send them to HMRC. It does not change what is taxable or what you can claim. Here is what it means for your invoices, expenses and mileage.",
+    sections: [
+      {
+        heading: "Your takings count, not your profit",
+        paragraphs: [
+          `GOV.UK says qualifying income is your total income from self-employment and property, before expenses. For a sole trader that means your sales, takings and fees. A gardener with £34,000 of takings and £12,000 of costs has £34,000 of qualifying income, not £22,000. [Read GOV.UK’s rules](${govUk.qualifying}). ${checkedOn}`,
+          "HMRC reads the figure from a tax return you have already sent. Over £50,000 on the 2024 to 2025 return meant 6 April 2026. Over £30,000 on the 2025 to 2026 return means 6 April 2027. Over £20,000 on the 2026 to 2027 return means 6 April 2028. [Check your start date](/deadline-checker).",
+        ],
+        bullets: [
+          "Counts: turnover from every trade you run, and rent if you also let property.",
+          "Does not count: wages from a job, dividends, the State Pension, private pensions, or your share of profit from a partnership.",
+          "A new business that traded for only part of its first year has its income scaled up to a full year. GOV.UK’s example doubles six months of takings.",
+        ],
+      },
+      {
+        heading: "Invoices: what changes and what does not",
+        paragraphs: [
+          "MTD does not make you send invoices from software, and HMRC does not see them. GOV.UK says a quarterly update holds category totals and not the details of individual receipts or invoices.",
+          `What has to be digital is a record of each sale: the amount, the date and the category. The date is when the money was received. Keep the invoices and bank statements as well, on paper or digitally, because they back up your tax return. [GOV.UK sets out the records](${govUk.records}).`,
+        ],
+        bullets: [
+          "Make each record as close to the date as you can, and before you send the update for that quarter.",
+          "If a platform pays you after taking its fee, record the full sale and the fee separately. GOV.UK says you must not record net income only.",
+          "If you sell to the public, you can record your daily gross takings instead of each sale.",
+          "You can record an estimate and correct it later.",
+        ],
+      },
+      {
+        heading: "Expenses: the same categories as now",
+        paragraphs: [
+          "MTD uses the same income and expense categories as Self Assessment, such as stock, travel, office costs and financial costs. What you can claim has not changed.",
+          `There is a simpler option. If the turnover of a self-employment business is under £90,000, you can just mark each transaction as income or an expense. Once it reaches £90,000, you have to use the full categories. ${checkedOn}`,
+        ],
+        bullets: [
+          "Part business, part personal: you can record the full amount and adjust the total later.",
+          "Part capital, part running cost: you can record the full amount and adjust it later, or record only the running cost.",
+          "Bank feeds help, but GOV.UK warns that some transactions may not appear in full, so check them before each update.",
+        ],
+      },
+      {
+        heading: "Mileage and simplified expenses",
+        paragraphs: [
+          `If you are sure you will use simplified expenses, GOV.UK says you do not need digital records of your actual costs for them. You make the adjustment before you finalise the year. If you are not sure, record your real costs. [See GOV.UK’s mileage rates](${govUk.vehicles}). ${checkedOn}`,
+        ],
+        bullets: [
+          "Cars and vans, first 10,000 business miles: 55p a mile for 2026 to 2027. It was 45p before 6 April 2026.",
+          "Cars and vans, after 10,000 miles: 25p a mile.",
+          "Motorcycles: 24p a mile.",
+          "The flat rate replaces fuel, insurance, repairs and servicing. Parking and train fares can still be claimed on top.",
+          "You cannot use it for a vehicle you have already claimed capital allowances on. Once you use it for a vehicle, you keep using it for as long as that vehicle is used for the business.",
+        ],
+      },
+      sendSection,
+      {
+        heading: "Common worries",
+        paragraphs: [],
+        bullets: [
+          "“I already use spreadsheets.” You can keep them. Bridging software sends the totals from your spreadsheet to HMRC. [See the bridging tools](/mtd-bridging-software-for-spreadsheets) or [get our free quarterly spreadsheet](/quarterly-totals-template).",
+          "“I am also employed.” Your wages do not count towards qualifying income and stay under PAYE. Only your self-employed takings, plus any rent, are tested. The job still goes on your year-end return. [See how HMRC counts income](/guides/mtd-combined-rental-and-self-employed-income).",
+          "“I have two businesses.” The takings of both are added together for the threshold. You send a quarterly update for each business, and HMRC lets you use a different product for each, as long as one product makes each submission.",
+          "“What if I miss a quarter?” Each missed deadline earns one point, and four points means a £200 penalty. Two late businesses still earn only one point per deadline. If you joined in April 2026 or join in April 2027, late quarterly updates in your first year earn no points. Send it anyway, because the tax return needs all four. [How the penalties work](/guides/mtd-penalties).",
+          `“My side income is tiny.” If it was under the £1,000 trading allowance and you did not put it on your last tax return, you do not need digital records for it. If you claimed the allowance on your last return, you do. [GOV.UK on the allowance](${govUk.allowances}).`,
+        ],
+      },
+      {
+        heading: "Your next steps",
+        paragraphs: [
+          "Check when you start with the [start-date checker](/deadline-checker). Pick your bank below to see if it comes with MTD software. Then compare the [software listed for sole traders](/best-mtd-software-for-sole-traders), or see what you keep after tax with the [take-home pay calculator](/take-home-pay-calculator).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is MTD qualifying income my profit or my turnover?",
+        answer:
+          "Turnover. GOV.UK says qualifying income is your total self-employment and property income before expenses. Costs reduce your tax bill, but not your qualifying income.",
+      },
+      {
+        question: "Do I have to send invoices from MTD software?",
+        answer:
+          "No. You need a digital record of each sale with its amount, date and category. HMRC only receives category totals in each quarterly update, not your invoices. Keep the invoices as supporting documents.",
+      },
+      {
+        question: "Can I still claim mileage under MTD?",
+        answer:
+          "Yes. If you are sure you will use simplified expenses, you do not need digital records of your actual vehicle costs. For 2026 to 2027 the rate for a car or van is 55p a mile for the first 10,000 business miles and 25p after that.",
+      },
+      {
+        question: "Does my salary count towards the MTD threshold?",
+        answer:
+          "No. Employment income, dividends, pensions and a partnership profit share do not count. Only self-employment and property income before expenses is tested.",
+      },
+      {
+        question: "Do I need a quarterly update for each business?",
+        answer:
+          "Yes. GOV.UK says you send updates for each self-employment and property business you have. You can use a different product for each, as long as one product makes each submission.",
+      },
+    ],
+    related: [
+      checkerLink,
+      calculatorLink,
+      {
+        href: "/best-mtd-software-for-sole-traders",
+        title: "Best software for sole traders",
+        description: "The shortlist of tools listed for self-employment, with prices.",
+      },
+      {
+        href: "/free-mtd-software-via-uk-banks",
+        title: "Free software via a UK bank",
+        description: "Every bank deal, with the catch spelled out.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "MTD for sole traders", path: "/making-tax-digital-for-sole-traders" },
+    ],
+    preset: { userType: "sole", sort: "recommended" },
+    explorerTitle: "Software listed for sole traders",
+    explorerIntro:
+      "Only tools HMRC listed for self-employment, in the same order as the main finder.",
+  },
+  {
+    path: "/making-tax-digital-for-landlords",
+    title: "Making Tax Digital for Landlords, in Plain English",
+    description:
+      "MTD for Income Tax in landlord terms: what counts as qualifying income, what to record for rent and property costs, joint ownership and mortgage interest. Checked on GOV.UK.",
+    eyebrow: "Landlords",
+    h1: "Making Tax Digital for landlords, in plain English",
+    lede:
+      "If you let property, MTD for Income Tax changes how you keep your records and how often you send them to HMRC. It does not change what is taxable or what you can claim. Here is what it means for your rent, your property costs and a jointly owned let.",
+    sections: [
+      {
+        heading: "Your rent counts, not your profit",
+        paragraphs: [
+          `GOV.UK says qualifying income is your total income from property and self-employment, before expenses. For a landlord that means gross rent, before the mortgage, repairs or agent fees. A landlord with £32,000 of rent and £14,000 of costs has £32,000 of qualifying income. [Read GOV.UK’s rules](${govUk.qualifying}). ${checkedOn}`,
+          "HMRC reads the figure from a tax return you have already sent. Over £50,000 on the 2024 to 2025 return meant 6 April 2026. Over £30,000 on the 2025 to 2026 return means 6 April 2027. Over £20,000 on the 2026 to 2027 return means 6 April 2028. [Check your start date](/deadline-checker).",
+        ],
+        bullets: [
+          "Rent includes payments for the use of furniture and for services such as cleaning communal areas, heating and hot water.",
+          "A jointly owned let counts at your share. GOV.UK’s example is a £50,000 property owned equally, which is £25,000 each.",
+          "If you were UK tax resident, foreign rental income counts as well as UK rent.",
+          "If you are also self-employed, your takings are added to your rent.",
+          "Does not count: wages from a job, dividends, pensions, or your share of profit from a partnership.",
+        ],
+      },
+      {
+        heading: "What you have to record",
+        paragraphs: [
+          `Each record needs the amount, the date and the category. The date is when the rent was received or the cost was incurred. Keep the original invoices, bank statements and agent statements too, on paper or digitally, because they back up your tax return. [GOV.UK sets out the records](${govUk.records}).`,
+          `There is a simpler option. If your UK property turnover is under £90,000, you can record less detail. A residential landlord still has to mark which costs are mortgage interest and other finance costs, because tax relief on those is restricted. ${checkedOn}`,
+        ],
+        bullets: [
+          "Income categories include rent, premiums for the grant of a lease, and reverse premiums and inducements.",
+          "If your letting agent pays you rent after taking its fee, record the full rent and the fee separately. GOV.UK says you must not record net income only.",
+          "Make each record as close to the date as you can, and before you send the update for that quarter. You can record an estimate and correct it later.",
+        ],
+      },
+      {
+        heading: "Property costs: what you can and cannot claim",
+        paragraphs: [
+          `MTD does not change what you can claim. You still deduct costs that are wholly and exclusively for letting the property. [GOV.UK lists them](${govUk.rentalIncome}). ${checkedOn}`,
+        ],
+        bullets: [
+          "Allowable: repairs and maintenance, insurance, letting and management agent fees, accountant’s fees, ground rent and service charges, and bills you pay such as council tax, water and energy.",
+          "Not allowable: improvements such as an extension or a higher-spec kitchen, and the capital part of mortgage payments.",
+          "Mortgage interest on a residential let: tax relief is restricted to the basic rate, so it is not a normal expense.",
+          "Replacing furniture or appliances: you can claim a like-for-like replacement. If the new item is better, you can only claim what the same item as the old one would cost.",
+        ],
+      },
+      {
+        heading: "Jointly owned property",
+        paragraphs: [
+          `You only need digital records of your share of the income and costs. You do not have to link your records to the other owner’s. In your quarterly updates, you can send the rent only and leave the expenses out. If you do, you add them after the year ends by resending your fourth update before the tax return. [GOV.UK explains the options](${govUk.quarterly}). [Our joint property guide](/guides/mtd-jointly-owned-property) has more.`,
+        ],
+      },
+      sendSection,
+      {
+        heading: "Common worries",
+        paragraphs: [],
+        bullets: [
+          "“I already use spreadsheets.” You can keep them. Bridging software sends the totals from your spreadsheet to HMRC. [See the bridging tools](/mtd-bridging-software-for-spreadsheets) or [get our free quarterly spreadsheet](/quarterly-totals-template).",
+          "“I am also employed.” Your wages do not count towards qualifying income and stay under PAYE. Only gross rent, plus any self-employed takings, is tested. The job still goes on your year-end return. [See how HMRC counts income](/guides/mtd-combined-rental-and-self-employed-income).",
+          "“I am self-employed too.” Your rent and your takings are added together for the threshold, and each business gets its own quarterly update. [Software for both incomes](/best-mtd-software-for-landlord-and-sole-trader).",
+          "“What if I miss a quarter?” Each missed deadline earns one point, and four points means a £200 penalty. If you joined in April 2026 or join in April 2027, late quarterly updates in your first year earn no points. Send it anyway, because the tax return needs all four. [How the penalties work](/guides/mtd-penalties).",
+          `“I only let a little.” If your gross property income was under the £1,000 property allowance and you did not put it on your last tax return, you do not need digital records for it. The allowance cannot be used for a room in your own home. [GOV.UK on the allowance](${govUk.allowances}).`,
+        ],
+      },
+      cgtSection,
+      {
+        heading: "Your next steps",
+        paragraphs: [
+          "Check when you start with the [start-date checker](/deadline-checker). Then compare the [software listed for landlords](/best-mtd-software-for-landlords), or the [shortlist for one to three properties](/best-mtd-software-for-small-landlords). The [take-home pay calculator](/take-home-pay-calculator) shows what you keep after tax.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is MTD qualifying income for landlords the rent or the profit?",
+        answer:
+          "The rent. GOV.UK says qualifying income is your total property and self-employment income before expenses. Mortgage interest, repairs and agent fees reduce your tax bill, but not your qualifying income.",
+      },
+      {
+        question: "How does a jointly owned property count for MTD?",
+        answer:
+          "At your share. GOV.UK’s example is a property earning £50,000, owned equally, which gives each owner £25,000 of qualifying income. You only keep digital records of your share, and you can leave the expenses out of your quarterly updates until after the year ends.",
+      },
+      {
+        question: "Can I still deduct mortgage interest under MTD?",
+        answer:
+          "MTD does not change the rules. For a residential let, tax relief on mortgage interest and other finance costs is restricted to the basic rate of Income Tax. Your records need to show which costs are finance costs.",
+      },
+      {
+        question: "Does my letting agent’s statement count as a digital record?",
+        answer:
+          "Not on its own. You need a digital record of each income and expense, and GOV.UK says you must not record net income only. Record the full rent and the agent’s fee separately, and keep the statement to back them up.",
+      },
+      cgtFaq,
+    ],
+    related: [
+      checkerLink,
+      calculatorLink,
+      {
+        href: "/best-mtd-software-for-landlords",
+        title: "Best software for landlords",
+        description: "The shortlist of tools listed for property income, with prices.",
+      },
+      {
+        href: "/guides/mtd-jointly-owned-property",
+        title: "Jointly owned property",
+        description: "Shares, records and what to send when you own with someone else.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "MTD for landlords", path: "/making-tax-digital-for-landlords" },
+    ],
+    preset: { userType: "landlord", sort: "recommended" },
+    explorerTitle: "Software listed for landlords",
+    explorerIntro:
+      "Only tools HMRC listed for property income, in the same order as the main finder.",
+  },
+];
+
+export function requireAudiencePage(path: string): LaunchPage {
+  const page = audiencePages.find((item) => item.path === path);
+  if (!page) throw new Error(`Missing audience page: ${path}`);
+  return page;
+}
+
 export const segmentPages: LaunchPage[] = [
   {
     path: "/best-mtd-software-for-landlords",
@@ -129,6 +430,11 @@ export const segmentPages: LaunchPage[] = [
       cgtFaq,
     ],
     related: [
+      {
+        href: "/making-tax-digital-for-landlords",
+        title: "MTD for landlords, explained",
+        description: "Qualifying income, records, property costs and joint ownership in plain English.",
+      },
       {
         href: "/mtd-software-with-year-end-filing",
         title: "Software that files the year-end return",
@@ -214,6 +520,11 @@ export const segmentPages: LaunchPage[] = [
       },
     ],
     related: [
+      {
+        href: "/making-tax-digital-for-sole-traders",
+        title: "MTD for sole traders, explained",
+        description: "Qualifying income, invoices, expenses and mileage in plain English.",
+      },
       {
         href: "/free-mtd-software-via-uk-banks",
         title: "Free software via a UK bank",

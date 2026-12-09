@@ -5,6 +5,8 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 const links = [
   { href: "/", label: "Finder" },
+  { href: "/making-tax-digital-for-sole-traders", label: "Sole traders" },
+  { href: "/making-tax-digital-for-landlords", label: "Landlords" },
   { href: "/deadline-checker", label: "Deadlines" },
   { href: "/compare", label: "Compare" },
   { href: "/guides", label: "Guides" },
@@ -23,7 +25,7 @@ export function SiteHeader() {
             <span className="font-heading text-2xl tracking-tight text-foreground">
               MTD<span className="text-primary">badger</span>
             </span>
-            <span className="mt-0.5 block text-[11px] tracking-wide text-muted-foreground uppercase">
+            <span className="mt-0.5 block text-[11px] tracking-wide whitespace-nowrap text-muted-foreground uppercase">
               Independent UK guide
             </span>
           </span>
@@ -34,7 +36,7 @@ export function SiteHeader() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap text-foreground hover:bg-muted"
+                className="rounded-lg px-2.5 py-2 text-sm font-medium whitespace-nowrap xl:px-3 text-foreground hover:bg-muted"
               >
                 {link.label}
               </Link>
