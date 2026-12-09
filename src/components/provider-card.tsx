@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { CalendarClock, Check, ChevronDown, ExternalLink, ThumbsUp, TriangleExclamationPoint } from "lucide-react";
 import { useCompare } from "@/components/compare-context";
+import { DayToDayFeatureDetails, DayToDayFeatures } from "@/components/day-to-day-features";
 import { FeatureBadges } from "@/components/feature-badges";
 import { PickTag } from "@/components/pick-tag";
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,7 @@ import {
 } from "@/data/providers";
 import { badgerTotal, getBadgerScore, scoreCheckedShort } from "@/data/badger-scores";
 import { audienceWord, getBadgerTest, testedScores, testKindDetail, testKindLabel } from "@/data/badger-tests";
+import { featureSources } from "@/data/provider-features";
 import { getOutboundUrl, isAffiliateLink, outboundRel } from "@/lib/links";
 import { getPickFor } from "@/lib/picks";
 
@@ -117,6 +119,7 @@ export function ProviderCard({
       ) : null}
 
       <FeatureBadges provider={provider} className="mt-3" />
+      <DayToDayFeatures id={provider.id} className="mt-2" />
       {provider.priceVerified === "check" ? (
         <p className="mt-2 text-xs text-muted-foreground">Pricing varies: check the provider’s site.</p>
       ) : null}
@@ -148,16 +151,22 @@ export function ProviderCard({
       <details className="group mt-4 rounded-lg border border-border text-sm">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 font-medium text-foreground hover:text-primary [&::-webkit-details-marker]:hidden">
           {provider.established
-            ? "Price details, HMRC listing, history and sources"
-            : "Price details, HMRC listing and sources"}
+            ? "Price details, features, HMRC listing, history and sources"
+            : "Price details, features, HMRC listing and sources"}
           <ChevronDown aria-hidden className="size-4 shrink-0 transition-transform group-open:rotate-180" />
         </summary>
         <div className="space-y-3 border-t border-border px-4 py-3 leading-6 text-muted-foreground">
           <p>{provider.priceDetail}</p>
           <p>{provider.hmrc}</p>
           {provider.established ? <p>{provider.established.detail}</p> : null}
+          <DayToDayFeatureDetails id={provider.id} />
           <ul className="space-y-1">
-            {provider.sources.map((source) => (
+            {[
+              ...provider.sources,
+              ...featureSources(provider.id).filter(
+                (extra) => !provider.sources.some((source) => source.url === extra.url),
+              ),
+            ].map((source) => (
               <li key={source.url}>
                 <a
                   href={source.url}

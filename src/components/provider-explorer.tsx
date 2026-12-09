@@ -14,6 +14,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { providers } from "@/data/providers";
+import { featureOptions, tradePresets, type FeatureKey } from "@/data/provider-features";
 import {
   defaultFilters,
   filterProviders,
@@ -64,6 +65,15 @@ function Chip({
   );
 }
 
+function sameFeatures(a: FeatureKey[], b: FeatureKey[]) {
+  return a.length === b.length && a.every((key) => b.includes(key));
+}
+
+function activeTrade(features: FeatureKey[]) {
+  if (features.length === 0) return null;
+  return tradePresets.find((trade) => sameFeatures(trade.features, features)) ?? null;
+}
+
 function FilterControls({
   filters,
   setFilters,
@@ -110,6 +120,60 @@ function FilterControls({
           ))}
         </div>
       </fieldset>
+      <fieldset>
+        <legend className="mb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+          Your trade
+        </legend>
+        <div className="flex flex-wrap gap-2">
+          {tradePresets.map((trade) => {
+            const pressed = sameFeatures(filters.features, trade.features);
+            return (
+              <Chip
+                key={trade.id}
+                pressed={pressed}
+                onClick={() =>
+                  setFilters((current) => ({
+                    ...current,
+                    // Trades are self-employed work, so a landlord-only view
+                    // switches to sole traders.
+                    userType:
+                      !pressed && current.userType === "landlord" ? "sole" : current.userType,
+                    features: pressed ? [] : [...trade.features],
+                  }))
+                }
+              >
+                {trade.label}
+              </Chip>
+            );
+          })}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend className="mb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+          Day-to-day features
+        </legend>
+        <div className="flex flex-wrap gap-2">
+          {featureOptions.map((option) => {
+            const pressed = filters.features.includes(option.key);
+            return (
+              <Chip
+                key={option.key}
+                pressed={pressed}
+                onClick={() =>
+                  setFilters((current) => ({
+                    ...current,
+                    features: pressed
+                      ? current.features.filter((key) => key !== option.key)
+                      : [...current.features, option.key],
+                  }))
+                }
+              >
+                {option.label}
+              </Chip>
+            );
+          })}
+        </div>
+      </fieldset>
     </div>
   );
 }
@@ -132,6 +196,7 @@ export function ProviderExplorer({
     [filters, onlyIds],
   );
   const universe = onlyIds ? onlyIds.length : providers.length;
+  const trade = activeTrade(filters.features);
 
   return (
     <section id="software" className="scroll-mt-6">
@@ -216,6 +281,15 @@ export function ProviderExplorer({
           .
         </p>
       ) : null}
+      {filters.features.length > 0 ? (
+        <p className="mt-4 rounded-lg border border-primary/30 bg-primary/5 px-4 py-3 text-sm leading-6 text-foreground">
+          {trade ? <span className="font-semibold">{trade.label}: </span> : null}
+          {trade?.why ?? "Showing tools that have every feature you picked."}{" "}
+          <span className="text-muted-foreground">
+            We checked each feature on the provider’s own pages in December 2026. A feature we could not confirm counts as missing, and “higher plan” means it costs extra.
+          </span>
+        </p>
+      ) : null}
       <p className="mt-2 text-xs leading-5 text-muted-foreground">
         Recommended puts year-end filing first, then a higher Badger Score, then a lower ongoing price. Affiliate links never change the order.
       </p>
@@ -224,7 +298,7 @@ export function ProviderExplorer({
         <div className="mt-6 rounded-xl border border-dashed border-border bg-card p-6">
           <p className="font-medium text-foreground">Nothing matches these filters.</p>
           <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
-            A few recognised tools only send quarterly updates, and some cost more than £15 a month. Clear a toggle, or reset this page, to widen the list.
+            A few recognised tools only send quarterly updates, some cost more than £15 a month, and not every tool confirms every day-to-day feature. Clear a toggle, or reset this page, to widen the list.
           </p>
           <Button
             type="button"

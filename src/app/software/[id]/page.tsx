@@ -32,6 +32,7 @@ import {
   type TestAudience,
 } from "@/data/badger-tests";
 import { providers, yearEndLabel } from "@/data/providers";
+import { featureSources } from "@/data/provider-features";
 import {
   breadcrumbJsonLd,
   faqJsonLd,
@@ -82,7 +83,11 @@ export default async function SoftwareProfilePage({
       ]
     : [];
   const sources = [...provider.sources];
-  for (const extra of [...(test?.sources ?? []), ...(score?.sources ?? [])]) {
+  for (const extra of [
+    ...(test?.sources ?? []),
+    ...(score?.sources ?? []),
+    ...featureSources(provider.id),
+  ]) {
     if (!sources.some((source) => source.url === extra.url)) sources.push(extra);
   }
   const crumbs = [

@@ -12,7 +12,7 @@ export const siteConfig = {
   description:
     "Check your Making Tax Digital start date free, then compare HMRC-recognised MTD software for sole traders and landlords on price, year-end filing and bank deals.",
   locale: "en_GB",
-  verifiedLabel: "HMRC status & pricing verified Nov 2026, tools tested Dec 2026",
+  verifiedLabel: "HMRC status & pricing verified Nov 2026, tools tested and features checked Dec 2026",
   /**
    * Date the site's content was last reviewed (YYYY-MM-DD). Used for the
    * sitemap and for dateModified in structured data. Update it with
