@@ -5,7 +5,7 @@ import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { WhatToChargeCalculator } from "@/components/what-to-charge-calculator";
 import { siteConfig } from "@/config/site";
-import { ratesChecked, taxSources, taxYear } from "@/lib/take-home";
+import { ratesChecked, taxSources, taxYear, vatRegistration } from "@/lib/take-home";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
 
 const path = "/what-to-charge-calculator";
@@ -51,7 +51,7 @@ const faqs = [
   {
     question: "Should I add VAT?",
     answer:
-      "Only if you are VAT-registered. Then charge VAT on top of the rate shown, because the VAT you collect goes to HMRC and is not part of your turnover here.",
+      `Only if you are VAT-registered. Then charge VAT on top of the rate shown, because the VAT you collect goes to HMRC and is not part of your turnover here. You must register for VAT if your taxable turnover goes over £${vatRegistration.threshold.toLocaleString("en-GB")} in 12 months. Checked on GOV.UK ${vatRegistration.checked}.`,
   },
   {
     question: "What does the estimate leave out?",
@@ -112,7 +112,7 @@ export default function WhatToChargePage() {
           . Sources, checked {ratesChecked}:
         </p>
         <ul className="mt-1 space-y-1 text-sm leading-6">
-          {taxSources.map((source) => (
+          {[...taxSources, vatRegistration.source].map((source) => (
             <li key={source.href}>
               <a
                 className="font-medium text-primary underline decoration-primary/30 underline-offset-4"

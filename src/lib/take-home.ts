@@ -197,3 +197,13 @@ export function profitForTakeHome(target: number, softwareYearly: number, region
   }
   return high;
 }
+
+/** VAT registration threshold (taxable turnover over 12 months), from GOV.UK. */
+export const vatRegistration = {
+  threshold: 90_000,
+  checked: "9 December 2026",
+  source: {
+    label: "GOV.UK: VAT registration thresholds",
+    href: "https://www.gov.uk/how-vat-works/vat-thresholds",
+  },
+} as const;

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useId, useState } from "react";
 import { BadgerMascot } from "@/components/badger-mascot";
 import { incomeBands, type IncomeBand } from "@/lib/deadlines";
-import { profitForTakeHome, regions, takeHome, type Region } from "@/lib/take-home";
+import { profitForTakeHome, regions, takeHome, vatRegistration, type Region } from "@/lib/take-home";
 import { cn } from "@/lib/utils";
 
 const softwarePicks = [0, 5, 10, 15, 25];
@@ -314,9 +314,23 @@ export function WhatToChargeCalculator() {
               </Link>
             </p>
           ) : null}
-          <p className="mt-2 text-xs leading-5 text-muted-foreground">
-            If you are VAT-registered, add VAT on top of these rates.
-          </p>
+          {ready && turnover > vatRegistration.threshold ? (
+            <p className="mt-2 rounded-md border border-primary/20 bg-card p-2 text-xs leading-5 text-foreground">
+              This is over the {pounds.format(vatRegistration.threshold)} VAT registration threshold. You must register for VAT if your taxable turnover goes over it in any 12 months, then add VAT on top of these rates.{" "}
+              <a
+                href={vatRegistration.source.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-primary hover:underline"
+              >
+                VAT thresholds on GOV.UK
+              </a>
+            </p>
+          ) : (
+            <p className="mt-2 text-xs leading-5 text-muted-foreground">
+              If you are VAT-registered, add VAT on top of these rates. You must register once taxable turnover goes over {pounds.format(vatRegistration.threshold)} in 12 months.
+            </p>
+          )}
         </div>
       </div>
       <p className="mt-4 text-xs leading-5 text-muted-foreground">
