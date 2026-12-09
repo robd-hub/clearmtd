@@ -109,7 +109,7 @@ export default function HomePage() {
           </ul>
         </div>
         <div>
-          <h2 className="font-heading text-3xl tracking-tight sm:text-4xl">Thresholds and deadlines</h2>
+          <h2 className="font-heading text-3xl tracking-tight sm:text-4xl">Guides</h2>
           <ul className="mt-4 divide-y divide-border border-y border-border">
             {guidePages.map((page) => (
               <li key={page.path}>

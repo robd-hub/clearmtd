@@ -754,7 +754,7 @@ export const segmentPages: LaunchPage[] = [
         heading: "What the spreadsheet still has to do",
         paragraphs: [
           "Bridging does not relax the digital-record rules. Income and expenses for the self-employment or property business need to be in the spreadsheet, and the bridge has to be able to read the file you actually keep. VitalTax maps cells inside Excel. 123 Sheets links its worksheet to the file. Coconut wants its template. A private workbook that none of them can read is not “MTD ready” just because a bridge exists.",
-          "If you are starting a spreadsheet from scratch, our free [quarterly totals spreadsheet](/quarterly-totals-template) uses HMRC’s own categories and works out the running totals for each update. Check that your chosen bridge can read its layout before you rely on it.",
+          "If you are starting a spreadsheet from scratch, our free [quarterly totals spreadsheet](/quarterly-totals-template) uses HMRC’s own categories and works out the running totals for each update. Check that your chosen bridge can read its layout before you rely on it. [Read our plain guide to keeping your spreadsheet](/guides/mtd-if-you-use-spreadsheets).",
         ],
       },
     ],
@@ -2394,7 +2394,7 @@ export const guidePages: LaunchPage[] = [
         paragraphs: [
           "Each missed deadline, for a quarterly update or the tax return, earns one point. At four points you get a £200 penalty, then another £200 for each further missed deadline. You get one point per deadline at most, even if you have several businesses and send several updates late.",
           "There is a first-year grace period. If you join from 6 April 2026 or 6 April 2027, late quarterly updates in your first tax year earn no points. You still have to send them before you can submit the return, and a late return still earns a point. For a 6 April 2026 start, the first quarterly deadline that can earn a point is 7 August 2027.",
-          "MTD points are kept separately from any VAT penalty points.",
+          "MTD points are kept separately from any VAT penalty points. [Missed a quarter? Here is what to do](/guides/mtd-missed-quarterly-update).",
         ],
       },
       {
@@ -2755,6 +2755,359 @@ export const guidePages: LaunchPage[] = [
     explorerTitle: "Tools we have checked against HMRC’s list",
     explorerIntro:
       "Sorted by our Recommended order. Each card shows which submissions the tool is listed for. Check the six points above on the provider’s own site before you sign up.",
+  },
+  {
+    path: "/guides/mtd-if-you-use-spreadsheets",
+    title: "MTD and Spreadsheets: Can I Keep Using Excel?",
+    description:
+      "Yes, you can keep your spreadsheet for MTD for Income Tax. What HMRC says the spreadsheet must hold, why you need bridging software, and the copy-and-paste rule.",
+    eyebrow: "Common worry",
+    h1: "“I already use spreadsheets.” Can I keep them for MTD?",
+    lede:
+      "Yes. GOV.UK says that if you use spreadsheets for your records, you can carry on using them. You add bridging software that reads the spreadsheet and sends your quarterly updates and tax return to HMRC.",
+    sections: [
+      {
+        heading: "What changes",
+        paragraphs: [
+          "Your spreadsheet becomes your digital record. HMRC does not accept a spreadsheet on its own, because a spreadsheet cannot talk to HMRC. Bridging software connects to it and does the sending. [GOV.UK explains bridging software](https://www.gov.uk/guidance/choose-the-right-software-for-making-tax-digital-for-income-tax).",
+          "You need this only for self-employment and property income and expenses. Your salary, pension or savings stay out of the spreadsheet.",
+        ],
+      },
+      {
+        heading: "What each row needs",
+        paragraphs: [
+          "GOV.UK asks for three things for every bit of income and every expense:",
+        ],
+        bullets: [
+          "the amount",
+          "the date you received the income or paid the expense",
+          "a category, such as rent, repairs, sales or travel",
+        ],
+      },
+      {
+        heading: "The copy-and-paste rule",
+        paragraphs: [
+          "The spreadsheet and the bridging software must be digitally linked. Linked cells, importing a CSV file, uploading a file or an automatic transfer all count. [See HMRC’s list of digital links](https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/create-digital-records).",
+          "Once a record has gone to HMRC in a quarterly update, you must not move it by hand. That means no retyping it into another cell or app, and no copy and paste. If you spot a mistake, fix it in the spreadsheet and let the link carry the change to your bridging software.",
+        ],
+      },
+      {
+        heading: "Getting started",
+        paragraphs: [
+          "Starting from scratch? Our free [quarterly totals spreadsheet](/quarterly-totals-template) uses HMRC’s own categories and adds up each quarter for you. Then pick a bridge from the [bridging software shortlist](/mtd-bridging-software-for-spreadsheets) that can read your file. Check that it can also send the year-end tax return, or plan how you will send that.",
+          "Not sure you need MTD yet? [Check your start date](/deadline-checker) first. Checked on GOV.UK on 9 December 2026.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I keep using Excel or Google Sheets for MTD for Income Tax?",
+        answer:
+          "Yes. GOV.UK says you can carry on using spreadsheets. You also need bridging software that links to them, so you can send quarterly updates and your tax return.",
+      },
+      {
+        question: "Can I copy and paste figures into my MTD software?",
+        answer:
+          "Not once a record has been sent to HMRC in a quarterly update. GOV.UK says you must not move it by hand, by retyping or by copy and paste. Use a digital link such as linked cells, a CSV import or a file upload.",
+      },
+      {
+        question: "Do I need a spreadsheet for each property?",
+        answer:
+          "No, not for UK property. GOV.UK treats all your UK properties as one UK property business, so one set of records covers them. Foreign properties need a separate record for each property.",
+      },
+    ],
+    related: [
+      {
+        href: "/mtd-bridging-software-for-spreadsheets",
+        title: "Bridging software",
+        description: "Tools that read your spreadsheet and send it to HMRC.",
+      },
+      {
+        href: "/quarterly-totals-template",
+        title: "Free quarterly spreadsheet",
+        description: "HMRC’s categories, with the quarter totals worked out.",
+      },
+      {
+        href: "/guides/mtd-quarterly-deadlines",
+        title: "Quarterly deadlines",
+        description: "When each update is due.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Spreadsheets", path: "/guides/mtd-if-you-use-spreadsheets" },
+    ],
+    preset: { bridging: true, sort: "recommended" },
+    explorerTitle: "Software that works with a spreadsheet",
+    explorerIntro:
+      "Filtered to bridging software. Turn on year-end filing to keep only bridges that can also send the tax return.",
+  },
+  {
+    path: "/guides/mtd-if-you-are-also-employed",
+    title: "MTD If You Are Also Employed: Does Your Salary Count?",
+    description:
+      "Your PAYE salary does not count towards the MTD for Income Tax threshold. Only self-employment and rental income do. What you send, and what HMRC fills in for you.",
+    eyebrow: "Common worry",
+    h1: "“I’m also employed.” How does MTD work with a job?",
+    lede:
+      "Your salary does not count towards the MTD threshold. HMRC only adds up your self-employment and rental income, before expenses. If that total is over the limit, you need MTD for that income. Your job carries on as normal through PAYE.",
+    sections: [
+      {
+        heading: "What counts towards the threshold",
+        paragraphs: [
+          "GOV.UK calls it qualifying income: your total income from self-employment and property, before expenses. [Read HMRC’s rules](https://www.gov.uk/guidance/work-out-your-qualifying-income-for-making-tax-digital-for-income-tax).",
+        ],
+        bullets: [
+          "Counts: sole trader takings and rent you receive.",
+          "Does not count: your PAYE salary, dividends (including from your own company), the State Pension and private pensions.",
+        ],
+      },
+      {
+        heading: "A worked example",
+        paragraphs: [
+          "Sam earns £45,000 from a job and £18,000 a year from a side business. Sam’s qualifying income is £18,000, not £63,000. The salary is left out.",
+          "The £20,000 limit for April 2028 is tested on the 2026 to 2027 tax return. If Sam’s side business takes more than £20,000 that year, Sam starts MTD on 6 April 2028. [Check your own start date](/deadline-checker).",
+        ],
+      },
+      {
+        heading: "What you send, and what you do not",
+        paragraphs: [
+          "Your quarterly updates only cover your business or rental income and expenses. Your salary never goes in them. [GOV.UK explains quarterly updates](https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates).",
+          "At the end of the year you still send one tax return through your software, and it covers all your income. HMRC adds the PAYE details it already holds from your employer. You check those figures and add anything else, such as savings interest, before you submit.",
+          "You can add your salary to your software during the year if you like. It is not sent in the quarterly updates, but it gives you a better estimate of your tax bill.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Does my salary count towards the MTD £20,000 or £30,000 threshold?",
+        answer:
+          "No. GOV.UK says employment income taxed through PAYE does not count. Only gross self-employment and property income count.",
+      },
+      {
+        question: "Do I include my salary in quarterly updates?",
+        answer:
+          "No. Quarterly updates cover only your self-employment and property income and expenses. Your salary is included in the year-end tax return, where HMRC adds the PAYE details it already holds.",
+      },
+      {
+        question: "I have a job and a small rental. Do I need MTD?",
+        answer:
+          "Only if your gross rent, plus any self-employment income, is over the threshold for your year. Your salary is left out of the sum.",
+      },
+    ],
+    related: [
+      {
+        href: "/deadline-checker",
+        title: "Start-date checker",
+        description: "Pick your income band and see when MTD starts for you.",
+      },
+      {
+        href: "/guides/mtd-combined-rental-and-self-employed-income",
+        title: "Combined income",
+        description: "How rent and self-employment are added together.",
+      },
+      {
+        href: "/guides/mtd-20000-threshold-april-2028",
+        title: "£20,000 from April 2028",
+        description: "The threshold most side businesses will meet first.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Also employed", path: "/guides/mtd-if-you-are-also-employed" },
+    ],
+    preset: { yearEnd: true, sort: "recommended" },
+    explorerTitle: "Software that also sends the tax return",
+    explorerIntro:
+      "Your year-end return has to include your salary as well, so these tools are filtered to ones listed for the tax return. Turn the filter off to see quarterly-only tools too.",
+  },
+  {
+    path: "/guides/mtd-two-businesses",
+    title: "MTD With Two Businesses or More Than One Income Source",
+    description:
+      "Two sole trader businesses, or a business and rentals? MTD needs separate records and quarterly updates for each, but one tax return and one point per missed deadline.",
+    eyebrow: "Common worry",
+    h1: "“I have two businesses.” What does MTD mean for me?",
+    lede:
+      "You keep separate records and send separate quarterly updates for each business. You still send just one tax return a year. Both businesses are added together to decide whether you need MTD at all.",
+    sections: [
+      {
+        heading: "One set of records per business",
+        paragraphs: [
+          "GOV.UK’s example is someone who is an electrician and a driving instructor. They keep one set of digital records for each, and send separate quarterly updates for each. [Read HMRC’s rules on records](https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/create-digital-records).",
+        ],
+        bullets: [
+          "Each sole trader business: its own records and its own quarterly updates.",
+          "UK rentals: all your UK properties count as one UK property business. One set of records and one update covers them.",
+          "Foreign rentals: all count as one foreign property business, but you keep separate records for each foreign property.",
+        ],
+      },
+      {
+        heading: "Is it more work at deadline time?",
+        paragraphs: [
+          "Every update has the same four deadlines: 7 August, 7 November, 7 February and 7 May. Your software adds up each business and you send an update for each on the same day. [See every date](/guides/mtd-quarterly-deadlines).",
+          "At the end of the year there is one tax return, covering everything.",
+        ],
+      },
+      {
+        heading: "The threshold adds them together",
+        paragraphs: [
+          "HMRC adds the gross income of all your businesses and rentals. Two businesses taking £12,000 each make £24,000, which is over the £20,000 limit for April 2028. [Read how it is added up](/guides/mtd-combined-rental-and-self-employed-income).",
+        ],
+      },
+      {
+        heading: "Can I use different software for each?",
+        paragraphs: [
+          "Yes. GOV.UK says you can use different products for different businesses, but only one product for each submission. Landlords cannot split their property updates across two products. [Read HMRC’s guidance on choosing software](https://www.gov.uk/guidance/choose-the-right-software-for-making-tax-digital-for-income-tax).",
+          "Some apps charge for each business, others cover several on one plan. Check on the provider’s own site before you sign up. [Compare tools listed for both incomes](/best-mtd-software-for-landlord-and-sole-trader).",
+        ],
+      },
+      {
+        heading: "Penalties do not double up",
+        paragraphs: [
+          "If you miss a deadline, you get one penalty point for that deadline, even if updates for two businesses are late. [Read how points work](/guides/mtd-penalties). Checked on GOV.UK on 9 December 2026.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do I send separate MTD quarterly updates for each business?",
+        answer:
+          "Yes. GOV.UK says you keep separate digital records and send separate quarterly updates for each self-employment business. All your UK rental properties count as one business.",
+      },
+      {
+        question: "Do I get two penalty points if both updates are late?",
+        answer:
+          "No. You can only get one penalty point per deadline, even if you have more than one business and send more than one update late.",
+      },
+      {
+        question: "Do I need two tax returns?",
+        answer: "No. You send one tax return each year, covering all your income.",
+      },
+      {
+        question: "Can I use one app for my business and another for my rentals?",
+        answer:
+          "Yes. HMRC allows a different product for each business, as long as one product makes each submission.",
+      },
+    ],
+    related: [
+      {
+        href: "/best-mtd-software-for-landlord-and-sole-trader",
+        title: "Software for both incomes",
+        description: "Tools listed for self-employment and property.",
+      },
+      {
+        href: "/guides/mtd-combined-rental-and-self-employed-income",
+        title: "Combined income",
+        description: "How HMRC adds your incomes together.",
+      },
+      {
+        href: "/guides/mtd-jointly-owned-property",
+        title: "Jointly owned property",
+        description: "What to do when you share a rental with someone.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Two businesses", path: "/guides/mtd-two-businesses" },
+    ],
+    preset: { userType: "both", sort: "recommended" },
+    explorerTitle: "Software listed for both income types",
+    explorerIntro:
+      "Filtered to tools HMRC lists for self-employment and property. Check each provider’s own site for how many businesses one plan covers.",
+  },
+  {
+    path: "/guides/mtd-missed-quarterly-update",
+    title: "Missed an MTD Quarterly Update? What Happens Next",
+    description:
+      "Missed an MTD quarterly update? Send it as soon as you can. In your first year there are no penalty points for late updates. After that, one point per deadline, and £200 at four.",
+    eyebrow: "Common worry",
+    h1: "“What if I miss a quarter?” What happens next",
+    lede:
+      "Send it as soon as you can. In your first MTD tax year a late quarterly update earns no penalty point. After that, a missed deadline earns one point, and only at four points do you get a £200 penalty.",
+    sections: [
+      {
+        heading: "In your first tax year",
+        paragraphs: [
+          "If you join from 6 April 2026 or 6 April 2027, there are no penalty points for late quarterly updates in your first tax year. You still need to send every update before you can submit your tax return. A late tax return still earns a point. [Read HMRC’s penalty rules](https://www.gov.uk/guidance/penalties-for-making-tax-digital-for-income-tax).",
+        ],
+      },
+      {
+        heading: "After your first year",
+        paragraphs: [
+          "One late update is a point, not a fine. HMRC writes to you about each point, and the letter explains how to appeal if you think it is wrong.",
+        ],
+        bullets: [
+          "Each missed deadline earns one penalty point.",
+          "Nothing is charged until you reach 4 points. Then you get a £200 penalty, and £200 for each missed deadline after that.",
+          "You only get one point per deadline, even if updates for two businesses are late.",
+          "Below 4 points, each point is removed 24 months after the deadline you missed.",
+        ],
+      },
+      {
+        heading: "Fixing a mistake is not the same as missing a deadline",
+        paragraphs: [
+          "Each update shows your totals from 6 April to the end of the quarter. So if you got a figure wrong, correct it in your records and it is picked up in your next update. You do not need to resend the old one. [GOV.UK explains quarterly updates](https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates).",
+          "If you had no income or costs that quarter, you still need to send an update to tell HMRC.",
+        ],
+      },
+      {
+        heading: "Make it hard to miss",
+        paragraphs: [
+          "Every update is due on the 7th: 7 August, 7 November, 7 February and 7 May. You can send it any time after the quarter ends, so there is no need to wait for the deadline. [See every date](/guides/mtd-quarterly-deadlines), or [check when you start](/deadline-checker). Checked on GOV.UK on 9 December 2026.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What happens if I miss an MTD quarterly update?",
+        answer:
+          "In your first MTD tax year, nothing: there are no penalty points for late quarterly updates, but you must send them before your tax return. After that, each missed deadline earns one point, and a £200 penalty starts at 4 points.",
+      },
+      {
+        question: "Is there a fine for one late quarterly update?",
+        answer:
+          "No. One late update earns one penalty point. A £200 penalty only applies once you reach 4 points.",
+      },
+      {
+        question: "Do I need to resend an update if I made a mistake?",
+        answer:
+          "Usually not. Each update covers the tax year so far, so correct your records and the change goes into the next update. You may need to resend your fourth update if you change your records after sending it.",
+      },
+      {
+        question: "Do I send an update if I earned nothing that quarter?",
+        answer: "Yes. GOV.UK says you must still send a quarterly update to tell HMRC.",
+      },
+    ],
+    related: [
+      {
+        href: "/guides/mtd-penalties",
+        title: "MTD penalties in full",
+        description: "Points, £200 penalties and late payment rates.",
+      },
+      {
+        href: "/guides/mtd-quarterly-deadlines",
+        title: "Quarterly deadlines",
+        description: "Every date for 2026/27 and 2027/28.",
+      },
+      {
+        href: "/deadline-checker",
+        title: "Start-date checker",
+        description: "When your first update is due.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Missed a quarter", path: "/guides/mtd-missed-quarterly-update" },
+    ],
+    preset: { sort: "recommended" },
+    explorerTitle: "Software that sends your quarterly updates",
+    explorerIntro:
+      "Sorted by our Recommended order. Before you sign up, check on the provider’s own site how it reminds you when an update is due.",
   },
 ];
 
