@@ -8,6 +8,8 @@ export function SiteFooter() {
       title: "Find software",
       links: [
         { href: "/", label: "Software finder" },
+        { href: "/making-tax-digital-for-sole-traders", label: "MTD for sole traders" },
+        { href: "/making-tax-digital-for-landlords", label: "MTD for landlords" },
         { href: "/deadline-checker", label: "Start-date checker" },
         { href: "/compare", label: "Compare up to 3" },
         { href: "/software", label: "Software A to Z" },

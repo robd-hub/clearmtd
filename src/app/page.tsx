@@ -9,7 +9,7 @@ import { ProviderExplorer } from "@/components/provider-explorer";
 import { SiteVideo } from "@/components/site-video";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { videoForPath } from "@/data/videos";
-import { comparisonPages, guidePages, homeFaqs, segmentPages } from "@/data/launch-pages";
+import { audiencePages, comparisonPages, guidePages, homeFaqs, segmentPages } from "@/data/launch-pages";
 import { siteConfig } from "@/config/site";
 import { providers } from "@/data/providers";
 import { defaultFilters, filterProviders } from "@/lib/filters";
@@ -81,7 +81,7 @@ export default function HomePage() {
       <section className="mt-16">
         <h2 className="font-heading text-3xl tracking-tight text-foreground sm:text-4xl">Start with your situation</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {segmentPages.map((page) => (
+          {[...audiencePages, ...segmentPages].map((page) => (
             <Link
               key={page.path}
               href={page.path}
