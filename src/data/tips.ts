@@ -12,19 +12,20 @@ export type Tip = {
 };
 
 /**
- * HMRC Agent Update issue 149: people in MTD from 6 April 2026 may see their
- * 31 January 2027 payments split across two accounts. Checked 8 December 2026.
+ * HMRC's November 2026 letter to people in MTD from 6 April 2026 (also in
+ * Agent Update issue 149): their 31 January 2027 payments may be split across
+ * two accounts. Wording checked against the letter on 9 December 2026.
  * Remove after 31 January 2027, when it no longer applies.
  */
 export const twoAccountsTip: Tip = {
   id: "two-accounts-january-2027",
   title: "Joined MTD in April 2026? Check two places before 31 January",
-  text: "Part of your tax bill may show as “transferred to digital” in your Self Assessment account. That amount sits under “What you owe” in your Making Tax Digital account instead. This can include your 2025 to 2026 balancing payment and your first payment on account for 2026 to 2027. Same deadline, 31 January 2027, just two places to look.",
+  text: "Part of your tax bill may show as “transferred to digital” in your Self Assessment account. That amount will usually sit under “What you owe” in your Making Tax Digital account instead. This can include your 2025 to 2026 balancing payment and your first payment on account for 2026 to 2027. Same deadline, 31 January 2027, just two places to look. If you cannot find it in either account, HMRC asks you to call the Self Assessment helpline.",
   source: {
-    label: "HMRC Agent Update, issue 149",
-    href: "https://www.gov.uk/government/publications/agent-update-issue-149/issue-149-of-agent-update",
+    label: "HMRC letter to MTD customers, November 2026 (GOV.UK)",
+    href: "https://www.gov.uk/guidance/get-ready-for-mtd-an-agent-toolkit/guidance-and-other-useful-information",
   },
-  checked: "8 December 2026",
+  checked: "9 December 2026",
   paths: [
     "/deadline-checker",
     "/best-mtd-software-for-landlords",
