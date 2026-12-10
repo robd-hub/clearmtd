@@ -237,6 +237,15 @@ export default async function SoftwareProfilePage({
             </section>
           ) : null}
 
+          {score || test ? (
+            <p className="max-w-3xl text-sm leading-6 text-muted-foreground">
+              Do you make {provider.name}?{" "}
+              <Link href={`/badges#${provider.id}`} className="font-medium text-primary hover:underline">
+                Put your Badger Score badge on your website
+              </Link>
+            </p>
+          ) : null}
+
           <section className="grid max-w-3xl gap-3 sm:grid-cols-2">
             <div className="rounded-xl bg-good-soft/70 p-4">
               <h2 className="text-xs font-semibold tracking-wide text-primary uppercase">Best for</h2>

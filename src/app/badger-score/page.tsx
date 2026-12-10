@@ -181,6 +181,9 @@ export default function BadgerScorePage() {
           <p className="mt-3">
             The full desk-score weights and how we choose Badger’s picks are on <Link href="/how-we-test#badger-score" className="font-medium text-primary hover:underline">How we test</Link>.
           </p>
+          <p className="mt-3">
+            Software makers can show their score on their own website with a <Link href="/badges" className="font-medium text-primary hover:underline">Badger Score badge</Link>.
+          </p>
         </section>
 
         <section>
