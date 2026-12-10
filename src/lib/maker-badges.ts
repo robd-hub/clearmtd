@@ -96,14 +96,71 @@ export function allMakerBadges(): MakerBadge[] {
     .sort((a, b) => a.name.localeCompare(b.name, "en-GB"));
 }
 
-/** The copy-and-paste HTML for a badge. */
-export function badgeSnippet(badge: MakerBadge) {
-  const { width, height } = badgeSize(badge);
-  return `<a href="${badge.profileUrl}"><img src="${badge.imageUrl}" alt="${escapeAttr(badge.alt)}" width="${width}" height="${height}" style="border:0"></a>`;
+/** The card (light or dark) and a small one-line badge for tight spaces. */
+export type BadgeStyle = "light" | "dark" | "small";
+
+export const badgeStyles: { id: BadgeStyle; label: string }[] = [
+  { id: "light", label: "Light" },
+  { id: "dark", label: "Dark" },
+  { id: "small", label: "Small" },
+];
+
+/** pandle.svg, pandle-dark.svg, pandle-small.svg. */
+export function badgeFile(id: string, style: BadgeStyle = "light") {
+  return style === "light" ? `${id}.svg` : `${id}-${style}.svg`;
 }
 
-export function badgeSize(badge: Pick<MakerBadge, "lines">) {
+/** The badge's own address on our site. */
+export function badgeImageUrl(id: string, style: BadgeStyle = "light") {
+  return `${siteConfig.url}/badge/${badgeFile(id, style)}`;
+}
+
+/** The value on the small badge, such as "88/100" or "88 sole traders · 86 landlords". */
+export function smallBadgeValue(badge: Pick<MakerBadge, "lines">) {
+  return badge.lines
+    .map((line) => `${line.total}${line.audience ? ` ${line.audience}` : "/100"}`)
+    .join(" · ");
+}
+
+/** Rough width of bold 11px sans text, good enough to size the small badge. */
+function smallTextWidth(text: string) {
+  let units = 0;
+  for (const ch of text) {
+    if ("il.,:;'|!".includes(ch)) units += 0.3;
+    else if ("ftjrI ".includes(ch)) units += 0.38;
+    else if ("mwMW".includes(ch)) units += 0.9;
+    else if (ch >= "A" && ch <= "Z") units += 0.68;
+    else units += 0.6;
+  }
+  return Math.ceil(units * 11);
+}
+
+/** Widths of the small badge's two halves. */
+export function smallBadgeParts(badge: Pick<MakerBadge, "lines">) {
+  const label = "Badger Score";
+  const value = smallBadgeValue(badge);
+  const left = 26 + smallTextWidth(label) + 8;
+  const right = smallTextWidth(value) + 16;
+  return { label, value, left, right };
+}
+
+export function badgeSize(badge: Pick<MakerBadge, "lines">, style: BadgeStyle = "light") {
+  if (style === "small") {
+    const { left, right } = smallBadgeParts(badge);
+    return { width: left + right, height: 24 };
+  }
   return { width: 280, height: badge.lines.length > 1 ? 96 : 80 };
+}
+
+/** The copy-and-paste HTML for a badge. */
+export function badgeSnippet(badge: MakerBadge, style: BadgeStyle = "light") {
+  const { width, height } = badgeSize(badge, style);
+  return `<a href="${badge.profileUrl}"><img src="${badgeImageUrl(badge.id, style)}" alt="${escapeAttr(badge.alt)}" width="${width}" height="${height}" style="border:0"></a>`;
+}
+
+/** Markdown, for a README, docs site or help centre. */
+export function badgeMarkdown(badge: MakerBadge, style: BadgeStyle = "light") {
+  return `[![${badge.alt.replace(/[[\]]/g, "")}](${badgeImageUrl(badge.id, style)})](${badge.profileUrl})`;
 }
 
 function escapeAttr(text: string) {

@@ -4,7 +4,16 @@ import { BadgePicker, type BadgeChoice } from "@/components/badge-picker";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
-import { allMakerBadges, badgeSize, badgeSnippet, type MakerBadge } from "@/lib/maker-badges";
+import {
+  allMakerBadges,
+  badgeFile,
+  badgeImageUrl,
+  badgeMarkdown,
+  badgeSize,
+  badgeSnippet,
+  badgeStyles,
+  type MakerBadge,
+} from "@/lib/maker-badges";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
 
 const title = "Badger Score Badges for MTD Software Makers";
@@ -20,7 +29,7 @@ const crumbs = [
 ];
 
 const steps = [
-  "Choose your tool above.",
+  "Choose your tool and a style above: light, dark, or a small one-line badge.",
   "Press “Copy code”.",
   "Paste the code into your website, for example in your footer, your pricing page or your Making Tax Digital page, and publish.",
 ];
@@ -71,12 +80,17 @@ export default function BadgesPage() {
     id: badge.id,
     name: badge.name,
     summary: summary(badge),
-    previewSrc: `/badge/${badge.id}.svg`,
-    imageUrl: badge.imageUrl,
     profileUrl: badge.profileUrl,
     alt: badge.alt,
-    snippet: badgeSnippet(badge),
-    ...badgeSize(badge),
+    styles: badgeStyles.map((style) => ({
+      id: style.id,
+      label: style.label,
+      previewSrc: `/badge/${badgeFile(badge.id, style.id)}`,
+      imageUrl: badgeImageUrl(badge.id, style.id),
+      snippet: badgeSnippet(badge, style.id),
+      markdown: badgeMarkdown(badge, style.id),
+      ...badgeSize(badge, style.id),
+    })),
   }));
 
   return (
@@ -110,7 +124,7 @@ export default function BadgesPage() {
             ))}
           </ol>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            The badge is a small image, 280 pixels wide. It sets no cookies and runs no scripts.
+            The cards are 280 pixels wide and the small badge is 24 pixels tall. They are plain images: they set no cookies and run no scripts.
           </p>
         </section>
         <section>
@@ -135,7 +149,7 @@ export default function BadgesPage() {
               <p className="font-heading text-lg tracking-tight text-foreground">{badge.name}</p>
               <Link href={`/software/${badge.id}`} className="mt-2 inline-block">
                 {/* eslint-disable-next-line @next/next/no-img-element -- the same SVG makers embed */}
-                <img src={badge.previewSrc} alt={badge.alt} width={badge.width} height={badge.height} loading="lazy" className="max-w-full h-auto" />
+                <img src={badge.styles[0].previewSrc} alt={badge.alt} width={badge.styles[0].width} height={badge.styles[0].height} loading="lazy" className="max-w-full h-auto" />
               </Link>
               <p className="mt-2 text-sm">
                 <a href={`#${badge.id}`} className="font-medium text-primary hover:underline">
