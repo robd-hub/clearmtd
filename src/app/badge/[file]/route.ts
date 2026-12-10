@@ -8,21 +8,40 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { siteConfig } from "@/config/site";
-import { allMakerBadges, badgeSize, getMakerBadge, type MakerBadge } from "@/lib/maker-badges";
+import {
+  allMakerBadges,
+  badgeFile,
+  badgeSize,
+  badgeStyles,
+  getMakerBadge,
+  smallBadgeParts,
+  type BadgeStyle,
+  type MakerBadge,
+} from "@/lib/maker-badges";
 
 export function generateStaticParams() {
-  return allMakerBadges().map((badge) => ({ file: `${badge.id}.svg` }));
+  return allMakerBadges().flatMap((badge) => badgeStyles.map((style) => ({ file: badgeFile(badge.id, style.id) })));
 }
 
 const head = readFileSync(path.join(process.cwd(), "src/assets/badger-badge-head.webp")).toString("base64");
 
-const colours = {
-  card: "#fdfcf8",
-  border: "#ddd5c6",
-  text: "#2b3440",
-  muted: "#5f6b78",
-  green: "#25584e",
-  soft: "#e3f1ea",
+const themes = {
+  light: {
+    card: "#fdfcf8",
+    border: "#ddd5c6",
+    text: "#2b3440",
+    muted: "#5f6b78",
+    green: "#25584e",
+    soft: "#e3f1ea",
+  },
+  dark: {
+    card: "#14212b",
+    border: "#2c3b46",
+    text: "#ece9e0",
+    muted: "#a3adb5",
+    green: "#7fcdb9",
+    soft: "#213a3a",
+  },
 };
 
 function escapeXml(text: string) {
@@ -36,8 +55,9 @@ function escapeXml(text: string) {
 const sans = `font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"`;
 const serif = `font-family="Georgia,'Times New Roman',serif"`;
 
-function badgeSvg(badge: MakerBadge) {
-  const { width, height } = badgeSize(badge);
+function cardSvg(badge: MakerBadge, theme: "light" | "dark") {
+  const colours = themes[theme];
+  const { width, height } = badgeSize(badge, theme);
   const textX = 76;
   const scores =
     badge.lines.length === 1 && !badge.lines[0].audience
@@ -61,11 +81,40 @@ ${scores}
 </svg>`;
 }
 
+/** A one-line badge, 24 pixels tall, for footers and tight spaces. */
+function smallSvg(badge: MakerBadge) {
+  const colours = themes.light;
+  const { label, value, left, right } = smallBadgeParts(badge);
+  const width = left + right;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="24" viewBox="0 0 ${width} 24" role="img" aria-label="${escapeXml(badge.alt)}">
+<title>${escapeXml(badge.alt)}</title>
+<rect x="0.5" y="0.5" width="${width - 1}" height="23" rx="5" fill="${colours.card}" stroke="${colours.border}"/>
+<path d="M${left} 0.5h${right - 5.5}a4.5 4.5 0 0 1 4.5 4.5v14a4.5 4.5 0 0 1-4.5 4.5h-${right - 5.5}z" fill="${colours.green}"/>
+<image x="5" y="4" width="20" height="16" href="data:image/webp;base64,${head}"/>
+<text x="27" y="16" ${sans} font-size="11" font-weight="700" fill="${colours.text}">${label}</text>
+<text x="${left + right / 2}" y="16" ${sans} font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">${escapeXml(value)}</text>
+</svg>`;
+}
+
+function parseFile(file: string): { id: string; style: BadgeStyle } | null {
+  if (!file.endsWith(".svg")) return null;
+  const name = file.slice(0, -4);
+  for (const style of ["dark", "small"] as const) {
+    const suffix = `-${style}`;
+    if (name.endsWith(suffix) && getMakerBadge(name.slice(0, -suffix.length))) {
+      return { id: name.slice(0, -suffix.length), style };
+    }
+  }
+  return { id: name, style: "light" };
+}
+
 export async function GET(_request: Request, { params }: RouteContext<"/badge/[file]">) {
   const { file } = await params;
-  const badge = file.endsWith(".svg") ? getMakerBadge(file.slice(0, -4)) : null;
-  if (!badge) return new Response("Not found", { status: 404 });
-  return new Response(badgeSvg(badge), {
+  const parsed = parseFile(file);
+  const badge = parsed ? getMakerBadge(parsed.id) : null;
+  if (!parsed || !badge) return new Response("Not found", { status: 404 });
+  const svg = parsed.style === "small" ? smallSvg(badge) : cardSvg(badge, parsed.style);
+  return new Response(svg, {
     headers: {
       "Content-Type": "image/svg+xml; charset=utf-8",
       "Cache-Control": "public, max-age=3600, s-maxage=86400",
