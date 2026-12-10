@@ -43,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/software", priority: 0.6, changeFrequency: "monthly" },
     { path: "/compare", priority: 0.6, changeFrequency: "monthly" },
     { path: "/embed", priority: 0.5, changeFrequency: "yearly" },
+    { path: "/badges", priority: 0.4, changeFrequency: "monthly" },
     { path: "/guides", priority: 0.6, changeFrequency: "monthly" },
     { path: "/how-we-test", priority: 0.6, changeFrequency: "monthly" },
     { path: "/badger-score", priority: 0.6, changeFrequency: "monthly" },

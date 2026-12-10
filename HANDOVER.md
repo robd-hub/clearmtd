@@ -45,6 +45,7 @@ MTDbadger is an independent UK guide to Making Tax Digital (MTD) for Income Tax 
 | Filter and "Recommended" sort logic | `src/lib/filters.ts` |
 | Affiliate vs direct outbound links | `src/lib/links.ts` |
 | JSON-LD helpers | `src/lib/seo.ts`, `src/components/json-ld.tsx` |
+| Badger Score badges for makers (`/badges`, images at `/badge/<id>.svg`, `-dark.svg`, `-small.svg`) | `src/lib/badge.ts`, `src/app/badge/[file]/route.ts` |
 | Routes | `src/app/` |
 
 The canonical URL in `src/config/site.ts` is `https://mtdbadger.co.uk`.
@@ -68,4 +69,5 @@ The canonical URL in `src/config/site.ts` is `https://mtdbadger.co.uk`.
 7. **Badges and picks.** Badger’s pick tags come from `src/lib/picks.ts` (rules in `pickRules`, shown on the home page and How we test). Card feature badges come from `src/components/feature-badges.tsx`, with bank feeds from `bankFeeds` in `src/data/badger-scores.ts`. The checker countdown uses `countdownFor()` in `src/lib/deadlines.ts`.
 8. **Hands-on scores.** December 2026 scores for the 11 wave-1 tools live in `src/data/badger-tests.ts`. "Badger tested" means Rob used the app up to the HMRC connect step; "Badger checked" means website and help pages only. Tested and checked tools rank before desk scores. Rob's notes and marks are in the testing Sheet (https://claude.ai/artifact/AnsvSHQCMM1GFeQ2QxEZrg). We never connect to HMRC or link a bank.
 9. **Waiting list.** Before switching on the form: pay the ICO data protection fee and add the reference to `legal.icoRegistration`, then set `waitlist.formOn` to true (the Buttondown account exists, username `MTDbadger` in `waitlist.buttondownUsername`; no API key is needed), and check the privacy page's waiting-list section (it names the provider, says it is US-based, and promises to delete the list by 31 December 2028). The plan behind it, with a go/no-go in March 2027, is in the "Building a simple MTD reporting tool" doc.
-10. **Housekeeping.** Remove the default Next.js SVGs in `public/`, and consider a basic CI check (lint, typecheck, build).
+10. **Badger Score badges.** `/badges` gives each scored tool a copy-and-paste badge (light card, dark card, small) that links to its profile; each profile links there too. Badges are prerendered from the same score functions as the cards (`badgeScore` in `src/lib/badge.ts`), so they change on the next deploy after a score changes, and show both audience scores when they differ. Offer them in maker outreach.
+11. **Housekeeping.** Remove the default Next.js SVGs in `public/`, and consider a basic CI check (lint, typecheck, build).

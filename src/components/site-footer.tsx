@@ -28,6 +28,7 @@ const columns = [
       { href: "/what-to-charge-calculator", label: "What to charge calculator" },
       { href: "/quarterly-totals-template", label: "Quarterly spreadsheet" },
       { href: "/embed", label: "Embed the checker" },
+      { href: "/badges", label: "Badges for software makers" },
     ],
   },
   {

@@ -32,6 +32,7 @@ import {
   type TestAudience,
 } from "@/data/badger-tests";
 import { providers, yearEndLabel } from "@/data/providers";
+import { badgeAlt, badgeFile, badgeScore, badgeSize } from "@/lib/badge";
 import { featureSources } from "@/data/provider-features";
 import {
   breadcrumbJsonLd,
@@ -76,6 +77,7 @@ export default async function SoftwareProfilePage({
   const alternatives = profileAlternatives(provider);
   const score = getBadgerScore(provider.id);
   const test = getBadgerTest(provider.id);
+  const badge = badgeScore(provider);
   const testedAudiences: { audience: TestAudience; result: NonNullable<typeof test>["sole"] }[] = test
     ? [
         ...(test.sole ? [{ audience: "sole" as const, result: test.sole }] : []),
@@ -265,6 +267,24 @@ export default async function SoftwareProfilePage({
               ))}
             </ul>
           </section>
+
+          {badge ? (
+            <section className="max-w-3xl rounded-xl border border-border bg-card p-4">
+              <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Work on {provider.name}?</h2>
+              <div className="mt-3 flex flex-wrap items-center gap-4">
+                {/* eslint-disable-next-line @next/next/no-img-element -- the maker's badge, exactly as it shows on their site */}
+                <img
+                  src={`/badge/${badgeFile(provider.id, "small")}`}
+                  alt={badgeAlt(provider, badge)}
+                  width={badgeSize(provider, badge, "small").width}
+                  height={24}
+                />
+                <Link href={`/badges#${provider.id}`} className="text-sm font-medium text-primary hover:underline">
+                  Put your Badger Score badge on your website
+                </Link>
+              </div>
+            </section>
+          ) : null}
         </div>
 
         <aside className="lg:self-start lg:pt-14">
