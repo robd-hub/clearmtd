@@ -19,6 +19,7 @@ const columns = [
       { href: "/software", label: "Software A to Z" },
       { href: "/how-we-test", label: "How we test" },
       { href: "/badger-score", label: "Badger Score" },
+      { href: "/badges", label: "Badges for software makers" },
     ],
   },
   {
