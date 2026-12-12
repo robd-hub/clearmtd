@@ -64,6 +64,39 @@ const cgtFaq: Faq = {
     "No. Selling a UK residential property with Capital Gains Tax to pay needs a separate report, and the tax paid, within 60 days of completion. You do it in HMRC’s Capital Gains Tax on UK property account, not in your MTD software. Checked on GOV.UK on 2 December 2026.",
 };
 
+/** Renters’ Rights Act landlord register (England). Checked on GOV.UK on 12 December 2026. */
+const registerGuide =
+  "https://www.gov.uk/guidance/register-your-rental-property-service-guidance-for-landlords";
+const registerChecked = "Checked on GOV.UK on 12 December 2026.";
+
+const registerSection: Section = {
+  heading: "England only: the new landlord register is separate from MTD",
+  paragraphs: [
+    `The Renters’ Rights Act means private landlords in England must register themselves and each let property on a new government service, Register your rental property. It is run by the Ministry of Housing, Communities and Local Government, not HMRC, and it is not part of Making Tax Digital. Your MTD software will not do it for you. [Read the landlord guidance on GOV.UK](${registerGuide}). ${registerChecked}`,
+    "Registration opens region by region from 15 December 2026, with three months for each region. You only have to register properties that are let, or become let, during the roll-out. You can register before your region opens.",
+  ],
+  bullets: [
+    "West Midlands: 15 December 2026 to 14 March 2027.",
+    "East of England: 15 January to 14 April 2027.",
+    "East Midlands: 15 February to 14 May 2027.",
+    "South East: 15 March to 14 June 2027.",
+    "Yorkshire and Humberside: 15 April to 14 July 2027.",
+    "North West: 15 May to 14 August 2027.",
+    "North East: 15 June to 14 September 2027.",
+    "London: 15 July to 14 October 2027.",
+    "South West: 15 August to 14 November 2027.",
+    "The fee is £65 a year for each property, with no VAT. During the roll-out it is reduced for the days before 15 November 2027. GOV.UK says the fee is tax-deductible, so record it as a property cost.",
+    "Joint owners each register. One registers the property and invites the others.",
+    "Not registering can mean a penalty of up to £7,000.",
+  ],
+};
+
+const registerFaq: Faq = {
+  question: "Is the new landlord register part of Making Tax Digital?",
+  answer:
+    "No. The Register your rental property service comes from the Renters’ Rights Act and applies to private landlords in England. It is run by the housing ministry, not HMRC, and opens region by region from 15 December 2026. The £65 a year fee for each property is tax-deductible. Checked on GOV.UK on 12 December 2026.",
+};
+
 /**
  * Plain-English MTD sections for sole traders and landlords. Every fact is
  * from GOV.UK, linked inline, and was checked on 9 December 2026.
@@ -313,6 +346,7 @@ export const audiencePages: LaunchPage[] = [
         ],
       },
       cgtSection,
+      registerSection,
       {
         heading: "Your next steps",
         paragraphs: [
@@ -342,6 +376,7 @@ export const audiencePages: LaunchPage[] = [
           "Not on its own. You need a digital record of each income and expense, and GOV.UK says you must not record net income only. Record the full rent and the agent’s fee separately, and keep the statement to back them up.",
       },
       cgtFaq,
+      registerFaq,
     ],
     related: [
       checkerLink,
@@ -2864,6 +2899,12 @@ export const guidePages: LaunchPage[] = [
           "Does not count: wages, dividends, pensions, your share of partnership profit, and income from UK REITs or property authorised investment funds.",
           "Sold a property? Its income still counts if you still have another self-employment or property source.",
           "New letting? HMRC scales up a short first period for sole traders, but landlords must annualise property income themselves.",
+        ],
+      },
+      {
+        heading: "Joint owners in England also register as landlords",
+        paragraphs: [
+          `Separate from MTD, the new Register your rental property service says each joint landlord of a private let in England must register. One owner registers the property and invites the others. This applies if you own part of the property and are entitled to possession, even if you are not named on the tenancy. Registration opens region by region from 15 December 2026. [Read the GOV.UK guidance](${registerGuide}). ${registerChecked}`,
         ],
       },
       {

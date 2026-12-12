@@ -16,6 +16,12 @@ export type ChangeEntry = {
 export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-12",
+    kind: "Rules and dates",
+    text: "Added a note on England’s new landlord register, which opens region by region from 15 December 2026 and is separate from MTD, checked on GOV.UK on 12 December 2026.",
+    href: "/making-tax-digital-for-landlords",
+  },
+  {
+    date: "2026-12-12",
     kind: "New page",
     text: "Added head-to-head pages for Xero vs Sage, Sage vs QuickBooks, Monzo vs Starling, ANNA vs Tide, Coconut vs Taxfix and Zoho Books vs Xero.",
     href: "/compare",
