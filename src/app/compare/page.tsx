@@ -8,6 +8,8 @@ import { JsonLd } from "@/components/json-ld";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { comparisonPages } from "@/data/launch-pages";
 import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
+import { KeepReading } from "@/components/keep-reading";
+import { keepReading } from "@/data/hubs";
 
 export const metadata: Metadata = pageMeta({
   title: "Compare MTD software side by side",
@@ -58,6 +60,7 @@ export default function ComparePage() {
           ))}
         </div>
       </section>
+      <KeepReading links={keepReading("all")} />
     </div>
   );
 }

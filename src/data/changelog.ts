@@ -1,0 +1,143 @@
+/**
+ * Public changelog: what changed on the site and in the provider data, newest
+ * first. Add an entry whenever a provider fact, score, rule or page changes.
+ * Plain English only, and link to the page that changed where there is one.
+ */
+export type ChangeKind = "Provider data" | "Scores" | "Rules and dates" | "New page" | "Site";
+
+export type ChangeEntry = {
+  /** YYYY-MM-DD */
+  date: string;
+  kind: ChangeKind;
+  text: string;
+  href?: string;
+};
+
+export const changelog: ChangeEntry[] = [
+  {
+    date: "2026-12-12",
+    kind: "New page",
+    text: "Added head-to-head pages for Xero vs Sage, Sage vs QuickBooks, Monzo vs Starling, ANNA vs Tide, Coconut vs Taxfix and Zoho Books vs Xero.",
+    href: "/compare",
+  },
+  {
+    date: "2026-12-12",
+    kind: "New page",
+    text: "Added guides for taxi and app drivers, CIS subcontractors, Airbnb hosts and holiday lets, checked on GOV.UK on 12 December 2026.",
+    href: "/guides",
+  },
+  {
+    date: "2026-12-12",
+    kind: "Site",
+    text: "Every software card and profile now shows when its price and HMRC status were last verified.",
+    href: "/software",
+  },
+  {
+    date: "2026-12-10",
+    kind: "New page",
+    text: "Added Badger Score badges that software makers can put on their own websites.",
+    href: "/badges",
+  },
+  {
+    date: "2026-12-10",
+    kind: "New page",
+    text: "Added guides for common worries: keeping spreadsheets, also being employed, two businesses and a missed quarterly update.",
+    href: "/guides",
+  },
+  {
+    date: "2026-12-10",
+    kind: "Site",
+    text: "Added trade shortcuts and day-to-day feature filters (phone app, receipts, invoicing, mileage and CIS) to the software finder. Each feature links to the provider’s own page.",
+    href: "/",
+  },
+  {
+    date: "2026-12-10",
+    kind: "New page",
+    text: "Added plain-English MTD pages for sole traders and for landlords, checked on GOV.UK on 9 December 2026.",
+    href: "/making-tax-digital-for-sole-traders",
+  },
+  {
+    date: "2026-12-10",
+    kind: "New page",
+    text: "Added a what to charge calculator for sole traders, using the same 2026 to 2027 rates as the take-home pay calculator.",
+    href: "/what-to-charge-calculator",
+  },
+  {
+    date: "2026-12-09",
+    kind: "Rules and dates",
+    text: "Reviewed the start-date checker: GOV.UK’s quarterly update periods, the band labels and the wording on exemptions.",
+    href: "/deadline-checker",
+  },
+  {
+    date: "2026-12-09",
+    kind: "New page",
+    text: "Added a take-home pay calculator with 2026 to 2027 rates from GOV.UK.",
+    href: "/take-home-pay-calculator",
+  },
+  {
+    date: "2026-12-09",
+    kind: "Site",
+    text: "Added a bank account picker to the free-via-bank page.",
+    href: "/free-mtd-software-via-uk-banks",
+  },
+  {
+    date: "2026-12-08",
+    kind: "Provider data",
+    text: "Added the year each provider’s company was established, from Companies House or the provider’s own site.",
+    href: "/software",
+  },
+  {
+    date: "2026-12-08",
+    kind: "New page",
+    text: "Added a guide on checking whether a new MTD app will last.",
+    href: "/guides/new-mtd-apps-will-they-last",
+  },
+  {
+    date: "2026-12-04",
+    kind: "Provider data",
+    text: "Landlord Studio: HMRC’s finder now lists foreign property. Rechecked on 4 December 2026.",
+    href: "/software/landlord-studio",
+  },
+  {
+    date: "2026-12-04",
+    kind: "Provider data",
+    text: "FreeAgent: added its published UK phone and email support to the score.",
+    href: "/software/freeagent",
+  },
+  {
+    date: "2026-12-04",
+    kind: "Scores",
+    text: "Published hands-on Badger Scores for 11 tools, from testing on 3 and 4 December 2026, and a page explaining how the score works.",
+    href: "/badger-score",
+  },
+  {
+    date: "2026-12-02",
+    kind: "Rules and dates",
+    text: "Added a note on reporting Capital Gains Tax within 60 days when you sell a rental, checked on GOV.UK on 2 December 2026.",
+    href: "/making-tax-digital-for-landlords",
+  },
+  {
+    date: "2026-12-01",
+    kind: "Scores",
+    text: "Sage Sole Trader: rechecked its desk score against sage.com.",
+    href: "/software/sage-sole-trader",
+  },
+  {
+    date: "2026-12-01",
+    kind: "New page",
+    text: "Added a free quarterly totals spreadsheet using HMRC’s update categories, checked on GOV.UK on 30 November 2026.",
+    href: "/quarterly-totals-template",
+  },
+  {
+    date: "2026-12-01",
+    kind: "Scores",
+    text: "Added desk Badger Scores to every card and profile, from each provider’s published information.",
+    href: "/how-we-test",
+  },
+  {
+    date: "2026-11-29",
+    kind: "Provider data",
+    text: "Checked prices and HMRC status for Tide, Starling, Monzo, Lloyds Bank, ANNA, Pandle, Clear Books, Zoho Books, QuickFile, Taxfix, IRIS KashFlow and GetGround against their own pages and HMRC’s software finder.",
+    href: "/software",
+  },
+];

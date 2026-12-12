@@ -6,6 +6,8 @@ import { VerifiedStamp } from "@/components/verified-stamp";
 import { profilePath } from "@/data/provider-profiles";
 import { audienceLabel, providers, yearEndLabel } from "@/data/providers";
 import { breadcrumbJsonLd, pageMeta, softwareListJsonLd, webPageJsonLd } from "@/lib/seo";
+import { KeepReading } from "@/components/keep-reading";
+import { keepReading } from "@/data/hubs";
 
 const title = "MTD Software A to Z: Every Tool We Track";
 const description =
@@ -56,6 +58,7 @@ export default function SoftwareIndexPage() {
           </li>
         ))}
       </ul>
+      <KeepReading links={keepReading("all")} />
     </div>
   );
 }

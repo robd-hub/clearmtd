@@ -107,6 +107,15 @@ const sendSection: Section = {
   ],
 };
 
+/** Trade and situation guides. Checked on GOV.UK on 12 December 2026. */
+const tradeChecked = "Checked on GOV.UK on 12 December 2026.";
+const platformsPage = "https://www.gov.uk/guidance/selling-goods-or-services-on-a-digital-platform";
+const cisPage = "https://www.gov.uk/what-you-must-do-as-a-cis-subcontractor";
+const submitReturn = "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/submit-your-tax-return";
+const rentARoom = "https://www.gov.uk/rent-room-in-your-home/the-rent-a-room-scheme";
+const fhlPaper =
+  "https://www.gov.uk/government/publications/furnished-holiday-lettings-tax-regime-abolition/abolition-of-the-furnished-holiday-lettings-tax-regime";
+
 export const audiencePages: LaunchPage[] = [
   {
     path: "/making-tax-digital-for-sole-traders",
@@ -1793,6 +1802,360 @@ export const comparisonPages: ComparisonPage[] = [
       },
     ],
   },
+  {
+    slug: "xero-vs-sage",
+    title: "Xero vs Sage for MTD for Income Tax",
+    description:
+      "Xero Simple vs Sage Sole Trader for MTD: both list the tax return and start at £7 + VAT a month, but Sage has a capped free plan and Xero covers foreign property.",
+    h1: "Xero vs Sage",
+    lede:
+      "HMRC lists both for quarterly updates and the tax return. Both paid plans are £7 + VAT a month. Sage also has a free plan with caps. Xero covers foreign property and several income sources in one subscription.",
+    paragraphs: [
+      "Xero Simple is £0.70 + VAT a month for the first six months, then £7 + VAT a month. It is for businesses that are not VAT registered and includes up to 10 invoices or quotes a month. HMRC’s finder lists Xero for quarterly updates and the tax return, for sole traders, UK property and foreign property. Xero says you can report several income sources inside one subscription.",
+      "Sage Sole Trader Free is £0. Sage’s page caps it at 25 auto-categorised transactions a month, one bank account and 5 sales invoices a month. The paid Sole Trader plan is £7 a month excluding VAT. Sage says each income source is a separate business: one can sit on the free plan, and the others need the paid plan. HMRC’s finder lists it for quarterly updates and the tax return, for sole traders and UK property.",
+      "Neither is listed as bridging software, so neither suits someone who wants to keep a spreadsheet as the main record.",
+    ],
+    pick: [
+      {
+        name: "Choose Xero",
+        text: "You let property abroad, you have more than one income source, or you will outgrow a capped free plan. You are not VAT registered.",
+      },
+      {
+        name: "Choose Sage",
+        text: "You have one small business that fits inside the free plan’s limits, or you want £7 + VAT a month for one income source with no foreign property.",
+      },
+    ],
+    ids: ["xero", "sage-sole-trader"],
+    faqs: [
+      {
+        question: "Is Sage Sole Trader free for MTD?",
+        answer:
+          "There is a free plan, capped at 25 auto-categorised transactions a month, one bank account and 5 sales invoices a month. HMRC lists Sage Sole Trader, including a free version, for quarterly updates and the tax return.",
+      },
+      {
+        question: "Which covers foreign property, Xero or Sage?",
+        answer:
+          "Xero. HMRC’s finder lists it for foreign property. Sage Sole Trader was not listed for foreign property.",
+      },
+      {
+        question: "Can I put a trade and a rental on one plan?",
+        answer:
+          "Xero says you can report several income sources inside one subscription. Sage says each income source is a separate business: one can be on the free plan and the others need the paid plan.",
+      },
+    ],
+    related: [
+      {
+        href: "/compare/sage-vs-quickbooks",
+        title: "Sage vs QuickBooks",
+        description: "The other big-brand pairing, with QuickBooks at £10 + VAT a month.",
+      },
+      {
+        href: "/compare/zoho-books-vs-xero",
+        title: "Zoho Books vs Xero",
+        description: "Two tools listed for foreign property, one with a free plan.",
+      },
+      {
+        href: "/best-mtd-software-for-landlord-and-sole-trader",
+        title: "Software for mixed income",
+        description: "If you have a trade and a rental.",
+      },
+    ],
+  },
+  {
+    slug: "sage-vs-quickbooks",
+    title: "Sage vs QuickBooks for MTD for Income Tax",
+    description:
+      "Sage Sole Trader vs QuickBooks Sole Trader Plus for MTD: free or £7 + VAT against £10 + VAT a month, how each handles a second income source, and HMRC status.",
+    h1: "Sage vs QuickBooks",
+    lede:
+      "HMRC lists both for quarterly updates and the tax return, for sole traders and UK property. Neither covers foreign property or bridging. The difference is the price and the free plan.",
+    paragraphs: [
+      "Sage Sole Trader Free is £0, capped at 25 auto-categorised transactions a month, one bank account and 5 sales invoices a month. The paid plan is £7 a month excluding VAT, billed monthly. Sage says each income source is a separate business: one can sit on the free plan, and the others need the paid plan.",
+      "QuickBooks Sole Trader Plus is £10 a month excluding VAT. Its “90% off for six months” offer is introductory, not the ongoing price, and the UK pricing page changes often, so confirm it on Intuit. QuickBooks says you need a separate account for each business income source, so a landlord who also trades pays for two. There is a 30-day trial and no free plan.",
+      "HMRC’s finder lists both for quarterly updates and the tax return, for sole traders and UK property. Neither was listed for foreign property, and neither is bridging software.",
+    ],
+    pick: [
+      {
+        name: "Choose Sage",
+        text: "You want to start free, your business fits the free plan’s caps, or you want the lower £7 + VAT paid price.",
+      },
+      {
+        name: "Choose QuickBooks",
+        text: "You already know QuickBooks or your accountant uses it, and £10 + VAT a month for each income source is fine.",
+      },
+    ],
+    ids: ["sage-sole-trader", "quickbooks"],
+    faqs: [
+      {
+        question: "Which is cheaper for MTD, Sage or QuickBooks?",
+        answer:
+          "Sage. It has a capped free plan and a £7 + VAT a month paid plan. QuickBooks Sole Trader Plus is £10 + VAT a month after any introductory offer.",
+      },
+      {
+        question: "Do Sage and QuickBooks file the year-end tax return?",
+        answer:
+          "Yes. HMRC’s finder lists both for quarterly updates and the tax return, for sole traders and UK property.",
+      },
+      {
+        question: "What if I have a trade and a rental?",
+        answer:
+          "Both treat each income source as a separate business. With Sage one can be on the free plan and the others need the paid plan. With QuickBooks you need a separate account for each.",
+      },
+    ],
+    related: [
+      {
+        href: "/compare/xero-vs-sage",
+        title: "Xero vs Sage",
+        description: "Same £7 + VAT headline, but Xero covers foreign property.",
+      },
+      {
+        href: "/compare/xero-vs-quickbooks-mtd",
+        title: "Xero vs QuickBooks",
+        description: "The two biggest names side by side.",
+      },
+      {
+        href: "/free-mtd-software",
+        title: "Free MTD software",
+        description: "Every tool with a free route, and its limits.",
+      },
+    ],
+  },
+  {
+    slug: "monzo-vs-starling",
+    title: "Monzo vs Starling for MTD: Free Bank Software",
+    description:
+      "Monzo Business vs Starling for MTD: both free with the account, but on 29 Nov 2026 HMRC listed Monzo for the tax return and Starling for quarterly updates only.",
+    h1: "Monzo vs Starling",
+    lede:
+      "Both banks include MTD tools with a business account at no extra charge. The big difference is the year-end tax return: HMRC listed Monzo for it and Starling for quarterly updates only.",
+    paragraphs: [
+      "Monzo includes its MTD tools with a Monzo Business account, which has a free plan. Paid Pro and Team plans start at £9 a month if you want the extra banking features. On 29 November 2026 HMRC’s finder listed Monzo for digital records, quarterly updates and the tax return, for sole traders and UK property. Monzo says its MTD tool is built on Sage’s technology.",
+      "Starling includes Accounting Essentials with a Starling business account. No separate software price was published in the checks we used. On 29 November 2026 HMRC’s finder listed Starling for digital records and quarterly updates, for sole traders and UK property, and Starling’s own page said end-of-year declarations are coming soon. Plan to file the tax return with a second recognised product.",
+      "Neither was listed for foreign property or as bridging software. Both are free only while you bank with them.",
+    ],
+    pick: [
+      {
+        name: "Choose Monzo",
+        text: "You want the quarterly updates and the tax return from one free banking app.",
+      },
+      {
+        name: "Choose Starling",
+        text: "You already bank with Starling and are happy to file the tax return with another product until Starling is listed for it.",
+      },
+    ],
+    ids: ["monzo", "starling"],
+    faqs: [
+      {
+        question: "Does Starling file the MTD tax return?",
+        answer:
+          "Not on HMRC’s finder on 29 November 2026, which listed Starling for quarterly updates only. Starling’s page said end-of-year declarations are coming soon. Monzo was listed for the tax return.",
+      },
+      {
+        question: "Are Monzo and Starling’s MTD tools really free?",
+        answer:
+          "They come with the business account at no extra charge. Monzo Business has a free plan. Neither sells the MTD tools as a separate subscription in the sources we checked.",
+      },
+      {
+        question: "Can landlords use them?",
+        answer:
+          "Both were listed for UK property as well as sole traders. Neither was listed for foreign property.",
+      },
+    ],
+    related: [
+      {
+        href: "/free-mtd-software-via-uk-banks",
+        title: "Free software via a UK bank",
+        description: "Every bank deal, with the catch spelled out.",
+      },
+      {
+        href: "/compare/tide-vs-starling",
+        title: "Tide vs Starling",
+        description: "The other bank pairing, both quarterly only.",
+      },
+      {
+        href: "/guides/mtd-quarterly-updates-vs-year-end-tax-return",
+        title: "Quarterly updates vs the tax return",
+        description: "Why a quarterly-only tool needs a partner in January.",
+      },
+    ],
+  },
+  {
+    slug: "anna-vs-tide",
+    title: "ANNA vs Tide for MTD for Sole Traders",
+    description:
+      "ANNA vs Tide for MTD: ANNA is free for 2026/27 and listed for the tax return, while Tide is free with an account and listed for quarterly updates only.",
+    h1: "ANNA vs Tide",
+    lede:
+      "Both are aimed at small businesses that bank with them. On 29 November 2026 HMRC listed ANNA for the tax return and Tide for quarterly updates only. ANNA’s free price is a 2026/27 offer.",
+    paragraphs: [
+      "ANNA says it will file your 2026/27 MTD Self Assessment for free with an ANNA account. You connect your business bank account and ANNA’s automated accountant prepares and sends the updates. ANNA’s page did not show what it charges after the offer. HMRC’s finder on 29 November 2026 listed ANNA for digital records and bridging, quarterly updates and the tax return, for sole traders and UK property.",
+      "Tide lists free MTD tools on every plan, including Lite at no plan fee. They come with a Tide account, not as a standalone app. HMRC’s finder on 29 November 2026 listed Tide Accounting for quarterly updates only, for sole traders only. Tide’s own page says the app helps you submit the final declaration, but until HMRC lists it, plan a second product for the tax return. A 16 October 2026 review of Tide’s pages said the free tools are not for sole traders on the Construction Industry Scheme.",
+      "Neither was listed for foreign property.",
+    ],
+    pick: [
+      {
+        name: "Choose ANNA",
+        text: "You want the tax return in the same product, you let property as well, or you want the updates prepared for you. Check the price for 2027/28 before you rely on it.",
+      },
+      {
+        name: "Choose Tide",
+        text: "You are a sole trader with Tide already, you want free quarterly updates, and you will file the tax return elsewhere.",
+      },
+    ],
+    ids: ["anna", "tide"],
+    faqs: [
+      {
+        question: "Is ANNA free for MTD?",
+        answer:
+          "For 2026/27, as an offer with an ANNA account. ANNA’s page did not show the price after that, so check it before 2027/28.",
+      },
+      {
+        question: "Does Tide file the MTD tax return?",
+        answer:
+          "Not on HMRC’s finder on 29 November 2026, which listed Tide Accounting for quarterly updates only. ANNA was listed for the tax return.",
+      },
+      {
+        question: "Can landlords use ANNA or Tide?",
+        answer:
+          "ANNA was listed for UK property as well as sole traders. Tide was listed for sole traders only.",
+      },
+    ],
+    related: [
+      {
+        href: "/compare/tide-vs-starling",
+        title: "Tide vs Starling",
+        description: "Two free bank tools, both quarterly only.",
+      },
+      {
+        href: "/free-mtd-software",
+        title: "Free MTD software",
+        description: "Every tool with a free route, and its limits.",
+      },
+      {
+        href: "/best-mtd-software-for-sole-traders",
+        title: "Sole trader software",
+        description: "The full sole trader shortlist.",
+      },
+    ],
+  },
+  {
+    slug: "coconut-vs-taxfix",
+    title: "Coconut vs Taxfix for MTD for Income Tax",
+    description:
+      "Coconut vs Taxfix for MTD: both list the tax return and bridging. Taxfix is from £4.99 a month inc. VAT and covers foreign property; Coconut is from £129.99 a year.",
+    h1: "Coconut vs Taxfix",
+    lede:
+      "Both are simple apps for sole traders and landlords, listed for quarterly updates and the tax return, and both can bridge a spreadsheet. Taxfix was also listed for foreign property. Coconut has a two-year deal with Zempler.",
+    paragraphs: [
+      "Coconut MTD Filing is from £129.99 a year and includes quarterly updates and the annual submission. Its pricing page also shows £12.99 and £21.99 a month without saying clearly which is which, and does not say clearly whether VAT is added, so check the price at checkout. MTD Bridging is £49.99 a year. New Zempler customers who open the account through Coconut can get Coconut free for 2 years. Coconut describes MTD Filing as HMRC-recognised for sole traders and landlords.",
+      "Taxfix says MTD starts at £4.99 a month including VAT, with the first 3 months free. HMRC’s finder on 29 November 2026 listed Taxfix for digital records and bridging, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
+      "Foreign property was not part of the Coconut listing we relied on.",
+    ],
+    pick: [
+      {
+        name: "Choose Coconut",
+        text: "You can use the Zempler two-year offer, or you want a bridging-only plan for a spreadsheet at £49.99 a year.",
+      },
+      {
+        name: "Choose Taxfix",
+        text: "You let property abroad, or you want the lowest clear monthly price, with VAT included.",
+      },
+    ],
+    ids: ["coconut", "taxfix"],
+    faqs: [
+      {
+        question: "Which is cheaper, Coconut or Taxfix?",
+        answer:
+          "On the headline prices, Taxfix at £4.99 a month including VAT, after 3 free months. Coconut MTD Filing is from £129.99 a year. Coconut can be free for 2 years for new Zempler customers who open the account through Coconut.",
+      },
+      {
+        question: "Do Coconut and Taxfix file the tax return?",
+        answer:
+          "Taxfix was listed by HMRC for quarterly updates and the tax return. Coconut says MTD Filing includes the annual submission. Check what Coconut’s bridging plan includes before you buy it.",
+      },
+      {
+        question: "Which covers foreign property?",
+        answer:
+          "Taxfix was listed for foreign property on HMRC’s finder on 29 November 2026. Foreign property was not part of the Coconut listing we relied on.",
+      },
+    ],
+    related: [
+      {
+        href: "/compare/freeagent-vs-coconut",
+        title: "FreeAgent vs Coconut",
+        description: "Coconut against a free-via-bank option.",
+      },
+      {
+        href: "/mtd-bridging-software-for-spreadsheets",
+        title: "Bridging software",
+        description: "Tools that send updates from a spreadsheet.",
+      },
+      {
+        href: "/best-mtd-software-for-landlord-and-sole-trader",
+        title: "Software for mixed income",
+        description: "If you have a trade and a rental.",
+      },
+    ],
+  },
+  {
+    slug: "zoho-books-vs-xero",
+    title: "Zoho Books vs Xero for MTD for Income Tax",
+    description:
+      "Zoho Books vs Xero for MTD: both are listed for the tax return and foreign property. Zoho has a free plan and bridging; Xero Simple is £7 + VAT a month.",
+    h1: "Zoho Books vs Xero",
+    lede:
+      "Both are big accounting brands, and HMRC lists both for quarterly updates and the tax return, for sole traders, UK property and foreign property. Zoho has a free plan and was listed as bridging software. Xero was not.",
+    paragraphs: [
+      "Zoho’s Free plan is £0 and lists MTD for Income Tax for sole traders and landlords. Paid plans start at £10 a month billed annually, or £12 a month billed monthly. The pricing page does not say whether VAT is included, and add-ons are not available on the Free plan. HMRC’s finder on 29 November 2026 listed Zoho for digital records and bridging, quarterly updates and the tax return.",
+      "Xero Simple is £0.70 + VAT a month for six months, then £7 + VAT a month, for businesses that are not VAT registered, with up to 10 invoices or quotes a month. VAT-registered businesses need Ignite at £18 + VAT a month. There is no free plan. Xero says you can report several income sources inside one subscription.",
+      "Zoho is a large general business suite, so expect more settings than a simple tax app. Check the Free plan limits on Zoho’s pricing page.",
+    ],
+    pick: [
+      {
+        name: "Choose Zoho Books",
+        text: "You want to start on a free plan, or you want to bridge a spreadsheet, and you do not mind a bigger app.",
+      },
+      {
+        name: "Choose Xero",
+        text: "You want a plan built for businesses that are not VAT registered, with several income sources in one subscription.",
+      },
+    ],
+    ids: ["zoho-books", "xero"],
+    faqs: [
+      {
+        question: "Is Zoho Books free for MTD?",
+        answer:
+          "Zoho’s Free plan is £0 and lists MTD for Income Tax for sole traders and landlords. HMRC listed Zoho’s free version for quarterly updates and the tax return. Check the plan limits on Zoho’s site.",
+      },
+      {
+        question: "Do both cover foreign property?",
+        answer:
+          "Yes. HMRC’s finder listed both Zoho and Xero for foreign property as well as sole traders and UK property.",
+      },
+      {
+        question: "Can I keep my spreadsheet?",
+        answer:
+          "With Zoho, which HMRC listed as bridging software. Xero was not listed as bridging.",
+      },
+    ],
+    related: [
+      {
+        href: "/compare/xero-vs-sage",
+        title: "Xero vs Sage",
+        description: "Xero against another free plan.",
+      },
+      {
+        href: "/compare/freeagent-vs-xero",
+        title: "FreeAgent vs Xero",
+        description: "Xero against a free-via-bank option.",
+      },
+      {
+        href: "/free-mtd-software",
+        title: "Free MTD software",
+        description: "Every tool with a free route, and its limits.",
+      },
+    ],
+  },
 ];
 
 export const guidePages: LaunchPage[] = [
@@ -3108,6 +3471,315 @@ export const guidePages: LaunchPage[] = [
     explorerTitle: "Software that sends your quarterly updates",
     explorerIntro:
       "Sorted by our Recommended order. Before you sign up, check on the provider’s own site how it reminds you when an update is due.",
+  },
+  {
+    path: "/guides/mtd-for-uber-and-taxi-drivers",
+    title: "MTD for Uber, Bolt and Taxi Drivers: What Changes",
+    description:
+      "MTD for self-employed taxi, private hire and ride-hailing drivers: fares count before the app’s fee, 2026 to 2027 mileage rates, and what apps tell HMRC.",
+    eyebrow: "Trade guide",
+    h1: "MTD for Uber, Bolt and taxi drivers",
+    lede:
+      "If you drive a taxi or private hire car, or drive for a ride-hailing app, as a self-employed driver, MTD for Income Tax works the same way as for any sole trader. The parts that catch drivers out are the app’s fee, mileage and what the app reports to HMRC.",
+    sections: [
+      {
+        heading: "Your fares count, before the app’s fee",
+        paragraphs: [
+          `GOV.UK says qualifying income is your total self-employment and property income before expenses. For a driver that means every fare, before the app or the operator takes its cut. [Read GOV.UK’s rules](${govUk.qualifying}). ${tradeChecked}`,
+          `If the app pays you after taking its fee, GOV.UK says to find out the full amount of income before expenses were taken off, and make a digital record of that full amount. Record the fee as an expense. [GOV.UK sets out the records](${govUk.records}).`,
+          "An example: a driver takes £36,000 in fares in a year and the app keeps £9,000 in fees. Qualifying income is £36,000, not £27,000. Over £30,000 on the 2025 to 2026 tax return means MTD starts on 6 April 2027. [Check your start date](/deadline-checker).",
+        ],
+      },
+      {
+        heading: "Mileage and car costs",
+        paragraphs: [
+          `You can claim your actual car costs, or use simplified expenses with a flat rate per business mile. If you are sure you will use the flat rate, GOV.UK says you do not need digital records of your actual vehicle costs. [See GOV.UK’s mileage rates](${govUk.vehicles}). ${tradeChecked}`,
+        ],
+        bullets: [
+          "Cars and vans, first 10,000 business miles: 55p a mile for 2026 to 2027. It was 45p before 6 April 2026.",
+          "Cars and vans, after 10,000 miles: 25p a mile.",
+          "Motorcycles: 24p a mile.",
+          "You cannot use the flat rate for a vehicle you have already claimed capital allowances on, or already included as an expense.",
+        ],
+      },
+      {
+        heading: "What the apps tell HMRC",
+        paragraphs: [
+          `GOV.UK says digital platforms collect details of the people who provide services through them, such as driving a taxi, and send them to HMRC each year by the following January. GOV.UK also says a platform reporting you does not on its own mean you owe tax. If you drive as a business, your fares go on your tax return as they always have. [Read GOV.UK’s page on platforms](${platformsPage}).`,
+          "Your own records should match what the app pays out once fees are added back, so keep the app’s weekly or monthly statements.",
+        ],
+      },
+      sendSection,
+    ],
+    faqs: [
+      {
+        question: "Does MTD count my Uber earnings before or after Uber’s fee?",
+        answer:
+          "Before. GOV.UK says qualifying income is income before expenses, and to record the full amount of income when someone pays you after taking a fee. The fee is an expense.",
+      },
+      {
+        question: "Can I still use the mileage rate under MTD?",
+        answer:
+          "Yes. For 2026 to 2027 a car or van is 55p a mile for the first 10,000 business miles and 25p after that. You cannot use it for a vehicle you have already claimed capital allowances on.",
+      },
+      {
+        question: "Does Uber tell HMRC what I earn?",
+        answer:
+          "GOV.UK says digital platforms send HMRC details of people who provide services through them, such as driving a taxi, each year by the following January. That does not on its own mean you owe tax.",
+      },
+    ],
+    related: [
+      checkerLink,
+      {
+        href: "/making-tax-digital-for-sole-traders",
+        title: "MTD for sole traders",
+        description: "Records, expenses and mileage in plain English.",
+      },
+      calculatorLink,
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Taxi and app drivers", path: "/guides/mtd-for-uber-and-taxi-drivers" },
+    ],
+    preset: { userType: "sole", features: ["mobileApp", "mileage"], sort: "recommended" },
+    explorerTitle: "Software with a phone app and mileage tracking",
+    explorerIntro:
+      "Tools listed for sole traders that publish a phone app and mileage tracking. Turn the feature filters off to see the rest.",
+  },
+  {
+    path: "/guides/mtd-for-cis-subcontractors",
+    title: "MTD for CIS Subcontractors and Construction Trades",
+    description:
+      "MTD for self-employed CIS subcontractors: why pay before CIS deductions counts, how deductions reach your tax return, and software that tracks them.",
+    eyebrow: "Trade guide",
+    h1: "MTD for CIS subcontractors",
+    lede:
+      "If you work in construction as a self-employed subcontractor under the Construction Industry Scheme (CIS), MTD for Income Tax applies to you like any other sole trader. The thing to get right is your pay before the contractor’s deduction.",
+    sections: [
+      {
+        heading: "Your pay before deductions counts",
+        paragraphs: [
+          `GOV.UK says qualifying income is your total self-employment and property income before expenses. Under CIS, GOV.UK also says a self-employed subcontractor records total pay before deductions as income. So the threshold is tested on what you earned, not what landed in your bank. [Read GOV.UK’s rules](${govUk.qualifying}). ${tradeChecked}`,
+          "An example: you invoice £40,000 in a year and your contractors deduct 20%, so £32,000 reaches your bank. Your qualifying income is £40,000. Over £30,000 on the 2025 to 2026 tax return means MTD starts on 6 April 2027. [Check your start date](/deadline-checker).",
+        ],
+        bullets: [
+          "Registered subcontractors: a contractor deducts 20% and passes it to HMRC.",
+          "Not registered: contractors deduct 30% instead.",
+          "With gross payment status, contractors take no deduction in advance.",
+        ],
+      },
+      {
+        heading: "What happens to the deductions",
+        paragraphs: [
+          `GOV.UK says CIS deductions are advance payments towards your tax. [Read GOV.UK’s CIS guidance](${cisPage}).`,
+          `Under MTD, the year-end tax return is sent from your software. GOV.UK lists CIS subcontractor deductions as information HMRC will add to it. Check those figures against the statements your contractors gave you before you submit. [GOV.UK on the tax return](${submitReturn}).`,
+          "Through the year, keep a digital record of each payment at its full amount before the deduction. Keep your contractors’ statements too, because they back up your tax return.",
+        ],
+      },
+      {
+        heading: "Choosing software",
+        paragraphs: [
+          "Most MTD software can record income and expenses for a trade. Some also track CIS deductions for you, which saves adding them up at the year end. The list below is filtered to tools that publish CIS features. Check the provider’s own page for the detail.",
+          "Not every free bank tool suits CIS. A 16 October 2026 review of Tide’s pages said its free MTD tools are not for sole traders on the Construction Industry Scheme.",
+        ],
+      },
+      sendSection,
+    ],
+    faqs: [
+      {
+        question: "Is my MTD qualifying income before or after CIS deductions?",
+        answer:
+          "Before. GOV.UK says qualifying income is income before expenses, and a CIS subcontractor records total pay before deductions as income.",
+      },
+      {
+        question: "Do I still get my CIS deductions back under MTD?",
+        answer:
+          "GOV.UK says CIS deductions are advance payments towards your tax. Under MTD, HMRC adds your CIS subcontractor deductions to the year-end tax return you send from your software. Check them before you submit.",
+      },
+      {
+        question: "Can I use free bank MTD software for CIS work?",
+        answer:
+          "Check first. A 16 October 2026 review of Tide’s pages said its free MTD tools are not for sole traders on the Construction Industry Scheme. The software list on this page is filtered to tools that publish CIS features.",
+      },
+    ],
+    related: [
+      checkerLink,
+      {
+        href: "/making-tax-digital-for-sole-traders",
+        title: "MTD for sole traders",
+        description: "Records, expenses and mileage in plain English.",
+      },
+      {
+        href: "/guides/mtd-quarterly-updates-vs-year-end-tax-return",
+        title: "Quarterly updates vs the tax return",
+        description: "What goes in each submission.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "CIS subcontractors", path: "/guides/mtd-for-cis-subcontractors" },
+    ],
+    preset: { userType: "sole", features: ["cis"], sort: "recommended" },
+    explorerTitle: "Software that publishes CIS features",
+    explorerIntro:
+      "Tools listed for sole traders that say they track CIS deductions. Turn the CIS filter off to see the rest.",
+  },
+  {
+    path: "/guides/mtd-for-airbnb-hosts",
+    title: "MTD for Airbnb Hosts and Short-Term Lets",
+    description:
+      "MTD for Airbnb and short-let hosts: whole-property lets, the £7,500 Rent a Room scheme, when room income needs digital records, and platform reports.",
+    eyebrow: "Trade guide",
+    h1: "MTD for Airbnb hosts",
+    lede:
+      "Hosting on Airbnb or another booking site is property income. How MTD affects you depends on whether you let a whole place or a room in your own home.",
+    sections: [
+      {
+        heading: "Letting a whole property",
+        paragraphs: [
+          `Rent from a whole flat, house or holiday home counts towards your qualifying income, before expenses, like any other rent. [Read GOV.UK’s rules](${govUk.qualifying}). Since 6 April 2025 there are no special tax rules for furnished holiday lets, so a short let is taxed in line with other property income. [Our holiday lets guide](/guides/mtd-for-holiday-lets) has more. ${tradeChecked}`,
+          `If the booking site pays you after taking its service fee, GOV.UK says to find out the full amount before expenses were taken off and make a digital record of that. Record the fee as an expense. [GOV.UK sets out the records](${govUk.records}).`,
+        ],
+      },
+      {
+        heading: "Letting a room in your own home",
+        paragraphs: [
+          `The Rent a Room scheme lets you earn up to £7,500 a year tax-free from letting furnished accommodation in your home. GOV.UK says the exemption is automatic if you earn less than the threshold, and you must fill in a tax return if you earn more. You cannot use it for a home converted into separate flats. [Read GOV.UK’s Rent a Room rules](${rentARoom}).`,
+          `GOV.UK says you need digital records for all your property income, including your Rent a Room income, in either of these cases. The relief is then applied automatically. [GOV.UK sets out the records](${govUk.records}).`,
+        ],
+        bullets: [
+          "You used Rent a Room relief and had income from another UK property on your last tax return.",
+          "You had no other UK property income, but your gross UK property income on your last return was over the Rent a Room threshold.",
+          "If you decide to claim Rent a Room relief after the tax year ends, GOV.UK says you record it when you resend your fourth quarterly update.",
+          "The £1,000 property allowance cannot be used for a room in your own home.",
+        ],
+      },
+      {
+        heading: "What booking sites tell HMRC",
+        paragraphs: [
+          `GOV.UK says digital platforms collect details of people who rent out property through them, including each property’s address, and send them to HMRC each year by the following January. A platform reporting you does not on its own mean you owe tax. [Read GOV.UK’s page on platforms](${platformsPage}).`,
+        ],
+      },
+      sendSection,
+    ],
+    faqs: [
+      {
+        question: "Does Airbnb income count towards the MTD threshold?",
+        answer:
+          "Yes, it is property income. GOV.UK says qualifying income is your total property and self-employment income before expenses, so the full booking income counts, not what is left after fees.",
+      },
+      {
+        question: "I only let a room in my home. Do I need MTD?",
+        answer:
+          "Rent a Room income of up to £7,500 a year is tax-free and automatic. GOV.UK says you need digital records of it if you also had other UK property income on your last return, or if your gross UK property income on your last return was over the threshold.",
+      },
+      {
+        question: "Does Airbnb report my income to HMRC?",
+        answer:
+          "GOV.UK says digital platforms send HMRC details of people who rent out property through them each year by the following January. That does not on its own mean you owe tax.",
+      },
+    ],
+    related: [
+      checkerLink,
+      {
+        href: "/making-tax-digital-for-landlords",
+        title: "MTD for landlords",
+        description: "Rent, property costs and joint ownership in plain English.",
+      },
+      {
+        href: "/guides/mtd-for-holiday-lets",
+        title: "MTD for holiday lets",
+        description: "What changed when the holiday let rules ended.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Airbnb hosts", path: "/guides/mtd-for-airbnb-hosts" },
+    ],
+    preset: { userType: "landlord", sort: "recommended" },
+    explorerTitle: "Software listed for landlords",
+    explorerIntro:
+      "Only tools HMRC listed for property income, in the same order as the main finder.",
+  },
+  {
+    path: "/guides/mtd-for-holiday-lets",
+    title: "MTD for Holiday Lets After the FHL Rules Ended",
+    description:
+      "MTD for holiday let owners: the furnished holiday lettings rules ended on 6 April 2025, so holiday lets now count towards MTD like other rent.",
+    eyebrow: "Trade guide",
+    h1: "MTD for holiday lets",
+    lede:
+      "The special tax rules for furnished holiday lettings ended for Income Tax from 6 April 2025. A holiday let is now treated like your other property income, and it counts towards MTD in the same way.",
+    sections: [
+      {
+        heading: "What changed in April 2025",
+        paragraphs: [
+          `GOV.UK says the furnished holiday lettings rules stopped applying for Income Tax from 6 April 2025. A former holiday let business now forms part of your UK or overseas property business and is treated in line with all other property income and gains. [Read GOV.UK’s policy paper](${fhlPaper}). ${tradeChecked}`,
+        ],
+        bullets: [
+          "Mortgage interest and other finance costs are now restricted to basic rate relief, as for other residential lets.",
+          "A UK holiday let and an ordinary UK let are now part of the same UK property business.",
+          "A holiday let abroad is part of an overseas property business.",
+        ],
+      },
+      {
+        heading: "How it counts for MTD",
+        paragraphs: [
+          `Your holiday let income counts towards qualifying income before expenses, added to any other rent and any self-employment income. A jointly owned holiday let counts at your share. [Read GOV.UK’s rules](${govUk.qualifying}). [Check your start date](/deadline-checker).`,
+          "If the booking site or agent pays you after taking a fee, record the full booking income and the fee separately.",
+          "If you let a holiday home abroad, choose software that HMRC lists for foreign property. The cards below say “Foreign property listed” where that applies.",
+        ],
+      },
+      sendSection,
+      cgtSection,
+    ],
+    faqs: [
+      {
+        question: "Do furnished holiday lettings still have special tax rules?",
+        answer:
+          "No. GOV.UK says the furnished holiday lettings rules stopped applying for Income Tax from 6 April 2025. Holiday lets are now part of your UK or overseas property business.",
+      },
+      {
+        question: "Does holiday let income count towards the MTD threshold?",
+        answer:
+          "Yes. It is property income, and GOV.UK says qualifying income is your total property and self-employment income before expenses.",
+      },
+      {
+        question: "Do I send separate updates for a holiday let and a normal let?",
+        answer:
+          "Not if both are in the UK. GOV.UK says a former holiday let business forms part of your UK property business, and you send quarterly updates for each property business. A holiday let abroad is part of an overseas property business.",
+      },
+      cgtFaq,
+    ],
+    related: [
+      {
+        href: "/best-mtd-software-for-landlords",
+        title: "Best software for landlords",
+        description: "The shortlist of tools listed for property income, with prices.",
+      },
+      {
+        href: "/guides/mtd-for-airbnb-hosts",
+        title: "MTD for Airbnb hosts",
+        description: "Short lets and the Rent a Room scheme.",
+      },
+      {
+        href: "/guides/mtd-jointly-owned-property",
+        title: "Jointly owned property",
+        description: "Shares, records and what to send when you own with someone else.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Holiday lets", path: "/guides/mtd-for-holiday-lets" },
+    ],
+    preset: { userType: "landlord", sort: "recommended" },
+    explorerTitle: "Software listed for landlords",
+    explorerIntro:
+      "Only tools HMRC listed for property income. Look for “Foreign property listed” if your holiday let is abroad.",
   },
 ];
 

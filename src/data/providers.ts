@@ -46,6 +46,13 @@ export type Provider = {
    */
   under15Audiences?: Audience[];
   priceVerified: "provider" | "check";
+  /**
+   * When the price and HMRC status were last checked against the provider's
+   * own pages and HMRC's finder. A full date (YYYY-MM-DD) where the source
+   * records the day, otherwise the month (YYYY-MM). Shown on cards as
+   * "Last verified". Update it whenever you recheck the provider.
+   */
+  lastVerified: string;
   bestFor: string;
   watchOut: string;
   hmrc: string;
@@ -79,6 +86,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-11-28",
     bestFor:
       "Spreadsheet keepers who want a free bridge that files both quarterly updates and the year-end return.",
     watchOut:
@@ -113,6 +121,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-11",
     bestFor:
       "Sole traders and landlords who want a free, HMRC-recognised app that submits quarterly updates and the year-end return, and who can live inside the free-plan caps.",
     watchOut:
@@ -151,6 +160,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 19.75 / 12,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-11",
     bestFor:
       "People who already keep Excel or Google Sheets and want a low-cost bridge that also files the year-end return.",
     watchOut:
@@ -186,6 +196,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: null,
     under15: false,
     priceVerified: "check",
+    lastVerified: "2026-11",
     bestFor:
       "Excel users who want to map their own workbook and file both quarterly updates and the year-end return.",
     watchOut:
@@ -220,6 +231,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 76.8 / 12,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-11",
     bestFor:
       "Landlords, including those with foreign property, who want quarterly updates and the final declaration in one property tool and are happy to pay from £8 + VAT a month.",
     watchOut:
@@ -254,6 +266,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 7,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-11",
     bestFor:
       "Sole traders and landlords who are not VAT registered and want full bookkeeping, foreign property and more than one income source in a single subscription.",
     watchOut:
@@ -297,6 +310,7 @@ export const providers: Provider[] = [
     under15: true,
     under15Audiences: ["landlord"],
     priceVerified: "provider",
+    lastVerified: "2026-11",
     bestFor:
       "Sole traders and unincorporated landlords who want quarterly updates and the final declaration, especially if they already bank with NatWest, RBS, Ulster Bank or Mettle.",
     watchOut:
@@ -335,6 +349,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 10,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-11",
     bestFor:
       "Sole traders, and landlords with a single UK property business, who want MTD for Income Tax including the year-end return on a £10 + VAT plan.",
     watchOut:
@@ -370,6 +385,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 129.99 / 12,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-11",
     bestFor:
       "Sole traders and landlords who want a simpler bookkeeping app with the year-end submission included, or a spreadsheet bridge, and who can use the Zempler two-year offer.",
     watchOut:
@@ -412,6 +428,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 21.97,
     under15: false,
     priceVerified: "provider",
+    lastVerified: "2026-11",
     bestFor:
       "Portfolio landlords who also want self-employment income, foreign property and the year-end return inside property-management software, and who will pay more than a simple ledger.",
     watchOut:
@@ -449,6 +466,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: null,
     under15: false,
     priceVerified: "check",
+    lastVerified: "2026-11",
     bestFor:
       "UK landlords who want quarterly updates and the tax return, with the option of an accountant checking the figures rather than a pure DIY app.",
     watchOut:
@@ -484,6 +502,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-11-29",
     bestFor:
       "Sole traders opening or already using Tide who want the bank’s free quarterly updates and do not have rental income to file.",
     watchOut:
@@ -524,6 +543,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-11-29",
     bestFor:
       "Starling business customers who want quarterly updates inside the banking app and will file the tax return with another product.",
     watchOut:
@@ -565,6 +585,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-11",
     bestFor:
       "A landlord with one UK rental who wants a free property record and quarterly updates, and who will file the tax return somewhere else.",
     watchOut:
@@ -602,6 +623,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 20 / 12,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-12-04",
     bestFor:
       "Landlords with one to three UK properties who want a free-to-start record and will pay £5 each time they send a quarterly update.",
     watchOut:
@@ -639,6 +661,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-11-29",
     bestFor:
       "Monzo Business customers who want quarterly updates and the tax return filed from the banking app.",
     watchOut:
@@ -681,6 +704,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-11-29",
     bestFor:
       "Existing Lloyds business customers who want quarterly updates in their banking and will file the tax return with another product.",
     watchOut:
@@ -722,6 +746,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: null,
     under15: false,
     priceVerified: "provider",
+    lastVerified: "2026-11-29",
     bestFor:
       "Sole traders and landlords who want the quarterly updates and the tax return done for them, free for the 2026/27 tax year.",
     watchOut:
@@ -763,6 +788,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-11-29",
     bestFor:
       "Sole traders and landlords who want free bookkeeping that files quarterly updates and the tax return, with an option to send a spreadsheet instead.",
     watchOut:
@@ -804,6 +830,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-11-29",
     bestFor:
       "Sole traders and landlords, including landlords with a foreign property, who want a free plan that files quarterly updates and the tax return.",
     watchOut:
@@ -849,6 +876,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-11-29",
     bestFor:
       "Sole traders and landlords, including foreign property, who want a free plan from a large accounting brand.",
     watchOut:
@@ -890,6 +918,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 5,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-12-04",
     bestFor:
       "Sole traders and UK landlords who want low-cost UK accounting software that files the tax return.",
     watchOut:
@@ -935,6 +964,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 4.16,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-11-29",
     bestFor:
       "Sole traders and landlords, including foreign property, who want a low-cost app that files quarterly updates and the tax return.",
     watchOut:
@@ -976,6 +1006,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 13.5,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-11-29",
     bestFor:
       "Sole traders who want an established UK accounting brand that files quarterly updates and the tax return.",
     watchOut:
@@ -1017,6 +1048,7 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
+    lastVerified: "2026-11-29",
     bestFor:
       "UK landlords who want free quarterly updates and will file the tax return with another product.",
     watchOut:
@@ -1082,4 +1114,16 @@ export function audienceLabel(audiences: Audience[]) {
   if (sole && landlord) return "Sole trader and landlord";
   if (landlord) return "Landlord";
   return "Sole trader";
+}
+
+const monthNames = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+/** "29 Nov 2026" or "Nov 2026", from `lastVerified`. */
+export function lastVerifiedLabel(provider: Provider) {
+  const [year, month, day] = provider.lastVerified.split("-");
+  const name = monthNames[Number(month) - 1];
+  return day ? `${Number(day)} ${name} ${year}` : `${name} ${year}`;
 }

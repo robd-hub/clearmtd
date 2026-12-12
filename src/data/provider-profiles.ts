@@ -5,19 +5,13 @@
  * profile can never say more than the provider's card does. Change a fact in
  * `providers.ts`, not here.
  */
-import { siteConfig } from "@/config/site";
 import { comparisonPages, type Faq } from "@/data/launch-pages";
-import { audienceLabel, providers, type Provider } from "@/data/providers";
+import { audienceLabel, lastVerifiedLabel, providers, type Provider } from "@/data/providers";
 import { sortProviders } from "@/lib/filters";
 
 export function profilePath(provider: Provider) {
   return `/software/${provider.id}`;
 }
-
-const checkedMonth = new Intl.DateTimeFormat("en-GB", {
-  month: "short",
-  year: "numeric",
-}).format(new Date(siteConfig.lastReviewed));
 
 function audiencePhrase(provider: Provider) {
   const label = audienceLabel(provider.audiences);
@@ -46,7 +40,7 @@ function yearEndShort(provider: Provider) {
 export function profileMeta(provider: Provider) {
   return {
     title: `${provider.name} for MTD: Price and HMRC Status`,
-    description: `${provider.name} for MTD: ${provider.priceLabel}. ${yearEndShort(provider)}. For ${audiencePhrase(provider)}. Checked ${checkedMonth}.`,
+    description: `${provider.name} for MTD: ${provider.priceLabel}. ${yearEndShort(provider)}. For ${audiencePhrase(provider)}. Last verified ${lastVerifiedLabel(provider)}.`,
   };
 }
 
@@ -80,6 +74,7 @@ export function profileFacts(provider: Provider): ProfileFact[] {
       label: "Price source",
       value: provider.priceVerified === "provider" ? "Provider’s own site" : "Check provider site",
     },
+    { label: "Last verified", value: lastVerifiedLabel(provider) },
   ];
 }
 

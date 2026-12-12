@@ -7,6 +7,8 @@ import { WhatToChargeCalculator } from "@/components/what-to-charge-calculator";
 import { siteConfig } from "@/config/site";
 import { ratesChecked, taxSources, taxYear, vatRegistration } from "@/lib/take-home";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
+import { KeepReading } from "@/components/keep-reading";
+import { keepReading } from "@/data/hubs";
 
 const path = "/what-to-charge-calculator";
 
@@ -14,7 +16,7 @@ const description =
   "Work out the day rate, hourly rate and turnover you need as a UK sole trader or freelancer to reach your take-home pay in 2026 to 2027, after tax, National Insurance, expenses and MTD software.";
 
 export const metadata: Metadata = pageMeta({
-  title: "What to charge calculator: day rate for sole traders 2026 to 2027",
+  title: "What to Charge: Day Rate Calculator for Sole Traders",
   description,
   path,
 });
@@ -151,6 +153,7 @@ export default function WhatToChargePage() {
           <FaqList faqs={faqs} />
         </div>
       </section>
+      <KeepReading links={keepReading("sole")} />
     </div>
   );
 }

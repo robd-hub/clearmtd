@@ -13,5 +13,5 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function Page() {
-  return <LaunchArticle page={page} articleFirst beforeExplorer={<BankPicker />} />;
+  return <LaunchArticle page={page} articleFirst hub="sole" beforeExplorer={<BankPicker />} />;
 }

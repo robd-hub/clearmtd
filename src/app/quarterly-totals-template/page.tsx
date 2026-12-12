@@ -5,9 +5,10 @@ import { FaqList } from "@/components/faq-list";
 import { InlineText } from "@/components/inline-text";
 import { JsonLd } from "@/components/json-ld";
 import { VerifiedStamp } from "@/components/verified-stamp";
-import { siteConfig } from "@/config/site";
 import { hmrcCategories, quarterlyTemplateFile, type CategoryGroup } from "@/data/hmrc-categories";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
+import { KeepReading } from "@/components/keep-reading";
+import { keepReading } from "@/data/hubs";
 
 const path = "/quarterly-totals-template";
 const title = "Free MTD Quarterly Update Spreadsheet Template";
@@ -260,6 +261,7 @@ export default function QuarterlyTemplatePage() {
           ))}
         </aside>
       </div>
+      <KeepReading links={keepReading("all")} />
     </article>
   );
 }

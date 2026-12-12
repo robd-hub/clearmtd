@@ -12,6 +12,8 @@ import { providers, yearEndLabel } from "@/data/providers";
 import { affiliatePartnerNames, joinNames } from "@/lib/links";
 import { badgerPicks } from "@/lib/picks";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta } from "@/lib/seo";
+import { KeepReading } from "@/components/keep-reading";
+import { keepReading } from "@/data/hubs";
 
 export const metadata: Metadata = pageMeta({
   title: "How MTDbadger tests and ranks MTD software",
@@ -230,6 +232,7 @@ export default function HowWeTestPage() {
           <FaqList faqs={faqs} />
         </div>
       </section>
+      <KeepReading links={keepReading("all")} />
     </div>
   );
 }

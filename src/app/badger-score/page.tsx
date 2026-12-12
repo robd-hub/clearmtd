@@ -15,14 +15,15 @@ import {
 import { profilePath } from "@/data/provider-profiles";
 import { getProvider } from "@/data/providers";
 import { videoForPath } from "@/data/videos";
-import { breadcrumbJsonLd, faqJsonLd, pageMeta } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
+import { KeepReading } from "@/components/keep-reading";
+import { keepReading } from "@/data/hubs";
 
-export const metadata: Metadata = pageMeta({
-  title: "How the Badger Score works",
-  description:
-    "The Badger Score explained: seven criteria, how each is marked out of 5, how marks become a score out of 100, and how software providers can send corrections.",
-  path: "/badger-score",
-});
+const title = "How the Badger Score works";
+const description =
+  "The Badger Score explained: seven criteria, how each is marked out of 5, how marks become a score out of 100, and how software providers can send corrections.";
+
+export const metadata: Metadata = pageMeta({ title, description, path: "/badger-score" });
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -90,6 +91,7 @@ export default function BadgerScorePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 *:max-w-3xl">
+      <JsonLd data={webPageJsonLd({ name: title, description, path: "/badger-score" })} />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <JsonLd data={faqJsonLd(faqs)} />
       <Breadcrumbs items={crumbs} />
@@ -242,6 +244,7 @@ export default function BadgerScorePage() {
           </div>
         </section>
       </div>
+      <KeepReading links={keepReading("all")} />
     </div>
   );
 }

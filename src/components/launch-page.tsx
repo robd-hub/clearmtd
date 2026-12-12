@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqList } from "@/components/faq-list";
 import { InlineText } from "@/components/inline-text";
+import { AudienceHub } from "@/components/audience-hub";
 import { AuthorByline } from "@/components/author-byline";
 import { JsonLd } from "@/components/json-ld";
 import { ProviderExplorer } from "@/components/provider-explorer";
@@ -9,6 +10,7 @@ import { SiteVideo } from "@/components/site-video";
 import { PageTips } from "@/components/tip-box";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import type { LaunchPage } from "@/data/launch-pages";
+import type { HubAudience } from "@/data/hubs";
 import { videoForPath } from "@/data/videos";
 import { defaultFilters, filterProviders } from "@/lib/filters";
 import { cn } from "@/lib/utils";
@@ -22,11 +24,14 @@ export function LaunchArticle({
   page,
   articleFirst = false,
   beforeExplorer,
+  hub,
 }: {
   page: LaunchPage;
   articleFirst?: boolean;
   /** Shown just above the software tiles, such as a page-specific picker. */
   beforeExplorer?: React.ReactNode;
+  /** Show the hub of every page for this audience at the end. */
+  hub?: HubAudience;
 }) {
   const video = videoForPath(page.path);
   const listed = filterProviders({ ...defaultFilters, ...page.preset }, page.onlyIds);
@@ -126,6 +131,7 @@ export function LaunchArticle({
 
       {articleFirst ? body : explorer}
       {articleFirst ? explorer : body}
+      {hub ? <AudienceHub audience={hub} /> : null}
     </article>
   );
 }

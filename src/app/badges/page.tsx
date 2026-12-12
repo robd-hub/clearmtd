@@ -15,6 +15,8 @@ import {
   type MakerBadge,
 } from "@/lib/maker-badges";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
+import { KeepReading } from "@/components/keep-reading";
+import { keepReading } from "@/data/hubs";
 
 const title = "Badger Score Badges for MTD Software Makers";
 const description =
@@ -167,6 +169,7 @@ export default function BadgesPage() {
           <FaqList faqs={faqs} />
         </div>
       </section>
+      <KeepReading links={keepReading("all")} />
     </div>
   );
 }
