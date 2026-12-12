@@ -5,7 +5,9 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { ProviderCard } from "@/components/provider-card";
+import { KeepReading } from "@/components/keep-reading";
 import { VerifiedStamp } from "@/components/verified-stamp";
+import { keepReading } from "@/data/hubs";
 import { VisitProviderButton } from "@/components/visit-provider-button";
 import {
   profileAlternatives,
@@ -34,6 +36,7 @@ import {
 import { providers, yearEndLabel } from "@/data/providers";
 import { featureSources } from "@/data/provider-features";
 import {
+  badgerReviewJsonLd,
   breadcrumbJsonLd,
   faqJsonLd,
   pageMeta,
@@ -102,6 +105,36 @@ export default async function SoftwareProfilePage({
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <JsonLd data={softwareListJsonLd(provider.name, [provider])} />
       <JsonLd data={faqJsonLd(faqs)} />
+      {testedAudiences.length > 0 && test
+        ? testedAudiences.map(({ audience, result }) => (
+            <JsonLd
+              key={audience}
+              data={badgerReviewJsonLd({
+                provider,
+                path,
+                name: `${provider.name} Badger Score for ${audienceWord[audience]}`,
+                score: testedTotal(result!),
+                date: test.date,
+                body: `${testKindLabel[test.kind]}: ${testKindDetail[test.kind]}. ${test.howFar} Best for: ${provider.bestFor} Watch out for: ${provider.watchOut}`,
+                byAuthor: test.kind === "tested",
+              })}
+            />
+          ))
+        : score
+          ? (
+              <JsonLd
+                data={badgerReviewJsonLd({
+                  provider,
+                  path,
+                  name: `${provider.name} Badger Score`,
+                  score: badgerTotal(score),
+                  date: scoreCheckedLabel,
+                  body: `Desk score from ${provider.name}’s published information and HMRC’s listing. Best for: ${provider.bestFor} Watch out for: ${provider.watchOut}`,
+                  byAuthor: false,
+                })}
+              />
+            )
+          : null}
       <Breadcrumbs items={crumbs} />
 
       <header className="mt-6 max-w-3xl">
@@ -331,6 +364,12 @@ export default async function SoftwareProfilePage({
           <FaqList faqs={faqs} />
         </div>
       </section>
+
+      <KeepReading
+        links={keepReading(
+          provider.audiences.length > 1 ? "all" : provider.audiences[0] === "landlord" ? "landlord" : "sole",
+        )}
+      />
     </article>
   );
 }

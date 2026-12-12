@@ -17,6 +17,8 @@ import {
   taxYear,
 } from "@/lib/take-home";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
+import { KeepReading } from "@/components/keep-reading";
+import { keepReading } from "@/data/hubs";
 
 const path = "/take-home-pay-calculator";
 
@@ -222,6 +224,7 @@ export default function TakeHomePayPage() {
           <FaqList faqs={faqs} />
         </div>
       </section>
+      <KeepReading links={keepReading("all")} />
     </div>
   );
 }

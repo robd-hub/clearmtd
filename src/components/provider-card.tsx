@@ -9,6 +9,7 @@ import { PickTag } from "@/components/pick-tag";
 import { Button } from "@/components/ui/button";
 import {
   audienceLabel,
+  lastVerifiedLabel,
   type Provider,
 } from "@/data/providers";
 import { badgerTotal, getBadgerScore, scoreCheckedShort } from "@/data/badger-scores";
@@ -93,6 +94,12 @@ export function ProviderCard({
 
       <p className="mt-5 font-heading text-2xl leading-tight tracking-tight text-balance text-foreground sm:text-3xl">
         {provider.priceLabel}
+      </p>
+      <p className="mt-1 text-xs text-muted-foreground">
+        Price and HMRC status last verified {lastVerifiedLabel(provider)} ·{" "}
+        <Link href="/changelog" className="underline decoration-border underline-offset-4 hover:text-foreground">
+          What changed
+        </Link>
       </p>
 
       {test && tested.length > 0 ? (

@@ -204,3 +204,74 @@ export function videoJsonLd(video: {
     publisher: { "@id": organizationId },
   };
 }
+
+const longMonths = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+/** "3 December 2026" to "2026-12-03". Returns undefined if it cannot parse. */
+export function isoFromLongDate(date: string) {
+  const match = /^(\d{1,2}) ([A-Za-z]+) (\d{4})$/.exec(date.trim());
+  if (!match) return undefined;
+  const month = longMonths.indexOf(match[2]) + 1;
+  if (!month) return undefined;
+  return `${match[3]}-${String(month).padStart(2, "0")}-${match[1].padStart(2, "0")}`;
+}
+
+/**
+ * Our own Badger Score for one tool, as a Review. It is an editorial review
+ * by MTDbadger, written on the profile page, so the rating is ours and is not
+ * presented as a user rating. Only the score and summary shown on the page are
+ * used.
+ */
+export function badgerReviewJsonLd({
+  provider,
+  path,
+  name,
+  score,
+  date,
+  body,
+  byAuthor,
+}: {
+  provider: Provider;
+  path: string;
+  name: string;
+  score: number;
+  /** Long date, such as "3 December 2026". */
+  date: string;
+  body: string;
+  /** True when Rob used the tool himself. */
+  byAuthor: boolean;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Review",
+    name,
+    url: absolute(path),
+    datePublished: isoFromLongDate(date),
+    reviewBody: body,
+    reviewRating: {
+      "@type": "Rating",
+      ratingValue: score,
+      bestRating: 100,
+      worstRating: 0,
+    },
+    author: byAuthor
+      ? {
+          "@type": "Person",
+          "@id": authorId,
+          name: siteConfig.author.name,
+          url: `${siteConfig.url}${siteConfig.author.bioPath}`,
+        }
+      : { "@type": "Organization", "@id": organizationId, name: siteConfig.name, url: siteConfig.url },
+    publisher: { "@type": "Organization", "@id": organizationId, name: siteConfig.name, url: siteConfig.url },
+    itemReviewed: {
+      "@type": "SoftwareApplication",
+      name: provider.name,
+      url: provider.url,
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "Web",
+    },
+  };
+}

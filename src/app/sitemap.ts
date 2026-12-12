@@ -47,6 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/how-we-test", priority: 0.6, changeFrequency: "monthly" },
     { path: "/badger-score", priority: 0.6, changeFrequency: "monthly" },
     { path: "/badges", priority: 0.4, changeFrequency: "monthly" },
+    { path: "/changelog", priority: 0.4, changeFrequency: "weekly" },
     { path: "/about", priority: 0.4, changeFrequency: "yearly" },
     { path: siteConfig.author.bioPath, priority: 0.3, changeFrequency: "yearly" },
     { path: "/contact", priority: 0.3, changeFrequency: "yearly" },

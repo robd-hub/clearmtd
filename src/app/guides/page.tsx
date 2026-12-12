@@ -5,16 +5,21 @@ import { JsonLd } from "@/components/json-ld";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { guidePages, type LaunchPage } from "@/data/launch-pages";
 import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
+import { KeepReading } from "@/components/keep-reading";
+import { keepReading } from "@/data/hubs";
 
 export const metadata: Metadata = pageMeta({
   title: "MTD for Income Tax guides",
   description:
-    "Plain-English guides to MTD for Income Tax: thresholds, deadlines, penalties, exemptions, signing up, joint or combined income, and common worries like spreadsheets, a second job or a missed quarter.",
+    "Plain-English MTD guides: thresholds, deadlines, penalties, exemptions, taxi drivers, CIS, Airbnb, holiday lets and worries like a missed quarter.",
   path: "/guides",
 });
 
 const worries = guidePages.filter((page) => page.eyebrow === "Common worry");
-const rules = guidePages.filter((page) => page.eyebrow !== "Common worry");
+const trades = guidePages.filter((page) => page.eyebrow === "Trade guide");
+const rules = guidePages.filter(
+  (page) => page.eyebrow !== "Common worry" && page.eyebrow !== "Trade guide",
+);
 
 function GuideList({ pages }: { pages: LaunchPage[] }) {
   return (
@@ -54,8 +59,11 @@ export default function GuidesIndexPage() {
       </header>
       <h2 className="mt-10 font-heading text-2xl text-foreground">Common worries</h2>
       <GuideList pages={worries} />
+      <h2 className="mt-10 font-heading text-2xl text-foreground">Trades and lets</h2>
+      <GuideList pages={trades} />
       <h2 className="mt-10 font-heading text-2xl text-foreground">Dates, rules and money</h2>
       <GuideList pages={rules} />
+      <KeepReading links={keepReading("all")} columns={2} />
     </div>
   );
 }

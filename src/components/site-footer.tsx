@@ -36,6 +36,7 @@ const columns = [
     links: [
       { href: "/about", label: "About MTDbadger" },
       { href: "/waiting-list", label: "Tool waiting list" },
+      { href: "/changelog", label: "What changed" },
       { href: "/contact", label: "Contact and corrections" },
       { href: "/privacy", label: "Privacy and cookies" },
       { href: "/terms", label: "Terms of use" },

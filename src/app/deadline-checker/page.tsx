@@ -11,6 +11,8 @@ import { videoForPath } from "@/data/videos";
 import { quarterlyDeadlines } from "@/lib/deadlines";
 import { siteConfig } from "@/config/site";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
+import { KeepReading } from "@/components/keep-reading";
+import { keepReading } from "@/data/hubs";
 
 const description =
   "Check whether MTD for Income Tax starts in April 2026, April 2027, April 2028, or is not yet required. Based on HMRC’s qualifying-income thresholds.";
@@ -178,6 +180,7 @@ export default function DeadlinePage() {
           <FaqList faqs={faqs} />
         </div>
       </section>
+      <KeepReading links={keepReading("all")} />
     </div>
   );
 }

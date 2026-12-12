@@ -12,5 +12,5 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function Page() {
-  return <LaunchArticle page={page} articleFirst />;
+  return <LaunchArticle page={page} articleFirst hub="landlord" />;
 }
