@@ -15,6 +15,12 @@ export type ChangeEntry = {
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2026-12-13",
+    kind: "Rules and dates",
+    text: "Added a note on the separate property income tax rates (22%, 42% and 47%) from 6 April 2027, checked on GOV.UK on 13 December 2026.",
+    href: "/making-tax-digital-for-landlords",
+  },
+  {
     date: "2026-12-12",
     kind: "Rules and dates",
     text: "Added a note on England’s new landlord register, which opens region by region from 15 December 2026 and is separate from MTD, checked on GOV.UK on 12 December 2026.",
