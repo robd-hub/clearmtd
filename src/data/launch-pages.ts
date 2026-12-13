@@ -64,6 +64,24 @@ const cgtFaq: Faq = {
     "No. Selling a UK residential property with Capital Gains Tax to pay needs a separate report, and the tax paid, within 60 days of completion. You do it in HMRC’s Capital Gains Tax on UK property account, not in your MTD software. Checked on GOV.UK on 2 December 2026.",
 };
 
+/** Separate property income tax rates from April 2027. Checked on GOV.UK on 13 December 2026. */
+const propertyRatesPaper =
+  "https://www.gov.uk/government/publications/income-tax-changes-to-tax-rates-for-property-savings-and-dividend-income/income-tax-changes-to-tax-rates-for-property-savings-and-dividend-income";
+
+const propertyRatesSection: Section = {
+  heading: "From April 2027: higher tax rates on rental profit",
+  paragraphs: [
+    `This is a tax rate change, not an MTD rule. From 6 April 2027, property income gets its own Income Tax rates: 22% basic, 42% higher and 47% additional, up from 20%, 40% and 45%. HMRC says this applies in England, Wales and Northern Ireland, and that it will work with the Scottish and Welsh governments so they can set their own property rates. [Read HMRC’s policy paper](${propertyRatesPaper}). Checked on GOV.UK on 13 December 2026.`,
+    "HMRC also says your personal allowance and other reliefs will be set against other income, such as wages, pensions or trading profit, before property income. It does not change what you record or what you send in your quarterly updates. It does change how much tax you pay on your rent.",
+  ],
+};
+
+const propertyRatesFaq: Faq = {
+  question: "Is tax on rental income going up in April 2027?",
+  answer:
+    "Yes. From 6 April 2027, HMRC says property income in England, Wales and Northern Ireland will be taxed at 22%, 42% and 47%, two points above the main rates. Scotland and Wales may set their own property rates. It is separate from MTD and does not change your quarterly updates. Checked on GOV.UK on 13 December 2026.",
+};
+
 /** Renters’ Rights Act landlord register (England). Checked on GOV.UK on 12 December 2026. */
 const registerGuide =
   "https://www.gov.uk/guidance/register-your-rental-property-service-guidance-for-landlords";
@@ -345,6 +363,7 @@ export const audiencePages: LaunchPage[] = [
           `“I only let a little.” If your gross property income was under the £1,000 property allowance and you did not put it on your last tax return, you do not need digital records for it. The allowance cannot be used for a room in your own home. [GOV.UK on the allowance](${govUk.allowances}).`,
         ],
       },
+      propertyRatesSection,
       cgtSection,
       registerSection,
       {
@@ -375,6 +394,7 @@ export const audiencePages: LaunchPage[] = [
         answer:
           "Not on its own. You need a digital record of each income and expense, and GOV.UK says you must not record net income only. Record the full rent and the agent’s fee separately, and keep the statement to back them up.",
       },
+      propertyRatesFaq,
       cgtFaq,
       registerFaq,
     ],
