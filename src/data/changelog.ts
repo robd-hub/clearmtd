@@ -15,6 +15,12 @@ export type ChangeEntry = {
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2026-12-14",
+    kind: "Site",
+    text: "Guides, comparisons and software shortlists now show the date their content was last updated.",
+    href: "/guides",
+  },
+  {
     date: "2026-12-13",
     kind: "Rules and dates",
     text: "Added a note on the separate property income tax rates (22%, 42% and 47%) from 6 April 2027, checked on GOV.UK on 13 December 2026.",

@@ -3,11 +3,11 @@ import { siteConfig } from "@/config/site";
 import { audiencePages, comparisonPages, guidePages, segmentPages } from "@/data/launch-pages";
 import { profilePath } from "@/data/provider-profiles";
 import { providers } from "@/data/providers";
+import { datesFor } from "@/lib/seo";
 
 type Entry = { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date(siteConfig.lastReviewed);
   const entries: Entry[] = [
     { path: "/", priority: 1, changeFrequency: "weekly" },
     { path: "/deadline-checker", priority: 0.9, changeFrequency: "monthly" },
@@ -57,7 +57,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return entries.map((entry) => ({
     url: entry.path === "/" ? siteConfig.url : `${siteConfig.url}${entry.path}`,
-    lastModified,
+    // Each page's own last content change, from src/data/page-dates.ts.
+    lastModified: new Date(datesFor(entry.path).updated),
     changeFrequency: entry.changeFrequency,
     priority: entry.priority,
   }));

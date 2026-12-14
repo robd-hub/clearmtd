@@ -4,17 +4,18 @@ import { LegalPage } from "@/components/legal-page";
 import { siteConfig } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({
-  title: "Terms of use",
-  description:
-    "The terms for using MTDbadger: general information only, not tax advice, prices can change, and affiliate links are labelled.",
-  path: "/terms",
-});
+const title = "Terms of use";
+const description =
+  "The terms for using MTDbadger: general information only, not tax advice, prices can change, and affiliate links are labelled.";
+
+export const metadata: Metadata = pageMeta({ title, description, path: "/terms" });
 
 export default function TermsPage() {
   const { legal } = siteConfig;
   return (
     <LegalPage
+        description={description}
+        pageType="WebPage"
       title="Terms of use"
       path="/terms"
       updated={legal.lastUpdated}

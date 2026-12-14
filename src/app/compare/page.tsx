@@ -7,16 +7,15 @@ import { CompareBoard } from "@/components/compare-board";
 import { JsonLd } from "@/components/json-ld";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { comparisonPages } from "@/data/launch-pages";
-import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
 import { KeepReading } from "@/components/keep-reading";
 import { keepReading } from "@/data/hubs";
 
-export const metadata: Metadata = pageMeta({
-  title: "Compare MTD software side by side",
-  description:
-    "Compare up to three HMRC-recognised MTD for Income Tax tools on price, year-end filing, bridging and free UK bank deals.",
-  path: "/compare",
-});
+const title = "Compare MTD software side by side";
+const description =
+  "Compare up to three HMRC-recognised MTD for Income Tax tools on price, year-end filing, bridging and free UK bank deals.";
+
+export const metadata: Metadata = pageMeta({ title, description, path: "/compare" });
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -26,6 +25,7 @@ const crumbs = [
 export default function ComparePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <JsonLd data={webPageJsonLd({ name: title, description, path: "/compare", type: "CollectionPage" })} />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <Breadcrumbs items={crumbs} />
       <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">

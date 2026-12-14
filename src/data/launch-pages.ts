@@ -301,7 +301,7 @@ export const audiencePages: LaunchPage[] = [
     path: "/making-tax-digital-for-landlords",
     title: "Making Tax Digital for Landlords, in Plain English",
     description:
-      "MTD for Income Tax in landlord terms: what counts as qualifying income, what to record for rent and property costs, joint ownership and mortgage interest. Checked on GOV.UK.",
+      "MTD for Income Tax for landlords: what counts as qualifying income, what to record for rent and costs, joint ownership and mortgage interest. Checked on GOV.UK.",
     eyebrow: "Landlords",
     h1: "Making Tax Digital for landlords, in plain English",
     lede:
@@ -531,7 +531,7 @@ export const segmentPages: LaunchPage[] = [
   },
   {
     path: "/best-mtd-software-for-sole-traders",
-    title: "Best MTD Software for UK Sole Traders & Freelancers",
+    title: "Best MTD Software for Sole Traders & Freelancers",
     description:
       "HMRC-recognised MTD for Income Tax software for UK sole traders and freelancers, with verified prices, free plans and year-end filing. Updated November 2026.",
     eyebrow: "Sole traders",
@@ -792,7 +792,7 @@ export const segmentPages: LaunchPage[] = [
   },
   {
     path: "/mtd-bridging-software-for-spreadsheets",
-    title: "Best MTD Bridging Software for Excel & Spreadsheets",
+    title: "MTD Bridging Software for Excel & Spreadsheets",
     description:
       "Keep Excel or Google Sheets and still file MTD for Income Tax. Bridging software compared on price, year-end filing and HMRC listing. November 2026.",
     eyebrow: "Bridging",
@@ -950,7 +950,7 @@ export const segmentPages: LaunchPage[] = [
   },
   {
     path: "/best-mtd-software-for-small-landlords",
-    title: "Best MTD Software for Landlords with 1 to 3 Properties",
+    title: "Best MTD Software for Landlords with 1–3 Properties",
     description:
       "MTD for Income Tax software for landlords with one to three UK properties: free plans, pay-per-submission options, and which tools file the tax return.",
     eyebrow: "1 to 3 properties",
@@ -2216,7 +2216,7 @@ export const comparisonPages: ComparisonPage[] = [
 export const guidePages: LaunchPage[] = [
   {
     path: "/guides/mtd-30000-threshold-april-2027",
-    title: "MTD £30,000 Threshold: April 2027 Start Date & Checklist",
+    title: "MTD £30,000 Threshold: April 2027 Start & Checklist",
     description:
       "Who starts Making Tax Digital for Income Tax on 6 April 2027, how the £30,000 qualifying-income test works, and what to set up before that date.",
     eyebrow: "6 April 2027",
@@ -2478,7 +2478,7 @@ export const guidePages: LaunchPage[] = [
   },
   {
     path: "/guides/mtd-quarterly-updates-vs-year-end-tax-return",
-    title: "MTD Quarterly Updates vs the Year-End Final Declaration",
+    title: "MTD Quarterly Updates vs the Final Declaration",
     description:
       "Quarterly updates are not tax returns and not tax bills. See what the final declaration adds, the deadline calendar, and which software files both.",
     eyebrow: "Submissions",
@@ -3349,9 +3349,9 @@ export const guidePages: LaunchPage[] = [
   },
   {
     path: "/guides/mtd-two-businesses",
-    title: "MTD With Two Businesses or More Than One Income Source",
+    title: "MTD With Two Businesses or Income Sources",
     description:
-      "Two sole trader businesses, or a business and rentals? MTD needs separate records and quarterly updates for each, but one tax return and one point per missed deadline.",
+      "Two businesses, or a business and rentals? MTD needs separate records and quarterly updates for each, but one tax return and one point per missed deadline.",
     eyebrow: "Common worry",
     h1: "“I have two businesses.” What does MTD mean for me?",
     lede:
@@ -3447,7 +3447,7 @@ export const guidePages: LaunchPage[] = [
     path: "/guides/mtd-missed-quarterly-update",
     title: "Missed an MTD Quarterly Update? What Happens Next",
     description:
-      "Missed an MTD quarterly update? Send it as soon as you can. In your first year there are no penalty points for late updates. After that, one point per deadline, and £200 at four.",
+      "Missed an MTD quarterly update? Send it soon. No penalty points for late updates in your first year. After that, one point per deadline, and £200 at four.",
     eyebrow: "Common worry",
     h1: "“What if I miss a quarter?” What happens next",
     lede:

@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
-import { breadcrumbJsonLd, pageMeta, personJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMeta, personJsonLd, webPageJsonLd } from "@/lib/seo";
 
 const { author, legal } = siteConfig;
 
@@ -23,6 +23,12 @@ export default function BioPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <JsonLd
+        data={{
+          ...webPageJsonLd({ name: author.name, description: author.bio[0], path: author.bioPath, type: "ProfilePage" }),
+          mainEntity: { "@id": personJsonLd()["@id"] },
+        }}
+      />
       <JsonLd data={personJsonLd()} />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <Breadcrumbs items={crumbs} />

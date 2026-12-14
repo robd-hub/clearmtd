@@ -13,7 +13,7 @@ import { keepReading } from "@/data/hubs";
 const path = "/what-to-charge-calculator";
 
 const description =
-  "Work out the day rate, hourly rate and turnover you need as a UK sole trader or freelancer to reach your take-home pay in 2026 to 2027, after tax, National Insurance, expenses and MTD software.";
+  "Work out the day rate, hourly rate and turnover a UK sole trader needs to reach a take-home pay in 2026 to 2027, after tax, National Insurance and expenses.";
 
 export const metadata: Metadata = pageMeta({
   title: "What to Charge: Day Rate Calculator for Sole Traders",

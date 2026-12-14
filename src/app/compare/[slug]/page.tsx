@@ -10,13 +10,16 @@ import { InlineText } from "@/components/inline-text";
 import { JsonLd } from "@/components/json-ld";
 import { ProviderExplorer } from "@/components/provider-explorer";
 import { SiteVideo } from "@/components/site-video";
+import { UpdatedStamp } from "@/components/updated-stamp";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { comparisonPages, getComparison } from "@/data/launch-pages";
 import { getProvider } from "@/data/providers";
 import { videoForPath } from "@/data/videos";
 import {
+  articleJsonLd,
   breadcrumbJsonLd,
   faqJsonLd,
+  govCitations,
   pageMeta,
   softwareListJsonLd,
   webPageJsonLd,
@@ -65,6 +68,16 @@ export default async function ComparisonPage({
           path: `/compare/${page.slug}`,
         })}
       />
+      <JsonLd
+        data={articleJsonLd({
+          headline: page.h1,
+          description: page.description,
+          path: `/compare/${page.slug}`,
+          section: "Comparison",
+          byAuthor: false,
+          citations: govCitations([page.lede, ...page.paragraphs, ...page.faqs.map((faq) => faq.answer)]),
+        })}
+      />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <JsonLd data={softwareListJsonLd(page.h1, page.ids.map(getProvider))} />
       <JsonLd data={faqJsonLd(page.faqs)} />
@@ -78,7 +91,10 @@ export default async function ComparisonPage({
             {page.h1}
           </h1>
           <p className="mt-4 text-lg leading-8 text-muted-foreground">{page.lede}</p>
-          <VerifiedStamp className="mt-4" />
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <UpdatedStamp path={`/compare/${page.slug}`} />
+            <VerifiedStamp />
+          </div>
         </header>
         {video ? (
           <SiteVideo video={video} caption={false} className="self-center sm:w-52 sm:shrink-0 lg:w-56" />
