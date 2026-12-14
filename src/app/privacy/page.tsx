@@ -3,17 +3,18 @@ import { LegalPage } from "@/components/legal-page";
 import { siteConfig } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({
-  title: "Privacy and cookies",
-  description:
-    "What MTDbadger collects, why, how long we keep it, and your rights under UK data protection law. The checker does not send your income anywhere.",
-  path: "/privacy",
-});
+const title = "Privacy and cookies";
+const description =
+  "What MTDbadger collects, why, how long we keep it, and your rights under UK data protection law. The checker does not send your income anywhere.";
+
+export const metadata: Metadata = pageMeta({ title, description, path: "/privacy" });
 
 export default function PrivacyPage() {
   const { legal, waitlist } = siteConfig;
   return (
     <LegalPage
+        description={description}
+        pageType="WebPage"
       title="Privacy and cookies"
       path="/privacy"
       updated={legal.lastUpdated}

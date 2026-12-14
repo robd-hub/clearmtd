@@ -8,7 +8,8 @@
     "start": "next start -p 38471 -H 0.0.0.0",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "page-dates": "node scripts/page-dates.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

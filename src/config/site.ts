@@ -14,9 +14,9 @@ export const siteConfig = {
   locale: "en_GB",
   verifiedLabel: "HMRC status & pricing verified Nov 2026, tools tested and features checked Dec 2026",
   /**
-   * Date the site's content was last reviewed (YYYY-MM-DD). Used for the
-   * sitemap and for dateModified in structured data. Update it with
-   * verifiedLabel.
+   * Date the site's content was last reviewed (YYYY-MM-DD). Update it with
+   * verifiedLabel. Pages have their own dates in `src/data/page-dates.ts`;
+   * this is only the fallback for a page missing from that file.
    */
   lastReviewed: "2026-12-09",
   disclosure:

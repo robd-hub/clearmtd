@@ -4,16 +4,15 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { guidePages, type LaunchPage } from "@/data/launch-pages";
-import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
 import { KeepReading } from "@/components/keep-reading";
 import { keepReading } from "@/data/hubs";
 
-export const metadata: Metadata = pageMeta({
-  title: "MTD for Income Tax guides",
-  description:
-    "Plain-English MTD guides: thresholds, deadlines, penalties, exemptions, taxi drivers, CIS, Airbnb, holiday lets and worries like a missed quarter.",
-  path: "/guides",
-});
+const title = "MTD for Income Tax guides";
+const description =
+  "Plain-English MTD guides: thresholds, deadlines, penalties, exemptions, taxi drivers, CIS, Airbnb, holiday lets and worries like a missed quarter.";
+
+export const metadata: Metadata = pageMeta({ title, description, path: "/guides" });
 
 const worries = guidePages.filter((page) => page.eyebrow === "Common worry");
 const trades = guidePages.filter((page) => page.eyebrow === "Trade guide");
@@ -48,6 +47,7 @@ const crumbs = [
 export default function GuidesIndexPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 *:max-w-3xl">
+      <JsonLd data={webPageJsonLd({ name: title, description, path: "/guides", type: "CollectionPage" })} />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <Breadcrumbs items={crumbs} />
       <header className="mt-6">

@@ -4,17 +4,18 @@ import { LegalPage } from "@/components/legal-page";
 import { siteConfig } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({
-  title: "Contact MTDbadger",
-  description:
-    "How to contact MTDbadger about corrections, privacy requests or providers. We cannot give personal tax advice.",
-  path: "/contact",
-});
+const title = "Contact MTDbadger";
+const description =
+  "How to contact MTDbadger about corrections, privacy requests or providers. We cannot give personal tax advice.";
+
+export const metadata: Metadata = pageMeta({ title, description, path: "/contact" });
 
 export default function ContactPage() {
   const { legal } = siteConfig;
   return (
     <LegalPage
+        description={description}
+        pageType="ContactPage"
       title="Contact"
       path="/contact"
       intro={

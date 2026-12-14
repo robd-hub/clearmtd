@@ -13,7 +13,7 @@ import { keepReading } from "@/data/hubs";
 const path = "/quarterly-totals-template";
 const title = "Free MTD Quarterly Update Spreadsheet Template";
 const description =
-  "Free spreadsheet for Making Tax Digital quarterly updates. Record income and expenses under HMRC’s own categories for sole traders and landlords, and get running totals for each update.";
+  "Free MTD quarterly updates spreadsheet. Record income and expenses under HMRC’s own categories for sole traders and landlords, with running totals.";
 
 export const metadata: Metadata = pageMeta({ title, description, path });
 

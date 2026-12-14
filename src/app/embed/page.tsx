@@ -12,7 +12,7 @@ import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo"
 
 const title = "Free MTD Start-Date Checker for Your Website";
 const description =
-  "For accountants, bookkeepers and letting agents: add MTDbadger’s free Making Tax Digital start-date checker to your website. Copy one snippet. No sign-up, no tracking, no cost.";
+  "For accountants, bookkeepers and letting agents: add our free MTD start-date checker to your website. Copy one snippet. No sign-up, no tracking, no cost.";
 
 export const metadata: Metadata = pageMeta({ title, description, path: "/embed" });
 
