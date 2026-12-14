@@ -15,6 +15,17 @@ export type ChangeEntry = {
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2026-12-14",
+    kind: "New page",
+    text: "Added a Best MTD software page with the top 10 in a table, and guides on connecting your software to HMRC and what MTD costs, checked on GOV.UK on 14 December 2026.",
+    href: "/best-mtd-software",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Site",
+    text: "Guides, comparisons and “best for” pages now show the date each was published and last updated, and pages that rank software say how we tested.",
+  },
+  {
     date: "2026-12-13",
     kind: "Rules and dates",
     text: "Added a note on the separate property income tax rates (22%, 42% and 47%) from 6 April 2027, checked on GOV.UK on 13 December 2026.",

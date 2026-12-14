@@ -15,6 +15,7 @@ const columns = [
     title: "Find software",
     links: [
       { href: "/", label: "Software finder" },
+      { href: "/best-mtd-software", label: "Best MTD software" },
       { href: "/compare", label: "Compare software" },
       { href: "/software", label: "Software A to Z" },
       { href: "/how-we-test", label: "How we test" },

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import type { PageDates } from "@/data/page-dates";
 import type { Provider } from "@/data/providers";
 
 /** The site-wide share image, served by `src/app/opengraph-image.tsx`. */
@@ -133,12 +134,15 @@ export function webPageJsonLd({
   description,
   path,
   withAuthor = false,
+  dates,
 }: {
   name: string;
   description: string;
   path: string;
   /** Set on pages that show the "Written by" line. */
   withAuthor?: boolean;
+  /** The page's own published and updated dates, where it has them. */
+  dates?: PageDates | null;
 }) {
   return {
     "@context": "https://schema.org",
@@ -148,10 +152,48 @@ export function webPageJsonLd({
     name,
     description,
     inLanguage: "en-GB",
-    dateModified: siteConfig.lastReviewed,
+    datePublished: dates?.published,
+    dateModified: dates?.updated ?? siteConfig.lastReviewed,
     isPartOf: { "@id": websiteId },
     publisher: { "@id": organizationId },
     author: withAuthor ? { "@id": authorId } : undefined,
+  };
+}
+
+/**
+ * An article written by Rob, with the dates shown under its heading. Used on
+ * guides, "best for" pages and comparisons, alongside the WebPage entry.
+ */
+export function articleJsonLd({
+  headline,
+  description,
+  path,
+  dates,
+}: {
+  headline: string;
+  description: string;
+  path: string;
+  dates: PageDates;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${absolute(path)}#article`,
+    headline,
+    description,
+    url: absolute(path),
+    mainEntityOfPage: { "@id": `${absolute(path)}#webpage` },
+    image: `${siteConfig.url}${shareImage.url}`,
+    inLanguage: "en-GB",
+    datePublished: dates.published,
+    dateModified: dates.updated,
+    author: {
+      "@type": "Person",
+      "@id": authorId,
+      name: siteConfig.author.name,
+      url: `${siteConfig.url}${siteConfig.author.bioPath}`,
+    },
+    publisher: { "@id": organizationId },
   };
 }
 

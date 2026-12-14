@@ -7,14 +7,17 @@ import { AuthorByline } from "@/components/author-byline";
 import { JsonLd } from "@/components/json-ld";
 import { ProviderExplorer } from "@/components/provider-explorer";
 import { SiteVideo } from "@/components/site-video";
+import { PageDatesLine } from "@/components/page-dates";
+import { TestingNote } from "@/components/testing-note";
 import { PageTips } from "@/components/tip-box";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import type { LaunchPage } from "@/data/launch-pages";
 import type { HubAudience } from "@/data/hubs";
+import { getPageDates } from "@/data/page-dates";
 import { videoForPath } from "@/data/videos";
 import { defaultFilters, filterProviders } from "@/lib/filters";
 import { cn } from "@/lib/utils";
-import { breadcrumbJsonLd, faqJsonLd, softwareListJsonLd, webPageJsonLd } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, softwareListJsonLd, webPageJsonLd } from "@/lib/seo";
 
 /**
  * Guides put the article first and the software tiles after it, because
@@ -24,15 +27,19 @@ export function LaunchArticle({
   page,
   articleFirst = false,
   beforeExplorer,
+  afterHeader,
   hub,
 }: {
   page: LaunchPage;
   articleFirst?: boolean;
   /** Shown just above the software tiles, such as a page-specific picker. */
   beforeExplorer?: React.ReactNode;
+  /** Shown straight after the header, such as a summary table. */
+  afterHeader?: React.ReactNode;
   /** Show the hub of every page for this audience at the end. */
   hub?: HubAudience;
 }) {
+  const dates = getPageDates(page.path);
   const video = videoForPath(page.path);
   const listed = filterProviders({ ...defaultFilters, ...page.preset }, page.onlyIds);
   const explorer = (
@@ -107,7 +114,10 @@ export function LaunchArticle({
   );
   return (
     <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <JsonLd data={webPageJsonLd({ name: page.h1, description: page.description, path: page.path, withAuthor: true })} />
+      <JsonLd data={webPageJsonLd({ name: page.h1, description: page.description, path: page.path, withAuthor: true, dates })} />
+      {dates ? (
+        <JsonLd data={articleJsonLd({ headline: page.h1, description: page.description, path: page.path, dates })} />
+      ) : null}
       <JsonLd data={breadcrumbJsonLd(page.crumbs)} />
       <JsonLd data={softwareListJsonLd(page.explorerTitle, listed)} />
       <JsonLd data={faqJsonLd(page.faqs)} />
@@ -124,10 +134,13 @@ export function LaunchArticle({
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
           <AuthorByline />
+          {dates ? <PageDatesLine dates={dates} /> : null}
           <VerifiedStamp />
         </div>
       </header>
       <PageTips path={page.path} className="mt-6" />
+      {afterHeader ? <div className="mt-8">{afterHeader}</div> : null}
+      {articleFirst ? null : <TestingNote className="mt-8" />}
 
       {articleFirst ? body : explorer}
       {articleFirst ? explorer : body}

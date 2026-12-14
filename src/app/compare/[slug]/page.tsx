@@ -10,11 +10,14 @@ import { InlineText } from "@/components/inline-text";
 import { JsonLd } from "@/components/json-ld";
 import { ProviderExplorer } from "@/components/provider-explorer";
 import { SiteVideo } from "@/components/site-video";
+import { PageDatesLine } from "@/components/page-dates";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { comparisonPages, getComparison } from "@/data/launch-pages";
+import { getPageDates } from "@/data/page-dates";
 import { getProvider } from "@/data/providers";
 import { videoForPath } from "@/data/videos";
 import {
+  articleJsonLd,
   breadcrumbJsonLd,
   faqJsonLd,
   pageMeta,
@@ -50,6 +53,7 @@ export default async function ComparisonPage({
   const page = getComparison(slug);
   if (!page) notFound();
   const video = videoForPath(`/compare/${page.slug}`);
+  const dates = getPageDates(`/compare/${page.slug}`);
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Compare", path: "/compare" },
@@ -63,8 +67,20 @@ export default async function ComparisonPage({
           name: page.h1,
           description: page.description,
           path: `/compare/${page.slug}`,
+          withAuthor: Boolean(dates),
+          dates,
         })}
       />
+      {dates ? (
+        <JsonLd
+          data={articleJsonLd({
+            headline: page.h1,
+            description: page.description,
+            path: `/compare/${page.slug}`,
+            dates,
+          })}
+        />
+      ) : null}
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <JsonLd data={softwareListJsonLd(page.h1, page.ids.map(getProvider))} />
       <JsonLd data={faqJsonLd(page.faqs)} />
@@ -78,7 +94,10 @@ export default async function ComparisonPage({
             {page.h1}
           </h1>
           <p className="mt-4 text-lg leading-8 text-muted-foreground">{page.lede}</p>
-          <VerifiedStamp className="mt-4" />
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+            {dates ? <PageDatesLine dates={dates} /> : null}
+            <VerifiedStamp />
+          </div>
         </header>
         {video ? (
           <SiteVideo video={video} caption={false} className="self-center sm:w-52 sm:shrink-0 lg:w-56" />
