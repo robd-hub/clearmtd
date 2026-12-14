@@ -1,5 +1,7 @@
+import { badgerTests } from "@/data/badger-tests";
 import { providers } from "@/data/providers";
 import type { Filters } from "@/lib/filters";
+import { badgerPicks, type PickGroup } from "@/lib/picks";
 
 export type Faq = { question: string; answer: string };
 export type RelatedLink = { href: string; title: string; description: string };
@@ -128,6 +130,39 @@ const govUk = {
   allowances: "https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income",
   rentalIncome:
     "https://www.gov.uk/guidance/income-tax-when-you-rent-out-a-property-working-out-your-rental-income",
+  softwareReady:
+    "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/get-your-software-ready",
+  costPaper:
+    "https://www.gov.uk/government/publications/extension-of-making-tax-digital-for-income-tax-self-assessment-to-sole-traders-and-landlords/making-tax-digital-for-income-tax-self-assessment-for-sole-traders-and-landlords",
+};
+
+/** "Get your software ready" on GOV.UK, last updated there 18 November 2026. */
+const connectChecked = "Checked on GOV.UK on 14 December 2026.";
+/** HMRC policy paper, updated 2 September 2025. */
+const costChecked = "Checked on GOV.UK on 14 December 2026.";
+
+/**
+ * Ongoing prices of every tool listed for both submissions, A to Z.
+ * Built from the provider data so it never drifts from the cards.
+ */
+const costList = providers
+  .filter((provider) => provider.yearEnd === "yes")
+  .sort((a, b) => a.name.localeCompare(b.name, "en-GB"))
+  .map((provider) => `${provider.name}: ${provider.priceLabel}.`);
+
+/** Counts for the "best MTD software" page, from the hands-on test data. */
+const testedCount = Object.values(badgerTests).filter((test) => test.kind === "tested").length;
+const checkedCount = Object.values(badgerTests).filter((test) => test.kind === "checked").length;
+/** How many tools the summary table at the top of /best-mtd-software shows. */
+export const bestTableSize = 10;
+const bestTitle = `Best MTD Software 2026/27: ${providers.length} Compared, ${testedCount} Tested`;
+
+/** Where each Badger’s pick group has its own page. */
+const pickPages: Record<PickGroup, { href: string; title: string }> = {
+  landlord: { href: "/best-mtd-software-for-landlords", title: "Best for landlords" },
+  sole: { href: "/best-mtd-software-for-sole-traders", title: "Best for sole traders" },
+  both: { href: "/best-mtd-software-for-landlord-and-sole-trader", title: "Best for mixed income" },
+  bank: { href: "/free-mtd-software-via-uk-banks", title: "Free via a UK bank" },
 };
 
 const checkedOn = "Checked on GOV.UK on 9 December 2026.";
@@ -430,6 +465,105 @@ export function requireAudiencePage(path: string): LaunchPage {
 }
 
 export const segmentPages: LaunchPage[] = [
+  {
+    path: "/best-mtd-software",
+    title: bestTitle,
+    description:
+      `The best MTD for Income Tax software for UK sole traders and landlords, ranked by our own Badger Score. ${testedCount} tools tested in the app, ${providers.length} compared.`,
+    eyebrow: "Best MTD software",
+    h1: "Best MTD software for 2026/27",
+    lede:
+      `Every tool here is on HMRC’s list for Making Tax Digital for Income Tax. We rank them with our own Badger Score, and we signed up and used ${testedCount} of them ourselves. The table shows the top ${bestTableSize}. The full list, with filters, is below it.`,
+    sections: [
+      {
+        heading: "How this list is ordered",
+        paragraphs: [
+          "Four things decide the order, in this order. First, whether HMRC lists the tool for the year-end tax return as well as quarterly updates. Second, whether we have tested or checked it ourselves. Third, its Badger Score out of 100. Fourth, the ongoing price, ignoring short introductory offers.",
+          "“Badger tested” means we signed up and used the app ourselves, up to the step where it connects to HMRC. “Badger checked” means we went through the tool’s website, pricing and help pages, but not inside the app. We never connect a tool to HMRC or link a bank account, so filing coverage comes from HMRC’s software list and each provider’s own pages. [How we test](/how-we-test) has the full method, and [the Badger Score page](/badger-score) shows every mark.",
+          "Affiliate links never change the order, a score or a pick. MTDbadger does not sell accounting software or accounting services.",
+        ],
+      },
+      {
+        heading: "The best pick for your situation",
+        paragraphs: [
+          "One pick for each kind of user, from the same rules. A tool can only be picked once.",
+        ],
+        bullets: badgerPicks.map(
+          (pick) =>
+            `${pick.group.heading}: ${pick.provider.name}, Badger Score ${pick.score}. [${pickPages[pick.group.id].title}](${pickPages[pick.group.id].href}).`,
+        ),
+      },
+      {
+        heading: "Check these before you pay",
+        paragraphs: [],
+        bullets: [
+          "Does it file the year-end tax return? Some tools only send quarterly updates, so you would need a second product or an accountant for 31 January. [Quarterly updates vs the tax return](/guides/mtd-quarterly-updates-vs-year-end-tax-return).",
+          "What is the price after the offer ends? Many tools discount the first few months. We list the ongoing price.",
+          "Is VAT included? Most accounting software is priced before VAT, so check the price on the provider’s own page.",
+          "Do you already bank with NatWest, RBS, Ulster Bank, Mettle, Monzo or Zempler? You may get MTD software free. [Free via a UK bank](/free-mtd-software-via-uk-banks).",
+          "Want to keep your spreadsheet? Bridging software sends your figures to HMRC. [Bridging software](/mtd-bridging-software-for-spreadsheets).",
+        ],
+      },
+      {
+        heading: "This list is for Income Tax, not VAT",
+        paragraphs: [
+          "Making Tax Digital for VAT has been running since April 2019, and HMRC keeps a separate software list for it. A tool that sends VAT returns is not automatically listed for Income Tax. Every tool on this page was checked against HMRC’s Income Tax list.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the best MTD software in 2026?",
+        answer: `It depends on your income. Our picks are ${badgerPicks
+          .map((pick) => `${pick.provider.name} ${pick.group.label}`)
+          .join(", ")}. Each is listed by HMRC for quarterly updates and the year-end tax return, and each has a Badger Score from our own testing or checks.`,
+      },
+      {
+        question: "Is there free MTD software?",
+        answer:
+          "Yes. Several tools on this list have a £0 plan, and some are free with a business bank account. Free plans usually have limits, such as a cap on transactions, so check them. Our free MTD software page sorts them by whether they also file the year-end return.",
+      },
+      {
+        question: "How did you test the software?",
+        answer: `We signed up and used ${testedCount} tools in the app, up to the step where they connect to HMRC, and checked ${checkedCount} more from their websites and help pages. We do not connect to HMRC or link a bank, so filing coverage comes from HMRC’s list and the provider’s own pages.`,
+      },
+      {
+        question: "Do affiliate links change the ranking?",
+        answer:
+          "No. The order comes from HMRC’s listing, our testing, the Badger Score and the ongoing price. Tools with no affiliate link are ranked by exactly the same rules.",
+      },
+    ],
+    related: [
+      {
+        href: "/best-mtd-software-for-landlords",
+        title: "Best for landlords",
+        description: "Landlord-only tools first, with foreign property and joint owners.",
+      },
+      {
+        href: "/best-mtd-software-for-sole-traders",
+        title: "Best for sole traders",
+        description: "Tools listed for self-employment, with ongoing prices.",
+      },
+      {
+        href: "/free-mtd-software",
+        title: "Free MTD software",
+        description: "£0 plans and bank deals, and which of them file the return.",
+      },
+      {
+        href: "/badger-score",
+        title: "Every Badger Score",
+        description: "Each mark, the reason for it and the page it came from.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Best MTD software", path: "/best-mtd-software" },
+    ],
+    preset: { sort: "recommended" },
+    explorerTitle: "The full list",
+    explorerIntro:
+      "Every tool on our list, in Recommended order. Choose sole trader or landlord to re-rank it for you.",
+  },
   {
     path: "/best-mtd-software-for-landlords",
     title: "Best MTD Software for UK Landlords",
@@ -3841,6 +3975,182 @@ export const guidePages: LaunchPage[] = [
     explorerTitle: "Software listed for landlords",
     explorerIntro:
       "Only tools HMRC listed for property income. Look for “Foreign property listed” if your holiday let is abroad.",
+  },
+  {
+    path: "/guides/connect-mtd-software-to-hmrc",
+    title: "How to Connect Your MTD Software to HMRC",
+    description:
+      "How to authorise MTD for Income Tax software with HMRC, which sign-in to use, why you reconnect every 18 months, and the accounting period check.",
+    eyebrow: "Getting started",
+    h1: "How to connect your MTD software to HMRC",
+    lede:
+      "After you sign up for Making Tax Digital for Income Tax, you connect your software to HMRC before you start your records. HMRC calls this authorising your software. It takes a few minutes, and you repeat it every 18 months.",
+    sections: [
+      {
+        heading: "The steps",
+        paragraphs: [
+          `GOV.UK gives these steps for a sole trader or landlord. [Read HMRC’s guidance](${govUk.softwareReady}). ${connectChecked}`,
+        ],
+        bullets: [
+          "In your software, choose the option to connect with HMRC.",
+          "Sign in with the user ID and password you used when you signed up for Making Tax Digital for Income Tax.",
+          "Pass the identity check, if you are asked to, with personal details and details from your identity documents.",
+          "Give your software permission to connect with HMRC.",
+        ],
+      },
+      {
+        heading: "Reconnect every 18 months",
+        paragraphs: [
+          "GOV.UK says you need to repeat these steps every 18 months, but you will not need to pass the identity check again. Your software should remind you when it is time to reconnect. Do not ignore that reminder near a quarterly deadline.",
+          "If an accountant or agent sends your updates, their firm connects its own software with its agent services account. They also reconnect every 18 months.",
+        ],
+      },
+      {
+        heading: "Check your accounting period before the first update",
+        paragraphs: [
+          "Your software will start with update periods that follow the tax year, 6 April to 5 April. If your accounting period runs from 1 April to 31 March, choose calendar periods in your software before you send your first quarterly update.",
+          "GOV.UK says you cannot change your update periods after you have sent a quarterly update, so check this while you set up. [Quarterly deadlines](/guides/mtd-quarterly-deadlines) shows both sets of dates.",
+        ],
+      },
+      {
+        heading: "Why our testing stops at this step",
+        paragraphs: [
+          "When we test software, we use the app up to this screen and stop. We do not hand our own HMRC sign-in to a tool we are reviewing. So the filing marks in our Badger Scores come from HMRC’s software list and the provider’s own pages, not from a live submission. [How we test](/how-we-test).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Which sign-in do I use to connect MTD software to HMRC?",
+        answer:
+          "The user ID and password you used when you signed up for Making Tax Digital for Income Tax. You may also be asked to pass an identity check the first time.",
+      },
+      {
+        question: "How often do I have to reconnect my MTD software?",
+        answer:
+          "Every 18 months. GOV.UK says you will not need to pass the identity check again, and your software should remind you when it is due.",
+      },
+      {
+        question: "Can my accountant connect the software for me?",
+        answer:
+          "An agent connects their own firm’s software with the firm’s agent services account. They also need to repeat it every 18 months.",
+      },
+      {
+        question: "I use 1 April to 31 March. What do I change?",
+        answer:
+          "Choose calendar update periods in your software before your first quarterly update. You cannot change them after you have sent an update.",
+      },
+    ],
+    related: [
+      {
+        href: "/guides/sign-up-for-mtd-income-tax",
+        title: "How to sign up",
+        description: "What you need before you connect any software.",
+      },
+      {
+        href: "/guides/mtd-quarterly-deadlines",
+        title: "Quarterly deadlines",
+        description: "Standard and calendar update periods, with due dates.",
+      },
+      home,
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Connecting software", path: "/guides/connect-mtd-software-to-hmrc" },
+    ],
+    preset: { yearEnd: true, sort: "recommended" },
+    explorerTitle: "Software to connect",
+    explorerIntro:
+      "Filtered to tools listed for quarterly updates and the year-end return. Turn the filter off to see quarterly-only tools too.",
+  },
+  {
+    path: "/guides/how-much-does-mtd-cost",
+    title: "How Much Does MTD for Income Tax Cost?",
+    description:
+      "HMRC’s own estimate of what MTD for Income Tax costs a sole trader or landlord, what the software costs, the free routes, and what you can claim.",
+    eyebrow: "Costs",
+    h1: "How much does MTD for Income Tax cost?",
+    lede:
+      "HMRC estimates an average one-off cost of £320 and an extra £110 a year for each business that has to join. Your own cost can be £0 if you use a free plan or a bank deal, or more if you pay an accountant to switch you over.",
+    sections: [
+      {
+        heading: "HMRC’s own estimate",
+        paragraphs: [
+          `HMRC’s policy paper on MTD for sole traders and landlords gives these averages for each business that has to join. [Read the policy paper on GOV.UK](${govUk.costPaper}). ${costChecked}`,
+        ],
+        bullets: [
+          "Everyone who has to join: about £320 one-off and £110 a year.",
+          "Qualifying income over £50,000: about £285 one-off and £115 a year.",
+          "Qualifying income from £30,000 to £50,000: about £350 one-off and £110 a year.",
+        ],
+      },
+      {
+        heading: "What those figures include",
+        paragraphs: [
+          "The one-off cost covers time getting used to digital records and quarterly updates, training, new hardware for a small minority, and extra accountant or agent fees. The yearly cost covers software subscriptions for people moving from paper or spreadsheets, time spent on quarterly updates, bridging software for people who keep spreadsheets, and price rises on software they already use.",
+          "HMRC says people already using digital tools may pay relatively little. It also says costs will differ from business to business.",
+        ],
+      },
+      {
+        heading: "What the software costs",
+        paragraphs: [
+          "Ongoing list prices for every tool on our list that HMRC lists for quarterly updates and the year-end return, A to Z. Short introductory offers are left out. Most accounting software is priced before VAT, so check the provider’s own page for the final figure.",
+        ],
+        bullets: costList,
+      },
+      {
+        heading: "Ways to pay nothing",
+        paragraphs: [
+          "Several tools have a £0 plan that files the whole year, and some banks include MTD software free with a business account. If you want to keep your spreadsheet, a bridging tool can cost less than full accounting software. [Free MTD software](/free-mtd-software), [Free via a UK bank](/free-mtd-software-via-uk-banks) and [Bridging software](/mtd-bridging-software-for-spreadsheets) have the details.",
+        ],
+      },
+      {
+        heading: "You can claim the cost",
+        paragraphs: [
+          "HMRC’s policy paper says software and agent costs for business purposes are tax deductible, and that the one-off costs can be set against the business’s profits. Keep the receipts with your records.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does HMRC say MTD will cost me?",
+        answer:
+          "On average about £320 one-off and £110 a year for each business that has to join. For qualifying income over £50,000 it estimates £285 and £115. For £30,000 to £50,000 it estimates £350 and £110. These are averages, not a bill.",
+      },
+      {
+        question: "Is MTD software free?",
+        answer:
+          "Some is. Several HMRC-listed tools have a £0 plan that files quarterly updates and the year-end return, and some banks include MTD software with a business account. Free plans usually have limits, so check them.",
+      },
+      {
+        question: "Can I claim MTD software as a business expense?",
+        answer:
+          "Yes. HMRC’s policy paper says software and agent costs for business purposes are tax deductible.",
+      },
+    ],
+    related: [
+      {
+        href: "/free-mtd-software",
+        title: "Free MTD software",
+        description: "£0 plans, and which of them file the tax return.",
+      },
+      {
+        href: "/best-mtd-software",
+        title: "Best MTD software",
+        description: "The full list, ranked by our Badger Score.",
+      },
+      home,
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Costs", path: "/guides/how-much-does-mtd-cost" },
+    ],
+    preset: { yearEnd: true, sort: "price" },
+    explorerTitle: "Software by price",
+    explorerIntro:
+      "Tools listed for quarterly updates and the year-end return, lowest ongoing price first.",
   },
 ];
 

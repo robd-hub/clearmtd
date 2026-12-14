@@ -40,6 +40,8 @@ const rules = [
   page("/guides/mtd-quarterly-deadlines"),
   page("/guides/mtd-quarterly-updates-vs-year-end-tax-return"),
   page("/guides/sign-up-for-mtd-income-tax"),
+  page("/guides/connect-mtd-software-to-hmrc"),
+  page("/guides/how-much-does-mtd-cost"),
   page("/guides/mtd-exemptions"),
   page("/guides/mtd-penalties"),
 ];
@@ -62,6 +64,7 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
       {
         heading: "Choose software",
         links: [
+          page("/best-mtd-software"),
           page("/best-mtd-software-for-sole-traders"),
           page("/free-mtd-software"),
           page("/free-mtd-software-via-uk-banks"),
@@ -103,6 +106,7 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
       {
         heading: "Choose software",
         links: [
+          page("/best-mtd-software"),
           page("/best-mtd-software-for-landlords"),
           page("/best-mtd-software-for-small-landlords"),
           page("/free-mtd-software"),

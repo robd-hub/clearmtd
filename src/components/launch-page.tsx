@@ -7,6 +7,7 @@ import { AuthorByline } from "@/components/author-byline";
 import { JsonLd } from "@/components/json-ld";
 import { ProviderExplorer } from "@/components/provider-explorer";
 import { SiteVideo } from "@/components/site-video";
+import { TestingNote } from "@/components/testing-note";
 import { PageTips } from "@/components/tip-box";
 import { UpdatedStamp } from "@/components/updated-stamp";
 import { VerifiedStamp } from "@/components/verified-stamp";
@@ -32,12 +33,15 @@ export function LaunchArticle({
   page,
   articleFirst = false,
   beforeExplorer,
+  afterHeader,
   hub,
 }: {
   page: LaunchPage;
   articleFirst?: boolean;
   /** Shown just above the software tiles, such as a page-specific picker. */
   beforeExplorer?: React.ReactNode;
+  /** Shown straight after the header, such as a summary table. */
+  afterHeader?: React.ReactNode;
   /** Show the hub of every page for this audience at the end. */
   hub?: HubAudience;
 }) {
@@ -156,6 +160,8 @@ export function LaunchArticle({
         </div>
       </header>
       <PageTips path={page.path} className="mt-6" />
+      {afterHeader ? <div className="mt-8">{afterHeader}</div> : null}
+      {articleFirst ? null : <TestingNote className="mt-8" />}
 
       {articleFirst ? body : explorer}
       {articleFirst ? explorer : body}

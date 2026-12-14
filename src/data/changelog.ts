@@ -16,6 +16,17 @@ export type ChangeEntry = {
 export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-14",
+    kind: "New page",
+    text: "Added a Best MTD software page with the top 10 in a table, and guides on connecting your software to HMRC and what MTD costs, checked on GOV.UK on 14 December 2026.",
+    href: "/best-mtd-software",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Site",
+    text: "Pages that rank software now say how we tested.",
+  },
+  {
+    date: "2026-12-14",
     kind: "Site",
     text: "Guides, comparisons and software shortlists now show the date their content was last updated.",
     href: "/guides",
