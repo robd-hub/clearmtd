@@ -1,72 +1,252 @@
-// Works out a published and an updated date for every guide, segment,
-// audience and comparison page from git history, and writes them to
-// src/data/page-dates.json. Run it with `npm run page-dates` after changing
-// page copy in src/data/launch-pages.ts, and commit the JSON with the change.
-//
-// Published: the day the page's path (or comparison slug) first appeared.
-// Updated: the newest change to any line of the page's entry (git blame).
-// Lines not yet committed count as today, so run it just before committing.
+#!/usr/bin/env node
+/**
+ * Works out when each public page was first published and when its content
+ * last changed, from git history, and writes `src/data/page-dates.ts`.
+ *
+ * Run it with `npm run page-dates` after changing page content and before you
+ * commit. Lines you have changed but not committed count as changed today.
+ *
+ * - Pages kept in `src/data/launch-pages.ts` use the lines of their own entry,
+ *   plus any shared section or FAQ constant that the entry uses.
+ * - Software profiles use the tool's entry in `providers.ts` and its Badger
+ *   Score in `badger-scores.ts`.
+ * - Other pages use their own `page.tsx` (and any extra data file listed).
+ * - Hub pages (/guides, /compare, /software) are updated when a page they
+ *   list is updated.
+ * - /changelog uses its newest entry.
+ *
+ * Layout and component changes do not count: the date is about what a page
+ * says, not how it looks.
+ */
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 
-const file = "src/data/launch-pages.ts";
-const out = "src/data/page-dates.json";
+const OUT = "src/data/page-dates.ts";
 const today = new Date().toISOString().slice(0, 10);
-const git = (...args) => execFileSync("git", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
 
-if (git("rev-parse", "--is-shallow-repository").trim() === "true") {
-  throw new Error("This clone is shallow, so the dates would be wrong. Run `git fetch --unshallow` first.");
+function git(args) {
+  return execFileSync("git", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
 }
 
-const lines = readFileSync(file, "utf8").split("\n");
-
-// Day of each line's last change, from one blame of the whole file.
-const lineDay = [];
-let current = null;
-const commitDay = new Map();
-for (const row of git("blame", "--line-porcelain", file).split("\n")) {
-  const header = /^([0-9a-f]{40}) \d+ (\d+)/.exec(row);
-  if (header) {
-    current = { sha: header[1], line: Number(header[2]) };
-    continue;
-  }
-  if (row.startsWith("committer-time ") && current) {
-    const day = /^0+$/.test(current.sha)
-      ? today
-      : new Date(Number(row.slice(15)) * 1000).toISOString().slice(0, 10);
-    commitDay.set(current.sha, day);
-    lineDay[current.line - 1] = day;
-  }
+function day(seconds) {
+  return new Date(seconds * 1000).toISOString().slice(0, 10);
 }
 
-function firstSeen(needle) {
-  const days = git("log", "--follow", "--reverse", "--format=%cs", `-S${needle}`, "--", file)
-    .split("\n")
-    .filter(Boolean);
-  return days[0] ?? today;
+/** Commit date (YYYY-MM-DD) of every line of a file, uncommitted lines as today. */
+function blameDays(file) {
+  const out = git(["blame", "-w", "-M", "-C", "--line-porcelain", file]).split("\n");
+  const times = new Map();
+  const days = [];
+  let sha = "";
+  for (const line of out) {
+    const head = /^([0-9a-f]{40}) \d+ \d+/.exec(line);
+    if (head) sha = head[1];
+    else if (line.startsWith("committer-time ")) times.set(sha, Number(line.slice(15)));
+    else if (line.startsWith("\t")) {
+      days.push(/^0+$/.test(sha) ? today : day(times.get(sha)));
+    }
+  }
+  return days;
+}
+
+function maxDay(list) {
+  return list.filter(Boolean).sort().at(-1);
+}
+
+function minDay(list) {
+  return list.filter(Boolean).sort()[0];
+}
+
+/** Lines that carry content, so braces and blank lines don't move a date. */
+function contentDays(lines, days, start, end) {
+  const picked = [];
+  for (let i = start; i < end; i++) {
+    if (!/^[\s{}[\](),;]*$/.test(lines[i])) picked.push(days[i]);
+  }
+  return picked;
+}
+
+/** First commit that added `text` to `file`, or today if it is not committed yet. */
+function firstAdded(file, text) {
+  const out = git(["log", "--reverse", "--format=%ct", "-S", text, "--", file]).trim();
+  return out ? day(Number(out.split("\n")[0])) : today;
+}
+
+/** Last commit date of a file, or today if it has uncommitted changes. */
+function fileUpdated(file) {
+  const dirty = git(["status", "--porcelain", "--", file]).trim();
+  if (dirty) return today;
+  const out = git(["log", "-1", "--format=%ct", "--", file]).trim();
+  return out ? day(Number(out)) : today;
+}
+
+function fileFirst(file) {
+  const out = git(["log", "--reverse", "--diff-filter=A", "--format=%ct", "--", file]).trim();
+  return out ? day(Number(out.split("\n")[0])) : today;
 }
 
 const dates = {};
-lines.forEach((line, index) => {
-  const match = /^ {4}(path|slug): "([^"]+)",$/.exec(line);
-  if (!match) return;
-  let start = index;
-  while (start > 0 && lines[start] !== "  {") start -= 1;
-  let end = index;
-  while (end < lines.length - 1 && lines[end] !== "  },") end += 1;
-  // Lines with only brackets or commas are skipped: git can credit them to a
-  // neighbouring page that was added next to this one.
-  const updated =
-    lineDay
-      .slice(start, end + 1)
-      .filter((day, offset) => day && /[A-Za-z0-9]/.test(lines[start + offset]))
-      .sort()
-      .at(-1) ?? today;
-  const key = match[1] === "slug" ? `/compare/${match[2]}` : match[2];
-  const published = firstSeen(`${match[1]}: "${match[2]}"`);
-  dates[key] = { published, updated: updated < published ? published : updated };
-});
 
-const sorted = Object.fromEntries(Object.entries(dates).sort(([a], [b]) => a.localeCompare(b)));
-writeFileSync(out, `${JSON.stringify(sorted, null, 2)}\n`);
-console.log(`Wrote ${Object.keys(sorted).length} page dates to ${out}`);
+// --- Pages in launch-pages.ts
+{
+  const file = "src/data/launch-pages.ts";
+  const lines = readFileSync(file, "utf8").split("\n");
+  const days = blameDays(file);
+
+  // Top-level constants (shared sections, FAQs, links) and their dates.
+  const constants = new Map();
+  lines.forEach((line, i) => {
+    const match = /^const (\w+)/.exec(line);
+    if (!match) return;
+    let end = i;
+    while (end < lines.length && !/;\s*$/.test(lines[end])) end++;
+    constants.set(match[1], maxDay(contentDays(lines, days, i, end + 1)));
+  });
+
+  const starts = [];
+  lines.forEach((line, i) => {
+    const match = /^ {4}(path|slug): "([^"]+)"/.exec(line);
+    if (match) {
+      starts.push({
+        line: i - 1,
+        key: line.trim(),
+        path: match[1] === "slug" ? `/compare/${match[2]}` : match[2],
+      });
+    }
+  });
+  const listEnds = lines
+    .map((line, i) => (/^\];/.test(line) ? i : -1))
+    .filter((i) => i >= 0);
+
+  starts.forEach((entry, index) => {
+    const next = starts[index + 1]?.line ?? Infinity;
+    const end = Math.min(next, listEnds.find((i) => i > entry.line) ?? lines.length);
+    const own = contentDays(lines, days, entry.line, end);
+    const body = lines.slice(entry.line, end).join("\n");
+    for (const [name, updated] of constants) {
+      if (new RegExp(`\\b${name}\\b`).test(body)) own.push(updated);
+    }
+    dates[entry.path] = { published: firstAdded(file, entry.key), updated: maxDay(own) };
+  });
+
+  // The home page FAQs live here too.
+  const faqStart = lines.findIndex((line) => line.startsWith("export const homeFaqs"));
+  const faqEnd = listEnds.find((i) => i > faqStart);
+  dates["/"] = {
+    published: fileFirst("src/app/page.tsx"),
+    updated: maxDay([
+      ...contentDays(lines, days, faqStart, faqEnd + 1),
+      fileUpdated("src/app/page.tsx"),
+    ]),
+  };
+}
+
+// --- Software profiles
+{
+  const providerFile = "src/data/providers.ts";
+  const scoreFile = "src/data/badger-scores.ts";
+  const pLines = readFileSync(providerFile, "utf8").split("\n");
+  const pDays = blameDays(providerFile);
+  const sLines = readFileSync(scoreFile, "utf8").split("\n");
+  const sDays = blameDays(scoreFile);
+
+  const providerStarts = [];
+  pLines.forEach((line, i) => {
+    const match = /^ {4}id: "([^"]+)"/.exec(line);
+    if (match) providerStarts.push({ id: match[1], line: i - 1 });
+  });
+  const providersEnd = pLines.findIndex((line, i) => i > (providerStarts[0]?.line ?? 0) && /^\];/.test(line));
+
+  const scoreStarts = [];
+  sLines.forEach((line, i) => {
+    const match = /^ {2}"([^"]+)": \{/.exec(line);
+    if (match) scoreStarts.push({ id: match[1], line: i });
+  });
+  const scoresEnd = sLines.findIndex((line, i) => i > (scoreStarts[0]?.line ?? 0) && /^\};/.test(line));
+
+  providerStarts.forEach((entry, index) => {
+    const end = providerStarts[index + 1]?.line ?? providersEnd;
+    const updated = contentDays(pLines, pDays, entry.line, end);
+    const scoreIndex = scoreStarts.findIndex((score) => score.id === entry.id);
+    if (scoreIndex >= 0) {
+      const scoreEnd = scoreStarts[scoreIndex + 1]?.line ?? scoresEnd;
+      updated.push(...contentDays(sLines, sDays, scoreStarts[scoreIndex].line, scoreEnd));
+    }
+    dates[`/software/${entry.id}`] = {
+      published: firstAdded(providerFile, `id: "${entry.id}"`),
+      updated: maxDay(updated),
+    };
+  });
+}
+
+// --- Pages with their own file
+const filePages = {
+  "/deadline-checker": ["src/app/deadline-checker/page.tsx", "src/lib/deadlines.ts"],
+  "/take-home-pay-calculator": ["src/app/take-home-pay-calculator/page.tsx"],
+  "/what-to-charge-calculator": ["src/app/what-to-charge-calculator/page.tsx"],
+  "/quarterly-totals-template": ["src/app/quarterly-totals-template/page.tsx"],
+  "/waiting-list": ["src/app/waiting-list/page.tsx"],
+  "/embed": ["src/app/embed/page.tsx"],
+  "/how-we-test": ["src/app/how-we-test/page.tsx"],
+  "/badger-score": ["src/app/badger-score/page.tsx"],
+  "/badges": ["src/app/badges/page.tsx"],
+  "/about": ["src/app/about/page.tsx"],
+  "/about/rob-doughty": ["src/app/about/rob-doughty/page.tsx"],
+  "/contact": ["src/app/contact/page.tsx"],
+  "/privacy": ["src/app/privacy/page.tsx"],
+  "/terms": ["src/app/terms/page.tsx"],
+  "/guides": ["src/app/guides/page.tsx"],
+  "/compare": ["src/app/compare/page.tsx"],
+  "/software": ["src/app/software/page.tsx"],
+  "/changelog": ["src/app/changelog/page.tsx"],
+};
+for (const [path, files] of Object.entries(filePages)) {
+  dates[path] = {
+    published: minDay(files.map(fileFirst)),
+    updated: maxDay(files.map(fileUpdated)),
+  };
+}
+
+// --- Hubs follow the pages they list
+for (const [hub, prefix] of [
+  ["/guides", "/guides/"],
+  ["/compare", "/compare/"],
+  ["/software", "/software/"],
+]) {
+  const children = Object.entries(dates)
+    .filter(([path]) => path.startsWith(prefix))
+    .map(([, value]) => value.updated);
+  dates[hub].updated = maxDay([dates[hub].updated, ...children]);
+}
+
+// --- Changelog: its newest entry
+{
+  const entries = [...readFileSync("src/data/changelog.ts", "utf8").matchAll(/date: "(\d{4}-\d{2}-\d{2})"/g)];
+  dates["/changelog"].updated = maxDay([dates["/changelog"].updated, ...entries.map((m) => m[1])]);
+}
+
+// A page can't be updated before it was published.
+for (const value of Object.values(dates)) {
+  if (value.updated < value.published) value.updated = value.published;
+}
+
+const body = Object.keys(dates)
+  .sort((a, b) => (a === "/" ? -1 : b === "/" ? 1 : a.localeCompare(b)))
+  .map((path) => `  "${path}": { published: "${dates[path].published}", updated: "${dates[path].updated}" },`)
+  .join("\n");
+
+writeFileSync(
+  OUT,
+  `/**
+ * When each page was first published and when its content last changed.
+ * Generated by \`npm run page-dates\` from git history: do not edit by hand.
+ * Run it after changing page content, before you commit.
+ */
+export type PageDate = { published: string; updated: string };
+
+export const pageDates: Record<string, PageDate> = {
+${body}
+};
+`,
+);
+console.log(`Wrote ${Object.keys(dates).length} page dates to ${OUT}`);

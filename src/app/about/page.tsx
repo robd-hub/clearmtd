@@ -5,18 +5,19 @@ import { siteConfig } from "@/config/site";
 import { affiliatePartnerNames, joinNames } from "@/lib/links";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({
-  title: "About MTDbadger",
-  description:
-    "Who runs MTDbadger, how it makes money, and why its rankings do not depend on affiliate deals.",
-  path: "/about",
-});
+const title = "About MTDbadger";
+const description =
+  "Who runs MTDbadger, how it makes money, and why its rankings do not depend on affiliate deals.";
+
+export const metadata: Metadata = pageMeta({ title, description, path: "/about" });
 
 export default function AboutPage() {
   const { legal, author } = siteConfig;
   return (
     <>
       <LegalPage
+        description={description}
+        pageType="AboutPage"
         title="About MTDbadger"
         path="/about"
         intro={

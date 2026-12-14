@@ -1,20 +1,13 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { sitemapDate } from "@/data/page-dates";
 import { audiencePages, comparisonPages, guidePages, segmentPages } from "@/data/launch-pages";
 import { profilePath } from "@/data/provider-profiles";
 import { providers } from "@/data/providers";
+import { datesFor } from "@/lib/seo";
 
-type Entry = {
-  path: string;
-  priority: number;
-  changeFrequency: "weekly" | "monthly" | "yearly";
-  /** Has its own dates in page-dates.json. */
-  dated?: boolean;
-};
+type Entry = { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date(siteConfig.lastReviewed);
   const entries: Entry[] = [
     { path: "/", priority: 1, changeFrequency: "weekly" },
     { path: "/deadline-checker", priority: 0.9, changeFrequency: "monthly" },
@@ -22,25 +15,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: page.path,
       priority: 0.9,
       changeFrequency: "monthly" as const,
-      dated: true,
     })),
     ...segmentPages.map((page) => ({
       path: page.path,
       priority: 0.8,
       changeFrequency: "monthly" as const,
-      dated: true,
     })),
     ...comparisonPages.map((page) => ({
       path: `/compare/${page.slug}`,
       priority: 0.8,
       changeFrequency: "monthly" as const,
-      dated: true,
     })),
     ...guidePages.map((page) => ({
       path: page.path,
       priority: 0.8,
       changeFrequency: "monthly" as const,
-      dated: true,
     })),
     ...providers.map((provider) => ({
       path: profilePath(provider),
@@ -68,7 +57,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return entries.map((entry) => ({
     url: entry.path === "/" ? siteConfig.url : `${siteConfig.url}${entry.path}`,
-    lastModified: entry.dated ? new Date(sitemapDate(entry.path)) : lastModified,
+    // Each page's own last content change, from src/data/page-dates.ts.
+    lastModified: new Date(datesFor(entry.path).updated),
     changeFrequency: entry.changeFrequency,
     priority: entry.priority,
   }));

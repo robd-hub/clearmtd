@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
 
 export type LegalSection = {
   heading: string;
@@ -16,9 +16,14 @@ export function LegalPage({
   intro,
   updated,
   sections,
+  description,
+  pageType = "WebPage",
 }: {
   title: string;
   path: string;
+  /** The page's meta description, reused in its structured data. */
+  description: string;
+  pageType?: "WebPage" | "AboutPage" | "ContactPage";
   intro: ReactNode;
   updated?: string;
   sections: LegalSection[];
@@ -30,6 +35,7 @@ export function LegalPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 *:max-w-3xl">
+      <JsonLd data={webPageJsonLd({ name: title, description, path, type: pageType })} />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <Breadcrumbs items={crumbs} />
       <header className="mt-6">

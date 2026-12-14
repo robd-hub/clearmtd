@@ -11,16 +11,15 @@ import { badgerTests, testedCriteria } from "@/data/badger-tests";
 import { providers, yearEndLabel } from "@/data/providers";
 import { affiliatePartnerNames, joinNames } from "@/lib/links";
 import { badgerPicks } from "@/lib/picks";
-import { breadcrumbJsonLd, faqJsonLd, pageMeta } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
 import { KeepReading } from "@/components/keep-reading";
 import { keepReading } from "@/data/hubs";
 
-export const metadata: Metadata = pageMeta({
-  title: "How MTDbadger tests and ranks MTD software",
-  description:
-    "How MTDbadger checks HMRC status, prices, year-end filing and free bank deals, and why free tools are not ranked below paid ones.",
-  path: "/how-we-test",
-});
+const title = "How MTDbadger tests and ranks MTD software";
+const description =
+  "How MTDbadger checks HMRC status, prices, year-end filing and free bank deals, and why free tools are not ranked below paid ones.";
+
+export const metadata: Metadata = pageMeta({ title, description, path: "/how-we-test" });
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -48,6 +47,7 @@ const faqs = [
 export default function HowWeTestPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 *:max-w-3xl">
+      <JsonLd data={webPageJsonLd({ name: title, description, path: "/how-we-test" })} />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <JsonLd data={faqJsonLd(faqs)} />
       <Breadcrumbs items={crumbs} />

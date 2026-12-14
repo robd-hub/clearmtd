@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import type { PageDates } from "@/data/page-dates";
+import { pageDates } from "@/data/page-dates";
 import type { Provider } from "@/data/providers";
 
 /** The site-wide share image, served by `src/app/opengraph-image.tsx`. */
@@ -17,6 +17,15 @@ const authorId = `${siteConfig.url}${siteConfig.author.bioPath}#person`;
 
 function absolute(path: string) {
   return path === "/" ? siteConfig.url : `${siteConfig.url}${path}`;
+}
+
+/**
+ * When a page was first published and last changed, from
+ * `src/data/page-dates.ts`. Pages not in that file fall back to the site-wide
+ * review date.
+ */
+export function datesFor(path: string): { published?: string; updated: string } {
+  return pageDates[path] ?? { updated: siteConfig.lastReviewed };
 }
 
 export function pageMeta({
@@ -126,34 +135,35 @@ export function websiteJsonLd() {
 }
 
 /**
- * A page with its last-reviewed date, so search engines can see the
- * "verified" stamp as structured data too.
+ * A page with its own published and updated dates, so search engines and AI
+ * answer engines can see how fresh it is.
  */
 export function webPageJsonLd({
   name,
   description,
   path,
   withAuthor = false,
-  dates,
+  type = "WebPage",
 }: {
   name: string;
   description: string;
   path: string;
   /** Set on pages that show the "Written by" line. */
   withAuthor?: boolean;
-  /** The page's own published and updated dates, where it has them. */
-  dates?: PageDates | null;
+  /** A more specific page type, such as a hub or the About page. */
+  type?: "WebPage" | "CollectionPage" | "AboutPage" | "ContactPage" | "ProfilePage";
 }) {
+  const dates = datesFor(path);
   return {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": type,
     "@id": `${absolute(path)}#webpage`,
     url: absolute(path),
     name,
     description,
     inLanguage: "en-GB",
-    datePublished: dates?.published,
-    dateModified: dates?.updated ?? siteConfig.lastReviewed,
+    datePublished: dates.published,
+    dateModified: dates.updated,
     isPartOf: { "@id": websiteId },
     publisher: { "@id": organizationId },
     author: withAuthor ? { "@id": authorId } : undefined,
@@ -161,40 +171,71 @@ export function webPageJsonLd({
 }
 
 /**
- * An article written by Rob, with the dates shown under its heading. Used on
- * guides, "best for" pages and comparisons, alongside the WebPage entry.
+ * A written guide or comparison, as an Article. Its dates are the same
+ * as the visible "Updated" line, and it points at GOV.UK and provider pages
+ * the article cites.
  */
 export function articleJsonLd({
   headline,
   description,
   path,
-  dates,
+  section,
+  citations = [],
+  byAuthor = true,
 }: {
   headline: string;
   description: string;
   path: string;
-  dates: PageDates;
+  /** Such as "Guide" or "Comparison". */
+  section: string;
+  /** Outside pages the article links to as evidence. */
+  citations?: string[];
+  /** True on pages that show the "Written by" line; otherwise MTDbadger is the author. */
+  byAuthor?: boolean;
 }) {
+  const dates = datesFor(path);
+  const url = absolute(path);
   return {
     "@context": "https://schema.org",
     "@type": "Article",
-    "@id": `${absolute(path)}#article`,
+    "@id": `${url}#article`,
     headline,
     description,
-    url: absolute(path),
-    mainEntityOfPage: { "@id": `${absolute(path)}#webpage` },
-    image: `${siteConfig.url}${shareImage.url}`,
+    url,
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    articleSection: section,
     inLanguage: "en-GB",
+    image: `${siteConfig.url}${shareImage.url}`,
     datePublished: dates.published,
     dateModified: dates.updated,
-    author: {
-      "@type": "Person",
-      "@id": authorId,
-      name: siteConfig.author.name,
-      url: `${siteConfig.url}${siteConfig.author.bioPath}`,
-    },
-    publisher: { "@id": organizationId },
+    author: byAuthor
+      ? {
+          "@type": "Person",
+          "@id": authorId,
+          name: siteConfig.author.name,
+          url: `${siteConfig.url}${siteConfig.author.bioPath}`,
+        }
+      : { "@type": "Organization", "@id": organizationId, name: siteConfig.name, url: siteConfig.url },
+    publisher: { "@type": "Organization", "@id": organizationId, name: siteConfig.name, url: siteConfig.url },
+    isAccessibleForFree: true,
+    citation: citations.length ? [...new Set(citations)] : undefined,
   };
+}
+
+/**
+ * GOV.UK and HMRC pages linked in page copy as Markdown, [text](https://...),
+ * for an Article's citations. Only government pages are listed, so an
+ * affiliate or provider link never ends up in the citations.
+ */
+export function govCitations(texts: string[]) {
+  const links: string[] = [];
+  for (const text of texts) {
+    for (const match of text.matchAll(/\]\((https:\/\/[^)\s]+)\)/g)) {
+      const host = new URL(match[1]).hostname;
+      if (host === "gov.uk" || host.endsWith(".gov.uk")) links.push(match[1]);
+    }
+  }
+  return links;
 }
 
 /**

@@ -23,7 +23,13 @@ export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-14",
     kind: "Site",
-    text: "Guides, comparisons and “best for” pages now show the date each was published and last updated, and pages that rank software say how we tested.",
+    text: "Pages that rank software now say how we tested.",
+  },
+  {
+    date: "2026-12-14",
+    kind: "Site",
+    text: "Guides, comparisons and software shortlists now show the date their content was last updated.",
+    href: "/guides",
   },
   {
     date: "2026-12-13",

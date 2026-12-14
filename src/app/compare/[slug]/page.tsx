@@ -10,16 +10,16 @@ import { InlineText } from "@/components/inline-text";
 import { JsonLd } from "@/components/json-ld";
 import { ProviderExplorer } from "@/components/provider-explorer";
 import { SiteVideo } from "@/components/site-video";
-import { PageDatesLine } from "@/components/page-dates";
+import { UpdatedStamp } from "@/components/updated-stamp";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { comparisonPages, getComparison } from "@/data/launch-pages";
-import { getPageDates } from "@/data/page-dates";
 import { getProvider } from "@/data/providers";
 import { videoForPath } from "@/data/videos";
 import {
   articleJsonLd,
   breadcrumbJsonLd,
   faqJsonLd,
+  govCitations,
   pageMeta,
   softwareListJsonLd,
   webPageJsonLd,
@@ -53,7 +53,6 @@ export default async function ComparisonPage({
   const page = getComparison(slug);
   if (!page) notFound();
   const video = videoForPath(`/compare/${page.slug}`);
-  const dates = getPageDates(`/compare/${page.slug}`);
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Compare", path: "/compare" },
@@ -67,20 +66,18 @@ export default async function ComparisonPage({
           name: page.h1,
           description: page.description,
           path: `/compare/${page.slug}`,
-          withAuthor: Boolean(dates),
-          dates,
         })}
       />
-      {dates ? (
-        <JsonLd
-          data={articleJsonLd({
-            headline: page.h1,
-            description: page.description,
-            path: `/compare/${page.slug}`,
-            dates,
-          })}
-        />
-      ) : null}
+      <JsonLd
+        data={articleJsonLd({
+          headline: page.h1,
+          description: page.description,
+          path: `/compare/${page.slug}`,
+          section: "Comparison",
+          byAuthor: false,
+          citations: govCitations([page.lede, ...page.paragraphs, ...page.faqs.map((faq) => faq.answer)]),
+        })}
+      />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <JsonLd data={softwareListJsonLd(page.h1, page.ids.map(getProvider))} />
       <JsonLd data={faqJsonLd(page.faqs)} />
@@ -95,7 +92,7 @@ export default async function ComparisonPage({
           </h1>
           <p className="mt-4 text-lg leading-8 text-muted-foreground">{page.lede}</p>
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-            {dates ? <PageDatesLine dates={dates} /> : null}
+            <UpdatedStamp path={`/compare/${page.slug}`} />
             <VerifiedStamp />
           </div>
         </header>

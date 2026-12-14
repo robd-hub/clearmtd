@@ -7,17 +7,23 @@ import { AuthorByline } from "@/components/author-byline";
 import { JsonLd } from "@/components/json-ld";
 import { ProviderExplorer } from "@/components/provider-explorer";
 import { SiteVideo } from "@/components/site-video";
-import { PageDatesLine } from "@/components/page-dates";
 import { TestingNote } from "@/components/testing-note";
 import { PageTips } from "@/components/tip-box";
+import { UpdatedStamp } from "@/components/updated-stamp";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import type { LaunchPage } from "@/data/launch-pages";
 import type { HubAudience } from "@/data/hubs";
-import { getPageDates } from "@/data/page-dates";
 import { videoForPath } from "@/data/videos";
 import { defaultFilters, filterProviders } from "@/lib/filters";
 import { cn } from "@/lib/utils";
-import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, softwareListJsonLd, webPageJsonLd } from "@/lib/seo";
+import {
+  articleJsonLd,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  govCitations,
+  softwareListJsonLd,
+  webPageJsonLd,
+} from "@/lib/seo";
 
 /**
  * Guides put the article first and the software tiles after it, because
@@ -39,7 +45,14 @@ export function LaunchArticle({
   /** Show the hub of every page for this audience at the end. */
   hub?: HubAudience;
 }) {
-  const dates = getPageDates(page.path);
+  // Guides and the plain-English audience pages are written articles; the
+  // software shortlists are mainly lists, so they stay plain web pages.
+  const isArticle = articleFirst;
+  const copy = [
+    page.lede,
+    ...page.sections.flatMap((section) => [...section.paragraphs, ...(section.bullets ?? [])]),
+    ...page.faqs.map((faq) => faq.answer),
+  ];
   const video = videoForPath(page.path);
   const listed = filterProviders({ ...defaultFilters, ...page.preset }, page.onlyIds);
   const explorer = (
@@ -114,9 +127,17 @@ export function LaunchArticle({
   );
   return (
     <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <JsonLd data={webPageJsonLd({ name: page.h1, description: page.description, path: page.path, withAuthor: true, dates })} />
-      {dates ? (
-        <JsonLd data={articleJsonLd({ headline: page.h1, description: page.description, path: page.path, dates })} />
+      <JsonLd data={webPageJsonLd({ name: page.h1, description: page.description, path: page.path, withAuthor: true })} />
+      {isArticle ? (
+        <JsonLd
+          data={articleJsonLd({
+            headline: page.h1,
+            description: page.description,
+            path: page.path,
+            section: page.eyebrow,
+            citations: govCitations(copy),
+          })}
+        />
       ) : null}
       <JsonLd data={breadcrumbJsonLd(page.crumbs)} />
       <JsonLd data={softwareListJsonLd(page.explorerTitle, listed)} />
@@ -134,7 +155,7 @@ export function LaunchArticle({
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
           <AuthorByline />
-          {dates ? <PageDatesLine dates={dates} /> : null}
+          <UpdatedStamp path={page.path} />
           <VerifiedStamp />
         </div>
       </header>
