@@ -2,8 +2,9 @@
  * Verified MTD for Income Tax shortlist.
  *
  * Prices, year-end filing, free-via-bank notes and HMRC status are taken from
- * provider pages and from HMRC software-finder checks published in November
- * 2026. Introductory discounts (for example "90% off for six months") are not
+ * provider pages and from HMRC software-finder checks, most recently on
+ * 15 December 2026 (each provider's `lastVerified` gives its own date).
+ * Introductory discounts (for example "90% off for six months") are not
  * treated as the ongoing price. If a figure was not on a provider page we
  * could rely on, the card says "Check provider site" or "Pricing varies".
  *
@@ -82,23 +83,23 @@ export const providers: Provider[] = [
     foreignProperty: false,
     priceLabel: "£0",
     priceDetail:
-      "flonancial says quarterly updates and the year-end tax return “will always remain free”, and “not just for the first year”. It is designed for straightforward sole traders and UK landlords with less than £90,000 a year before expenses. It says it may add optional paid extras later. Checked on flonancial’s site on 28 November 2026.",
+      "flonancial says quarterly updates and the year-end tax return “will always remain free”, and “not just for the first year”. It is designed for straightforward sole traders and UK landlords with less than £90,000 a year before expenses. It says it may add optional paid extras later. Checked on flonancial’s site on 15 December 2026.",
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-11-28",
+    lastVerified: "2026-12-15",
     bestFor:
       "Spreadsheet keepers who want a free bridge that files both quarterly updates and the year-end return.",
     watchOut:
       "It is a smaller product than the high-street accounting brands, and it is aimed at simple cases under £90,000 a year. Foreign property was not in the finder extract we used. If you have property finance costs, read its FAQ first.",
-    hmrc: "Listed in an HMRC-recognised catalogue reconciled on 26 October 2026 for self-employment, UK property and spreadsheet bridging, including the tax return.",
+    hmrc: "HMRC finder, 15 December 2026: flonancial, free version, bridging software, quarterly updates and the tax return, for sole traders and UK property.",
     established: {
       year: 2026,
       detail:
         "Companies House shows Flonancial Ltd (company 17090724), the company behind it, was incorporated on 13 March 2026. Checked on 7 December 2026.",
     },
     sources: [
-      { label: "flonancial (free terms, checked 28 November 2026)", url: "https://www.flonancial.co.uk/" },
+      { label: "flonancial (free terms, checked 15 December 2026)", url: "https://www.flonancial.co.uk/" },
       {
         label: "Companies House: Flonancial Ltd (incorporated 13 March 2026, checked 7 December 2026)",
         url: "https://find-and-update.company-information.service.gov.uk/company/17090724",
@@ -121,12 +122,12 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-11",
+    lastVerified: "2026-12-15",
     bestFor:
       "Sole traders and landlords who want a free, HMRC-recognised app that submits quarterly updates and the year-end return, and who can live inside the free-plan caps.",
     watchOut:
       "The free plan is easy to outgrow if you have a busy bank feed or more than one income source. Sage says each income source is a separate business: one can sit on the free plan, and the others need the paid plan. Not listed for foreign property or spreadsheet bridging. Not a bank deal — it is free without opening an account.",
-    hmrc: "HMRC’s finder, checked for this guide in autumn 2026, lists Sage Sole Trader (including a free version) for quarterly updates and the tax return, for sole traders and UK property.",
+    hmrc: "HMRC finder, 15 December 2026: Sage Sole Trader & Landlord, with a separate free version, digital records, quarterly updates and the tax return, for sole traders and UK property.",
     established: {
       year: 1981,
       detail:
@@ -134,10 +135,10 @@ export const providers: Provider[] = [
     },
     sources: [
       {
-        label: "Sage Sole Trader",
+        label: "Sage Sole Trader (checked 15 December 2026)",
         url: "https://www.sage.com/en-gb/products/sage-sole-trader/",
       },
-      { label: "Sage pricing", url: "https://www.sage.com/en-gb/pricing/" },
+      { label: "Sage pricing (checked 15 December 2026)", url: "https://www.sage.com/en-gb/pricing/" },
       {
         label: "Sage: how we started (checked 7 December 2026)",
         url: "https://www.sage.com/en-ie/company/about-sage/how-we-started/",
@@ -153,26 +154,26 @@ export const providers: Provider[] = [
     bridging: true,
     freeViaBank: false,
     bankOffer: null,
-    foreignProperty: false,
+    foreignProperty: true,
     priceLabel: "£19.75 + VAT for the first year",
     priceDetail:
-      "123 Sheets lists £19.75 a year excluding VAT per taxpayer (£23.70 including VAT), and says this includes a first-year 50% discount. It does not publish the full price or the renewal price. One licence covers several self-employments and lets for one taxpayer. Its own bookkeeping spreadsheet is an extra £40 + VAT; you can use your own instead. It links a worksheet to Excel, Google Sheets, Numbers or LibreOffice. Checked on 123 Sheets’ pricing pages on 28 November 2026.",
+      "123 Sheets lists £19.75 a year excluding VAT per taxpayer (£23.70 including VAT), and says this includes a first-year 50% discount. It does not publish the full price or the renewal price. One licence covers several self-employments and lets for one taxpayer. Its own bookkeeping spreadsheet is an extra £40 + VAT; you can use your own instead. It links a worksheet to Excel, Google Sheets, Numbers or LibreOffice. Checked on 123 Sheets’ pricing pages on 15 December 2026.",
     sortMonthlyExVat: 19.75 / 12,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-11",
+    lastVerified: "2026-12-15",
     bestFor:
       "People who already keep Excel or Google Sheets and want a low-cost bridge that also files the year-end return.",
     watchOut:
       "Treat £19.75 as a first-year price, not a promise for year two. Its landlord page still invites people to join an Income Tax beta, so confirm the product is generally available and files the year-end return before you subscribe.",
-    hmrc: "Listed for self-employment, UK property, bridging and the tax return in the 26 October 2026 recognised-software catalogue.",
+    hmrc: "HMRC finder, 15 December 2026: 123 Sheets, paid version, digital records and bridging, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
     established: {
       year: 2020,
       detail:
         "Companies House shows 123 Sheets UK Ltd (company 12952264), the company behind it, was incorporated on 14 October 2020. Checked on 7 December 2026.",
     },
     sources: [
-      { label: "123 Sheets pricing: self-employed", url: "https://123sheets.com/self-employed.aspx" },
+      { label: "123 Sheets pricing: self-employed (checked 15 December 2026)", url: "https://123sheets.com/self-employed.aspx" },
       { label: "123 Sheets pricing: landlords", url: "https://123sheets.com/landlords.aspx" },
       {
         label: "Companies House: 123 Sheets UK Ltd (incorporated 14 October 2020, checked 7 December 2026)",
@@ -189,26 +190,26 @@ export const providers: Provider[] = [
     bridging: true,
     freeViaBank: false,
     bankOffer: null,
-    foreignProperty: false,
+    foreignProperty: true,
     priceLabel: "Check provider site",
     priceDetail:
       "Pricing varies. VitalTax says its prices are annual and exclude VAT, and that the first submission is free, but we could not read a current Income Tax price on its own site. A third-party price list dated 21 October 2026 showed £30 + VAT a year per National Insurance number; we do not treat that as current. It is an Excel add-in (Windows, Mac, web and mobile) rather than a full bookkeeping app.",
     sortMonthlyExVat: null,
     under15: false,
     priceVerified: "check",
-    lastVerified: "2026-11",
+    lastVerified: "2026-12-15",
     bestFor:
       "Excel users who want to map their own workbook and file both quarterly updates and the year-end return.",
     watchOut:
       "It is Excel-only, so a Google Sheets workbook needs to move. Its homepage mainly describes VAT returns, so confirm the Income Tax product and price with VitalTax before you buy. Foreign property was not in the finder extract we used.",
-    hmrc: "Listed for self-employment, UK property, bridging and the tax return in the 26 October 2026 catalogue.",
+    hmrc: "HMRC finder, 15 December 2026: VitalTax, paid version, bridging software, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
     established: {
       year: 2015,
       detail:
         "Companies House shows Vital Code Ltd (company 09394521), the company behind it, was incorporated on 19 January 2015. Checked on 7 December 2026.",
     },
     sources: [
-      { label: "VitalTax", url: "https://vitaltax.uk/" },
+      { label: "VitalTax (no Income Tax price shown, checked 15 December 2026)", url: "https://vitaltax.uk/" },
       {
         label: "Companies House: Vital Code Ltd (incorporated 19 January 2015, checked 7 December 2026)",
         url: "https://find-and-update.company-information.service.gov.uk/company/09394521",
@@ -231,19 +232,19 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 76.8 / 12,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-11",
+    lastVerified: "2026-12-15",
     bestFor:
       "Landlords, including those with foreign property, who want quarterly updates and the final declaration in one property tool and are happy to pay from £8 + VAT a month.",
     watchOut:
       "Not listed for sole-trader income. If you also trade, you need another product for that source. Hammock is not a free-via-bank tool. We have no affiliate arrangement that changes its place in the list.",
-    hmrc: "On 14 November 2026 HMRC’s finder listed “Hammock for landlords” for quarterly updates and the tax return, for UK property and foreign property, as both record-keeping and bridging software.",
+    hmrc: "HMRC finder, 15 December 2026: Hammock for landlords, paid version, digital records and bridging, quarterly updates and the tax return, for UK property and foreign property.",
     established: {
       year: 2019,
       detail:
         "Companies House shows Hammock Financial Services Ltd (company 11787213), the company behind it, was incorporated on 25 January 2019. Checked on 7 December 2026.",
     },
     sources: [
-      { label: "Hammock pricing", url: "https://www.usehammock.com/pricing/" },
+      { label: "Hammock pricing (checked 15 December 2026)", url: "https://www.usehammock.com/pricing/" },
       {
         label: "Companies House: Hammock Financial Services Ltd (incorporated 25 January 2019, checked 7 December 2026)",
         url: "https://find-and-update.company-information.service.gov.uk/company/11787213",
@@ -266,12 +267,12 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 7,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-11",
+    lastVerified: "2026-12-15",
     bestFor:
       "Sole traders and landlords who are not VAT registered and want full bookkeeping, foreign property and more than one income source in a single subscription.",
     watchOut:
       "Xero’s MTD page says quarterly updates and final declarations are built in. A 20 November 2026 write-up still described final declarations as beta for some users, so confirm your own eligibility when you sign up. Simple is the wrong plan if you are VAT registered. No spreadsheet bridging.",
-    hmrc: "HMRC’s finder lists Xero for quarterly updates and the tax return, for sole traders, UK property and foreign property. Xero says you can report several income sources inside one subscription.",
+    hmrc: "HMRC’s finder on 15 December 2026 listed Xero for quarterly updates and the tax return, for sole traders, UK property and foreign property. Xero says you can report several income sources inside one subscription.",
     established: {
       year: 2006,
       detail:
@@ -279,7 +280,7 @@ export const providers: Provider[] = [
     },
     sources: [
       {
-        label: "Xero Simple",
+        label: "Xero Simple (checked 15 December 2026)",
         url: "https://www.xero.com/uk/pricing-plans/simple-business/",
       },
       {
@@ -310,21 +311,21 @@ export const providers: Provider[] = [
     under15: true,
     under15Audiences: ["landlord"],
     priceVerified: "provider",
-    lastVerified: "2026-11",
+    lastVerified: "2026-12-15",
     bestFor:
       "Sole traders and unincorporated landlords who want quarterly updates and the final declaration, especially if they already bank with NatWest, RBS, Ulster Bank or Mettle.",
     watchOut:
       "The sole trader plan is £19 + VAT/month, which is over £15. Foreign property is not on the HMRC listing we used. There is no spreadsheet bridging. Mixed income means two accounts, and the free bank perk covers one licence per business account. FreeAgent is included here with no affiliate link, on the same rules as every other tool.",
-    hmrc: "HMRC lists FreeAgent, and a separate free listing for Mettle, NatWest and RBS, for quarterly updates and the tax return, for sole traders and UK property. FreeAgent says it files the final declaration from the same account.",
+    hmrc: "On 15 December 2026 HMRC’s finder listed FreeAgent, and a separate free listing for Mettle, NatWest and RBS, for quarterly updates and the tax return, for sole traders and UK property. FreeAgent says it files the final declaration from the same account.",
     established: {
       year: 2007,
       detail:
         "Companies House shows FreeAgent Central Ltd (company SC316774), the company behind it, was incorporated on 19 February 2007. Checked on 7 December 2026.",
     },
     sources: [
-      { label: "FreeAgent pricing", url: "https://www.freeagent.com/pricing/" },
+      { label: "FreeAgent pricing (checked 15 December 2026)", url: "https://www.freeagent.com/pricing/" },
       {
-        label: "Free with a business account",
+        label: "Free with a business account (checked 15 December 2026)",
         url: "https://www.freeagent.com/pricing/free-accounting-software/",
       },
       {
@@ -354,7 +355,7 @@ export const providers: Provider[] = [
       "Sole traders, and landlords with a single UK property business, who want MTD for Income Tax including the year-end return on a £10 + VAT plan.",
     watchOut:
       "QuickBooks says you need a separate account for each business income source, so a landlord who also trades pays for two. Foreign property is not supported — Intuit’s help has pointed those landlords to Hammock. Not bridging software. Confirm the live price on Intuit before you buy.",
-    hmrc: "HMRC’s finder lists QuickBooks for quarterly updates and the tax return, for sole traders and UK property. It was not listed for foreign property.",
+    hmrc: "HMRC’s finder on 15 December 2026 listed QuickBooks for quarterly updates and the tax return, for sole traders and UK property. It was not listed for foreign property.",
     established: {
       year: 1983,
       detail:
@@ -377,33 +378,33 @@ export const providers: Provider[] = [
     bridging: true,
     freeViaBank: true,
     bankOffer:
-      "New Zempler customers who open the account through Coconut, connect it, and pay in within 7 days can get Coconut free for 2 years (Coconut values the offer at up to £238). The 14-day trial does not let you submit MTD updates or a Self Assessment return.",
-    foreignProperty: false,
+      "New Zempler customers who open the account through Coconut, pay money in and connect it can get Coconut free for 2 years (Coconut values the offer at up to £238).",
+    foreignProperty: true,
     priceLabel: "From £129.99/year",
     priceDetail:
-      "MTD Filing includes quarterly updates and the annual submission. Coconut’s pricing page shows “£12.99 per month, or £129.99 per year” and, on the same card, “£21.99 per month” next to a Yearly/Monthly switch and “Save over £100”. The page does not label which is which. Our reading is that £21.99 is the monthly-billed price and £12.99 a month is the yearly price spread over 12 months (£129.99 ÷ 12 is about £10.83). Check the price at checkout. MTD Bridging is £49.99 a year (no monthly option) for spreadsheet quarterly updates. Coconut’s pricing page lists the year-end declaration on the bridging plan as a £49.99 add-on; its help centre (23 September 2026) describes the annual submission as included in a 12-month bridging subscription. Confirm which of those you would be sold. The pages do not state clearly whether VAT is added on top. If VAT is added, £12.99 becomes £15.59.",
-    sortMonthlyExVat: 129.99 / 12,
+      "MTD Filing includes quarterly updates and the annual submission. It is £12.99 a month, or £129.99 a year. MTD Bridging is £49.99 a year (no monthly option) for spreadsheet quarterly updates; the year-end submission is a £49.99 add-on on that plan, and Coconut’s help centre also shows it as not included. Coconut’s pricing page says its prices include VAT. Checked 15 December 2026.",
+    sortMonthlyExVat: 129.99 / 1.2 / 12,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-11",
+    lastVerified: "2026-12-15",
     bestFor:
       "Sole traders and landlords who want a simpler bookkeeping app with the year-end submission included, or a spreadsheet bridge, and who can use the Zempler two-year offer.",
     watchOut:
-      "Read the bridging year-end line carefully before you buy the £49.99 plan. The Zempler deal is for new Zempler customers and ends after two years. Foreign property was not part of the listing we relied on.",
-    hmrc: "Coconut describes MTD Filing as HMRC-recognised for sole traders and landlords, including the annual submission. It also appears, at £129.99 a year, in the 26 October 2026 recognised-software catalogue for self-employment and property.",
+      "The £49.99 bridging plan does not include the year-end submission, which is another £49.99. The Zempler deal is for new Zempler customers and ends after two years.",
+    hmrc: "HMRC finder, 15 December 2026: Coconut, paid version, and Coconut Free, digital records and bridging, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
     established: {
       year: 2015,
       detail:
         "Companies House shows @Coconut Platform Ltd (company 09904418), the company behind it, was incorporated on 7 December 2015. Checked on 7 December 2026.",
     },
     sources: [
-      { label: "Coconut pricing", url: "https://www.getcoconut.com/pricing" },
+      { label: "Coconut pricing (checked 15 December 2026)", url: "https://www.getcoconut.com/pricing" },
       {
-        label: "Two years with Zempler",
+        label: "Two years with Zempler (checked 15 December 2026)",
         url: "https://www.getcoconut.com/free-making-tax-digital-software",
       },
       {
-        label: "Which MTD features each plan includes",
+        label: "Which MTD features each plan includes (checked 15 December 2026)",
         url: "https://help.getcoconut.com/en/articles/16404866-which-mtd-features-are-included-in-my-coconut-plan",
       },
       {
@@ -433,7 +434,7 @@ export const providers: Provider[] = [
       "Portfolio landlords who also want self-employment income, foreign property and the year-end return inside property-management software, and who will pay more than a simple ledger.",
     watchOut:
       "It is the expensive end of this shortlist, and the headline number on the pricing page has moved. Not listed as bridging software. Check the tenancy allowance on Starter before you assume a larger portfolio fits the entry price.",
-    hmrc: "On 14 November 2026 HMRC’s finder listed Landlord Vision for quarterly updates and the tax return, for sole traders, UK property and foreign property. It creates digital records; it was not listed as bridging.",
+    hmrc: "On 15 December 2026 HMRC’s finder listed Landlord Vision for quarterly updates and the tax return, for sole traders, UK property and foreign property. It creates digital records; it was not listed as bridging.",
     established: {
       year: 2013,
       detail:
@@ -471,7 +472,7 @@ export const providers: Provider[] = [
       "UK landlords who want quarterly updates and the tax return, with the option of an accountant checking the figures rather than a pure DIY app.",
     watchOut:
       "Not listed for sole-trader income. Provestor says it supports UK property only and the cash basis only, so trading income and foreign lets need another product. Do not budget using the old £99 catalogue line without opening the current pricing page.",
-    hmrc: "On 14 November 2026 HMRC’s finder listed Provestor for Landlords for quarterly updates and the tax return, for UK property, as record-keeping and bridging software.",
+    hmrc: "On 15 December 2026 HMRC’s finder listed Provestor for Landlords for quarterly updates and the tax return, for UK property, as record-keeping and bridging software.",
     established: {
       year: 2016,
       detail:
@@ -502,23 +503,23 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-11-29",
+    lastVerified: "2026-12-15",
     bestFor:
       "Sole traders opening or already using Tide who want the bank’s free quarterly updates and do not have rental income to file.",
     watchOut:
-      "On 29 November 2026 HMRC’s finder listed Tide Accounting for quarterly updates only, not the tax return. Tide’s own MTD page says the app helps you submit the final declaration, but until HMRC lists it, plan to file the tax return with a second recognised product. Sole traders only: not listed for UK or foreign property. A 16 October 2026 review of Tide’s pages said the free tools are not for sole traders on the Construction Industry Scheme.",
-    hmrc: "HMRC finder, 29 November 2026: Tide Accounting, free version, digital records, quarterly updates, sole trader only. The tax return was not listed.",
+      "On 15 December 2026 HMRC’s finder listed Tide Accounting for quarterly updates only, not the tax return. Tide’s own MTD page says the app helps you submit the final declaration, but until HMRC lists it, plan to file the tax return with a second recognised product. Sole traders only: not listed for UK or foreign property. A 16 October 2026 review of Tide’s pages said the free tools are not for sole traders on the Construction Industry Scheme.",
+    hmrc: "HMRC finder, 15 December 2026: Tide Accounting, free version, digital records, quarterly updates, sole trader only. The tax return was not listed.",
     established: {
       year: 2015,
       detail:
         "Companies House shows Tide Platform Ltd (company 09595646), the company behind it, was incorporated on 18 May 2015. Checked on 7 December 2026.",
     },
     sources: [
-      { label: "Tide plans", url: "https://www.tide.co/pricing/" },
-      { label: "Tide MTD (checked 29 November 2026)", url: "https://www.tide.co/making-tax-digital/" },
+      { label: "Tide plans (checked 15 December 2026)", url: "https://www.tide.co/pricing/" },
+      { label: "Tide MTD (checked 14 December 2026)", url: "https://www.tide.co/making-tax-digital/" },
       {
-        label: "HMRC software finder (checked 29 November 2026)",
-        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+        label: "HMRC software finder: Tide Accounting (checked 15 December 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3306",
       },
       {
         label: "Companies House: Tide Platform Ltd (incorporated 18 May 2015, checked 7 December 2026)",
@@ -537,18 +538,18 @@ export const providers: Provider[] = [
     bankOffer:
       "Starling includes its accounting tools with a Starling business account. It is not sold as a separate subscription in the sources we checked.",
     foreignProperty: false,
-    priceLabel: "£0 with a Starling business account",
+    priceLabel: "£0 with a Starling sole trader account",
     priceDetail:
-      "No separate software price was published in the checks we used. The product described alongside the account is Accounting Essentials, opened from the Starling app.",
+      "No separate software price is published. Starling’s page says Accounting Essentials is included free with its sole trader account, and that end-of-year declarations are coming soon. Checked 15 December 2026.",
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-11-29",
+    lastVerified: "2026-12-15",
     bestFor:
       "Starling business customers who want quarterly updates inside the banking app and will file the tax return with another product.",
     watchOut:
-      "On 29 November 2026 Starling’s MTD page still said end-of-year declarations are coming soon, and HMRC’s finder listed it for quarterly updates only. Plan to file the tax return with a second recognised product. Not listed for foreign property or as bridging software.",
-    hmrc: "HMRC finder, 29 November 2026: Starling, free version, digital records, quarterly updates, for sole traders and UK property. The tax return was not listed.",
+      "On 15 December 2026 Starling’s MTD page still said end-of-year declarations are coming soon, and HMRC’s finder listed it for quarterly updates only. Plan to file the tax return with a second recognised product. Not listed for foreign property or as bridging software.",
+    hmrc: "HMRC finder, 15 December 2026: Starling, free version, digital records, quarterly updates, for sole traders and UK property. The tax return was not listed.",
     established: {
       year: 2014,
       detail:
@@ -556,12 +557,12 @@ export const providers: Provider[] = [
     },
     sources: [
       {
-        label: "Starling MTD (checked 29 November 2026)",
+        label: "Starling MTD (checked 15 December 2026)",
         url: "https://www.starlingbank.com/features/making-tax-digital/",
       },
       {
-        label: "HMRC software finder (checked 29 November 2026)",
-        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+        label: "HMRC software finder: Starling (checked 15 December 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3243",
       },
       {
         label: "Companies House: Starling Bank Ltd (incorporated 18 June 2014, checked 7 December 2026)",
@@ -585,12 +586,12 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-11",
+    lastVerified: "2026-12-15",
     bestFor:
       "A landlord with one UK rental who wants a free property record and quarterly updates, and who will file the tax return somewhere else.",
     watchOut:
-      "HMRC’s list in November 2026 showed the year-end return as intended, not available. You need a second recognised product for the final declaration. Not listed for sole-trader income or as bridging software. No bank feed on the free plan.",
-    hmrc: "On HMRC’s finder in November 2026 PaTMa Property Manager was listed for UK property and quarterly updates, with a free version. The tax return was marked intended, not ready. Checked again on public finder write-ups dated 13 November 2026.",
+      "HMRC’s finder on 15 December 2026 listed it for quarterly updates only, not the tax return. You need a second recognised product for the final declaration. Not listed for sole-trader income or as bridging software. No bank feed on the free plan.",
+    hmrc: "HMRC finder, 15 December 2026: PaTMa Property Manager, free version, digital records, quarterly updates, UK property only. The tax return was not listed.",
     established: {
       year: 2006,
       detail:
@@ -598,7 +599,7 @@ export const providers: Provider[] = [
     },
     sources: [
       {
-        label: "PaTMa MTD",
+        label: "PaTMa MTD (checked 15 December 2026)",
         url: "https://www.patma.co.uk/property-manager/solutions/mtd-making-tax-digital/",
       },
       {
@@ -617,25 +618,25 @@ export const providers: Provider[] = [
     freeViaBank: false,
     bankOffer: null,
     foreignProperty: true,
-    priceLabel: "£0 + £5 per submission, or Pro from £12 + VAT/month",
+    priceLabel: "£0 + £5 + VAT per submission, or Pro from £12 + VAT/month",
     priceDetail:
-      "MTD Go is £0 a month for up to 3 units, then £5 per MTD submission. The pricing page does not add VAT to that £5 fee. Four quarterly updates are £20 in a tax year. Pro is £15 + VAT a month, or £12 + VAT a month billed annually (£144 + VAT a year), with submissions included, 3 units, then £1.20 + VAT per extra unit. Pro Plus is £30 + VAT a month, or £24 + VAT a month billed annually (£288 + VAT a year). 14-day Pro trial, no card to start.",
+      "MTD Go is £0 a month for up to 3 units, then £5 + VAT per MTD submission. Four quarterly updates are £20 + VAT in a tax year. Pro is £15 + VAT a month, or £12 + VAT a month billed annually (£144 + VAT a year), with submissions included, 3 units, then £1 + VAT per extra unit. Pro Plus is £30 + VAT a month, or £24 + VAT a month billed annually (£288 + VAT a year). 14-day Pro trial, no card to start.",
     sortMonthlyExVat: 20 / 12,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-12-04",
+    lastVerified: "2026-12-15",
     bestFor:
       "Landlords with one to three UK properties who want a free-to-start record and will pay £5 each time they send a quarterly update.",
     watchOut:
       "On 4 December 2026 HMRC’s finder listed Landlord Studio for quarterly updates only, not the tax return. Landlord Studio’s own pages talk about keeping records ready for the final declaration — that is not the same as HMRC listing the product to submit it. Not listed for sole-trader income. Budget a second tool for 31 January.",
-    hmrc: "HMRC finder, 4 December 2026: Landlord Studio, paid version, digital records and bridging, quarterly updates, UK and foreign property.",
+    hmrc: "HMRC finder, 15 December 2026: Landlord Studio, paid version, digital records and bridging, quarterly updates, UK and foreign property.",
     sources: [
       {
-        label: "HMRC software finder: Landlord Studio (checked 4 December 2026)",
+        label: "HMRC software finder: Landlord Studio (checked 15 December 2026)",
         url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3336",
       },
       {
-        label: "Landlord Studio pricing",
+        label: "Landlord Studio pricing (checked 15 December 2026)",
         url: "https://www.landlordstudio.com/uk/pricing",
       },
       {
@@ -661,12 +662,12 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-11-29",
+    lastVerified: "2026-12-14",
     bestFor:
       "Monzo Business customers who want quarterly updates and the tax return filed from the banking app.",
     watchOut:
       "Free only while you bank with Monzo Business. Not listed for foreign property or as bridging software, so a spreadsheet keeper needs a different tool.",
-    hmrc: "HMRC finder, 29 November 2026: Monzo, free version, digital records, quarterly updates and the tax return, for sole traders and UK property.",
+    hmrc: "HMRC finder, 15 December 2026: Monzo, free version, digital records, quarterly updates and the tax return, for sole traders and UK property.",
     established: {
       year: 2015,
       detail:
@@ -674,12 +675,12 @@ export const providers: Provider[] = [
     },
     sources: [
       {
-        label: "Monzo MTD (checked 29 November 2026)",
+        label: "Monzo MTD (checked 14 December 2026)",
         url: "https://monzo.com/business-banking/features/making-tax-digital",
       },
       {
-        label: "HMRC software finder (checked 29 November 2026)",
-        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+        label: "HMRC software finder: Monzo (checked 15 December 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3258",
       },
       {
         label: "Companies House: Monzo Bank Ltd (incorporated 18 February 2015, checked 7 December 2026)",
@@ -704,12 +705,12 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-11-29",
+    lastVerified: "2026-12-15",
     bestFor:
       "Existing Lloyds business customers who want quarterly updates in their banking and will file the tax return with another product.",
     watchOut:
-      "On 29 November 2026 HMRC’s finder listed Lloyds Bank for quarterly updates only, not the tax return. Plan a second recognised product for the final declaration. Budget for the £10 a month account fee after the first year. Not listed for foreign property or bridging.",
-    hmrc: "HMRC finder, 29 November 2026: Lloyds Bank, free version, digital records, quarterly updates, for sole traders and UK property. The tax return was not listed.",
+      "On 15 December 2026 HMRC’s finder listed Lloyds Bank for quarterly updates only, not the tax return. Plan a second recognised product for the final declaration. Budget for the £10 a month account fee after the first year. Not listed for foreign property or bridging.",
+    hmrc: "HMRC finder, 15 December 2026: Lloyds Bank, free version, digital records, quarterly updates, for sole traders and UK property. The tax return was not listed.",
     established: {
       year: 1765,
       detail:
@@ -717,12 +718,12 @@ export const providers: Provider[] = [
     },
     sources: [
       {
-        label: "Lloyds Bank MTD (checked 29 November 2026)",
+        label: "Lloyds Bank MTD (checked 15 December 2026)",
         url: "https://www.lloydsbank.com/business/accounting-software/making-tax-digital.html",
       },
       {
-        label: "HMRC software finder (checked 29 November 2026)",
-        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+        label: "HMRC software finder: Lloyds Bank (checked 15 December 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3375",
       },
       {
         label: "Lloyds Banking Group: history of Lloyds Bank (checked 7 December 2026)",
@@ -746,12 +747,12 @@ export const providers: Provider[] = [
     sortMonthlyExVat: null,
     under15: false,
     priceVerified: "provider",
-    lastVerified: "2026-11-29",
+    lastVerified: "2026-12-15",
     bestFor:
       "Sole traders and landlords who want the quarterly updates and the tax return done for them, free for the 2026/27 tax year.",
     watchOut:
       "The free price is an offer for 2026/27, not a published ongoing price. Read the offer terms on ANNA’s site before you sign up. Not listed for foreign property.",
-    hmrc: "HMRC finder, 29 November 2026: ANNA Self Assessment, free version, digital records and bridging, quarterly updates and the tax return, for sole traders and UK property.",
+    hmrc: "HMRC finder, 15 December 2026: ANNA Self Assessment, free version, digital records and bridging, quarterly updates and the tax return, for sole traders and UK property.",
     established: {
       year: 2016,
       detail:
@@ -759,12 +760,12 @@ export const providers: Provider[] = [
     },
     sources: [
       {
-        label: "ANNA MTD (checked 29 November 2026)",
+        label: "ANNA MTD (checked 15 December 2026)",
         url: "https://anna.money/plus-taxes/self-assessment/",
       },
       {
-        label: "HMRC software finder (checked 29 November 2026)",
-        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+        label: "HMRC software finder: ANNA Self Assessment (checked 15 December 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3321",
       },
       {
         label: "Companies House: Absolutely No Nonsense Admin Ltd (incorporated 27 April 2016, checked 7 December 2026)",
@@ -788,12 +789,12 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-11-29",
+    lastVerified: "2026-12-15",
     bestFor:
       "Sole traders and landlords who want free bookkeeping that files quarterly updates and the tax return, with an option to send a spreadsheet instead.",
     watchOut:
       "Not listed for foreign property. Check which features sit on the free plan and which need Pro before you rely on it.",
-    hmrc: "HMRC finder, 29 November 2026: Pandle, free version, digital records and bridging, quarterly updates and the tax return, for sole traders and UK property.",
+    hmrc: "HMRC finder, 15 December 2026: Pandle, free version, digital records and bridging, quarterly updates and the tax return, for sole traders and UK property.",
     established: {
       year: 2009,
       detail:
@@ -801,12 +802,12 @@ export const providers: Provider[] = [
     },
     sources: [
       {
-        label: "Pandle pricing (checked 29 November 2026)",
+        label: "Pandle pricing (checked 15 December 2026)",
         url: "https://www.pandle.com/pricing/",
       },
       {
-        label: "HMRC software finder (checked 29 November 2026)",
-        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+        label: "HMRC software finder: Pandle (checked 15 December 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3402",
       },
       {
         label: "Companies House: Pandle Ltd (incorporated 23 November 2009, checked 7 December 2026)",
@@ -824,18 +825,18 @@ export const providers: Provider[] = [
     freeViaBank: false,
     bankOffer: null,
     foreignProperty: true,
-    priceLabel: "£0, or from £5/month",
+    priceLabel: "£0, or from £5 + VAT/month",
     priceDetail:
-      "Clear Books has free plans for sole traders, UK property and foreign property (one property). The paid Sole Trader and Property plans are £5 a month, and Sole Trader Plus is £15 a month. The pricing page does not say whether VAT is included.",
+      "Clear Books has free plans for sole traders, UK property and foreign property (one property). The paid Sole Trader and Property plans are £5 + VAT a month, and Sole Trader Plus is £15 + VAT a month.",
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-11-29",
+    lastVerified: "2026-12-15",
     bestFor:
       "Sole traders and landlords, including landlords with a foreign property, who want a free plan that files quarterly updates and the tax return.",
     watchOut:
       "The free foreign property plan covers one property. Clear Books Free and the paid plans are listed separately by HMRC; both file the tax return. Not listed as bridging software.",
-    hmrc: "HMRC finder, 29 November 2026: Clear Books Free and Clear Books, digital records, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
+    hmrc: "HMRC finder, 15 December 2026: Clear Books Free and Clear Books, digital records, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
     established: {
       year: 2008,
       detail:
@@ -843,7 +844,7 @@ export const providers: Provider[] = [
     },
     sources: [
       {
-        label: "Clear Books pricing (checked 29 November 2026)",
+        label: "Clear Books pricing (checked 15 December 2026)",
         url: "https://www.clearbooks.co.uk/pricing/",
       },
       {
@@ -851,8 +852,8 @@ export const providers: Provider[] = [
         url: "https://clearbooks.co.uk/making-tax-digital/",
       },
       {
-        label: "HMRC software finder (checked 29 November 2026)",
-        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+        label: "HMRC software finder: Clear Books (checked 15 December 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3141",
       },
       {
         label: "Companies House: Clear Books Ltd (incorporated 2 July 2008, checked 7 December 2026)",
@@ -870,18 +871,18 @@ export const providers: Provider[] = [
     freeViaBank: false,
     bankOffer: null,
     foreignProperty: true,
-    priceLabel: "£0, or from £10/month billed annually",
+    priceLabel: "£0, or from £10 + VAT/month billed annually",
     priceDetail:
-      "Zoho’s Free plan is £0 and lists MTD for Income Tax for sole traders and landlords. Paid plans start at £10 a month billed annually, or £12 a month billed monthly. The pricing page does not say whether VAT is included. Add-ons are not available on the Free plan.",
+      "Zoho’s Free plan is £0 and lists MTD for Income Tax for sole traders and landlords. Paid plans start at £10 a month billed annually, or £12 a month billed monthly. Zoho says its prices exclude VAT. Add-ons are not available on the Free plan.",
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-11-29",
+    lastVerified: "2026-12-15",
     bestFor:
       "Sole traders and landlords, including foreign property, who want a free plan from a large accounting brand.",
     watchOut:
       "Zoho is a big general business suite, so it has more settings than a simple tax app. Check the Free plan limits on Zoho’s pricing page.",
-    hmrc: "HMRC finder, 29 November 2026: Zoho, free version, digital records and bridging, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
+    hmrc: "HMRC finder, 15 December 2026: Zoho, free version, digital records and bridging, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
     established: {
       year: 1996,
       detail:
@@ -889,12 +890,12 @@ export const providers: Provider[] = [
     },
     sources: [
       {
-        label: "Zoho Books pricing (checked 29 November 2026)",
+        label: "Zoho Books pricing (checked 15 December 2026)",
         url: "https://www.zoho.com/uk/books/pricing/",
       },
       {
-        label: "HMRC software finder (checked 29 November 2026)",
-        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+        label: "HMRC software finder: Zoho (checked 15 December 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3210",
       },
       {
         label: "Zoho: about us (checked 7 December 2026)",
@@ -923,7 +924,7 @@ export const providers: Provider[] = [
       "Sole traders and UK landlords who want low-cost UK accounting software that files the tax return.",
     watchOut:
       "MTD filing needs the £60 + VAT a year Power User plan, even on a small free account, and it does not renew automatically. Bank feeds cost extra. Not listed for foreign property or as bridging software.",
-    hmrc: "HMRC finder, 29 November 2026: QuickFile Accounting Software, paid version, digital records, quarterly updates and the tax return, for sole traders and UK property.",
+    hmrc: "HMRC finder, 15 December 2026: QuickFile Accounting Software, paid version, digital records, quarterly updates and the tax return, for sole traders and UK property.",
     established: {
       year: 2009,
       detail:
@@ -939,8 +940,8 @@ export const providers: Provider[] = [
         url: "https://support.quickfile.co.uk/t/mtd-for-income-tax-in-quickfile-step-by-step-guide/66541",
       },
       {
-        label: "HMRC software finder (checked 29 November 2026)",
-        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+        label: "HMRC software finder: QuickFile (checked 15 December 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3168",
       },
       {
         label: "Companies House: Quick File Ltd (incorporated 21 December 2009, checked 7 December 2026)",
@@ -964,12 +965,12 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 4.16,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-11-29",
+    lastVerified: "2026-12-15",
     bestFor:
       "Sole traders and landlords, including foreign property, who want a low-cost app that files quarterly updates and the tax return.",
     watchOut:
       "The first 3 months free is introductory; budget for £4.99 a month after that.",
-    hmrc: "HMRC finder, 29 November 2026: Taxfix, paid version, digital records and bridging, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
+    hmrc: "HMRC finder, 15 December 2026: Taxfix, paid version, digital records and bridging, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
     established: {
       year: 2016,
       detail:
@@ -977,12 +978,12 @@ export const providers: Provider[] = [
     },
     sources: [
       {
-        label: "Taxfix MTD (checked 29 November 2026)",
+        label: "Taxfix MTD (checked 15 December 2026)",
         url: "https://taxfix.com/en-uk/making-tax-digital",
       },
       {
-        label: "HMRC software finder (checked 29 November 2026)",
-        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+        label: "HMRC software finder: Taxfix (checked 15 December 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3740",
       },
       {
         label: "Taxfix: about (checked 7 December 2026)",
@@ -1006,12 +1007,12 @@ export const providers: Provider[] = [
     sortMonthlyExVat: 13.5,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-11-29",
+    lastVerified: "2026-12-15",
     bestFor:
       "Sole traders who want an established UK accounting brand that files quarterly updates and the tax return.",
     watchOut:
       "Sole traders only: HMRC does not list it for UK or foreign property. The Starter plan caps bank transactions at 25, and the 90% discount ends after 6 months.",
-    hmrc: "HMRC finder, 29 November 2026: IRIS Kashflow, paid version, digital records, quarterly updates and the tax return, sole trader only.",
+    hmrc: "HMRC finder, 15 December 2026: IRIS Kashflow, paid version, digital records, quarterly updates and the tax return, sole trader only.",
     established: {
       year: 2005,
       detail:
@@ -1019,12 +1020,12 @@ export const providers: Provider[] = [
     },
     sources: [
       {
-        label: "KashFlow pricing (checked 29 November 2026)",
+        label: "KashFlow pricing (checked 15 December 2026)",
         url: "https://www.kashflow.com/pricing/",
       },
       {
-        label: "HMRC software finder (checked 29 November 2026)",
-        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+        label: "HMRC software finder: IRIS Kashflow (checked 15 December 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3198",
       },
       {
         label: "KashFlow: about (checked 7 December 2026)",
@@ -1052,8 +1053,8 @@ export const providers: Provider[] = [
     bestFor:
       "UK landlords who want free quarterly updates and will file the tax return with another product.",
     watchOut:
-      "On 29 November 2026 HMRC’s finder listed GetGround for quarterly updates only, and GetGround’s own page says you still file the year-end return yourself. Not listed for sole-trader income or foreign property.",
-    hmrc: "HMRC finder, 29 November 2026: GetGround, free version, digital records and bridging, quarterly updates, UK property only. The tax return was not listed.",
+      "On 15 December 2026 HMRC’s finder listed GetGround for quarterly updates only, and GetGround’s own page says you still file the year-end return yourself. Not listed for sole-trader income or foreign property.",
+    hmrc: "HMRC finder, 15 December 2026: GetGround, free version, digital records and bridging, quarterly updates, UK property only. The tax return was not listed.",
     established: {
       year: 2018,
       detail:
@@ -1065,8 +1066,8 @@ export const providers: Provider[] = [
         url: "https://www.getground.co.uk/features/making-tax-digital-landlords",
       },
       {
-        label: "HMRC software finder (checked 29 November 2026)",
-        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
+        label: "HMRC software finder: GetGround (checked 15 December 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3234",
       },
       {
         label: "Companies House: Terranova.Network Ltd (trading as GetGround) (incorporated 26 March 2018, checked 7 December 2026)",

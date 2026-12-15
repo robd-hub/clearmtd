@@ -12,13 +12,13 @@ export const siteConfig = {
   description:
     "Check your Making Tax Digital start date free, then compare HMRC-recognised MTD software for sole traders and landlords on price, year-end filing and bank deals.",
   locale: "en_GB",
-  verifiedLabel: "HMRC status & pricing verified Nov 2026, tools tested and features checked Dec 2026",
+  verifiedLabel: "HMRC status & pricing verified Dec 2026, tools tested and features checked Dec 2026",
   /**
    * Date the site's content was last reviewed (YYYY-MM-DD). Update it with
    * verifiedLabel. Pages have their own dates in `src/data/page-dates.ts`;
    * this is only the fallback for a page missing from that file.
    */
-  lastReviewed: "2026-12-09",
+  lastReviewed: "2026-12-15",
   disclosure:
     "MTDbadger is an independent UK guide. We are not HMRC and we are not GOV.UK. Some buttons to providers are affiliate links. If you visit a provider through one, we may earn a commission, at no extra cost to you. Tools with no affiliate link — including Hammock and FreeAgent — are ordered with the same rules as every other tool: year-end filing first, then a lower ongoing price.",
   /**

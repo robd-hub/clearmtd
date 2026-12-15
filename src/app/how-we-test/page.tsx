@@ -40,7 +40,7 @@ const faqs = [
   {
     question: "What if a price is wrong?",
     answer:
-      "Provider prices move, and some pages hide the number behind a calculator. Cards that we could not tie to a current provider figure say Check provider site. The stamp on each page is November 2026, not a promise that a checkout tomorrow matches it.",
+      "Provider prices move, and some pages hide the number behind a calculator. Cards that we could not tie to a current provider figure say Check provider site. Each card shows the date we last verified it, which is not a promise that a checkout tomorrow matches it.",
   },
 ];
 
@@ -172,9 +172,9 @@ export default function HowWeTestPage() {
           </p>
         </section>
         <section>
-          <h2 className="font-heading text-3xl tracking-tight">Where the November 2026 status came from</h2>
+          <h2 className="font-heading text-3xl tracking-tight">Where the HMRC status came from</h2>
           <p className="mt-3">
-            HMRC’s software finder is an interactive tool, not a page with a stable link. The status lines follow finder checks published in November 2026, including a sole-trader and landlord view dated 14 November 2026 for FreeAgent, Hammock, Landlord Studio, Landlord Vision and Provestor, plus provider pricing pages read in the same period. Prices that a provider states as excluding VAT are shown as “+ VAT”. PaTMa states that its prices include VAT.
+            HMRC’s software finder is an interactive tool. We first read it in November 2026 and read its full list again on 15 December 2026, when it showed 194 products, and we read each provider’s pricing page at the same time. Where a provider page would not show a price, the card says so and keeps its earlier date. Prices that a provider states as excluding VAT are shown as “+ VAT”. PaTMa and Coconut state that their prices include VAT.
           </p>
           <p className="mt-3">
             Before you buy, confirm the product is still listed for your income type and, if you need it, for the final declaration. Start with{" "}

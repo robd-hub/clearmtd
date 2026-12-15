@@ -68,7 +68,7 @@ export function SiteFooter() {
       <div className="border-t border-border">
         <div className="mx-auto max-w-6xl space-y-2 px-4 py-5 text-xs leading-5 text-muted-foreground sm:px-6">
           <p>
-            {siteConfig.disclosure} {siteConfig.verifiedLabel}. Figures are list prices from provider pages and from HMRC software-finder checks published in November 2026. They are not a quote. This is general information, not tax advice. HMRC does not endorse {siteConfig.name}.
+            {siteConfig.disclosure} {siteConfig.verifiedLabel}. Figures are list prices from provider pages and from HMRC software-finder checks, most recently in December 2026. Each software card shows when it was last verified. They are not a quote. This is general information, not tax advice. HMRC does not endorse {siteConfig.name}.
           </p>
           <p>
             © {siteConfig.name}, run by{" "}

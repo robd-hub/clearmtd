@@ -834,34 +834,34 @@ export const segmentPages: LaunchPage[] = [
     eyebrow: "Free with a bank",
     h1: "Free MTD software via UK business bank accounts",
     lede:
-      "Several banks include MTD software with a business account. “Free” usually lasts only as long as the account does, and it does not always include the year-end tax return. The deals below are the ones we could read on the provider or bank pages in November 2026.",
+      "Several banks include MTD software with a business account. “Free” usually lasts only as long as the account does, and it does not always include the year-end tax return. The deals below are the ones we could read on the provider or bank pages on 14 and 15 December 2026, and the HMRC listings are from its software finder on 15 December 2026.",
     sections: [
       {
         heading: "NatWest, RBS, Ulster Bank and Mettle — FreeAgent",
         paragraphs: [
-          "FreeAgent is part of NatWest Group. A business current account with NatWest, Royal Bank of Scotland or Ulster Bank includes one FreeAgent licence for as long as you keep the account. Mettle includes it if you make at least one transaction a month; miss that and a subscription is charged while you still use the software. Optional add-ons, including unlimited Smart Capture above 10 items a month, can still cost £5 + VAT.",
+          "FreeAgent is part of NatWest Group. A business current account with NatWest, Royal Bank of Scotland or Ulster Bank includes one FreeAgent licence for as long as you keep the account. Mettle includes it if you make at least one transaction a month; miss that and a subscription is charged while you still use the software. Optional add-ons, including unlimited Smart Capture above 10 items a month, can still cost £5 + VAT a month.",
           "The free licence is the full product: quarterly updates and the final declaration, for sole traders or for an unincorporated landlord. It is one licence per business account. A person with both a trade and a rental needs two FreeAgent accounts, so one free bank account does not cover both streams. Paid prices, if you do not want the bank, are £19 + VAT a month for sole traders and £10 + VAT a month for landlords.",
         ],
       },
       {
         heading: "Zempler — Coconut for two years",
         paragraphs: [
-          "New Zempler customers who apply inside Coconut, connect the account and pay money in within seven days can get Coconut free for two years. Coconut values that at up to £238. The 14-day Coconut trial does not include MTD submissions, but the Zempler offer does.",
-          "After the offer, MTD Filing is £129.99 a year, or up to £21.99 a month if billed monthly, including the annual submission. The pages do not say clearly whether VAT is extra. This is a new-customer deal, not a permanent perk of an existing Zempler account.",
+          "New Zempler customers who apply inside Coconut, pay money in and connect the account can get Coconut free for two years. Coconut values that at up to £238.",
+          "After the offer, MTD Filing is £129.99 a year, or £12.99 a month, including the annual submission. Coconut’s pricing page says its prices include VAT. This is a new-customer deal, not a permanent perk of an existing Zempler account.",
         ],
       },
       {
         heading: "Monzo and Lloyds",
         paragraphs: [
-          "Monzo includes its MTD tools with a Monzo Business account, which has a free plan. On 29 November 2026 HMRC’s finder listed Monzo for quarterly updates and the tax return, for sole traders and UK property.",
+          "Monzo includes its MTD tools with a Monzo Business account, which has a free plan. On 15 December 2026 HMRC’s finder listed Monzo for quarterly updates and the tax return, for sole traders and UK property.",
           "Lloyds includes its MTD software free for Lloyds business customers. The account has no monthly fee for the first year, then £10 a month. HMRC’s finder listed Lloyds Bank for quarterly updates only, so plan a second product for the tax return.",
         ],
       },
       {
         heading: "Tide and Starling",
         paragraphs: [
-          "Tide lists free Making Tax Digital tools on every plan, including Lite with no plan fee. HMRC’s finder lists Tide Accounting for sole traders only, and for quarterly updates only. Tide’s own page says it helps you submit the final declaration, but until HMRC lists it, plan a second product for the tax return. Tide’s pages exclude Construction Industry Scheme sole traders.",
-          "Starling includes Accounting Essentials with a business account and is listed for sole traders and UK property. On 29 November 2026 Starling’s page still said end-of-year declarations are coming soon, and HMRC listed it for quarterly updates only. Keep a second route for the final declaration.",
+          "Tide lists free Making Tax Digital tools on every plan, including Lite with no plan fee. HMRC’s finder lists Tide Accounting for sole traders only, and for quarterly updates only. Tide’s own page says it helps you submit the final declaration, but until HMRC lists it, plan a second product for the tax return. A review of Tide’s pages in October 2026 said the free tools exclude Construction Industry Scheme sole traders; we could not find that line on Tide’s pages in December, so ask Tide if it applies to you.",
+          "Starling includes Accounting Essentials with its sole trader account and is listed for sole traders and UK property. On 15 December 2026 Starling’s page still said end-of-year declarations are coming soon, and HMRC listed it for quarterly updates only. Keep a second route for the final declaration.",
         ],
       },
       {
@@ -875,7 +875,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "Which UK banks include free MTD software?",
         answer:
-          "NatWest, Royal Bank of Scotland, Ulster Bank and Mettle include FreeAgent. Mettle requires at least one transaction a month. New Zempler customers can get Coconut free for two years if they open the account through Coconut and deposit within seven days. Monzo, Lloyds, Tide and Starling include their own tools with a business account.",
+          "NatWest, Royal Bank of Scotland, Ulster Bank and Mettle include FreeAgent. Mettle requires at least one transaction a month. New Zempler customers can get Coconut free for two years if they open the account through Coconut, pay money in and connect it. Monzo, Lloyds, Tide and Starling include their own tools with a business account.",
       },
       {
         question: "Is the free FreeAgent account the full product?",
@@ -885,7 +885,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "Does free bank software file the tax return?",
         answer:
-          "FreeAgent and Monzo do. Coconut’s Zempler offer includes the MTD features that the trial withholds, including submissions. On 29 November 2026 HMRC listed Lloyds, Tide and Starling for quarterly updates only, and Starling’s year-end return was still “coming soon”.",
+          "FreeAgent and Monzo do. Coconut’s MTD Filing plan, which the Zempler offer covers, includes the annual submission. On 15 December 2026 HMRC listed Lloyds, Tide and Starling for quarterly updates only, and Starling’s year-end return was still “coming soon”.",
       },
       {
         question: "What happens if I close the account?",
@@ -1106,7 +1106,7 @@ export const segmentPages: LaunchPage[] = [
         ],
         bullets: [
           "PaTMa: £0 for one rental unit. Accounts, which PaTMa calls its MTD-focused plan, is £9 a month with unlimited units. In November 2026 HMRC showed PaTMa’s tax return as intended, not available.",
-          "Landlord Studio MTD Go: £0 a month for up to three units, then £5 per MTD submission, so four quarterly updates cost £20 a year. HMRC listed it for quarterly updates only on 14 November 2026.",
+          "Landlord Studio MTD Go: £0 a month for up to three units, then £5 + VAT per MTD submission, so four quarterly updates cost £20 + VAT a year. HMRC listed it for quarterly updates only on 14 November 2026, and again on 15 December 2026.",
           "GetGround Basic: £0. HMRC listed it for quarterly updates only on 29 November 2026, and GetGround says you still file the year-end return yourself.",
           "Clear Books, Pandle, Zoho Books and Sage Sole Trader each have a £0 plan, and HMRC lists each product for quarterly updates and the tax return. QuickFile’s bookkeeping is free, but filing needs its £60 + VAT a year Power User plan. Free plans have limits. Check them on the provider’s pricing page before you rely on one.",
           "flonancial: £0 for quarterly updates and the tax return, for straightforward cases under £90,000 a year before expenses. It is a spreadsheet bridge, so your spreadsheet stays the record.",
@@ -1132,7 +1132,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "What is the cheapest MTD software for one rental property?",
         answer:
-          "Several plans are £0. PaTMa is free for one unit, GetGround Basic is free, and Landlord Studio MTD Go is £0 a month plus £5 per submission. In November 2026 HMRC listed all three for quarterly updates only. Clear Books, Pandle, Zoho Books and Sage Sole Trader have £0 plans and are listed for the tax return too, and flonancial is a free bridge that files both.",
+          "Several plans are £0. PaTMa is free for one unit, GetGround Basic is free, and Landlord Studio MTD Go is £0 a month plus £5 + VAT per submission. In November 2026 HMRC listed all three for quarterly updates only. Clear Books, Pandle, Zoho Books and Sage Sole Trader have £0 plans and are listed for the tax return too, and flonancial is a free bridge that files both.",
       },
       {
         question: "Do I need MTD software if I only have one buy-to-let?",
@@ -1425,7 +1425,7 @@ export const comparisonPages: ComparisonPage[] = [
       "Both cover sole traders and UK property, and both can file the year-end submission on their main MTD plan. FreeAgent is the permanent bank perk. Coconut is the simpler app with a two-year Zempler offer and a spreadsheet bridge.",
     paragraphs: [
       "FreeAgent’s sole trader price is £19 + VAT a month or £190 + VAT a year. The unincorporated landlord price is £10 + VAT a month or £100 + VAT a year. It is £0 with NatWest, RBS or Ulster Bank for as long as you keep the account, or with Mettle if you transact monthly. One income stream needs one account. There is no bridging and no foreign-property listing in the checks we used.",
-      "Coconut MTD Filing is £129.99 a year, or up to £21.99 a month billed monthly (the pricing page does not label the two figures clearly), and includes quarterly updates and the annual submission. Whether VAT is added is not stated clearly. Bridging is £49.99 a year, with the year-end declaration shown as a £49.99 add-on on the pricing page and described as included in a help article from 23 September 2026. New Zempler customers can get two years free if they open the account through Coconut and deposit within seven days.",
+      "Coconut MTD Filing is £129.99 a year, or £12.99 a month, and includes quarterly updates and the annual submission. Coconut’s pricing page says its prices include VAT. Bridging is £49.99 a year, and the year-end declaration is a £49.99 add-on on that plan. New Zempler customers can get two years free if they open the account through Coconut, pay money in and connect it. Checked 15 December 2026.",
       "Neither link on this page is an affiliate link. The order of the two cards follows the same year-end-then-price rule as the rest of the finder.",
     ],
     pick: [
@@ -1443,7 +1443,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Is FreeAgent or Coconut cheaper?",
         answer:
-          "For a sole trader paying the published price, Coconut MTD Filing at £129.99 a year (about £10.83 a month) is below FreeAgent’s £19 + VAT a month. FreeAgent is £0 with a qualifying NatWest Group or Mettle account, which beats both paid prices for as long as the account qualifies. Coconut can be £0 for two years with a new Zempler account. Landlord-only FreeAgent is £10 + VAT a month.",
+          "For a sole trader paying the published price, Coconut MTD Filing at £129.99 a year including VAT (about £10.83 a month) is below FreeAgent’s £19 + VAT a month. FreeAgent is £0 with a qualifying NatWest Group or Mettle account, which beats both paid prices for as long as the account qualifies. Coconut can be £0 for two years with a new Zempler account. Landlord-only FreeAgent is £10 + VAT a month.",
       },
       {
         question: "Do both file the final declaration?",
@@ -1553,7 +1553,7 @@ export const comparisonPages: ComparisonPage[] = [
       "Landlord Studio is the cheaper way to send UK quarterly updates. Landlord Vision is the property-management product HMRC has listed for the tax return and for sole traders. Both were listed for foreign property. The price gap is the point of the comparison.",
     paragraphs: [
       "Landlord Vision prices by active tenancies and says every plan includes MTD submissions at no extra fee. Starter has been displayed as £19.97 and as £21.97 before VAT. A 1 November 2026 reading of the page took £21.97 + VAT. It was not listed as bridging software. There is a two-week trial.",
-      "Landlord Studio MTD Go is £0 up to three units and £5 per submission. Pro is £12 + VAT a month billed annually. It was listed as bridging, for UK property, quarterly updates only, on 14 November 2026.",
+      "Landlord Studio MTD Go is £0 up to three units and £5 + VAT per submission. Pro is £12 + VAT a month billed annually. It was listed as bridging, for UK property, quarterly updates only, on 14 November 2026.",
       "Pay for Vision if the return or the trade has to live in the property software. Stay with Studio if the portfolio is small and the tax return has another home.",
     ],
     pick: [
@@ -1873,7 +1873,7 @@ export const comparisonPages: ComparisonPage[] = [
       "Both banks include MTD tools at no extra cost with a business account. On 29 November 2026 HMRC listed both for quarterly updates only, not the tax return, so you need a second product for the final declaration. Starling also covers UK property income. Tide is for sole traders only.",
     paragraphs: [
       "Tide lists free MTD tools on every plan, including Lite, which has no plan fee. Paid plans start at £12.49 a month if you want the wider banking package. “Tide Accounting” as a named product sits on the Pro plan at £27.49 a month, separately from the free MTD tools, so confirm which one you are being offered.",
-      "Starling includes its accounting tools, Accounting Essentials, with a Starling business account. No separate software price was published in the sources we checked.",
+      "Starling includes its accounting tools, Accounting Essentials, free with its sole trader account (checked 15 December 2026). No separate software price is published.",
       "Neither was listed for the tax return. Tide’s MTD page says the app helps you submit the final declaration, and Starling’s page said end-of-year declarations are coming soon, but until HMRC lists them, plan to file the return with another recognised product. Neither was listed for foreign property or as bridging software.",
     ],
     pick: [
@@ -2119,7 +2119,7 @@ export const comparisonPages: ComparisonPage[] = [
       "Both banks include MTD tools with a business account at no extra charge. The big difference is the year-end tax return: HMRC listed Monzo for it and Starling for quarterly updates only.",
     paragraphs: [
       "Monzo includes its MTD tools with a Monzo Business account, which has a free plan. Paid Pro and Team plans start at £9 a month if you want the extra banking features. On 29 November 2026 HMRC’s finder listed Monzo for digital records, quarterly updates and the tax return, for sole traders and UK property. Monzo says its MTD tool is built on Sage’s technology.",
-      "Starling includes Accounting Essentials with a Starling business account. No separate software price was published in the checks we used. On 29 November 2026 HMRC’s finder listed Starling for digital records and quarterly updates, for sole traders and UK property, and Starling’s own page said end-of-year declarations are coming soon. Plan to file the tax return with a second recognised product.",
+      "Starling includes Accounting Essentials free with its sole trader account (checked 15 December 2026). No separate software price is published. On 29 November 2026 HMRC’s finder listed Starling for digital records and quarterly updates, for sole traders and UK property, and Starling’s own page said end-of-year declarations are coming soon. Plan to file the tax return with a second recognised product.",
       "Neither was listed for foreign property or as bridging software. Both are free only while you bank with them.",
     ],
     pick: [
@@ -2234,11 +2234,11 @@ export const comparisonPages: ComparisonPage[] = [
       "Coconut vs Taxfix for MTD: both list the tax return and bridging. Taxfix is from £4.99 a month inc. VAT and covers foreign property; Coconut is from £129.99 a year.",
     h1: "Coconut vs Taxfix",
     lede:
-      "Both are simple apps for sole traders and landlords, listed for quarterly updates and the tax return, and both can bridge a spreadsheet. Taxfix was also listed for foreign property. Coconut has a two-year deal with Zempler.",
+      "Both are simple apps for sole traders and landlords, listed for quarterly updates and the tax return, and both can bridge a spreadsheet. Both were listed for foreign property on HMRC’s finder on 15 December 2026. Coconut has a two-year deal with Zempler.",
     paragraphs: [
-      "Coconut MTD Filing is from £129.99 a year and includes quarterly updates and the annual submission. Its pricing page also shows £12.99 and £21.99 a month without saying clearly which is which, and does not say clearly whether VAT is added, so check the price at checkout. MTD Bridging is £49.99 a year. New Zempler customers who open the account through Coconut can get Coconut free for 2 years. Coconut describes MTD Filing as HMRC-recognised for sole traders and landlords.",
+      "Coconut MTD Filing is £129.99 a year, or £12.99 a month, including VAT, and includes quarterly updates and the annual submission. MTD Bridging is £49.99 a year. New Zempler customers who open the account through Coconut can get Coconut free for 2 years. Coconut describes MTD Filing as HMRC-recognised for sole traders and landlords.",
       "Taxfix says MTD starts at £4.99 a month including VAT, with the first 3 months free. HMRC’s finder on 29 November 2026 listed Taxfix for digital records and bridging, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
-      "Foreign property was not part of the Coconut listing we relied on.",
+      "HMRC’s finder on 15 December 2026 listed Coconut for foreign property too, alongside sole traders and UK property.",
     ],
     pick: [
       {
@@ -2265,7 +2265,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Which covers foreign property?",
         answer:
-          "Taxfix was listed for foreign property on HMRC’s finder on 29 November 2026. Foreign property was not part of the Coconut listing we relied on.",
+          "Both. HMRC’s finder listed Taxfix for foreign property on 29 November 2026, and listed Coconut for it on 15 December 2026.",
       },
     ],
     related: [
@@ -2295,7 +2295,7 @@ export const comparisonPages: ComparisonPage[] = [
     lede:
       "Both are big accounting brands, and HMRC lists both for quarterly updates and the tax return, for sole traders, UK property and foreign property. Zoho has a free plan and was listed as bridging software. Xero was not.",
     paragraphs: [
-      "Zoho’s Free plan is £0 and lists MTD for Income Tax for sole traders and landlords. Paid plans start at £10 a month billed annually, or £12 a month billed monthly. The pricing page does not say whether VAT is included, and add-ons are not available on the Free plan. HMRC’s finder on 29 November 2026 listed Zoho for digital records and bridging, quarterly updates and the tax return.",
+      "Zoho’s Free plan is £0 and lists MTD for Income Tax for sole traders and landlords. Paid plans start at £10 + VAT a month billed annually, or £12 + VAT a month billed monthly (Zoho says its prices exclude VAT, checked 15 December 2026). Add-ons are not available on the Free plan. HMRC’s finder on 29 November 2026 listed Zoho for digital records and bridging, quarterly updates and the tax return.",
       "Xero Simple is £0.70 + VAT a month for six months, then £7 + VAT a month, for businesses that are not VAT registered, with up to 10 invoices or quotes a month. VAT-registered businesses need Ignite at £18 + VAT a month. There is no free plan. Xero says you can report several income sources inside one subscription.",
       "Zoho is a large general business suite, so expect more settings than a simple tax app. Check the Free plan limits on Zoho’s pricing page.",
     ],

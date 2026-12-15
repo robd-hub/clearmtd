@@ -27,7 +27,7 @@ export type BankAccount = {
   deal: BankDeal;
 };
 
-const CHECKED = "9 December 2026";
+const CHECKED = "15 December 2026";
 
 const freeAgentSource = {
   label: "FreeAgent: free with a business account",
@@ -82,7 +82,7 @@ export const bankAccounts: BankAccount[] = [
         label: "Monzo: Making Tax Digital",
         url: "https://monzo.com/business-banking/features/making-tax-digital",
       },
-      checked: CHECKED,
+      checked: "14 December 2026",
     },
   },
   {
@@ -94,7 +94,7 @@ export const bankAccounts: BankAccount[] = [
       summary: "Lloyds includes its MTD software with a Lloyds Business Account, at no extra cost.",
       conditions: [
         "The account itself has no fee for the first year if it is your first Lloyds business account, then £10 a month.",
-        "HMRC’s finder listed Lloyds for quarterly updates only on 29 November 2026.",
+        "HMRC’s finder listed Lloyds for quarterly updates only on 15 December 2026.",
       ],
       source: {
         label: "Lloyds Bank: Making Tax Digital",
@@ -111,10 +111,10 @@ export const bankAccounts: BankAccount[] = [
       kind: "while-you-bank",
       summary: "Tide builds free MTD features into its free business bank account.",
       conditions: [
-        "Tide says it helps you submit the final declaration, but HMRC’s finder listed it for quarterly updates only on 29 November 2026.",
+        "Tide says it helps you submit the final declaration, but HMRC’s finder listed it for quarterly updates only on 15 December 2026.",
       ],
       source: { label: "Tide: Making Tax Digital", url: "https://www.tide.co/making-tax-digital/" },
-      checked: CHECKED,
+      checked: "14 December 2026",
     },
   },
   {
