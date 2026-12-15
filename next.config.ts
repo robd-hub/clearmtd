@@ -28,7 +28,12 @@ const nextConfig: NextConfig = {
       { source: "/for-accountants", destination: "/embed", permanent: true },
       { source: "/for-letting-agents", destination: "/embed", permanent: true },
     ];
-    return [...hostRedirects, ...providerRedirects, ...shortLinks];
+    // Pages taken down. Send old links somewhere useful.
+    const removedPages = [
+      // The tool waiting list, removed 15 December 2026 when the own-tool idea was dropped.
+      { source: "/waiting-list", destination: "/", permanent: true },
+    ];
+    return [...hostRedirects, ...providerRedirects, ...shortLinks, ...removedPages];
   },
   partialPrefetching: true,
   turbopack: {

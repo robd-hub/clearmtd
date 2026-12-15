@@ -185,7 +185,6 @@ const filePages = {
   "/take-home-pay-calculator": ["src/app/take-home-pay-calculator/page.tsx"],
   "/what-to-charge-calculator": ["src/app/what-to-charge-calculator/page.tsx"],
   "/quarterly-totals-template": ["src/app/quarterly-totals-template/page.tsx"],
-  "/waiting-list": ["src/app/waiting-list/page.tsx"],
   "/embed": ["src/app/embed/page.tsx"],
   "/how-we-test": ["src/app/how-we-test/page.tsx"],
   "/badger-score": ["src/app/badger-score/page.tsx"],

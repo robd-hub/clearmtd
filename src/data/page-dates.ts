@@ -66,8 +66,8 @@ export const pageDates: Record<string, PageDate> = {
   "/making-tax-digital-for-sole-traders": { published: "2026-12-09", updated: "2026-12-09" },
   "/mtd-bridging-software-for-spreadsheets": { published: "2026-11-26", updated: "2026-12-09" },
   "/mtd-software-with-year-end-filing": { published: "2026-11-26", updated: "2026-11-30" },
-  "/privacy": { published: "2026-11-28", updated: "2026-11-30" },
-  "/quarterly-totals-template": { published: "2026-11-30", updated: "2026-12-12" },
+  "/privacy": { published: "2026-11-28", updated: "2026-12-15" },
+  "/quarterly-totals-template": { published: "2026-11-30", updated: "2026-12-15" },
   "/software": { published: "2026-11-30", updated: "2026-12-12" },
   "/software/123-sheets": { published: "2026-11-26", updated: "2026-12-12" },
   "/software/anna": { published: "2026-11-29", updated: "2026-12-12" },
@@ -96,6 +96,5 @@ export const pageDates: Record<string, PageDate> = {
   "/software/zoho-books": { published: "2026-11-29", updated: "2026-12-12" },
   "/take-home-pay-calculator": { published: "2026-12-09", updated: "2026-12-12" },
   "/terms": { published: "2026-11-28", updated: "2026-12-05" },
-  "/waiting-list": { published: "2026-11-30", updated: "2026-11-30" },
   "/what-to-charge-calculator": { published: "2026-12-09", updated: "2026-12-12" },
 };

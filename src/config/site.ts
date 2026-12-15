@@ -68,33 +68,6 @@ export const siteConfig = {
     sameAs: ["https://www.designimp.com/about"],
   },
   /**
-   * Waiting list for a possible MTDbadger filing tool, shown on /waiting-list.
-   *
-   * The form is a plain HTML form that posts straight to an email list
-   * service, so the site stays static and sets no cookies. It is built for
-   * Buttondown, using the account username in `buttondownUsername`.
-   * While `formOn` is false, `formAction` is empty and the page asks people
-   * to email `contactEmail` instead, and the privacy page describes that.
-   *
-   * To turn the form on, set `formOn` to true. Before you do: pay the ICO
-   * data protection fee (and add the reference to `legal.icoRegistration`),
-   * and check `provider` and `providerPrivacyUrl` below, which the privacy
-   * page shows. If the Buttondown username changes, update it here.
-   */
-  waitlist: {
-    formOn: false,
-    buttondownUsername: "MTDbadger",
-    get formAction(): string {
-      return this.formOn && this.buttondownUsername
-        ? `https://buttondown.com/api/emails/embed-subscribe/${this.buttondownUsername}`
-        : "";
-    },
-    /** The email list service, as named on the privacy page. */
-    provider: "Buttondown",
-    /** That service's own privacy notice. */
-    providerPrivacyUrl: "https://buttondown.com/legal/privacy",
-  },
-  /**
    * Site-ownership meta tags that affiliate networks ask for, rendered in the
    * <head> of every page. Key = meta name, value = content.
    */
