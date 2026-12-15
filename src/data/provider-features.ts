@@ -537,7 +537,7 @@ export const providerFeatureSets: Record<string, ProviderFeatureSet> = {
     cis: {
       status: "no",
       note: "HMRC’s software finder lists the Construction Industry Scheme as not included.",
-      source: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details/GetGround",
+      source: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3234",
     },
   },
 };
