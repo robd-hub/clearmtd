@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { CalendarClock, Check, ChevronDown, ExternalLink, ThumbsUp, TriangleExclamationPoint } from "lucide-react";
 import { useCompare } from "@/components/compare-context";
@@ -33,9 +34,12 @@ function monogram(name: string) {
 export function ProviderCard({
   provider,
   showProfileLink = true,
+  collapseOnPhone = true,
 }: {
   provider: Provider;
   showProfileLink?: boolean;
+  /** Fold the details behind a "Show details" button on phones (lists of cards). */
+  collapseOnPhone?: boolean;
 }) {
   const { has, toggle, ids } = useCompare();
   const selected = has(provider.id);
@@ -46,6 +50,8 @@ export function ProviderCard({
   const full = ids.length >= 3 && !selected;
   const outbound = getOutboundUrl(provider.id, provider.url);
   const affiliate = isAffiliateLink(provider.id);
+  const [open, setOpen] = useState(false);
+  const detailsId = `card-details-${provider.id}`;
 
   return (
     <article
@@ -126,68 +132,85 @@ export function ProviderCard({
       ) : null}
 
       <FeatureBadges provider={provider} className="mt-3" />
-      <DayToDayFeatures id={provider.id} className="mt-2" />
       {provider.priceVerified === "check" ? (
         <p className="mt-2 text-xs text-muted-foreground">Pricing varies: check the provider’s site.</p>
       ) : null}
+      {/* On phones the rest of the card folds away behind "Show details". It
+          stays in the page (only hidden with CSS) so search engines still see it. */}
+      <div id={detailsId} className={open || !collapseOnPhone ? undefined : "max-sm:hidden"}>
+        <DayToDayFeatures id={provider.id} className="mt-2" />
 
-      <dl className="mt-5 grid gap-3 text-[0.9375rem] leading-6">
-        <div className="rounded-lg bg-good-soft/70 px-4 py-3">
-          <dt className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-primary uppercase">
-            <ThumbsUp aria-hidden className="size-3.5" />
-            Best for
-          </dt>
-          <dd className="mt-1 text-foreground">{provider.bestFor}</dd>
-        </div>
-        <div className="rounded-lg bg-warning-soft px-4 py-3">
-          <dt className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-warning uppercase">
-            <TriangleExclamationPoint aria-hidden className="size-3.5" />
-            Watch out for
-          </dt>
-          <dd className="mt-1 text-foreground">{provider.watchOut}</dd>
-        </div>
-      </dl>
+        <dl className="mt-5 grid gap-3 text-[0.9375rem] leading-6">
+          <div className="rounded-lg bg-good-soft/70 px-4 py-3">
+            <dt className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-primary uppercase">
+              <ThumbsUp aria-hidden className="size-3.5" />
+              Best for
+            </dt>
+            <dd className="mt-1 text-foreground">{provider.bestFor}</dd>
+          </div>
+          <div className="rounded-lg bg-warning-soft px-4 py-3">
+            <dt className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-warning uppercase">
+              <TriangleExclamationPoint aria-hidden className="size-3.5" />
+              Watch out for
+            </dt>
+            <dd className="mt-1 text-foreground">{provider.watchOut}</dd>
+          </div>
+        </dl>
 
-      {provider.bankOffer ? (
-        <p className="mt-4 text-sm leading-6 text-foreground">
-          <span className="font-semibold">Free via a bank. </span>
-          {provider.bankOffer}
-        </p>
+        {provider.bankOffer ? (
+          <p className="mt-4 text-sm leading-6 text-foreground">
+            <span className="font-semibold">Free via a bank. </span>
+            {provider.bankOffer}
+          </p>
+        ) : null}
+
+        <details className="group mt-4 rounded-lg border border-border text-sm">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 font-medium text-foreground hover:text-primary [&::-webkit-details-marker]:hidden">
+            {provider.established
+              ? "Price details, features, HMRC listing, history and sources"
+              : "Price details, features, HMRC listing and sources"}
+            <ChevronDown aria-hidden className="size-4 shrink-0 transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="space-y-3 border-t border-border px-4 py-3 leading-6 text-muted-foreground">
+            <p>{provider.priceDetail}</p>
+            <p>{provider.hmrc}</p>
+            {provider.established ? <p>{provider.established.detail}</p> : null}
+            <DayToDayFeatureDetails id={provider.id} />
+            <ul className="space-y-1">
+              {[
+                ...provider.sources,
+                ...featureSources(provider.id).filter(
+                  (extra) => !provider.sources.some((source) => source.url === extra.url),
+                ),
+              ].map((source) => (
+                <li key={source.url}>
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-border underline-offset-4 hover:text-primary"
+                  >
+                    {source.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      {collapseOnPhone ? (
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={detailsId}
+          onClick={() => setOpen((value) => !value)}
+          className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-foreground hover:text-primary sm:hidden"
+        >
+          {open ? "Hide details" : "Show details"}
+          <ChevronDown aria-hidden className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} />
+        </button>
       ) : null}
-
-      <details className="group mt-4 rounded-lg border border-border text-sm">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 font-medium text-foreground hover:text-primary [&::-webkit-details-marker]:hidden">
-          {provider.established
-            ? "Price details, features, HMRC listing, history and sources"
-            : "Price details, features, HMRC listing and sources"}
-          <ChevronDown aria-hidden className="size-4 shrink-0 transition-transform group-open:rotate-180" />
-        </summary>
-        <div className="space-y-3 border-t border-border px-4 py-3 leading-6 text-muted-foreground">
-          <p>{provider.priceDetail}</p>
-          <p>{provider.hmrc}</p>
-          {provider.established ? <p>{provider.established.detail}</p> : null}
-          <DayToDayFeatureDetails id={provider.id} />
-          <ul className="space-y-1">
-            {[
-              ...provider.sources,
-              ...featureSources(provider.id).filter(
-                (extra) => !provider.sources.some((source) => source.url === extra.url),
-              ),
-            ].map((source) => (
-              <li key={source.url}>
-                <a
-                  href={source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-border underline-offset-4 hover:text-primary"
-                >
-                  {source.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </details>
 
       <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
         <Button

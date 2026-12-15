@@ -3,6 +3,7 @@ import { getBadgerTest, rankingScore, testKindLabel } from "@/data/badger-tests"
 import { profilePath } from "@/data/provider-profiles";
 import { audienceLabel, yearEndLabel } from "@/data/providers";
 import { defaultFilters, filterProviders } from "@/lib/filters";
+import { ScrollTable } from "@/components/scroll-table";
 
 /**
  * The top of the Recommended list as a plain table, so the answer is on the
@@ -16,7 +17,7 @@ export function BestSoftwareTable({ size, className }: { size: number; className
       <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
         In Recommended order. Prices are ongoing list prices, as on each tool’s card, not introductory offers.
       </p>
-      <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+      <ScrollTable className="mt-4">
         <table className="w-full min-w-[44rem] text-left text-sm">
           <thead className="bg-muted/50 text-xs tracking-wide text-muted-foreground uppercase">
             <tr>
@@ -59,7 +60,7 @@ export function BestSoftwareTable({ size, className }: { size: number; className
             })}
           </tbody>
         </table>
-      </div>
+      </ScrollTable>
     </section>
   );
 }

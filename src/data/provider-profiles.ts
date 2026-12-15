@@ -32,7 +32,7 @@ export function yearEndSentence(provider: Provider) {
 
 /** Short form for meta descriptions, which search results cut off. */
 function yearEndShort(provider: Provider) {
-  if (provider.yearEnd === "yes") return "Listed for quarterly updates and the tax return";
+  if (provider.yearEnd === "yes") return "Listed for updates and the tax return";
   if (provider.yearEnd === "quarterly-only") return "Quarterly updates only";
   return "Year-end filing not confirmed";
 }
@@ -40,7 +40,7 @@ function yearEndShort(provider: Provider) {
 export function profileMeta(provider: Provider) {
   return {
     title: `${provider.name} for MTD: Price and HMRC Status`,
-    description: `${provider.name} for MTD: ${provider.priceLabel}. ${yearEndShort(provider)}. For ${audiencePhrase(provider)}. Last verified ${lastVerifiedLabel(provider)}.`,
+    description: `${provider.name} for MTD: ${provider.priceLabel}. ${yearEndShort(provider)}. For ${audiencePhrase(provider)}. Checked ${lastVerifiedLabel(provider)}.`,
   };
 }
 

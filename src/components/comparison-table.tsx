@@ -6,6 +6,7 @@ import {
 } from "@/data/providers";
 import { featureOptions, featureStatusLabel, getFeatureSet } from "@/data/provider-features";
 import { getOutboundUrl, isAffiliateLink, outboundRel } from "@/lib/links";
+import { ScrollTable } from "@/components/scroll-table";
 
 export function ComparisonTable({ ids }: { ids: string[] }) {
   const rows = ids.map((id) => getProvider(id));
@@ -61,7 +62,7 @@ export function ComparisonTable({ ids }: { ids: string[] }) {
   ];
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-border bg-card">
+    <ScrollTable surface="card">
       <table className="w-full min-w-[44rem] border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-border">
@@ -121,6 +122,6 @@ export function ComparisonTable({ ids }: { ids: string[] }) {
           </tr>
         </tbody>
       </table>
-    </div>
+    </ScrollTable>
   );
 }
