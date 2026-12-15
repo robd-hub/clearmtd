@@ -40,7 +40,7 @@ export default async function OgImage() {
           Independent UK guide to MTD software
         </div>
         <div style={{ display: "flex", fontSize: 28, color: "#0e4f46" }}>
-          HMRC status and pricing verified Nov 2026
+          HMRC status and pricing verified Dec 2026
         </div>
       </div>
     ),
