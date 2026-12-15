@@ -14,6 +14,7 @@ import { badgerPicks } from "@/lib/picks";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
 import { KeepReading } from "@/components/keep-reading";
 import { keepReading } from "@/data/hubs";
+import { ScrollTable } from "@/components/scroll-table";
 
 const title = "How MTDbadger tests and ranks MTD software";
 const description =
@@ -204,7 +205,7 @@ export default function HowWeTestPage() {
 
       <section className="mt-10">
         <h2 className="font-heading text-3xl tracking-tight">The shortlist, as recorded</h2>
-        <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+        <ScrollTable className="mt-4">
           <table className="w-full min-w-[36rem] text-left text-sm">
             <thead>
               <tr className="border-b border-border bg-card">
@@ -223,7 +224,7 @@ export default function HowWeTestPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
       </section>
 
       <section className="mt-10">

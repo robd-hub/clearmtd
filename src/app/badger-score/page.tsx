@@ -18,10 +18,11 @@ import { videoForPath } from "@/data/videos";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
 import { KeepReading } from "@/components/keep-reading";
 import { keepReading } from "@/data/hubs";
+import { ScrollTable } from "@/components/scroll-table";
 
 const title = "How the Badger Score works";
 const description =
-  "The Badger Score explained: seven criteria, how each is marked out of 5, how marks become a score out of 100, and how software providers can send corrections.";
+  "The Badger Score explained: seven criteria, each marked out of 5, how marks become a score out of 100, and how software providers can send corrections.";
 
 export const metadata: Metadata = pageMeta({ title, description, path: "/badger-score" });
 
@@ -122,7 +123,7 @@ export default function BadgerScorePage() {
 
         <section>
           <h2 className="font-heading text-3xl tracking-tight">The seven criteria</h2>
-          <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+          <ScrollTable className="mt-4">
             <table className="w-full min-w-[36rem] text-left text-sm">
               <thead>
                 <tr className="border-b border-border bg-card">
@@ -141,7 +142,7 @@ export default function BadgerScorePage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollTable>
         </section>
 
         <section>

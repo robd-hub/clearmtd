@@ -310,7 +310,7 @@ export default async function SoftwareProfilePage({
         </div>
 
         <aside className="lg:self-start lg:pt-14">
-          <ProviderCard provider={provider} showProfileLink={false} />
+          <ProviderCard provider={provider} showProfileLink={false} collapseOnPhone={false} />
         </aside>
       </div>
 

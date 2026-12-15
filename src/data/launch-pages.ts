@@ -205,7 +205,7 @@ const fhlPaper =
 export const audiencePages: LaunchPage[] = [
   {
     path: "/making-tax-digital-for-sole-traders",
-    title: "Making Tax Digital for Sole Traders, in Plain English",
+    title: "Making Tax Digital for Sole Traders, Explained",
     description:
       "MTD for Income Tax in sole trader terms: what counts as qualifying income, and what to record for invoices, expenses and mileage. Checked on GOV.UK.",
     eyebrow: "Sole traders",
@@ -334,9 +334,9 @@ export const audiencePages: LaunchPage[] = [
   },
   {
     path: "/making-tax-digital-for-landlords",
-    title: "Making Tax Digital for Landlords, in Plain English",
+    title: "Making Tax Digital for Landlords, Explained",
     description:
-      "MTD for Income Tax for landlords: what counts as qualifying income, what to record for rent and costs, joint ownership and mortgage interest. Checked on GOV.UK.",
+      "MTD for Income Tax for landlords: what counts as qualifying income, what to record for rent and costs, joint ownership and mortgage interest, from GOV.UK.",
     eyebrow: "Landlords",
     h1: "Making Tax Digital for landlords, in plain English",
     lede:
@@ -667,7 +667,7 @@ export const segmentPages: LaunchPage[] = [
     path: "/best-mtd-software-for-sole-traders",
     title: "Best MTD Software for Sole Traders & Freelancers",
     description:
-      "HMRC-recognised MTD for Income Tax software for UK sole traders and freelancers, with verified prices, free plans and year-end filing. Updated November 2026.",
+      "HMRC-recognised MTD for Income Tax software for UK sole traders and freelancers, with verified prices, free plans and year-end filing.",
     eyebrow: "Sole traders",
     h1: "Best MTD software for UK sole traders and freelancers",
     lede:
@@ -746,9 +746,9 @@ export const segmentPages: LaunchPage[] = [
   },
   {
     path: "/best-mtd-software-for-landlord-and-sole-trader",
-    title: "Best MTD Software for Sole Trader + Landlord Income",
+    title: "Best MTD Software for Sole Trader and Landlord",
     description:
-      "MTD software for people with both self-employed and rental income. See which tools need two accounts, which cover both in one subscription, and what they cost.",
+      "MTD software for people with self-employed and rental income: which tools need two accounts, which cover both in one subscription, and what they cost.",
     eyebrow: "Mixed income",
     h1: "Best MTD software when you are a landlord and a sole trader",
     lede:
@@ -830,7 +830,7 @@ export const segmentPages: LaunchPage[] = [
     path: "/free-mtd-software-via-uk-banks",
     title: "Free MTD Software via UK Business Bank Accounts",
     description:
-      "Free MTD software with NatWest, RBS, Ulster Bank, Mettle, Zempler, Monzo, Lloyds, Tide and Starling: the conditions, and whether the tax return is included.",
+      "Free MTD software with NatWest, RBS, Ulster Bank, Mettle, Zempler, Monzo, Lloyds, Tide and Starling: the conditions, and if the tax return is included.",
     eyebrow: "Free with a bank",
     h1: "Free MTD software via UK business bank accounts",
     lede:
@@ -1084,7 +1084,7 @@ export const segmentPages: LaunchPage[] = [
   },
   {
     path: "/best-mtd-software-for-small-landlords",
-    title: "Best MTD Software for Landlords with 1–3 Properties",
+    title: "Best MTD Software for 1–3 Property Landlords",
     description:
       "MTD for Income Tax software for landlords with one to three UK properties: free plans, pay-per-submission options, and which tools file the tax return.",
     eyebrow: "1 to 3 properties",
@@ -1995,7 +1995,7 @@ export const comparisonPages: ComparisonPage[] = [
     slug: "xero-vs-sage",
     title: "Xero vs Sage for MTD for Income Tax",
     description:
-      "Xero Simple vs Sage Sole Trader for MTD: both list the tax return and start at £7 + VAT a month, but Sage has a capped free plan and Xero covers foreign property.",
+      "Xero Simple vs Sage Sole Trader for MTD: both list the tax return and start at £7 + VAT a month. Sage has a capped free plan; Xero covers foreign property.",
     h1: "Xero vs Sage",
     lede:
       "HMRC lists both for quarterly updates and the tax return. Both paid plans are £7 + VAT a month. Sage also has a free plan with caps. Xero covers foreign property and several income sources in one subscription.",
@@ -2054,7 +2054,7 @@ export const comparisonPages: ComparisonPage[] = [
     slug: "sage-vs-quickbooks",
     title: "Sage vs QuickBooks for MTD for Income Tax",
     description:
-      "Sage Sole Trader vs QuickBooks Sole Trader Plus for MTD: free or £7 + VAT against £10 + VAT a month, how each handles a second income source, and HMRC status.",
+      "Sage Sole Trader vs QuickBooks Sole Trader Plus for MTD: free or £7 + VAT against £10 + VAT a month, second income sources and HMRC status.",
     h1: "Sage vs QuickBooks",
     lede:
       "HMRC lists both for quarterly updates and the tax return, for sole traders and UK property. Neither covers foreign property or bridging. The difference is the price and the free plan.",
@@ -2113,7 +2113,7 @@ export const comparisonPages: ComparisonPage[] = [
     slug: "monzo-vs-starling",
     title: "Monzo vs Starling for MTD: Free Bank Software",
     description:
-      "Monzo Business vs Starling for MTD: both free with the account, but on 29 Nov 2026 HMRC listed Monzo for the tax return and Starling for quarterly updates only.",
+      "Monzo Business vs Starling for MTD: both free with the account, but in Nov 2026 HMRC listed Monzo for the tax return, Starling for quarterly updates only.",
     h1: "Monzo vs Starling",
     lede:
       "Both banks include MTD tools with a business account at no extra charge. The big difference is the year-end tax return: HMRC listed Monzo for it and Starling for quarterly updates only.",
@@ -2231,7 +2231,7 @@ export const comparisonPages: ComparisonPage[] = [
     slug: "coconut-vs-taxfix",
     title: "Coconut vs Taxfix for MTD for Income Tax",
     description:
-      "Coconut vs Taxfix for MTD: both list the tax return and bridging. Taxfix is from £4.99 a month inc. VAT and covers foreign property; Coconut is from £129.99 a year.",
+      "Coconut vs Taxfix for MTD: both list the tax return and bridging. Taxfix is from £4.99 a month inc. VAT with foreign property; Coconut from £129.99 a year.",
     h1: "Coconut vs Taxfix",
     lede:
       "Both are simple apps for sole traders and landlords, listed for quarterly updates and the tax return, and both can bridge a spreadsheet. Taxfix was also listed for foreign property. Coconut has a two-year deal with Zempler.",
@@ -2350,7 +2350,7 @@ export const comparisonPages: ComparisonPage[] = [
 export const guidePages: LaunchPage[] = [
   {
     path: "/guides/mtd-30000-threshold-april-2027",
-    title: "MTD £30,000 Threshold: April 2027 Start & Checklist",
+    title: "MTD £30,000 Threshold: April 2027 Checklist",
     description:
       "Who starts Making Tax Digital for Income Tax on 6 April 2027, how the £30,000 qualifying-income test works, and what to set up before that date.",
     eyebrow: "6 April 2027",
@@ -2921,7 +2921,7 @@ export const guidePages: LaunchPage[] = [
   },
   {
     path: "/guides/mtd-penalties",
-    title: "MTD Penalties: Points, £200 Fines and Late Payment",
+    title: "MTD Penalties: Points, £200 Fines, Late Payment",
     description:
       "How the new MTD for Income Tax penalties work: one point per missed deadline, £200 at four points, the first-year grace period, and late payment rates.",
     eyebrow: "Penalties",
@@ -3318,7 +3318,7 @@ export const guidePages: LaunchPage[] = [
     path: "/guides/mtd-if-you-use-spreadsheets",
     title: "MTD and Spreadsheets: Can I Keep Using Excel?",
     description:
-      "Yes, you can keep your spreadsheet for MTD for Income Tax. What HMRC says the spreadsheet must hold, why you need bridging software, and the copy-and-paste rule.",
+      "Yes, you can keep your spreadsheet for MTD for Income Tax. What HMRC says it must hold, why you need bridging software, and the copy-and-paste rule.",
     eyebrow: "Common worry",
     h1: "“I already use spreadsheets.” Can I keep them for MTD?",
     lede:
@@ -3403,9 +3403,9 @@ export const guidePages: LaunchPage[] = [
   },
   {
     path: "/guides/mtd-if-you-are-also-employed",
-    title: "MTD If You Are Also Employed: Does Your Salary Count?",
+    title: "MTD If You’re Also Employed: Does Salary Count?",
     description:
-      "Your PAYE salary does not count towards the MTD for Income Tax threshold. Only self-employment and rental income do. What you send, and what HMRC fills in for you.",
+      "Your PAYE salary does not count towards the MTD for Income Tax threshold; only self-employment and rental income do. What you send, and what HMRC fills in.",
     eyebrow: "Common worry",
     h1: "“I’m also employed.” How does MTD work with a job?",
     lede:
@@ -3579,7 +3579,7 @@ export const guidePages: LaunchPage[] = [
   },
   {
     path: "/guides/mtd-missed-quarterly-update",
-    title: "Missed an MTD Quarterly Update? What Happens Next",
+    title: "Missed an MTD Quarterly Update? What to Do",
     description:
       "Missed an MTD quarterly update? Send it soon. No penalty points for late updates in your first year. After that, one point per deadline, and £200 at four.",
     eyebrow: "Common worry",
@@ -3669,7 +3669,7 @@ export const guidePages: LaunchPage[] = [
   },
   {
     path: "/guides/mtd-for-uber-and-taxi-drivers",
-    title: "MTD for Uber, Bolt and Taxi Drivers: What Changes",
+    title: "MTD for Uber, Bolt and Taxi Drivers",
     description:
       "MTD for self-employed taxi, private hire and ride-hailing drivers: fares count before the app’s fee, 2026 to 2027 mileage rates, and what apps tell HMRC.",
     eyebrow: "Trade guide",
@@ -3744,7 +3744,7 @@ export const guidePages: LaunchPage[] = [
   },
   {
     path: "/guides/mtd-for-cis-subcontractors",
-    title: "MTD for CIS Subcontractors and Construction Trades",
+    title: "MTD for CIS Subcontractors and Builders",
     description:
       "MTD for self-employed CIS subcontractors: why pay before CIS deductions counts, how deductions reach your tax return, and software that tracks them.",
     eyebrow: "Trade guide",

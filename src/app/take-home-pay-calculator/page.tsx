@@ -19,6 +19,7 @@ import {
 import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
 import { KeepReading } from "@/components/keep-reading";
 import { keepReading } from "@/data/hubs";
+import { ScrollTable } from "@/components/scroll-table";
 
 const path = "/take-home-pay-calculator";
 
@@ -26,7 +27,7 @@ const description =
   "Estimate your take-home pay as a UK sole trader or landlord for 2026 to 2027, after Income Tax, Class 4 National Insurance and the cost of MTD software.";
 
 export const metadata: Metadata = pageMeta({
-  title: "Sole trader take-home pay calculator 2026 to 2027",
+  title: "Sole trader take-home pay calculator 2026-27",
   description,
   path,
 });
@@ -102,7 +103,7 @@ function bandRows(region: "ruk" | "scotland") {
 
 function RatesTable({ caption, rows }: { caption: string; rows: { name: string; rate: string; range: string }[] }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-border bg-card">
+    <ScrollTable surface="card">
       <table className="w-full min-w-[28rem] text-left text-sm">
         <caption className="p-4 pb-0 text-left font-semibold">{caption}</caption>
         <thead>
@@ -122,7 +123,7 @@ function RatesTable({ caption, rows }: { caption: string; rows: { name: string; 
           ))}
         </tbody>
       </table>
-    </div>
+    </ScrollTable>
   );
 }
 
