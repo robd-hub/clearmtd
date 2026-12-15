@@ -15,6 +15,12 @@ export type ChangeEntry = {
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2026-12-15",
+    kind: "Site",
+    text: "Removed the waiting list for our own filing tool. We have decided not to build one and will stay an independent guide.",
+    href: "/privacy",
+  },
+  {
     date: "2026-12-14",
     kind: "New page",
     text: "Added a Best MTD software page with the top 10 in a table, and guides on connecting your software to HMRC and what MTD costs, checked on GOV.UK on 14 December 2026.",

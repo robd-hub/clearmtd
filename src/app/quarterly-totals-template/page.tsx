@@ -244,11 +244,6 @@ export default function QuarterlyTemplatePage() {
               title: "When do you start?",
               text: "Check your Making Tax Digital start date.",
             },
-            {
-              href: "/waiting-list",
-              title: "Would you use our own tool?",
-              text: "Join the waiting list for a simple MTDbadger filing tool.",
-            },
           ].map((link) => (
             <Link
               key={link.href}
