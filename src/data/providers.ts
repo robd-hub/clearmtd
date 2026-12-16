@@ -128,11 +128,6 @@ export const providers: Provider[] = [
     watchOut:
       "No bank feeds yet: you type transactions in or import a CSV. Support is by email only, with no phone line. Each business is one property, with no separate property list. Bridging has no ownership split, so joint owners enter their own share. It only files under MTD, not the old-style return, and Income Tax deadline reminders are not available yet.",
     hmrc: "HMRC finder, 16 December 2026: My Tax Digital (Free), record-keeping and bridging software, quarterly updates and the tax return, for sole traders, UK property and foreign property. Partner income is listed as in development.",
-    established: {
-      year: 1993,
-      detail:
-        "Companies House shows Open Answers Limited (company 02865597), the company behind it, was incorporated on 25 October 1993. My Tax Digital itself is newer. Checked on 16 December 2026.",
-    },
     sources: [
       { label: "My Tax Digital (checked 16 December 2026)", url: "https://mytaxdigital.co.uk/" },
       {
