@@ -6,7 +6,7 @@
 export type PageDate = { published: string; updated: string };
 
 export const pageDates: Record<string, PageDate> = {
-  "/": { published: "2026-11-26", updated: "2026-12-09" },
+  "/": { published: "2026-11-26", updated: "2026-12-16" },
   "/about": { published: "2026-11-28", updated: "2026-12-14" },
   "/about/rob-doughty": { published: "2026-12-02", updated: "2026-12-14" },
   "/badger-score": { published: "2026-12-04", updated: "2026-12-15" },
@@ -16,7 +16,7 @@ export const pageDates: Record<string, PageDate> = {
   "/best-mtd-software-for-landlords": { published: "2026-11-26", updated: "2026-12-09" },
   "/best-mtd-software-for-small-landlords": { published: "2026-11-30", updated: "2026-12-15" },
   "/best-mtd-software-for-sole-traders": { published: "2026-11-26", updated: "2026-12-15" },
-  "/changelog": { published: "2026-12-12", updated: "2026-12-15" },
+  "/changelog": { published: "2026-12-12", updated: "2026-12-16" },
   "/compare": { published: "2026-11-26", updated: "2026-12-15" },
   "/compare/anna-vs-tide": { published: "2026-12-12", updated: "2026-12-12" },
   "/compare/coconut-vs-taxfix": { published: "2026-12-12", updated: "2026-12-15" },
@@ -36,7 +36,7 @@ export const pageDates: Record<string, PageDate> = {
   "/compare/xero-vs-sage": { published: "2026-12-12", updated: "2026-12-15" },
   "/compare/zoho-books-vs-xero": { published: "2026-12-12", updated: "2026-12-15" },
   "/contact": { published: "2026-11-28", updated: "2026-12-14" },
-  "/deadline-checker": { published: "2026-11-26", updated: "2026-12-12" },
+  "/deadline-checker": { published: "2026-11-26", updated: "2026-12-16" },
   "/embed": { published: "2026-11-30", updated: "2026-12-14" },
   "/free-mtd-software": { published: "2026-11-30", updated: "2026-12-04" },
   "/free-mtd-software-via-uk-banks": { published: "2026-11-26", updated: "2026-12-15" },
