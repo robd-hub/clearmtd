@@ -197,6 +197,10 @@ const filePages = {
   "/guides": ["src/app/guides/page.tsx"],
   "/compare": ["src/app/compare/page.tsx"],
   "/software": ["src/app/software/page.tsx"],
+  "/hmrc-recognised-mtd-software": [
+    "src/app/hmrc-recognised-mtd-software/page.tsx",
+    "src/data/hmrc-software-list.json",
+  ],
   "/changelog": ["src/app/changelog/page.tsx"],
 };
 for (const [path, files] of Object.entries(filePages)) {

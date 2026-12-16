@@ -44,6 +44,16 @@ const rules = [
   page("/guides/how-much-does-mtd-cost"),
   page("/guides/mtd-exemptions"),
   page("/guides/mtd-penalties"),
+  page("/guides/mtd-penalty-points-from-august-2027"),
+];
+
+/** "What do I do now?" guides for people already using MTD. */
+const nowWhat = [
+  page("/guides/first-mtd-quarterly-update"),
+  page("/guides/mtd-missed-quarterly-update"),
+  page("/guides/change-mtd-software"),
+  page("/guides/mtd-new-business-or-property"),
+  page("/guides/leave-mtd-if-income-falls"),
 ];
 
 export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGroup[] }> = {
@@ -55,12 +65,14 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
         links: [
           page("/guides/mtd-for-uber-and-taxi-drivers"),
           page("/guides/mtd-for-cis-subcontractors"),
+          page("/guides/mtd-for-online-sellers"),
           page("/guides/mtd-if-you-are-also-employed"),
           page("/guides/mtd-two-businesses"),
           page("/guides/mtd-if-you-use-spreadsheets"),
         ],
       },
       { heading: "Dates and rules", links: rules },
+      { heading: "Already on MTD", links: nowWhat },
       {
         heading: "Choose software",
         links: [
@@ -81,6 +93,8 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
           compare("freeagent-vs-coconut"),
           compare("anna-vs-tide"),
           compare("monzo-vs-starling"),
+          compare("freeagent-vs-sage"),
+          compare("sage-vs-pandle"),
         ],
       },
       {
@@ -97,12 +111,15 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
         links: [
           page("/guides/mtd-for-airbnb-hosts"),
           page("/guides/mtd-for-holiday-lets"),
+          page("/guides/mtd-for-foreign-property-landlords"),
+          page("/guides/mtd-pension-and-rental-income"),
           page("/guides/mtd-jointly-owned-property"),
           page("/guides/mtd-combined-rental-and-self-employed-income"),
           page("/guides/mtd-if-you-use-spreadsheets"),
         ],
       },
       { heading: "Dates and rules", links: rules },
+      { heading: "Already on MTD", links: nowWhat },
       {
         heading: "Choose software",
         links: [
@@ -122,6 +139,8 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
           compare("patma-vs-landlord-studio"),
           compare("landlord-vision-vs-landlord-studio"),
           compare("hammock-vs-landlord-vision"),
+          compare("patma-vs-getground"),
+          compare("clear-books-vs-sage"),
         ],
       },
       { heading: "Tools", links: tools },

@@ -113,26 +113,41 @@ export default async function ComparisonPage({
         </Link>
       </div>
 
-      <div className="mt-6 max-w-3xl space-y-3">
-        {page.paragraphs.map((paragraph) => (
-          <p key={paragraph.slice(0, 40)} className="text-base leading-7 text-foreground">
-            <InlineText text={paragraph} />
-          </p>
-        ))}
-      </div>
+      <section className="mt-8" aria-labelledby="verdict">
+        <h2 id="verdict" className="font-heading text-3xl tracking-tight text-foreground">
+          Quick verdict
+        </h2>
+        <div className="mt-4 grid gap-3 md:grid-cols-2">
+          {page.pick.map((item) => (
+            <div key={item.name} className="rounded-xl border border-primary/30 bg-card p-4">
+              <h3 className="font-heading text-2xl text-foreground">{item.name}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <div className="mt-6 grid gap-3 md:grid-cols-2">
-        {page.pick.map((item) => (
-          <section key={item.name} className="rounded-xl border border-border bg-card p-4">
-            <h2 className="font-heading text-2xl text-foreground">{item.name}</h2>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.text}</p>
-          </section>
-        ))}
-      </div>
+      <section className="mt-8" aria-labelledby="side-by-side">
+        <h2 id="side-by-side" className="font-heading text-3xl tracking-tight text-foreground">
+          Side by side
+        </h2>
+        <div className="mt-4">
+          <ComparisonTable ids={[...page.ids]} />
+        </div>
+      </section>
 
-      <div className="mt-8">
-        <ComparisonTable ids={[...page.ids]} />
-      </div>
+      <section className="mt-10 max-w-3xl" aria-labelledby="detail">
+        <h2 id="detail" className="font-heading text-3xl tracking-tight text-foreground">
+          The detail
+        </h2>
+        <div className="mt-4 space-y-3">
+          {page.paragraphs.map((paragraph) => (
+            <p key={paragraph.slice(0, 40)} className="text-base leading-7 text-foreground">
+              <InlineText text={paragraph} />
+            </p>
+          ))}
+        </div>
+      </section>
 
       <div className="mt-10">
         <ProviderExplorer

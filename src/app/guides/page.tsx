@@ -10,7 +10,7 @@ import { keepReading } from "@/data/hubs";
 
 const title = "MTD for Income Tax guides";
 const description =
-  "Plain-English MTD guides: thresholds, deadlines, penalties, exemptions, taxi drivers, CIS, Airbnb, holiday lets and worries like a missed quarter.";
+  "Plain-English MTD guides: thresholds, deadlines, penalties, exemptions, trades, lets abroad and worries like a missed quarter or switching software.";
 
 export const metadata: Metadata = pageMeta({ title, description, path: "/guides" });
 
