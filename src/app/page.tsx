@@ -33,18 +33,20 @@ export default function HomePage() {
       <JsonLd data={websiteJsonLd()} />
       <JsonLd data={softwareListJsonLd("MTD for Income Tax software shortlist", filterProviders(defaultFilters))} />
       <JsonLd data={faqJsonLd(homeFaqs)} />
-      <header className="pt-2 sm:pt-6">
-        <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
-          Making Tax Digital for Income Tax
-        </p>
-        <h1 className="mt-3 font-heading text-4xl leading-[1.08] tracking-tight text-balance text-foreground sm:text-6xl">
-          Making Tax Digital software, compared for sole traders and landlords
-        </h1>
-        <p className="mt-5 text-lg leading-7 text-muted-foreground sm:text-xl sm:leading-8">
-          Check your start date, then find software that files what you actually have to send.
-        </p>
-        <MtdCountdown className="mt-5" />
-        <VerifiedStamp className="mt-4" />
+      <header className="pt-2 sm:pt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10">
+        <div>
+          <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
+            Making Tax Digital for Income Tax
+          </p>
+          <h1 className="mt-3 font-heading text-4xl leading-[1.08] tracking-tight text-balance text-foreground sm:text-6xl">
+            Making Tax Digital software, compared for sole traders and landlords
+          </h1>
+          <p className="mt-5 text-lg leading-7 text-muted-foreground sm:text-xl sm:leading-8">
+            Check your start date, then find software that files what you actually have to send.
+          </p>
+          <VerifiedStamp className="mt-4" />
+        </div>
+        <MtdCountdown className="mt-6 lg:mt-0" />
       </header>
 
       <div className="mt-8">

@@ -56,7 +56,7 @@ function Unit({ value, label, pad = true }: { value: number; label: string; pad?
 
 /**
  * Home page countdown clock to the next quarterly update deadline (the end of
- * the due day, UK time), with the badger beside it and the next MTD start date
+ * the due day, UK time), with the badger beside its heading and the next MTD start date
  * underneath. Worked out in the browser, so the static page never shows a
  * stale number, and it moves on to the next deadline by itself. The seconds
  * tick once a second; for people who prefer reduced motion the clock shows
@@ -91,18 +91,17 @@ export function MtdCountdown({ className }: { className?: string }) {
     <section
       aria-label="Next MTD deadline"
       className={cn(
-        "flex w-fit max-w-full items-center gap-3 rounded-xl border border-warning/25 bg-warning-soft px-3 py-3 sm:gap-5 sm:px-5 sm:py-4",
+        "w-fit max-w-full rounded-xl border border-warning/25 bg-warning-soft px-3 py-3 sm:px-5 sm:py-4 lg:max-w-sm",
         className,
       )}
     >
-      <BadgerMascot mood="focused" className="hidden w-28 self-end sm:block" />
       <div className="min-w-0">
         <div className="flex items-end gap-2">
-          {/* On phones the badger sits beside the heading, so the clock gets the full width. */}
-          <BadgerMascot mood="focused" className="w-16 sm:hidden" />
+          {/* The badger sits beside the heading, so the clock gets the full width. */}
+          <BadgerMascot mood="focused" className="w-16 sm:w-24" />
           <p
             className={cn(
-              "flex items-center gap-1.5 pb-1 text-xs font-semibold tracking-wide text-warning uppercase sm:pb-0",
+              "flex items-center gap-1.5 pb-1 text-xs font-semibold tracking-wide text-warning uppercase sm:pb-2",
               !update && "invisible",
             )}
           >
