@@ -15,6 +15,12 @@ export type ChangeEntry = {
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2026-12-16",
+    kind: "Site",
+    text: "Added a countdown to the next Making Tax Digital start date on the home page, with the next quarterly update for people already in. Start dates checked on GOV.UK on 16 December 2026.",
+    href: "/",
+  },
+  {
     date: "2026-12-15",
     kind: "Provider data",
     text: "Re-checked HMRC’s software finder (194 products) and provider pricing pages on 15 December 2026. Updated the bank deals: Coconut’s prices include VAT and MTD Filing is £12.99 a month or £129.99 a year, and Starling’s tool comes with its sole trader account. HMRC now lists Coconut, 123 Sheets and VitalTax for foreign property. Landlord Studio’s £5 submission fee is plus VAT, and Clear Books and Zoho prices are plus VAT.",

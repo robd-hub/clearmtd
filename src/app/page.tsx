@@ -5,6 +5,7 @@ import { BadgerPicks } from "@/components/badger-picks";
 import { DeadlineChecker } from "@/components/deadline-checker";
 import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
+import { MtdCountdown } from "@/components/mtd-countdown";
 import { ProviderExplorer } from "@/components/provider-explorer";
 import { SiteVideo } from "@/components/site-video";
 import { VerifiedStamp } from "@/components/verified-stamp";
@@ -42,6 +43,7 @@ export default function HomePage() {
         <p className="mt-5 text-lg leading-7 text-muted-foreground sm:text-xl sm:leading-8">
           Check your start date, then find software that files what you actually have to send.
         </p>
+        <MtdCountdown className="mt-5" />
         <VerifiedStamp className="mt-4" />
       </header>
 

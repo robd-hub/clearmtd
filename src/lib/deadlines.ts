@@ -102,6 +102,47 @@ export function countdownFor(band: IncomeBand, today: string): Countdown | null 
   return null;
 }
 
+/**
+ * MTD for Income Tax start dates and the qualifying income they apply to, as
+ * GOV.UK lists them on "Find out if and when you need to use Making Tax
+ * Digital for Income Tax" (checked 16 December 2026). Add a row here when HMRC
+ * announces the next stage; the home page countdown moves on by itself.
+ */
+export const mtdStartDates: { date: string; threshold: string }[] = [
+  { date: "2026-04-06", threshold: "£50,000" },
+  { date: "2027-04-06", threshold: "£30,000" },
+  { date: "2028-04-06", threshold: "£20,000" },
+];
+
+export type MtdCountdown = {
+  /** The next start date, or null once every announced date has passed. */
+  start: { days: number; dateLabel: string; threshold: string } | null;
+  /** The next quarterly update for people already in MTD. */
+  update: Countdown | null;
+};
+
+/**
+ * The next MTD start date and the next quarterly update, counted from `today`
+ * ("YYYY-MM-DD" in the visitor's own calendar). Rolls over on its own: the day
+ * after a start date, it counts to the next one.
+ */
+export function nextMtdCountdown(today: string): MtdCountdown {
+  const [ty, tm, td] = today.split("-").map(Number);
+  const now = dayNumber(ty, tm, td);
+  let start: MtdCountdown["start"] = null;
+  for (const item of mtdStartDates) {
+    const [y, m, d] = item.date.split("-").map(Number);
+    const days = dayNumber(y, m, d) - now;
+    if (days >= 0) {
+      start = { days, dateLabel: `${d} ${monthNames[m - 1]} ${y}`, threshold: item.threshold };
+      break;
+    }
+  }
+  // The over £50,000 band has no first-update date left, so this is the next
+  // standard quarterly deadline for everyone already in.
+  return { start, update: countdownFor("over50", today) };
+}
+
 /** What the badger says before anyone has used the checker. */
 export const badgerIdleLine = "Let’s dig into your deadline.";
 
