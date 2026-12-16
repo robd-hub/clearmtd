@@ -16,6 +16,24 @@ export type ChangeEntry = {
 export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-16",
+    kind: "New page",
+    text: "Added a page listing every product on HMRC’s Making Tax Digital for Income Tax software finder (194 on 16 December 2026), with what each one files and who it covers.",
+    href: "/hmrc-recognised-mtd-software",
+  },
+  {
+    date: "2026-12-16",
+    kind: "New page",
+    text: "Added eight guides, checked on GOV.UK on 16 December 2026: when penalty points for late updates start (7 August 2027 for April 2026 joiners), your first quarterly update, changing software, leaving MTD if your income falls, starting or stopping a business or let, pensions and rental income, online sellers, and property abroad.",
+    href: "/guides",
+  },
+  {
+    date: "2026-12-16",
+    kind: "New page",
+    text: "Added four comparisons: Sage vs Pandle, Clear Books vs Sage, FreeAgent vs Sage and PaTMa vs GetGround. Every comparison now opens with a quick verdict and the side-by-side table.",
+    href: "/compare",
+  },
+  {
+    date: "2026-12-16",
     kind: "Site",
     text: "Added a countdown clock to the next Making Tax Digital quarterly update deadline on the home page, with the badger and the next start date. Start dates checked on GOV.UK on 16 December 2026.",
     href: "/",

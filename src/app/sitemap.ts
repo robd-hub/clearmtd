@@ -40,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/what-to-charge-calculator", priority: 0.8, changeFrequency: "monthly" },
     { path: "/quarterly-totals-template", priority: 0.7, changeFrequency: "monthly" },
     { path: "/software", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/hmrc-recognised-mtd-software", priority: 0.7, changeFrequency: "monthly" },
     { path: "/compare", priority: 0.6, changeFrequency: "monthly" },
     { path: "/embed", priority: 0.5, changeFrequency: "yearly" },
     { path: "/guides", priority: 0.6, changeFrequency: "monthly" },

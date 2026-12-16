@@ -38,6 +38,10 @@ export default function SoftwareIndexPage() {
           <Link href="/" className="font-medium text-primary hover:underline">
             software finder
           </Link>
+          . For every product HMRC lists, not just the ones we review, see{" "}
+          <Link href="/hmrc-recognised-mtd-software" className="font-medium text-primary hover:underline">
+            HMRC’s full software list
+          </Link>
           .
         </p>
         <VerifiedStamp className="mt-4" />

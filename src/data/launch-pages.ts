@@ -198,6 +198,41 @@ const tradeChecked = "Checked on GOV.UK on 12 December 2026.";
 const platformsPage = "https://www.gov.uk/guidance/selling-goods-or-services-on-a-digital-platform";
 const cisPage = "https://www.gov.uk/what-you-must-do-as-a-cis-subcontractor";
 const submitReturn = "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/submit-your-tax-return";
+
+/** "What do I do now" guides. Checked on GOV.UK on 16 December 2026. */
+const nowChecked = "Checked on GOV.UK on 16 December 2026.";
+const mtdManual = "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax";
+const nowGovUk = {
+  penalties: "https://www.gov.uk/guidance/penalties-for-making-tax-digital-for-income-tax",
+  firstTime: `${mtdManual}/using-making-tax-digital-for-income-tax-for-the-first-time`,
+  circumstances: `${mtdManual}/if-your-circumstances-change`,
+  incomeSources: `${mtdManual}/add-or-cease-income-sources`,
+  onlinePlatforms:
+    "https://www.gov.uk/guidance/check-if-you-need-to-tell-hmrc-about-your-income-from-online-platforms",
+};
+
+/** Tools HMRC listed for quarterly updates only, from the provider data. */
+const quarterlyOnlyNames = providers
+  .filter((provider) => provider.yearEnd === "quarterly-only")
+  .map((provider) => provider.name)
+  .sort((a, b) => a.localeCompare(b, "en-GB"));
+
+/** Landlord tools HMRC listed for foreign property, from the provider data. */
+const foreignPropertyTools = providers
+  .filter((provider) => provider.foreignProperty && provider.audiences.includes("landlord"))
+  .sort((a, b) => a.name.localeCompare(b.name, "en-GB"));
+
+const hmrcListLink: RelatedLink = {
+  href: "/hmrc-recognised-mtd-software",
+  title: "Every HMRC-recognised product",
+  description: "All the software on HMRC’s finder, with what each one files.",
+};
+
+const missedQuarterLink: RelatedLink = {
+  href: "/guides/mtd-missed-quarterly-update",
+  title: "Missed a quarter?",
+  description: "What to do if an update is late.",
+};
 const rentARoom = "https://www.gov.uk/rent-room-in-your-home/the-rent-a-room-scheme";
 const fhlPaper =
   "https://www.gov.uk/government/publications/furnished-holiday-lettings-tax-regime-abolition/abolition-of-the-furnished-holiday-lettings-tax-regime";
@@ -568,7 +603,7 @@ export const segmentPages: LaunchPage[] = [
     path: "/best-mtd-software-for-landlords",
     title: "Best MTD Software for UK Landlords",
     description:
-      "Compare HMRC-recognised MTD for Income Tax software for UK landlords. Year-end filing, foreign property, free plans and verified November 2026 prices.",
+      "Compare HMRC-recognised MTD for Income Tax software for UK landlords. Year-end filing, foreign property, free plans and prices from provider pages.",
     eyebrow: "Landlords",
     h1: "Best MTD software for UK landlords",
     lede:
@@ -928,7 +963,7 @@ export const segmentPages: LaunchPage[] = [
     path: "/mtd-bridging-software-for-spreadsheets",
     title: "MTD Bridging Software for Excel & Spreadsheets",
     description:
-      "Keep Excel or Google Sheets and still file MTD for Income Tax. Bridging software compared on price, year-end filing and HMRC listing. November 2026.",
+      "Keep Excel or Google Sheets and still file MTD for Income Tax. Bridging software compared on price, year-end filing and HMRC listing.",
     eyebrow: "Bridging",
     h1: "MTD bridging software for Excel and spreadsheets",
     lede:
@@ -1008,7 +1043,7 @@ export const segmentPages: LaunchPage[] = [
     path: "/mtd-software-with-year-end-filing",
     title: "MTD Software That Files the Year-End Tax Return",
     description:
-      "Which HMRC-recognised MTD tools file both quarterly updates and the final declaration, and which stop at quarterly updates. Prices checked November 2026.",
+      "Which HMRC-recognised MTD tools file both quarterly updates and the final declaration, and which stop at quarterly updates, with prices from provider pages.",
     eyebrow: "Year-end filing",
     h1: "MTD software that files quarterly updates and the year-end return",
     lede:
@@ -1291,7 +1326,7 @@ export const comparisonPages: ComparisonPage[] = [
     slug: "hammock-vs-landlord-studio",
     title: "Hammock vs Landlord Studio for MTD",
     description:
-      "Hammock and Landlord Studio compared for UK landlord MTD: price, year-end filing, bridging and foreign property. HMRC status checked 14 November 2026.",
+      "Hammock and Landlord Studio compared for UK landlord MTD: price, year-end filing, bridging and foreign property, with HMRC’s listing for each.",
     h1: "Hammock vs Landlord Studio",
     lede:
       "Both are HMRC-recognised property tools, and both were listed as bridging software on 14 November 2026. Both cover UK and foreign property. They split on the tax return and on how the entry price is built.",
@@ -1355,7 +1390,7 @@ export const comparisonPages: ComparisonPage[] = [
     slug: "hammock-vs-patma",
     title: "Hammock vs PaTMa for MTD",
     description:
-      "Hammock vs PaTMa Property Manager for landlord MTD. Free plan limits, year-end filing, VAT-inclusive pricing and HMRC status in November 2026.",
+      "Hammock vs PaTMa Property Manager for landlord MTD. Free plan limits, year-end filing, VAT-inclusive pricing and what HMRC lists each one for.",
     h1: "Hammock vs PaTMa",
     lede:
       "PaTMa is the £0 option for a single UK rental. Hammock is the paid option that HMRC has actually listed for the final declaration and for foreign property. They are not substitutes.",
@@ -2342,6 +2377,242 @@ export const comparisonPages: ComparisonPage[] = [
         href: "/free-mtd-software",
         title: "Free MTD software",
         description: "Every tool with a free route, and its limits.",
+      },
+    ],
+  },
+  {
+    slug: "sage-vs-pandle",
+    title: "Sage vs Pandle for MTD: Two Free Plans",
+    description:
+      "Sage vs Pandle for MTD: both have £0 plans that file quarterly updates and the tax return. Pandle can bridge a spreadsheet; Sage’s free plan has monthly caps.",
+    h1: "Sage vs Pandle",
+    lede:
+      "Both have a free plan that HMRC lists for quarterly updates and the tax return, for sole traders and UK property. The differences are the limits on the free plan, the price of the paid upgrade, and whether you can keep a spreadsheet.",
+    paragraphs: [
+      "Sage Sole Trader Free is £0. Sage’s page caps it at 25 auto-categorised transactions a month, one bank account and 5 sales invoices a month. The paid plan is £7 + VAT a month. Sage says each income source is a separate business: one can sit on the free plan, and the others need the paid plan.",
+      "Pandle’s free plan is £0 with no time limit, and Pandle Pro is £5 + VAT a month. HMRC’s finder on 15 December 2026 listed Pandle for digital records and bridging, so you can send updates from a spreadsheet instead of keeping your books in the app.",
+      "Neither was listed for foreign property on HMRC’s finder on 15 December 2026. Check on each provider’s own site which features sit on the free plan before you rely on it.",
+    ],
+    pick: [
+      {
+        name: "Choose Sage",
+        text: "You have one income source, and a month of 25 bank transactions and 5 invoices is enough for you.",
+      },
+      {
+        name: "Choose Pandle",
+        text: "You want to keep a spreadsheet and send it through a bridge, or you want the cheaper paid upgrade at £5 + VAT a month.",
+      },
+    ],
+    ids: ["sage-sole-trader", "pandle"],
+    faqs: [
+      {
+        question: "Are Sage and Pandle really free for MTD?",
+        answer:
+          "Both have a £0 plan that HMRC lists for quarterly updates and the tax return. Sage caps its free plan at 25 auto-categorised transactions, one bank account and 5 sales invoices a month. Pandle’s free plan has no time limit; check which features need Pro.",
+      },
+      {
+        question: "Can I use Sage’s free plan for a trade and a rental?",
+        answer:
+          "Only one of them. Sage says each income source is a separate business: one can sit on the free plan, and the others need the paid plan at £7 + VAT a month.",
+      },
+      {
+        question: "Which one works with a spreadsheet?",
+        answer:
+          "Pandle. HMRC’s finder listed it as bridging software as well as for digital records. Sage was not listed for bridging.",
+      },
+    ],
+    related: [
+      {
+        href: "/free-mtd-software",
+        title: "Free MTD software",
+        description: "Every £0 plan on the shortlist, and what each one leaves out.",
+      },
+      {
+        href: "/compare/pandle-vs-quickfile",
+        title: "Pandle vs QuickFile",
+        description: "Pandle against a £60 + VAT a year filing plan.",
+      },
+      {
+        href: "/compare/xero-vs-sage",
+        title: "Xero vs Sage",
+        description: "Sage against the other £7 + VAT headline price.",
+      },
+    ],
+  },
+  {
+    slug: "clear-books-vs-sage",
+    title: "Clear Books vs Sage for MTD: Free Plans",
+    description:
+      "Clear Books vs Sage for MTD: both have £0 plans listed for quarterly updates and the tax return. Clear Books also has a free plan for one foreign property.",
+    h1: "Clear Books vs Sage",
+    lede:
+      "Both have a free plan and a paid plan, and HMRC lists both for quarterly updates and the tax return. HMRC’s finder also listed Clear Books for foreign property on 15 December 2026. It did not list Sage for it.",
+    paragraphs: [
+      "Clear Books has free plans for sole traders, UK property and foreign property. The free foreign property plan covers one property. The paid Sole Trader and Property plans are £5 + VAT a month, and Sole Trader Plus is £15 + VAT a month. HMRC lists Clear Books Free and Clear Books separately, and both file the tax return.",
+      "Sage Sole Trader Free is £0, capped at 25 auto-categorised transactions a month, one bank account and 5 sales invoices a month. The paid plan is £7 + VAT a month. Sage says each income source is a separate business, so a second income source needs the paid plan.",
+      "Neither was listed as bridging software, so both expect you to keep your records in the app.",
+    ],
+    pick: [
+      {
+        name: "Choose Clear Books",
+        text: "You let a property abroad, or you want a paid plan at £5 + VAT a month.",
+      },
+      {
+        name: "Choose Sage",
+        text: "You have one income source in the UK, and the free plan’s monthly caps are enough for you.",
+      },
+    ],
+    ids: ["clear-books", "sage-sole-trader"],
+    faqs: [
+      {
+        question: "Which is better for foreign property, Clear Books or Sage?",
+        answer:
+          "Clear Books. HMRC’s finder listed it for foreign property on 15 December 2026, and it has a free foreign property plan for one property. Sage was not listed for foreign property.",
+      },
+      {
+        question: "Do both free plans file the tax return?",
+        answer:
+          "Yes. HMRC lists Clear Books Free and Sage Sole Trader & Landlord Free for quarterly updates and the tax return.",
+      },
+      {
+        question: "Which paid plan is cheaper?",
+        answer:
+          "Clear Books, at £5 + VAT a month for the Sole Trader or Property plan. Sage’s paid plan is £7 + VAT a month.",
+      },
+    ],
+    related: [
+      {
+        href: "/guides/mtd-for-foreign-property-landlords",
+        title: "Foreign property and MTD",
+        description: "Records for each property abroad, and one quarterly update.",
+      },
+      {
+        href: "/compare/sage-vs-pandle",
+        title: "Sage vs Pandle",
+        description: "Two free plans, one with spreadsheet bridging.",
+      },
+      {
+        href: "/free-mtd-software",
+        title: "Free MTD software",
+        description: "Every £0 plan on the shortlist, and what each one leaves out.",
+      },
+    ],
+  },
+  {
+    slug: "freeagent-vs-sage",
+    title: "FreeAgent vs Sage for MTD for Sole Traders",
+    description:
+      "FreeAgent vs Sage for MTD: FreeAgent is £0 with a NatWest Group or Mettle account, or £19 + VAT a month; Sage has a capped free plan and £7 + VAT a month.",
+    h1: "FreeAgent vs Sage",
+    lede:
+      "Both file quarterly updates and the tax return for sole traders and UK property. Sage has a free plan anyone can use, within monthly limits. FreeAgent is free through a NatWest, Royal Bank of Scotland, Ulster Bank or Mettle account.",
+    paragraphs: [
+      "FreeAgent’s sole trader plan is £19 + VAT a month or £190 + VAT a year, and the unincorporated landlord plan is £10 + VAT a month or £100 + VAT a year. Both are £0 with a NatWest, Royal Bank of Scotland or Ulster Bank business current account while you keep it, or with Mettle if you make at least one transaction a month. A sole trader who also has property income needs a second FreeAgent account.",
+      "Sage Sole Trader Free is £0, capped at 25 auto-categorised transactions a month, one bank account and 5 sales invoices a month. The paid plan is £7 + VAT a month. Sage says each income source is a separate business: one can sit on the free plan, and the others need the paid plan.",
+      "Without a qualifying bank account, Sage’s paid plan at £7 + VAT a month costs less than FreeAgent’s sole trader plan at £19 + VAT. Neither was listed for foreign property or as bridging software on HMRC’s finder on 15 December 2026.",
+    ],
+    pick: [
+      {
+        name: "Choose FreeAgent",
+        text: "You already bank with NatWest, RBS, Ulster Bank or Mettle, or you are happy to switch, so the full product is £0.",
+      },
+      {
+        name: "Choose Sage",
+        text: "You do not want to change bank, and either the free plan’s caps fit you or £7 + VAT a month is fine.",
+      },
+    ],
+    ids: ["freeagent", "sage-sole-trader"],
+    faqs: [
+      {
+        question: "Is FreeAgent free for MTD?",
+        answer:
+          "Only through a bank. It is £0 with a NatWest, Royal Bank of Scotland or Ulster Bank business current account, or with Mettle if you make a transaction each month. Otherwise the sole trader plan is £19 + VAT a month.",
+      },
+      {
+        question: "Which is cheaper without a bank deal?",
+        answer:
+          "Sage. Its free plan is £0 within monthly caps, and its paid plan is £7 + VAT a month, against £19 + VAT for FreeAgent’s sole trader plan.",
+      },
+      {
+        question: "Do both file the tax return?",
+        answer:
+          "Yes. HMRC’s finder on 15 December 2026 listed both for quarterly updates and the tax return, for sole traders and UK property.",
+      },
+    ],
+    related: [
+      {
+        href: "/free-mtd-software-via-uk-banks",
+        title: "Free via a UK bank",
+        description: "Every bank deal, with the catch spelled out.",
+      },
+      {
+        href: "/compare/freeagent-vs-xero",
+        title: "FreeAgent vs Xero",
+        description: "FreeAgent against the cheapest big-brand plan.",
+      },
+      {
+        href: "/compare/sage-vs-quickbooks",
+        title: "Sage vs QuickBooks",
+        description: "Sage against QuickBooks at £10 + VAT a month.",
+      },
+    ],
+  },
+  {
+    slug: "patma-vs-getground",
+    title: "PaTMa vs GetGround for MTD: Free for Landlords",
+    description:
+      "PaTMa vs GetGround for MTD: both have free plans for UK landlords and both are listed for quarterly updates only, so you file the tax return elsewhere.",
+    h1: "PaTMa vs GetGround",
+    lede:
+      "Both are free ways for a UK landlord to send quarterly updates. HMRC’s finder on 15 December 2026 listed both for quarterly updates only, so neither files the year-end tax return. You need a second recognised product for that.",
+    paragraphs: [
+      "PaTMa’s free plan is £0 for one rental unit, with no Open Banking. Its Accounts plan is £9 a month with unlimited units, and PaTMa describes it as the MTD-focused plan. Pro is £15 a month for 5 units. HMRC listed PaTMa Property Manager for digital records and quarterly updates, for UK property.",
+      "GetGround says its MTD tools are free on the Basic plan. HMRC listed GetGround for digital records and bridging, and for quarterly updates, for UK property. GetGround’s own page says you still file the year-end return yourself.",
+      "Neither was listed for sole trader income or foreign property. If you have a trade as well as your lets, or a property abroad, look at a tool listed for both.",
+    ],
+    pick: [
+      {
+        name: "Choose PaTMa",
+        text: "You have one UK let and want a free property record, or you may grow into a paid property-management plan.",
+      },
+      {
+        name: "Choose GetGround",
+        text: "You keep your rent in a spreadsheet and want to send it through a free bridge. Check the Basic plan’s limits on GetGround’s site.",
+      },
+    ],
+    ids: ["patma", "getground"],
+    faqs: [
+      {
+        question: "Do PaTMa or GetGround file the tax return?",
+        answer:
+          "No. HMRC’s finder on 15 December 2026 listed both for quarterly updates only. You need another recognised product to submit the tax return by 31 January.",
+      },
+      {
+        question: "Which one works with a spreadsheet?",
+        answer:
+          "GetGround. HMRC listed it as bridging software as well as for digital records. PaTMa was listed for digital records only.",
+      },
+      {
+        question: "Is PaTMa free for more than one property?",
+        answer:
+          "PaTMa’s free plan covers one rental unit. Its Accounts plan, at £9 a month, has unlimited units.",
+      },
+    ],
+    related: [
+      {
+        href: "/mtd-software-with-year-end-filing",
+        title: "Software that files the return",
+        description: "What you need alongside a quarterly-only tool.",
+      },
+      {
+        href: "/compare/patma-vs-landlord-studio",
+        title: "PaTMa vs Landlord Studio",
+        description: "PaTMa against a pay-per-submission plan.",
+      },
+      {
+        href: "/best-mtd-software-for-small-landlords",
+        title: "Landlords with 1 to 3 properties",
+        description: "Free and cheap plans sized for a small portfolio.",
       },
     ],
   },
@@ -4152,6 +4423,704 @@ export const guidePages: LaunchPage[] = [
     explorerIntro:
       "Tools listed for quarterly updates and the year-end return, lowest ongoing price first.",
   },
+  {
+    path: "/guides/mtd-penalty-points-from-august-2027",
+    title: "MTD Penalty Points Start 7 August 2027",
+    description:
+      "Joined MTD in April 2026? Late quarterly updates earn no points until 7 August 2027. From then it is one point per missed deadline, and £200 at four points.",
+    eyebrow: "Common worry",
+    h1: "Penalty points for late updates start on 7 August 2027",
+    lede:
+      "If you started MTD for Income Tax on 6 April 2026, your first tax year has no penalty points for late quarterly updates. That ends with the 2027 to 2028 tax year. GOV.UK says the first deadline where a late update can earn you a point is 7 August 2027.",
+    sections: [
+      {
+        heading: "Who this is for",
+        paragraphs: [
+          `You joined on 6 April 2026 if your 2024 to 2025 tax return showed more than £50,000 of qualifying income. GOV.UK says there are no penalty points for late quarterly updates in your first tax year, and that points for missed updates start after the last update deadline of that year. Its own example: for an April 2026 start, the first point you could get is for missing 7 August 2027. [Read HMRC’s penalty rules](${nowGovUk.penalties}). ${nowChecked}`,
+          "If you join on 6 April 2027, the same rule gives you a first year with no points for late updates. Your first point-earning update deadline would then be 7 August 2028.",
+        ],
+      },
+      {
+        heading: "How the points work",
+        paragraphs: ["A late update is a point, not a fine. HMRC writes to you about each point, and the letter tells you how to appeal."],
+        bullets: [
+          "Each missed quarterly update or tax return deadline earns one point.",
+          "At 4 points you get a £200 penalty, and another £200 each time you miss a deadline after that.",
+          "You only get one point per deadline, even if updates for two businesses are late.",
+          "Below 4 points, each point is removed 24 months after the deadline you missed.",
+          "At 4 points, all your points are removed once you have sent everything on time for 12 months, and sent anything outstanding from the 24 months before.",
+          "MTD points are separate from any VAT penalty points.",
+        ],
+      },
+      {
+        heading: "The tax return can earn a point in your first year",
+        paragraphs: [
+          "The first-year break is for quarterly updates only. A late tax return earns a point from your first MTD year. For an April 2026 start, the new penalties apply to the 2026 to 2027 return, due by 31 January 2028. The 2025 to 2026 return, due by 31 January 2027, is still under the old penalties.",
+        ],
+      },
+      {
+        heading: "Paying late is a separate penalty",
+        paragraphs: [
+          "Late payment penalties are not points. They depend on how long you take to pay. In your first year of the new penalties you have 30 days from the due date before they start; after that it is 15 days.",
+        ],
+        bullets: [
+          "For the 2027 to 2028 tax year: 4% of the tax owed at day 15, another 4% at day 30, then 10% a year on what is still owed, from day 31.",
+          "For the 2026 to 2027 tax year the two steps are 3% each.",
+          "Payments on account do not get late payment penalties. Late payment interest still applies.",
+          "If you contact HMRC and agree a payment plan, penalties pause from the day you got in touch, as long as you keep to it.",
+        ],
+      },
+      {
+        heading: "Before 7 August 2027",
+        paragraphs: [
+          `Your first update of the 2027 to 2028 tax year covers 6 April to 5 July 2027. You can send it any time after 5 July, so there is no need to wait for the deadline. If you had no income or costs that quarter, you still send an update. [See every deadline](/guides/mtd-quarterly-deadlines). ${nowChecked}`,
+          "Check that your software reminds you before each 7th. If it does not, put the four dates in your calendar: 7 August, 7 November, 7 February and 7 May.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "When do MTD penalty points start?",
+        answer:
+          "For people who joined on 6 April 2026, late quarterly updates can earn points from the 7 August 2027 deadline, the first of their second MTD year. A late tax return can earn a point from the first year.",
+      },
+      {
+        question: "How much is the MTD late submission penalty?",
+        answer:
+          "Nothing until you reach 4 points. Then you get a £200 penalty, and £200 for each missed deadline after that.",
+      },
+      {
+        question: "Do points for late quarterly updates apply in 2026 to 2027?",
+        answer:
+          "No. GOV.UK says HMRC will not apply penalty points for late quarterly updates in the 2026 to 2027 tax year. You must still send them before you can submit your tax return.",
+      },
+      {
+        question: "How do I get rid of penalty points?",
+        answer:
+          "Below 4 points, each point goes 24 months after the missed deadline. At 4 points, all points go once you have been on time for 12 months and sent anything outstanding from the previous 24 months.",
+      },
+    ],
+    related: [
+      missedQuarterLink,
+      {
+        href: "/guides/mtd-penalties",
+        title: "MTD penalties in full",
+        description: "Points, £200 penalties and late payment rates.",
+      },
+      {
+        href: "/guides/mtd-quarterly-deadlines",
+        title: "Quarterly deadlines",
+        description: "Every date for 2026/27 and 2027/28.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Points from August 2027", path: "/guides/mtd-penalty-points-from-august-2027" },
+    ],
+    preset: { sort: "recommended" },
+    explorerTitle: "Software that sends your quarterly updates",
+    explorerIntro:
+      "Sorted by our Recommended order. Before you sign up, check on the provider’s own site how it reminds you when an update is due.",
+  },
+  {
+    path: "/guides/first-mtd-quarterly-update",
+    title: "Your First MTD Quarterly Update, Step by Step",
+    description:
+      "Starting MTD in April 2027? Your first quarterly update covers 6 April to 5 July and is due by 7 August 2027. What goes in it, and how to send it.",
+    eyebrow: "Common worry",
+    h1: "Your first quarterly update, step by step",
+    lede:
+      "If MTD starts for you on 6 April 2027, your first quarterly update covers 6 April to 5 July 2027 and is due by 7 August 2027. It is a summary of totals, not a tax return, and your software works it out from your records.",
+    sections: [
+      {
+        heading: "1. Check your update period before you send anything",
+        paragraphs: [
+          `Your software starts on standard update periods, which follow the tax year from 6 April. If your accounts run from 1 April to 31 March, GOV.UK says to use calendar update periods instead. You must choose that before your first update, because you cannot change it for the rest of the tax year once an update is sent. The deadlines are the same either way. [GOV.UK explains both](${govUk.quarterly}). ${nowChecked}`,
+        ],
+        bullets: [
+          "Standard: 6 April to 5 July, due 7 August.",
+          "Calendar: 1 April to 30 June, due 7 August.",
+        ],
+      },
+      {
+        heading: "2. Know what goes in it",
+        paragraphs: [
+          "An update holds totals for each income and expense category, the same categories as Self Assessment. HMRC does not see individual receipts or invoices. You do not need to make accounting or tax adjustments first.",
+        ],
+        bullets: [
+          "One update for each business: each sole trader business, your UK property business and any foreign property business.",
+          "Each update covers the tax year so far, so a mistake you fix in your records goes into the next one.",
+          "No income or costs that quarter? You still send an update to tell HMRC.",
+          "Jointly let property: you can send income only, and add your share of expenses after the year ends.",
+        ],
+      },
+      {
+        heading: "3. Send it once the quarter ends",
+        paragraphs: [
+          "You can send it any time from the day after the period ends up to and including 7 August. GOV.UK also lets you send it up to 10 days before the period ends if you know nothing else will come in, for example before a holiday. You can send updates more often if you like, as long as the last one covers the full period.",
+          "If you have not connected your software to HMRC yet, do that first. [Our guide walks through it](/guides/connect-mtd-software-to-hmrc).",
+        ],
+      },
+      {
+        heading: "4. What you see afterwards",
+        paragraphs: [
+          "Your HMRC online account will say “You sent a quarterly update”. You can then see an estimate of your tax bill for the year so far, in your software and in your HMRC account. It will be less accurate if you have other income HMRC does not know about yet.",
+        ],
+      },
+      {
+        heading: "If you started in April 2026",
+        paragraphs: [
+          `Your first year is 2026 to 2027: updates by 7 August 2026, 7 November 2026, 7 February 2027 and 7 May 2027, then the tax return by 31 January 2028. GOV.UK says there are no penalty points for late quarterly updates that year, but you must send them all before your tax return. [Read when points start](/guides/mtd-penalty-points-from-august-2027). [See GOV.UK’s first-year timetable](${nowGovUk.firstTime}).`,
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "When is my first MTD quarterly update due?",
+        answer:
+          "If you start on 6 April 2027, it covers 6 April to 5 July 2027 and is due by 7 August 2027. If you started on 6 April 2026, it was due by 7 August 2026.",
+      },
+      {
+        question: "Is a quarterly update a tax return?",
+        answer:
+          "No. GOV.UK calls quarterly updates summaries, not tax returns. You still submit one tax return a year, by 31 January after the tax year ends.",
+      },
+      {
+        question: "Can I send my first update early?",
+        answer:
+          "Yes, once the period has ended. You can also send it up to 10 days before the end if you do not expect any more income or costs in that period.",
+      },
+      {
+        question: "Can I switch to calendar quarters later?",
+        answer:
+          "Not in the same tax year. You must choose calendar update periods in your software before you send your first update.",
+      },
+    ],
+    related: [
+      {
+        href: "/guides/connect-mtd-software-to-hmrc",
+        title: "Connect your software",
+        description: "Link the software to HMRC before your first update.",
+      },
+      {
+        href: "/quarterly-totals-template",
+        title: "Free quarterly spreadsheet",
+        description: "HMRC’s categories, with the quarter totals worked out.",
+      },
+      missedQuarterLink,
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "First quarterly update", path: "/guides/first-mtd-quarterly-update" },
+    ],
+    preset: { sort: "recommended" },
+    explorerTitle: "Software that sends your quarterly updates",
+    explorerIntro: "Sorted by our Recommended order: tools that also file the tax return come first.",
+  },
+  {
+    path: "/guides/change-mtd-software",
+    title: "Changing MTD Software: Mid-Year or Year End",
+    description:
+      "You can switch MTD software at any time, but GOV.UK says year end may be easier. What to move, what to keep for 5 years, and how a bridge changes.",
+    eyebrow: "Common worry",
+    h1: "Switching MTD software without losing your records",
+    lede:
+      "GOV.UK says you can change your MTD software at any time, but it may be easier at the end of the tax year. Mid-year, you bring this year’s records with you. Either way, you keep your old records for at least 5 years.",
+    sections: [
+      {
+        heading: "Switching at the end of the tax year",
+        paragraphs: [
+          `This is the simple route. You do not need to import past years into the new software. You do need to store your old records securely and be able to get at them, so export them from the old software before you cancel it. [Read GOV.UK’s rules](${nowGovUk.circumstances}). ${nowChecked}`,
+        ],
+      },
+      {
+        heading: "Switching during the tax year",
+        paragraphs: [
+          "Each quarterly update covers the tax year so far, so the new software needs every record since 6 April. GOV.UK says you either import this year’s records into the new software, or create them again there.",
+          "If you use bridging software with a spreadsheet, link the new bridge to your spreadsheet and remove the link between the old bridge and your records.",
+        ],
+      },
+      {
+        heading: "How long to keep the old records",
+        paragraphs: [
+          "At least 5 years from the submission deadline for each tax year. GOV.UK’s example: the 2026 to 2027 return is due by 31 January 2028, so you keep that year’s digital records until at least 31 January 2033.",
+        ],
+      },
+      {
+        heading: "Things that make a switch easier",
+        paragraphs: ["These are our suggestions, not HMRC rules."],
+        bullets: [
+          "Before you pick a tool, check that it lets you export your records, for example as a spreadsheet. Our Badger Score marks data export for this reason.",
+          "GOV.UK says you can use different software for different income sources, so you could move one business and leave the other.",
+          "After switching, connect the new software to HMRC and check it shows your businesses before your next deadline.",
+          "If you have an accountant, records do not move between agents on their own. Make sure the new agent can see past years.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I change MTD software mid-year?",
+        answer:
+          "Yes. GOV.UK says you can change at any time. Mid-year, you either import this tax year’s records into the new software or create them again there.",
+      },
+      {
+        question: "Do I need to move old years into the new software?",
+        answer:
+          "No. If you switch at the end of a tax year you do not need to import earlier years, but you must keep those records safe and be able to get at them.",
+      },
+      {
+        question: "How long must I keep MTD records?",
+        answer:
+          "At least 5 years from the submission deadline for each tax year. For 2026 to 2027, that is until at least 31 January 2033.",
+      },
+      {
+        question: "Can I use two different MTD products?",
+        answer:
+          "Yes. GOV.UK says you may use different compatible software for different income sources.",
+      },
+    ],
+    related: [
+      {
+        href: "/badger-score",
+        title: "The Badger Score",
+        description: "How we mark support, transparency and data export.",
+      },
+      {
+        href: "/guides/connect-mtd-software-to-hmrc",
+        title: "Connect your software",
+        description: "Link new software to HMRC before your next update.",
+      },
+      {
+        href: "/guides/new-mtd-apps-will-they-last",
+        title: "Will a new app last?",
+        description: "How to check a tool before you rely on it.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Changing software", path: "/guides/change-mtd-software" },
+    ],
+    preset: { yearEnd: true, sort: "recommended" },
+    explorerTitle: "Software that files the tax return as well",
+    explorerIntro:
+      "If you are switching, a tool that does the quarterly updates and the tax return saves a second move in January.",
+  },
+  {
+    path: "/guides/leave-mtd-if-income-falls",
+    title: "Can I Leave MTD If My Income Falls?",
+    description:
+      "You can opt out of MTD for Income Tax after 3 years in a row below the threshold, or if an amended return takes you under it. How it works, from GOV.UK.",
+    eyebrow: "Common worry",
+    h1: "Can I leave MTD if my income drops?",
+    lede:
+      "Not straight away. GOV.UK says that once you are in, you can opt out if your qualifying income is below the threshold for 3 tax years in a row, or if you amend last year’s return and it takes you below. If you stop trading and letting altogether, you leave after that tax year.",
+    sections: [
+      {
+        heading: "Three years in a row below the threshold",
+        paragraphs: [
+          `HMRC checks the third year using your fourth quarterly update, so you do not have to wait for that year’s tax return. [Read GOV.UK’s rules](${nowGovUk.circumstances}). ${nowChecked}`,
+          "GOV.UK’s example: you started in April 2026. You can opt out after the 2028 to 2029 tax year if your qualifying income is £20,000 or less on your 2026 to 2027 return, on your 2027 to 2028 return, and on your fourth quarterly update for 2028 to 2029, sent by 7 May 2029. You would then not need MTD for 2029 to 2030.",
+        ],
+      },
+      {
+        heading: "If an amended return takes you below the threshold",
+        paragraphs: [
+          `You can also opt out if you amend the previous year’s return and it takes your qualifying income below the threshold. GOV.UK says a change made after the tax year starts that takes you below means you do not need MTD for that year. [GOV.UK explains how amendments count](${govUk.qualifying}).`,
+        ],
+      },
+      {
+        heading: "How opting out works",
+        paragraphs: [
+          "If you can opt out, the option appears in your HMRC online account. It only shows if you are eligible. If you opt out:",
+        ],
+        bullets: [
+          "You stop keeping digital records and sending quarterly updates.",
+          "Any updates already sent for that tax year are deleted.",
+          "You still send a Self Assessment tax return for that year. You can use your MTD software for it, but you do not have to.",
+          "You can stay in voluntarily instead. Your HMRC account will then show that you use MTD voluntarily.",
+        ],
+      },
+      {
+        heading: "If you stop trading or letting altogether",
+        paragraphs: [
+          `Tell HMRC the date in your online account, send the final quarterly update for the period that includes that date, and include the income in that year’s tax return, sent with MTD software. After that tax year you do not need MTD. Keep your records. [GOV.UK sets out the steps](${nowGovUk.incomeSources}).`,
+          "Selling one rental while you keep others does not count: your UK lets are one property business, so you carry on as normal.",
+        ],
+      },
+      {
+        heading: "Exemptions are a different route",
+        paragraphs: [
+          "If using software is not reasonable for you, for example because of your age, health or where you live, you can apply for an exemption at any time. [See who is exempt](/guides/mtd-exemptions). GOV.UK says that if you become exempt in the 2027 to 2028 tax year you stay under the new penalties, with a 2-point threshold instead of 4.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I opt out of MTD if my income drops below £20,000?",
+        answer:
+          "Not after one year. GOV.UK says you can opt out once your qualifying income has been below the threshold for 3 tax years in a row, or if an amended return for last year takes you below it.",
+      },
+      {
+        question: "What happens to my updates if I opt out?",
+        answer:
+          "Updates already sent for the tax year you opt out are deleted, and you send a normal Self Assessment return for that year.",
+      },
+      {
+        question: "Do I need MTD if I stop being self-employed?",
+        answer:
+          "If all your self-employment and property income stops, you tell HMRC, send the final quarterly update and the tax return for that year with MTD software. After that tax year you do not need MTD.",
+      },
+    ],
+    related: [
+      {
+        href: "/guides/mtd-exemptions",
+        title: "Exemptions",
+        description: "Who does not need MTD, and how to apply.",
+      },
+      {
+        href: "/guides/mtd-new-business-or-property",
+        title: "Starting or stopping a business",
+        description: "When a new or ended income source changes your updates.",
+      },
+      checkerLink,
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Leaving MTD", path: "/guides/leave-mtd-if-income-falls" },
+    ],
+    preset: { sort: "price" },
+    explorerTitle: "Software by price",
+    explorerIntro:
+      "If your income is falling, a free or cheap tool keeps the cost down while you still need MTD. Lowest ongoing price first.",
+  },
+  {
+    path: "/guides/mtd-new-business-or-property",
+    title: "MTD When You Start or Stop a Business or Let",
+    description:
+      "Started a new trade or rental while on MTD? Updates for it start after its first tax return. Stopped one? Tell HMRC by that quarter’s deadline.",
+    eyebrow: "Common worry",
+    h1: "Starting or stopping a business or a let under MTD",
+    lede:
+      "Another rental in the UK is not a new business: it joins your UK property business straight away. A brand new trade, or your first let, is a new income source, and GOV.UK gives you until after its first tax return before quarterly updates start.",
+    sections: [
+      {
+        heading: "A new property is usually not a new income source",
+        paragraphs: [
+          `GOV.UK says all your UK lets are one UK property business, and all your lets abroad are one foreign property business. If you are already a UK landlord and let another UK property, you record its rent and costs from the day the rent starts, in the same quarterly update. [Read GOV.UK’s rules](${nowGovUk.incomeSources}). ${nowChecked}`,
+        ],
+      },
+      {
+        heading: "A new trade, or your first let",
+        paragraphs: [
+          "Add it in your HMRC online account, with its start date, before you submit the tax return that includes it. Check your software can report it. Quarterly updates for it start after that first tax return.",
+          "GOV.UK’s example: a new business starts on 1 July 2026. It goes on the 2026 to 2027 tax return, due by 31 January 2028. Quarterly updates for it start from 6 April 2028. If you prefer, you can choose in your HMRC account to send updates for it from the day the income starts.",
+        ],
+        bullets: [
+          "Income from a partnership, a limited company or a job is not added as an income source, but it still goes on your tax return.",
+          "After you add a source, refresh your software if it does not show up.",
+        ],
+      },
+      {
+        heading: "When one business or let stops",
+        paragraphs: [
+          "Tell HMRC the date in your online account by the quarterly update deadline for the period it stopped, and send any updates still due for it. Keep sending updates for everything that carries on.",
+          "GOV.UK’s example: income that stops in May 2026 needs the update due by 7 August 2026, and no more after that. It then goes on the 2026 to 2027 tax return.",
+          "If you stop letting one UK property but still let others, your property business carries on and you do not need to tell HMRC.",
+        ],
+      },
+      {
+        heading: "When everything stops",
+        paragraphs: [
+          "Tell HMRC the date, send the final update for the period that includes it, and send that year’s tax return with MTD software. After that tax year you do not need MTD. [Read about leaving MTD](/guides/leave-mtd-if-income-falls).",
+          "If a job, pension, dividends or savings interest stops, you do nothing in your HMRC account. It goes on your tax return.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do I send updates for a business I started this year?",
+        answer:
+          "Not straight away. GOV.UK says you start updates for a new income source after you have submitted a tax return that includes it, unless you choose to start sooner.",
+      },
+      {
+        question: "Is a second rental property a new business for MTD?",
+        answer:
+          "No. All your UK lets are one UK property business, so you record the new property’s rent and costs in the same updates from when the rent starts.",
+      },
+      {
+        question: "How do I tell HMRC a business has stopped?",
+        answer:
+          "Enter the date it stopped in your HMRC online account, by the quarterly update deadline for the period it stopped, and send any updates still due for it.",
+      },
+    ],
+    related: [
+      {
+        href: "/guides/mtd-two-businesses",
+        title: "Two businesses",
+        description: "Separate records and updates for each trade.",
+      },
+      {
+        href: "/guides/mtd-combined-rental-and-self-employed-income",
+        title: "Combined income",
+        description: "How HMRC adds rent to trading income.",
+      },
+      {
+        href: "/best-mtd-software-for-landlord-and-sole-trader",
+        title: "Software for both incomes",
+        description: "Tools listed for self-employment and property.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "New or stopped business", path: "/guides/mtd-new-business-or-property" },
+    ],
+    preset: { userType: "both", sort: "recommended" },
+    explorerTitle: "Software for a trade and a rental",
+    explorerIntro:
+      "Tools listed for sole traders and landlords, so a new income source can sit in the same product. Check each provider’s plan for more than one business.",
+  },
+  {
+    path: "/guides/mtd-pension-and-rental-income",
+    title: "MTD for Retired Landlords: Does My Pension Count?",
+    description:
+      "Your State Pension and private pensions do not count towards MTD qualifying income. Only your rent and self-employment do. Worked examples from GOV.UK rules.",
+    eyebrow: "Common worry",
+    h1: "Retired with rental income? Your pension does not count",
+    lede:
+      "GOV.UK says qualifying income for MTD is your self-employment and property income before expenses. A State Pension and private pensions are left out. So it is your rent, not your pension, that decides whether and when MTD starts for you.",
+    sections: [
+      {
+        heading: "What counts and what does not",
+        paragraphs: [
+          `HMRC looks at your previous year’s tax return. [Read GOV.UK’s rules](${govUk.qualifying}). ${nowChecked}`,
+        ],
+        bullets: [
+          "Counts: rent before expenses, from UK lets and, if you are UK resident, lets abroad. Your share if you own jointly.",
+          "Counts: any self-employed turnover, for example consultancy in retirement.",
+          "Does not count: State Pension and private pensions.",
+          "Does not count: wages, dividends and your share of a partnership’s profit.",
+        ],
+      },
+      {
+        heading: "Two worked examples",
+        paragraphs: ["These use the dates GOV.UK publishes."],
+        bullets: [
+          "£15,000 of pensions and £26,000 of rent on your 2025 to 2026 return: qualifying income is £26,000, under £30,000, so MTD does not start in April 2027. If your 2026 to 2027 return also shows more than £20,000, it starts on 6 April 2028.",
+          "A couple who own a let jointly, with £36,000 of rent split equally: each has £18,000 of qualifying income from it.",
+        ],
+      },
+      {
+        heading: "Your pension still goes on the tax return",
+        paragraphs: [
+          "MTD changes how you report the rent, not what you report. Your pension income still goes on your yearly tax return. HMRC adds information it already holds, such as PAYE, and you add the rest in your software before you submit.",
+        ],
+      },
+      {
+        heading: "If software is not realistic for you",
+        paragraphs: [
+          "HMRC accepts that age, a health condition or a disability can stop some people using a computer, tablet or phone for their records. You can apply to be exempt as digitally excluded. HMRC decides each case on its facts, and having only a few records is not enough on its own. [See who is exempt](/guides/mtd-exemptions).",
+          "If a family member or an accountant keeps your records in MTD software and sends them for you, that meets the rules.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Does my State Pension count towards MTD?",
+        answer:
+          "No. GOV.UK lists the State Pension and private pensions as income that does not count towards qualifying income. Only self-employment and property income before expenses count.",
+      },
+      {
+        question: "I am retired and let one property. Do I need MTD?",
+        answer:
+          "Only if your rent, before expenses, is over the threshold: more than £30,000 on your 2025 to 2026 return means 6 April 2027, and more than £20,000 on your 2026 to 2027 return means 6 April 2028.",
+      },
+      {
+        question: "Can I be exempt from MTD because of my age?",
+        answer:
+          "Age is one of HMRC’s examples for the digitally excluded exemption, if it stops you using a computer, tablet or phone to keep records. You have to apply, and HMRC decides case by case.",
+      },
+    ],
+    related: [
+      {
+        href: "/guides/mtd-if-you-are-also-employed",
+        title: "Also employed?",
+        description: "Why your salary does not count either.",
+      },
+      {
+        href: "/best-mtd-software-for-small-landlords",
+        title: "Landlords with 1 to 3 properties",
+        description: "Free and cheap plans sized for a small portfolio.",
+      },
+      {
+        href: "/guides/mtd-exemptions",
+        title: "Exemptions",
+        description: "Who is exempt, and how to apply.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Pensions and rent", path: "/guides/mtd-pension-and-rental-income" },
+    ],
+    preset: { userType: "landlord", sort: "recommended" },
+    explorerTitle: "Software for landlords",
+    explorerIntro: "Tools listed for property income, in our Recommended order.",
+  },
+  {
+    path: "/guides/mtd-for-online-sellers",
+    title: "MTD for Online Sellers: eBay, Etsy, Vinted",
+    description:
+      "Selling online? Clearing out your loft is not trading. Buying or making things to sell usually is, and those sales count towards the MTD threshold.",
+    eyebrow: "Trade guide",
+    h1: "MTD for online sellers",
+    lede:
+      "Selling your own unwanted things online is not usually a business, and MTD does not come into it. Buying or making things to sell for a profit usually is trading, and if your sales are over the threshold, MTD applies to you like any sole trader.",
+    sections: [
+      {
+        heading: "Personal items or trading?",
+        paragraphs: [
+          `GOV.UK says you probably do not pay Income Tax on personal possessions you sell, such as clothes or furniture, however many you sell. If you buy things intending to sell them for a profit, or make things to sell, you are probably trading. [Read GOV.UK’s guidance on online income](${nowGovUk.onlinePlatforms}). ${nowChecked}`,
+        ],
+        bullets: [
+          "Selling one personal item for more than £6,000 may mean Capital Gains Tax.",
+          "Trading income of £1,000 or less in a tax year can be covered by the trading allowance.",
+          "Over £1,000 of trading income means you register for Self Assessment.",
+        ],
+      },
+      {
+        heading: "When MTD starts for a seller",
+        paragraphs: [
+          `Qualifying income is your sales before expenses, added to any other self-employment and rent. If the platform pays you after taking its fees, GOV.UK says to record the full amount of the sale and record the fees as an expense. [GOV.UK sets out the records](${govUk.records}).`,
+          "An example: £34,000 of sales on your 2025 to 2026 return, before postage and fees. That is over £30,000, so MTD starts on 6 April 2027. [Check your start date](/deadline-checker).",
+        ],
+      },
+      {
+        heading: "What the platforms tell HMRC",
+        paragraphs: [
+          `Since 1 January 2024, UK digital platforms report sellers’ details and income to HMRC each year, by the following January. They do not report you if you make fewer than 30 sales of goods in a calendar year and receive less than 2,000 euros (about £1,700). [Read GOV.UK’s page on platforms](${platformsPage}).`,
+          "GOV.UK says a report does not on its own mean you owe tax. The platform sends you a copy, by calendar year and after fees. Your tax year runs from 6 April to 5 April, so you still need your own records.",
+        ],
+      },
+      sendSection,
+    ],
+    faqs: [
+      {
+        question: "Do I need MTD if I sell on eBay or Vinted?",
+        answer:
+          "Only if you are trading and your sales, with any other self-employment and rent, are over the threshold: more than £30,000 on your 2025 to 2026 return means 6 April 2027. Selling your own unwanted things is not usually trading.",
+      },
+      {
+        question: "Does MTD count my sales before or after the platform’s fees?",
+        answer:
+          "Before. Qualifying income is income before expenses. Record the full sale and the fees as an expense.",
+      },
+      {
+        question: "Will the platform tell HMRC about my sales?",
+        answer:
+          "If you make 30 or more sales of goods, or receive 2,000 euros or more, in a calendar year, the platform reports your details and income to HMRC. That does not on its own mean you owe tax.",
+      },
+    ],
+    related: [
+      checkerLink,
+      {
+        href: "/making-tax-digital-for-sole-traders",
+        title: "MTD for sole traders",
+        description: "Records, expenses and mileage in plain English.",
+      },
+      calculatorLink,
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Online sellers", path: "/guides/mtd-for-online-sellers" },
+    ],
+    preset: { userType: "sole", sort: "recommended" },
+    explorerTitle: "Software for sole traders",
+    explorerIntro:
+      "Tools listed for sole traders. Check on each provider’s site whether it can import your platform’s sales report.",
+  },
+  {
+    path: "/guides/mtd-for-foreign-property-landlords",
+    title: "MTD for Landlords With Property Abroad",
+    description:
+      "Let a property abroad? If you are UK resident its rent counts towards MTD. You keep records for each property and send one foreign property update.",
+    eyebrow: "Trade guide",
+    h1: "MTD for landlords with property abroad",
+    lede:
+      "If you are UK tax resident, rent from a property abroad counts towards MTD, just like UK rent. You keep records for each foreign property, and send one quarterly update for all of them. Not every MTD tool can do it.",
+    sections: [
+      {
+        heading: "Does foreign rent count?",
+        paragraphs: [
+          `If you are UK tax resident, yes. GOV.UK’s example is a UK sole trader who lets a property in France: both incomes count towards qualifying income. If you are not UK tax resident, only UK property income and self-employment declared on your UK return count. [Read GOV.UK’s rules](${govUk.qualifying}). ${nowChecked}`,
+          "If you filled in the residence pages (SA109) on your 2024 to 2025 return, read the exemptions first: that was an automatic exemption until April 2027. [See exemptions](/guides/mtd-exemptions).",
+        ],
+      },
+      {
+        heading: "Records and updates",
+        paragraphs: [
+          `All your lets abroad are one foreign property business, separate from your UK property business. [GOV.UK explains the records](${govUk.records}).`,
+        ],
+        bullets: [
+          "Keep separate digital records for each foreign property.",
+          "If you let a foreign property jointly, record your share.",
+          "Your software adds them together into one foreign property update each quarter.",
+          "If you also let in the UK, that is a second update for the UK property business, on the same dates.",
+          "Another property abroad joins the same foreign property business. It is not a new income source.",
+        ],
+      },
+      {
+        heading: "Software that is listed for foreign property",
+        paragraphs: [
+          `HMRC’s finder shows foreign property as a separate income source. Of the tools on this site, these were listed for it: ${foreignPropertyTools.map((tool) => tool.name).join(", ")}. [See every product on HMRC’s list](/hmrc-recognised-mtd-software).`,
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Does rent from a property abroad count for MTD?",
+        answer:
+          "Yes, if you are UK tax resident. It counts towards qualifying income with your UK rent and self-employment. If you are not UK resident, only UK property income and UK-declared self-employment count.",
+      },
+      {
+        question: "Do I send a separate update for each foreign property?",
+        answer:
+          "No. You keep separate records for each property, but all your lets abroad are one foreign property business with one quarterly update.",
+      },
+      {
+        question: "Can every MTD tool handle foreign property?",
+        answer:
+          "No. HMRC’s finder lists foreign property as its own income source, and some tools are listed for UK property only. Check the listing before you buy.",
+      },
+    ],
+    related: [
+      hmrcListLink,
+      {
+        href: "/compare/clear-books-vs-sage",
+        title: "Clear Books vs Sage",
+        description: "A free plan for one foreign property against one without.",
+      },
+      {
+        href: "/best-mtd-software-for-landlords",
+        title: "Best for landlords",
+        description: "The landlord shortlist, sorted landlord-first.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Property abroad", path: "/guides/mtd-for-foreign-property-landlords" },
+    ],
+    onlyIds: foreignPropertyTools.map((tool) => tool.id),
+    preset: { userType: "landlord", sort: "recommended" },
+    explorerTitle: "Landlord software listed for foreign property",
+    explorerIntro: "Only tools HMRC’s finder listed for foreign property, in our Recommended order.",
+  },
 ];
 
 export function requireSegment(path: string): LaunchPage {
@@ -4182,12 +5151,12 @@ export const homeFaqs: Faq[] = [
   {
     question: "Does every tool file the year-end tax return?",
     answer:
-      "No. Quarterly updates and the final declaration are different submissions. Landlord Studio was listed for quarterly updates only on 14 November 2026. PaTMa’s tax return was still intended, not available. The Quarterly + year-end badge is reserved for products listed for both.",
+      `No. Quarterly updates and the tax return are different submissions. On 15 December 2026 HMRC’s finder listed ${quarterlyOnlyNames.join(", ")} for quarterly updates only. The Quarterly + year-end badge is reserved for products listed for both.`,
   },
   {
     question: "How is Recommended ordered?",
     answer:
-      "Recommended sorts by year-end filing first, then by our Badger Score, a desk score out of 100 from published information. Value for money is part of the score, so free tools that file the return often rank high. When scores match, the lower price comes first, then tools with more extras, then name. Affiliate links, if you add them later, do not change that order. Hammock and FreeAgent are treated the same way whether or not a commercial link exists.",
+      "Recommended sorts by year-end filing first, then by our Badger Score, a desk score out of 100 from published information. Value for money is part of the score, so free tools that file the return often rank high. When scores match, the lower price comes first, then tools with more extras, then name. Affiliate links do not change that order. Hammock and FreeAgent are treated the same way whether or not a commercial link exists.",
   },
   {
     question: "Do you earn money if I click through?",

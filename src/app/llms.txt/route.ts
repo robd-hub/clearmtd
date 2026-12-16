@@ -37,6 +37,7 @@ export function GET() {
     "## Start here",
     "",
     link("/", "MTD software finder", "filter HMRC-recognised tools by income type, year-end filing, free UK bank deals and price"),
+    link("/hmrc-recognised-mtd-software", "Every HMRC-recognised MTD for Income Tax product", "HMRC's full software finder list, A to Z, with what each product files and who it covers"),
     link("/deadline-checker", "MTD start-date checker", "when you must start, by income band, with quarterly deadlines"),
     ...audiencePages.map((page) => link(page.path, page.h1, page.description)),
     "",
