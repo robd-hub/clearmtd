@@ -97,6 +97,30 @@ export const providerFeatureSets: Record<string, ProviderFeatureSet> = {
     mileage: unknown,
     cis: unknown,
   },
+  "my-tax-digital": {
+    checked: "16 December 2026",
+    mobileApp: {
+      status: "no",
+      note: "Browser-based: My Tax Digital says it is a web app “optimised for mobile browsers”, with nothing to download.",
+      source: "https://mytaxdigital.co.uk/docs/faqs",
+    },
+    receiptPhotos: {
+      status: "yes",
+      note: "You can attach a photo of a receipt to a transaction. It does not read the receipt for you.",
+      source: "https://mytaxdigital.co.uk/docs/transactions",
+    },
+    invoicing: {
+      status: "yes",
+      note: "Its e-invoicing feature creates, sends and reconciles invoices.",
+      source: "https://mytaxdigital.co.uk/",
+    },
+    mileage: unknown,
+    cis: {
+      status: "yes",
+      note: "CIS deductions go in at year end, and HMRC’s finder lists CIS as ready.",
+      source: "https://mytaxdigital.co.uk/docs/faqs",
+    },
+  },
   "sage-sole-trader": {
     checked,
     mobileApp: {

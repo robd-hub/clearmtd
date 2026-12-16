@@ -16,6 +16,12 @@ export type ChangeEntry = {
 export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-16",
+    kind: "Provider data",
+    text: "Added My Tax Digital, a free tool from Open Answers that files quarterly updates and the year-end return for sole traders and landlords. HMRC’s software finder, its own pages and Companies House were checked on 16 December 2026, and we tested it as a landlord the same day. It has no bank feeds yet.",
+    href: "/software/my-tax-digital",
+  },
+  {
+    date: "2026-12-16",
     kind: "Site",
     text: "Added a countdown clock to the next Making Tax Digital quarterly update deadline on the home page, with the badger and the next start date. Start dates checked on GOV.UK on 16 December 2026.",
     href: "/",
