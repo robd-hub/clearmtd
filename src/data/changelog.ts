@@ -17,7 +17,7 @@ export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-16",
     kind: "Site",
-    text: "Added a countdown to the next Making Tax Digital start date on the home page, with the next quarterly update for people already in. Start dates checked on GOV.UK on 16 December 2026.",
+    text: "Added a countdown to the next Making Tax Digital quarterly update deadline on the home page, with the next start date underneath. Start dates checked on GOV.UK on 16 December 2026.",
     href: "/",
   },
   {
