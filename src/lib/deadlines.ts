@@ -54,6 +54,8 @@ export type Countdown = {
   days: number;
   /** For example "7 August 2027". */
   dueLabel: string;
+  /** The due date as "YYYY-MM-DD". */
+  dueDate: string;
   /** The quarter the update covers. */
   period: string;
 };
@@ -86,7 +88,7 @@ export function countdownFor(band: IncomeBand, today: string): Countdown | null 
     const [y, m, d] = first.split("-").map(Number);
     const days = dayNumber(y, m, d) - now;
     if (days >= 0) {
-      return { kind: "first", days, dueLabel: `${d} ${monthNames[m - 1]} ${y}`, period: periodFor(y, m) };
+      return { kind: "first", days, dueLabel: `${d} ${monthNames[m - 1]} ${y}`, dueDate: first, period: periodFor(y, m) };
     }
   }
 
@@ -95,7 +97,13 @@ export function countdownFor(band: IncomeBand, today: string): Countdown | null 
     for (const month of [2, 5, 8, 11]) {
       const days = dayNumber(year, month, 7) - now;
       if (days >= 0) {
-        return { kind: "next", days, dueLabel: `7 ${monthNames[month - 1]} ${year}`, period: periodFor(year, month) };
+        return {
+          kind: "next",
+          days,
+          dueLabel: `7 ${monthNames[month - 1]} ${year}`,
+          dueDate: `${year}-${String(month).padStart(2, "0")}-07`,
+          period: periodFor(year, month),
+        };
       }
     }
   }
@@ -141,6 +149,34 @@ export function nextMtdCountdown(today: string): MtdCountdown {
   // The over £50,000 band has no first-update date left, so this is the next
   // standard quarterly deadline for everyone already in.
   return { start, update: countdownFor("over50", today) };
+}
+
+/**
+ * The moment a "YYYY-MM-DD" deadline ends: midnight at the end of that day, UK
+ * time. British Summer Time (UTC+1) runs from the last Sunday in March to the
+ * last Sunday in October, so May and August deadlines are an hour earlier in
+ * UTC than February and November ones.
+ */
+export function ukEndOfDay(date: string): number {
+  const [y, m, d] = date.split("-").map(Number);
+  const lastSunday = (month: number) => {
+    const last = new Date(Date.UTC(y, month, 0));
+    return last.getUTCDate() - last.getUTCDay();
+  };
+  const bstStart = Date.UTC(y, 2, lastSunday(3), 1);
+  const bstEnd = Date.UTC(y, 9, lastSunday(10), 1);
+  const end = Date.UTC(y, m - 1, d + 1);
+  return end - (end > bstStart && end <= bstEnd ? 3_600_000 : 0);
+}
+
+/** Today's date in the UK, as "YYYY-MM-DD", for a moment in time. */
+export function ukDate(ms: number): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/London",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(ms);
 }
 
 /** What the badger says before anyone has used the checker. */
