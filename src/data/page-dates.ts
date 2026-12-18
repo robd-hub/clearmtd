@@ -17,7 +17,7 @@ export const pageDates: Record<string, PageDate> = {
   "/best-mtd-software-for-small-landlords": { published: "2026-11-30", updated: "2026-12-15" },
   "/best-mtd-software-for-sole-traders": { published: "2026-11-26", updated: "2026-12-15" },
   "/changelog": { published: "2026-12-12", updated: "2026-12-16" },
-  "/compare": { published: "2026-11-26", updated: "2026-12-16" },
+  "/compare": { published: "2026-11-26", updated: "2026-12-18" },
   "/compare/anna-vs-tide": { published: "2026-12-12", updated: "2026-12-12" },
   "/compare/clear-books-vs-sage": { published: "2026-12-16", updated: "2026-12-16" },
   "/compare/coconut-vs-taxfix": { published: "2026-12-12", updated: "2026-12-15" },
