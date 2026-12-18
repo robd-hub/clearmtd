@@ -193,7 +193,7 @@ export default async function SoftwareProfilePage({
                   .join(", ")}
               </h2>
               <p className="text-sm leading-6 text-muted-foreground">
-                {testKindLabel[test.kind]} on {test.date}: {testKindDetail[test.kind]}. {test.howFar} We never connect to HMRC or link a bank account.{" "}
+                {testKindLabel[test.kind]} on {test.date}: {testKindDetail[test.kind]}. {test.howFar} We never connect to HMRC or link a bank account, and affiliate links never change a mark.{" "}
                 <Link href="/badger-score" className="font-medium text-primary hover:underline">
                   How the score works
                 </Link>
@@ -228,6 +228,43 @@ export default async function SoftwareProfilePage({
                   </dl>
                 </div>
               ))}
+              {test.reviews ? (
+                <div className="space-y-3 rounded-xl border border-border bg-card p-4">
+                  <h3 className="font-heading text-xl tracking-tight">What other users say</h3>
+                  <p className="text-sm leading-6 text-muted-foreground">
+                    From review sites, read on {test.reviews.checked}. These are other people’s views, not our own testing. {test.reviews.summary}
+                  </p>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <h4 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Good</h4>
+                      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-foreground">
+                        {test.reviews.good.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Not so good</h4>
+                      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-foreground">
+                        {test.reviews.bad.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                  <p className="text-xs leading-5 text-muted-foreground">
+                    Read on:{" "}
+                    {test.reviews.sources.map((source, index) => (
+                      <span key={source.url}>
+                        {index > 0 ? ", " : null}
+                        <a href={source.url} className="text-primary hover:underline" rel="noopener noreferrer" target="_blank">
+                          {source.label.replace(/ \(read .*\)$/, "").split(": ")[0]}
+                        </a>
+                      </span>
+                    ))}
+                  </p>
+                </div>
+              ) : null}
               {provider.audiences.some(
                 (audience) => !testedAudiences.some((entry) => entry.audience === audience),
               ) ? (

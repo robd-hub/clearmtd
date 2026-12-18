@@ -1,5 +1,6 @@
 /**
- * Hands-on Badger Scores, from wave 1 of our testing (3 and 4 December 2026).
+ * Hands-on Badger Scores, from wave 1 of our testing (3 and 4 December 2026)
+ * and later checks (Landlord Vision, 18 December 2026).
  *
  * We never connect a tool to HMRC or link a bank account, so filing coverage
  * still comes from HMRC's listing and the provider's own pages. "tested"
@@ -38,6 +39,18 @@ export type HandsOnTest = {
   foundInTesting: string[];
   sole?: TestedScore;
   landlord?: TestedScore;
+  sources: { label: string; url: string }[];
+  /** What other users say on review sites, kept apart from our own findings. */
+  reviews?: UserReviews;
+};
+
+export type UserReviews = {
+  /** When we read the review sites. */
+  checked: string;
+  /** Ratings in one or two sentences. */
+  summary: string;
+  good: string[];
+  bad: string[];
   sources: { label: string; url: string }[];
 };
 
@@ -292,6 +305,54 @@ export const badgerTests: Record<string, HandsOnTest> = {
       },
     },
     sources: [{ label: "Landlord Studio UK (tested 4 December 2026)", url: "https://www.landlordstudio.com/uk/" }],
+  },
+  "landlord-vision": {
+    kind: "checked",
+    date: "18 December 2026",
+    short: "Dec 2026",
+    howFar: "We went through the website, pricing and terms, and started the free trial sign-up. It went straight to a card checkout, so we did not use the app.",
+    foundInTesting: [
+      "\"Try for free\" goes to a card checkout. We were asked for £115.03, taken automatically when the 14-day trial ends.",
+      "Starter is £7.99 + VAT a month billed yearly (£8.79 monthly) for two years on a 60% offer, then £19.97 or £21.97 + VAT a month.",
+      "To cancel or change billing you must tell them in writing five clear working days before a payment. Annual plans get no refund for unused months, but new subscriptions have a 60-day money-back guarantee.",
+      "Few landlord reviews yet describe sending real quarterly updates with it.",
+    ],
+    landlord: {
+      marks: { filing: 5, ease: 2, records: 3, value: 2, fit: 5, support: 5, transparency: 3 },
+      reasons: {
+        filing: `HMRC lists it for quarterly updates and the tax return, and every plan includes MTD. Few user reviews yet describe real quarterly submissions. ${notConnected}`,
+        ease: "The trial needs a card before you see the app. Even happy reviewers mention a learning curve. We did not use the app.",
+        records: "Open Banking bank feeds and receipt scanning are published, but reviewers call bank reconciliation clunky, and the new phone app has a weak start. Not tried.",
+        value: "£7.99 + VAT a month billed yearly for two years on the offer, then £19.97 + VAT. Reviewers' main complaint is price rises over the years.",
+        fit: "Full property management: compliance, keys, work orders, mortgages, documents and mail merge. HMOs room by room, and private and limited company lets side by side.",
+        support: "Free onboarding call and unlimited UK phone and email support on every plan. Reviewers praise fast, patient help from named staff. We did not contact support.",
+        transparency: "Prices, plan limits and cancel terms are published, but \"try for free\" does not say a card is needed, and the offer price hides what you pay after two years.",
+      },
+    },
+    sources: [
+      { label: "Landlord Vision pricing (checked 18 December 2026)", url: "https://www.landlordvision.co.uk/landlord-software-pricing.html" },
+      { label: "Landlord Vision terms and conditions (checked 18 December 2026)", url: "https://www.landlordvision.co.uk/terms-and-conditions.html" },
+    ],
+    reviews: {
+      checked: "18 December 2026",
+      summary: "Trustpilot 4.7 from 372 reviews (26 in the last 12 months). Capterra 4.6 out of 5. G2 5.0 from 2 reviews. The iPhone app, launched in June 2026, had 1.0 from a single rating.",
+      good: [
+        "Support is the main reason for the high scores: reviewers keep praising fast replies, call-backs and patient help from UK staff.",
+        "It does far more than tax: certificates, compliance, insurance, keys, work orders, mortgages, documents and bank feeds.",
+        "It copes with complex set-ups such as HMOs and a mix of private and limited company properties.",
+      ],
+      bad: [
+        "Price is the most common complaint, with long-time users describing big rises over the years.",
+        "Several reviewers find the accounting and bank reconciliation clunky or overcomplicated. One liked the property side but said they would use other software for MTD.",
+        "The new phone app has made a poor start, called clunky and confusing in its one rating.",
+      ],
+      sources: [
+        { label: "Trustpilot: Landlord Vision (read 18 December 2026)", url: "https://uk.trustpilot.com/review/landlordvision.co.uk" },
+        { label: "Capterra: Landlord Vision (read 18 December 2026)", url: "https://www.capterra.com/p/156512/Landlord-Vision/" },
+        { label: "G2: Landlord Vision (read 18 December 2026)", url: "https://www.g2.com/products/landlord-vision/reviews" },
+        { label: "App Store: Landlord Vision (read 18 December 2026)", url: "https://apps.apple.com/gb/app/landlord-vision/id6760894389" },
+      ],
+    },
   },
   "freeagent": {
     kind: "tested",
