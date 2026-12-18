@@ -1258,7 +1258,7 @@ export const segmentPages: LaunchPage[] = [
       {
         heading: "Free with no card at sign-up",
         paragraphs: [
-          "When we signed up ourselves in December 2026, Pandle’s free plan took no card. Hammock, Landlord Studio, QuickBooks and Coconut ran free trials with no card too. [Which tools asked for a card, and which did not](/guides/free-mtd-software-no-credit-card).",
+          "When we signed up ourselves in December 2026, the free plans from Pandle, flonancial, Clear Books and Zoho Books took no card. Hammock, Landlord Studio, QuickBooks and Coconut ran free trials with no card too. [Which tools asked for a card, and which did not](/guides/free-mtd-software-no-credit-card).",
         ],
       },
       {
@@ -5149,18 +5149,18 @@ export const guidePages: LaunchPage[] = [
     eyebrow: "Hands-on findings",
     h1: "Free MTD software with no credit card needed",
     lede:
-      "We signed up to the tools ourselves in December 2026. Pandle’s free plan took no card and files both MTD submissions. Several paid tools also run a free trial with no card. One trial, Landlord Vision’s, went straight to a card checkout.",
+      "We signed up to the tools ourselves in December 2026. Pandle, flonancial, Clear Books and Zoho Books all have £0 plans that file both MTD submissions, and none asked for a card. Several paid tools also run a free trial with no card. One trial, Landlord Vision’s, went straight to a card checkout.",
     sections: [
       {
         heading: "Free plans we signed up to",
         paragraphs: [
-          "Each of these has a £0 plan, and HMRC lists the product for quarterly updates and the tax return. We signed up and used each one up to the step where it connects to HMRC. [How we test](/how-we-test).",
+          "Each of these has a £0 plan, HMRC lists the product for quarterly updates and the tax return, and none asked for a card at sign-up. [How we test](/how-we-test).",
         ],
         bullets: [
           "Pandle: easy sign-up with no card and a short setup wizard. Bank imports work on the free plan. Pro is £5 + VAT a month if you want more. Tested 3 December 2026.",
-          "flonancial: a free spreadsheet bridge with no paid plan, for straightforward cases under £90,000 a year. You upload its own template. Tested 3 December 2026.",
-          "Clear Books: a free property plan, and free plans for sole traders and one foreign property. Bank feeds and uploads come with the £5 + VAT plan. Tested 3 December 2026.",
-          "Zoho Books: a £0 plan that files both submissions. Sign-up asks for a mobile number, and bank feeds start on paid plans. Tested 3 December 2026.",
+          "flonancial: no card. You confirm your email and go straight to the dashboard, which fills up once you connect to HMRC. A free spreadsheet bridge with no paid plan, for straightforward cases under £90,000 a year. Tested 3 December 2026.",
+          "Clear Books: no card. We signed up for the £0 Free Property plan, confirmed the email and went straight into the app. There are free plans for sole traders and one foreign property too, and bank feeds come with the £5 + VAT plan. Tested 3 December 2026.",
+          "Zoho Books: no card on the sign-up form, which asks for a mobile number instead. A £0 plan that files both submissions, with bank feeds on paid plans. Tested 3 December 2026.",
         ],
       },
       {
@@ -5199,7 +5199,7 @@ export const guidePages: LaunchPage[] = [
       {
         question: "Which free MTD software needs no credit card?",
         answer:
-          "In our sign-ups in December 2026, Pandle’s free plan took no card and files quarterly updates and the tax return. flonancial and My Tax Digital have no paid plan at all. Clear Books and Zoho Books also have £0 plans that file both.",
+          "In our sign-ups in December 2026, Pandle, flonancial, Clear Books and Zoho Books took no card, and all four have £0 plans that file quarterly updates and the tax return. My Tax Digital is free too, with no paid plan at all.",
       },
       {
         question: "Which MTD software trials need no card?",

@@ -23,7 +23,7 @@ export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-18",
     kind: "New page",
-    text: "Added a guide to free MTD software you can sign up to without a card, from our own sign-ups: Pandle, flonancial, Clear Books and Zoho Books, the trials that skip the card, and Landlord Vision’s £115.03 card checkout.",
+    text: "Added a guide to free MTD software you can sign up to without a card, from our own sign-ups: Pandle, flonancial, Clear Books and Zoho Books all took no card, plus the trials that skip the card, and Landlord Vision’s £115.03 card checkout.",
     href: "/guides/free-mtd-software-no-credit-card",
   },
   {
