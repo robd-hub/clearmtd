@@ -15,6 +15,12 @@ export type ChangeEntry = {
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2026-12-18",
+    kind: "Scores",
+    text: "Landlord Vision now has a hands-on Badger Score for landlords: 72 out of 100, down from its desk score of 76. We checked its pricing and terms and started the trial, which asks for a card. Its profile now shows the two-year 60% offer, the full price after it, the cancel terms, and what users say on review sites.",
+    href: "/software/landlord-vision",
+  },
+  {
     date: "2026-12-16",
     kind: "New page",
     text: "Added a page listing every product on HMRC’s Making Tax Digital for Income Tax software finder (194 on 16 December 2026), with what each one files and who it covers.",

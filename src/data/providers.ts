@@ -423,17 +423,17 @@ export const providers: Provider[] = [
     freeViaBank: false,
     bankOffer: null,
     foreignProperty: true,
-    priceLabel: "From £21.97 + VAT/month",
+    priceLabel: "From £19.97 + VAT/month",
     priceDetail:
-      "Starter has been shown on the pricing page as both £19.97 and £21.97. A check of that page on 1 November 2026 read Starter as £21.97 plus VAT a month. A 26 October 2026 catalogue turned a £19.97 ex-VAT monthly price into £287.57 a year including VAT. Confirm the live figure. Plans are sized by active tenancies. The provider says every plan includes MTD for Income Tax at no extra cost. Two-week trial.",
-    sortMonthlyExVat: 21.97,
+      "On 18 December 2026 the pricing page showed Starter (up to 4 active tenancies) at £19.97 + VAT a month billed yearly, or £21.97 + VAT billed monthly. A launch offer takes 60% off for two years with a two-year price guarantee: £7.99 + VAT a month billed yearly, or £8.79 + VAT monthly. After two years it goes back to the full price. Larger plans are £29.97 (10 tenancies), £39.97 (15) and £84.97 (25) + VAT a month. Every plan includes MTD for Income Tax at no extra cost. Two-week trial, and the terms give new subscriptions a 60-day money-back guarantee.",
+    sortMonthlyExVat: 19.97,
     under15: false,
     priceVerified: "provider",
-    lastVerified: "2026-11",
+    lastVerified: "2026-12-18",
     bestFor:
-      "Portfolio landlords who also want self-employment income, foreign property and the year-end return inside property-management software, and who will pay more than a simple ledger.",
+      "Landlords with five or more properties, HMOs, or a mix of private and limited company lets who want full property management with UK phone support, not just MTD.",
     watchOut:
-      "It is the expensive end of this shortlist, and the headline number on the pricing page has moved. Not listed as bridging software. Check the tenancy allowance on Starter before you assume a larger portfolio fits the entry price.",
+      "Too much tool, and too much money, if you only want simple MTD bookkeeping for a few lets. The 60% offer lasts two years, then Starter goes back to £19.97–£21.97 + VAT a month. The free trial asks for a card and bills when it ends, and you must cancel in writing five clear working days before a payment. Not listed as bridging software.",
     hmrc: "On 15 December 2026 HMRC’s finder listed Landlord Vision for quarterly updates and the tax return, for sole traders, UK property and foreign property. It creates digital records; it was not listed as bridging.",
     established: {
       year: 2013,
@@ -442,8 +442,12 @@ export const providers: Provider[] = [
     },
     sources: [
       {
-        label: "Landlord Vision pricing",
+        label: "Landlord Vision pricing (checked 18 December 2026)",
         url: "https://www.landlordvision.co.uk/landlord-software-pricing.html",
+      },
+      {
+        label: "Landlord Vision terms and conditions (checked 18 December 2026)",
+        url: "https://www.landlordvision.co.uk/terms-and-conditions.html",
       },
       {
         label: "Companies House: Landlord Vision Ltd (incorporated 20 August 2013, checked 7 December 2026)",
