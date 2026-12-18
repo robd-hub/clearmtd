@@ -117,6 +117,16 @@ const registerFaq: Faq = {
     "No. The Register your rental property service comes from the Renters’ Rights Act and applies to private landlords in England. It is run by the housing ministry, not HMRC, and opens region by region from 15 December 2026. The £65 a year fee for each property is tax-deductible. Checked on GOV.UK on 12 December 2026.",
 };
 
+/** One-page printable cheat sheet for landlords. Every fact checked on GOV.UK on 18 December 2026. */
+export const landlordCheatSheetFile = "/downloads/mtdbadger-2027-landlord-mtd-cheat-sheet.pdf";
+
+const cheatSheetSection: Section = {
+  heading: "Free one-page cheat sheet",
+  paragraphs: [
+    `Everything a landlord needs for 2027 on one printable page: start dates by income, the quarterly deadlines, what to keep, jointly owned property and the England landlord register windows. Every fact is from GOV.UK, checked on 18 December 2026. Letting agents and bookkeepers are welcome to print it or send it to their landlords. [Download the 2027 landlord cheat sheet (PDF)](${landlordCheatSheetFile}).`,
+  ],
+};
+
 /**
  * Plain-English MTD sections for sole traders and landlords. Every fact is
  * from GOV.UK, linked inline, and was checked on 9 December 2026.
@@ -436,6 +446,7 @@ export const audiencePages: LaunchPage[] = [
       propertyRatesSection,
       cgtSection,
       registerSection,
+      cheatSheetSection,
       {
         heading: "Your next steps",
         paragraphs: [

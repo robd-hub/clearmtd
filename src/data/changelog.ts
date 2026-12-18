@@ -16,6 +16,12 @@ export type ChangeEntry = {
 export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-18",
+    kind: "Site",
+    text: "Added a free one-page 2027 Landlord MTD Cheat Sheet to print or forward: start dates, quarterly deadlines, what to keep, jointly owned property and the England landlord register windows. Checked on GOV.UK on 18 December 2026.",
+    href: "/making-tax-digital-for-landlords",
+  },
+  {
+    date: "2026-12-18",
     kind: "New page",
     text: "Added an MTD threshold calculator. It adds up your qualifying income, self-employed takings plus rent before expenses, leaves your PAYE salary out, and shows when you start. Checked on GOV.UK on 18 December 2026.",
     href: "/mtd-threshold-calculator",
