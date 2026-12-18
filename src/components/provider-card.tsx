@@ -222,6 +222,7 @@ export function ProviderCard({
               rel={outboundRel(provider.id)}
               data-provider={provider.id}
               data-link={affiliate ? "affiliate" : "direct"}
+              data-placement="card"
             />
           }
           size="touch"

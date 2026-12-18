@@ -16,11 +16,18 @@ function beforeSend(event: BeforeSendEvent) {
 }
 
 /**
- * Cookieless page-view analytics (Vercel Web Analytics), plus one custom
- * event when someone follows a link to a provider. Links opt in with
- * `data-provider` (the provider id) and `data-link` ("affiliate" or
- * "direct"). Nothing about the visitor's own answers is sent, and nothing is
- * sent at all from browsers with Global Privacy Control or Do Not Track on.
+ * Cookieless page-view analytics (Vercel Web Analytics), plus custom events
+ * when someone follows a link to a provider. Links opt in with
+ * `data-provider` (the provider id), `data-link` ("affiliate" or "direct")
+ * and `data-placement` (where the link sits, such as "card").
+ *
+ * Every provider link sends "Provider click" (provider, link type). Affiliate
+ * links also send "Affiliate click: <provider id>" with the page path and
+ * placement, so each partner's clicks can be counted by page and spot. Vercel
+ * Pro keeps only two properties per event, hence the provider in the name.
+ *
+ * Nothing about the visitor's own answers is sent, and nothing is sent at all
+ * from browsers with Global Privacy Control or Do Not Track on.
  *
  * Vercel only collects data on deployments where Web Analytics is turned on
  * in the project settings; in local development the script logs instead.
@@ -32,10 +39,15 @@ export function SiteAnalytics() {
       if (!(target instanceof Element)) return;
       const link = target.closest<HTMLAnchorElement>("a[data-provider]");
       if (!link || optedOut()) return;
-      track("Provider click", {
-        provider: link.dataset.provider ?? "unknown",
-        link: link.dataset.link ?? "direct",
-      });
+      const provider = link.dataset.provider ?? "unknown";
+      const linkType = link.dataset.link ?? "direct";
+      track("Provider click", { provider, link: linkType });
+      if (linkType === "affiliate") {
+        track(`Affiliate click: ${provider}`, {
+          page: window.location.pathname,
+          placement: link.dataset.placement ?? "other",
+        });
+      }
     }
     // Capture phase, so the event is queued before a new tab opens.
     document.addEventListener("click", onClick, { capture: true });

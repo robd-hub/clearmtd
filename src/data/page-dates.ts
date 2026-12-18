@@ -79,7 +79,7 @@ export const pageDates: Record<string, PageDate> = {
   "/making-tax-digital-for-sole-traders": { published: "2026-12-09", updated: "2026-12-15" },
   "/mtd-bridging-software-for-spreadsheets": { published: "2026-11-26", updated: "2026-12-16" },
   "/mtd-software-with-year-end-filing": { published: "2026-11-26", updated: "2026-12-16" },
-  "/privacy": { published: "2026-11-28", updated: "2026-12-15" },
+  "/privacy": { published: "2026-11-28", updated: "2026-12-18" },
   "/quarterly-totals-template": { published: "2026-11-30", updated: "2026-12-15" },
   "/software": { published: "2026-11-30", updated: "2026-12-18" },
   "/software/123-sheets": { published: "2026-11-26", updated: "2026-12-15" },

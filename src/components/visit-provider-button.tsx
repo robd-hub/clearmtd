@@ -25,6 +25,7 @@ export function VisitProviderButton({
             rel={outboundRel(provider.id)}
             data-provider={provider.id}
             data-link={affiliate ? "affiliate" : "direct"}
+            data-placement="profile-top"
           />
         }
         size="touch"
