@@ -16,6 +16,24 @@ export type ChangeEntry = {
 export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-18",
+    kind: "New page",
+    text: "Added an MTD threshold calculator. It adds up your qualifying income, self-employed takings plus rent before expenses, leaves your PAYE salary out, and shows when you start. Checked on GOV.UK on 18 December 2026.",
+    href: "/mtd-threshold-calculator",
+  },
+  {
+    date: "2026-12-18",
+    kind: "New page",
+    text: "Added a guide to free MTD software you can sign up to without a card, from our own sign-ups: Pandle, flonancial, Clear Books and Zoho Books, the trials that skip the card, and Landlord Vision’s £115.03 card checkout.",
+    href: "/guides/free-mtd-software-no-credit-card",
+  },
+  {
+    date: "2026-12-18",
+    kind: "Rules and dates",
+    text: "The salary guide now answers “does my PAYE salary count towards the £30,000 threshold?” up front, and explains that the 2025 to 2026 return you send by 31 January 2027 decides an April 2027 start. The missed-update guide now says the 7 February 2027 update earns no point for April 2026 joiners.",
+    href: "/guides/mtd-if-you-are-also-employed",
+  },
+  {
+    date: "2026-12-18",
     kind: "Scores",
     text: "Landlord Vision now has a hands-on Badger Score for landlords: 72 out of 100, down from its desk score of 76. We checked its pricing and terms and started the trial, which asks for a card. Its profile now shows the two-year 60% offer, the full price after it, the cancel terms, and what users say on review sites.",
     href: "/software/landlord-vision",
