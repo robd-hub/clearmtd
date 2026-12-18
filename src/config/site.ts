@@ -85,6 +85,8 @@ export const siteConfig = {
   affiliateUrls: {
     /** Landlord Studio UK referral programme, approved December 2026. */
     "landlord-studio": "https://www.landlordstudio.com/uk?refer=mtdbadger",
+    /** Landlord Vision affiliate programme (FirstPromoter), approved December 2026. */
+    "landlord-vision": "https://www.landlordvision.co.uk?fpr=robert-9d4e85",
   } as Record<string, string>,
 };
 
