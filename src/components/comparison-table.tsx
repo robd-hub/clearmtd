@@ -110,6 +110,7 @@ export function ComparisonTable({ ids }: { ids: string[] }) {
                         rel={outboundRel(provider.id)}
                         data-provider={provider.id}
                         data-link={affiliate ? "affiliate" : "direct"}
+                        data-placement="compare-table"
                       />
                     }
                     size="touch"

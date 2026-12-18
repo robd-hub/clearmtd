@@ -155,6 +155,7 @@ function BankResult({
               rel={outboundRel(provider.id)}
               data-provider={provider.id}
               data-link={affiliate ? "affiliate" : "direct"}
+              data-placement="bank-picker"
             />
           }
           size="touch"
