@@ -34,6 +34,7 @@ export function LaunchArticle({
   articleFirst = false,
   beforeExplorer,
   afterHeader,
+  afterArticle,
   hub,
 }: {
   page: LaunchPage;
@@ -42,6 +43,8 @@ export function LaunchArticle({
   beforeExplorer?: React.ReactNode;
   /** Shown straight after the header, such as a summary table. */
   afterHeader?: React.ReactNode;
+  /** Shown straight after the written article, such as a free downloads box. */
+  afterArticle?: React.ReactNode;
   /** Show the hub of every page for this audience at the end. */
   hub?: HubAudience;
 }) {
@@ -164,7 +167,9 @@ export function LaunchArticle({
       {articleFirst ? null : <TestingNote className="mt-8" />}
 
       {articleFirst ? body : explorer}
+      {articleFirst ? afterArticle : null}
       {articleFirst ? explorer : body}
+      {articleFirst ? null : afterArticle}
       {hub ? <AudienceHub audience={hub} /> : null}
     </article>
   );

@@ -6,7 +6,7 @@
 export type PageDate = { published: string; updated: string };
 
 export const pageDates: Record<string, PageDate> = {
-  "/": { published: "2026-11-26", updated: "2026-12-16" },
+  "/": { published: "2026-11-26", updated: "2026-12-18" },
   "/about": { published: "2026-11-28", updated: "2026-12-14" },
   "/about/rob-doughty": { published: "2026-12-02", updated: "2026-12-14" },
   "/badger-score": { published: "2026-12-04", updated: "2026-12-15" },
@@ -79,10 +79,12 @@ export const pageDates: Record<string, PageDate> = {
   "/making-tax-digital-for-landlords": { published: "2026-12-09", updated: "2026-12-18" },
   "/making-tax-digital-for-sole-traders": { published: "2026-12-09", updated: "2026-12-15" },
   "/mtd-bridging-software-for-spreadsheets": { published: "2026-11-26", updated: "2026-12-16" },
+  "/mtd-deadline-calendar": { published: "2026-12-18", updated: "2026-12-18" },
+  "/mtd-landlord-spreadsheet": { published: "2026-12-18", updated: "2026-12-18" },
   "/mtd-software-with-year-end-filing": { published: "2026-11-26", updated: "2026-12-16" },
   "/mtd-threshold-calculator": { published: "2026-12-18", updated: "2026-12-18" },
   "/privacy": { published: "2026-11-28", updated: "2026-12-18" },
-  "/quarterly-totals-template": { published: "2026-11-30", updated: "2026-12-15" },
+  "/quarterly-totals-template": { published: "2026-11-30", updated: "2026-12-18" },
   "/software": { published: "2026-11-30", updated: "2026-12-18" },
   "/software/123-sheets": { published: "2026-11-26", updated: "2026-12-15" },
   "/software/anna": { published: "2026-11-29", updated: "2026-12-15" },

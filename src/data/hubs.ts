@@ -33,6 +33,7 @@ const tools = [
   { href: "/mtd-threshold-calculator", title: "MTD threshold calculator" },
   { href: "/take-home-pay-calculator", title: "Take-home pay calculator" },
   { href: "/quarterly-totals-template", title: "Free quarterly totals spreadsheet" },
+  { href: "/mtd-deadline-calendar", title: "Free MTD deadline calendar" },
 ];
 
 const rules = [
@@ -146,7 +147,10 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
           compare("clear-books-vs-sage"),
         ],
       },
-      { heading: "Tools", links: tools },
+      {
+        heading: "Tools",
+        links: [...tools, { href: "/mtd-landlord-spreadsheet", title: "Free landlord income and expenses spreadsheet" }],
+      },
     ],
   },
 };

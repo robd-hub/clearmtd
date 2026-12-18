@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FreeDownloads } from "@/components/free-downloads";
 import { LaunchArticle } from "@/components/launch-page";
 import { requireSegment } from "@/data/launch-pages";
 import { pageMeta } from "@/lib/seo";
@@ -12,5 +13,5 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function Page() {
-  return <LaunchArticle page={page} />;
+  return <LaunchArticle page={page} afterArticle={<FreeDownloads placement="best-small-landlords" heading="Free downloads for landlords" className="mt-12" />} />;
 }

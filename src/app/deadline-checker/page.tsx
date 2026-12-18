@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { DeadlineChecker } from "@/components/deadline-checker";
 import { FaqList } from "@/components/faq-list";
+import { FreeDownloads } from "@/components/free-downloads";
 import { JsonLd } from "@/components/json-ld";
 import { SiteVideo } from "@/components/site-video";
 import { PageTips } from "@/components/tip-box";
@@ -99,6 +100,8 @@ export default function DeadlinePage() {
           .
         </p>
       </div>
+
+      <FreeDownloads placement="deadline-checker" heading="Got your date? Keep it handy" className="mt-8" />
 
       <PageTips path="/deadline-checker" className="mt-8" />
 

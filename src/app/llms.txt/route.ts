@@ -69,6 +69,8 @@ export function GET() {
     link("/take-home-pay-calculator", "Sole trader take-home pay calculator"),
     link("/what-to-charge-calculator", "What to charge calculator"),
     link("/quarterly-totals-template", "Free quarterly totals spreadsheet"),
+    link("/mtd-landlord-spreadsheet", "Free landlord income and expenses spreadsheet", "HMRC property categories mapped to SA105 boxes"),
+    link("/mtd-deadline-calendar", "Free MTD deadline calendar", "every quarterly update and tax return date as an .ics file"),
     "",
     "## How we work",
     "",

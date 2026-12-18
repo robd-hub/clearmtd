@@ -122,6 +122,29 @@ export const mtdStartDates: { date: string; threshold: string }[] = [
   { date: "2028-04-06", threshold: "£20,000" },
 ];
 
+/**
+ * The tax years in the free deadline calendar (/mtd-deadline-calendar), by
+ * the year each one starts. Dates follow GOV.UK's standard update periods
+ * above and "Submit your tax return" (by 31 January after the tax year), both
+ * checked on `calendarChecked`. Add a year here to extend the calendar.
+ */
+export const calendarTaxYears = [2026, 2027, 2028];
+export const calendarChecked = "2026-12-18";
+export const calendarSources = [
+  {
+    label: "GOV.UK: Send quarterly updates (updated 18 November 2026)",
+    url: "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates",
+  },
+  {
+    label: "GOV.UK: Submit your tax return (updated 18 November 2026)",
+    url: "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/submit-your-tax-return",
+  },
+  {
+    label: "GOV.UK: Find out if and when you need to use Making Tax Digital for Income Tax",
+    url: "https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax",
+  },
+];
+
 export type MtdCountdown = {
   /** The next start date, or null once every announced date has passed. */
   start: { days: number; dateLabel: string; threshold: string } | null;

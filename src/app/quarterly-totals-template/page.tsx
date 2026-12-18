@@ -198,6 +198,13 @@ export default function QuarterlyTemplatePage() {
             </p>
             <CategoryTable caption="HMRC UK property categories" groups={hmrcCategories.ukProperty} />
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
+              Only have rental income? The{" "}
+              <Link href="/mtd-landlord-spreadsheet" className="underline underline-offset-2">
+                landlord spreadsheet
+              </Link>{" "}
+              keeps totals for each property and adds up the SA105 tax return boxes too.
+            </p>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">
               If you let property jointly, read our{" "}
               <Link href="/guides/mtd-jointly-owned-property" className="underline underline-offset-2">
                 guide to jointly owned property

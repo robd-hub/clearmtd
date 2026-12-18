@@ -1,8 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { FreeDownloads } from "@/components/free-downloads";
 import { LaunchArticle } from "@/components/launch-page";
 import { getGuide, guidePages } from "@/data/launch-pages";
 import { pageMeta } from "@/lib/seo";
+
+/** Guides that end with the free deadline calendar or landlord spreadsheet. */
+const guideDownloads: Record<string, ("calendar" | "spreadsheet")[]> = {
+  "mtd-quarterly-deadlines": ["calendar"],
+  "first-mtd-quarterly-update": ["calendar", "spreadsheet"],
+  "mtd-30000-threshold-april-2027": ["calendar"],
+  "mtd-20000-threshold-april-2028": ["calendar"],
+  "mtd-jointly-owned-property": ["spreadsheet", "calendar"],
+};
 
 export function generateStaticParams() {
   return guidePages.map((page) => ({
@@ -33,5 +43,14 @@ export default async function GuidePage({
   const { slug } = await params;
   const page = getGuide(slug);
   if (!page) notFound();
-  return <LaunchArticle page={page} articleFirst />;
+  const downloads = guideDownloads[slug];
+  return (
+    <LaunchArticle
+      page={page}
+      articleFirst
+      afterArticle={
+        downloads ? <FreeDownloads items={downloads} placement={`guide-${slug}`} className="mt-12" /> : null
+      }
+    />
+  );
 }

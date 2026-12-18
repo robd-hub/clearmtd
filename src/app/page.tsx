@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BadgerPicks } from "@/components/badger-picks";
 import { DeadlineChecker } from "@/components/deadline-checker";
 import { FaqList } from "@/components/faq-list";
+import { FreeDownloads } from "@/components/free-downloads";
 import { JsonLd } from "@/components/json-ld";
 import { MtdCountdown } from "@/components/mtd-countdown";
 import { ProviderExplorer } from "@/components/provider-explorer";
@@ -52,6 +53,8 @@ export default function HomePage() {
       <div className="mt-8">
         <DeadlineChecker />
       </div>
+
+      <FreeDownloads placement="home" className="mt-8" />
 
       {video ? (
         <section className="mt-14 grid gap-6 rounded-2xl border border-border bg-card p-5 sm:p-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center lg:gap-10">

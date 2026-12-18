@@ -43,7 +43,7 @@ export default function PrivacyPage() {
                 <strong>Server logs.</strong> Our hosting provider, Vercel, records technical details of each request, such as IP address, browser type, the page requested and the time. These are used to run the site securely and fix faults.
               </li>
               <li>
-                <strong>Visit statistics.</strong> We count page views, and clicks on links to software providers, without cookies and without knowing who you are. See{" "}
+                <strong>Visit statistics.</strong> We count page views, downloads of our free files, and clicks on links to software providers, without cookies and without knowing who you are. See{" "}
                 <a href="#visit-statistics">Visit statistics</a> below.
               </li>
               <li>
@@ -64,7 +64,7 @@ export default function PrivacyPage() {
                 We use Vercel Web Analytics to see which pages people read, how they found us and which software providers they go on to visit. This helps us decide what to write and check next, and shows us roughly how much our affiliate links are used.
               </p>
               <p>
-                For each page you view, a small script sends Vercel the page address, the site you came from (if your browser shares it), your country or region worked out from your connection, your browser, operating system and type of device, and the time. When you click a link to a software provider, it also sends which provider it was, whether the link was an affiliate link, the page you were on and where on the page the link was (for example, a software card or a comparison table). It does not send the income band, filters or other answers you choose.
+                For each page you view, a small script sends Vercel the page address, the site you came from (if your browser shares it), your country or region worked out from your connection, your browser, operating system and type of device, and the time. When you click a link to a software provider, it also sends which provider it was, whether the link was an affiliate link, the page you were on and where on the page the link was (for example, a software card or a comparison table). When you download one of our free files, such as the deadline calendar, it sends which file, the page you were on and where on the page the button was. It does not send the income band, filters or other answers you choose.
               </p>
               <p>
                 The script does not use cookies to recognise you. Vercel tells repeat page views apart using a code made from your request, which it throws away after 24 hours, so it cannot follow you from one day to the next or across other websites. We only ever see totals, such as how many people visited a page. We cannot pick out you or your IP address.

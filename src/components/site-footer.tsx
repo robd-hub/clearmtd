@@ -31,6 +31,8 @@ const columns = [
       { href: "/take-home-pay-calculator", label: "Take-home pay calculator" },
       { href: "/what-to-charge-calculator", label: "What to charge calculator" },
       { href: "/quarterly-totals-template", label: "Quarterly spreadsheet" },
+      { href: "/mtd-landlord-spreadsheet", label: "Landlord spreadsheet" },
+      { href: "/mtd-deadline-calendar", label: "Deadline calendar" },
       { href: "/embed", label: "Embed the checker" },
     ],
   },
