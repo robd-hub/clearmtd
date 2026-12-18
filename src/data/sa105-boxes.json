@@ -1,0 +1,73 @@
+{
+  "checked": "2026-12-18",
+  "formYear": "2025 to 2026",
+  "sources": [
+    {
+      "label": "HMRC: SA105 UK property (2026), the property pages of the 2025 to 2026 tax return",
+      "url": "https://www.gov.uk/government/publications/self-assessment-uk-property-sa105"
+    },
+    {
+      "label": "HMRC: UK property notes (2026), which costs go in which box",
+      "url": "https://assets.publishing.service.gov.uk/media/69cbb66fa60a12ca3913c62a/UK_property_notes.pdf"
+    }
+  ],
+  "boxes": [
+    {
+      "box": "20",
+      "label": "Total rents and other income from property",
+      "categories": ["Total rent", "Other income from property"]
+    },
+    {
+      "box": "22",
+      "label": "Premiums for the grant of a lease",
+      "categories": ["Premiums for the grant of a lease"],
+      "note": "The form asks for the taxable part of a premium, from its working sheet. Enter the whole premium here and work out the taxable part at the year end."
+    },
+    {
+      "box": "23",
+      "label": "Reverse premiums and inducements",
+      "categories": ["Reverse premiums and inducements"]
+    },
+    {
+      "box": "24",
+      "label": "Rent, rates, insurance and ground rents",
+      "categories": ["Rent, rates, insurance and ground rents"]
+    },
+    {
+      "box": "25",
+      "label": "Property repairs and maintenance",
+      "categories": ["Property repairs and maintenance"]
+    },
+    {
+      "box": "26",
+      "label": "Non-residential property finance costs",
+      "categories": ["Non-residential property finance costs"]
+    },
+    {
+      "box": "27",
+      "label": "Legal, management and other professional fees",
+      "categories": ["Legal, management and other professional fees"]
+    },
+    {
+      "box": "28",
+      "label": "Costs of services provided, including wages",
+      "categories": ["Costs of services provided, including wages"]
+    },
+    {
+      "box": "29",
+      "label": "Other allowable property expenses",
+      "categories": ["Travel expenses", "Other allowable property expenses"],
+      "note": "HMRC’s property notes put business travel in box 29, with stationery, phone and other costs."
+    },
+    {
+      "box": "44",
+      "label": "Residential property finance costs",
+      "categories": ["Residential property finance costs"]
+    },
+    {
+      "box": "45",
+      "label": "Unused residential property finance costs brought forward",
+      "categories": ["Residential finance costs brought forward"]
+    }
+  ]
+}

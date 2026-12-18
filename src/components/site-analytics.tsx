@@ -26,6 +26,9 @@ function beforeSend(event: BeforeSendEvent) {
  * placement, so each partner's clicks can be counted by page and spot. Vercel
  * Pro keeps only two properties per event, hence the provider in the name.
  *
+ * Free downloads (links with `data-download`, such as the deadline calendar)
+ * send "Download: <file>" with the page path and placement.
+ *
  * Nothing about the visitor's own answers is sent, and nothing is sent at all
  * from browsers with Global Privacy Control or Do Not Track on.
  *
@@ -37,6 +40,14 @@ export function SiteAnalytics() {
     function onClick(event: MouseEvent) {
       const target = event.target;
       if (!(target instanceof Element)) return;
+      const download = target.closest<HTMLAnchorElement>("a[data-download]");
+      if (download && !optedOut()) {
+        track(`Download: ${download.dataset.download}`, {
+          page: window.location.pathname,
+          placement: download.dataset.placement ?? "other",
+        });
+        return;
+      }
       const link = target.closest<HTMLAnchorElement>("a[data-provider]");
       if (!link || optedOut()) return;
       const provider = link.dataset.provider ?? "unknown";

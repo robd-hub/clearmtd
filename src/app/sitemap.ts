@@ -39,6 +39,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/take-home-pay-calculator", priority: 0.8, changeFrequency: "monthly" },
     { path: "/what-to-charge-calculator", priority: 0.8, changeFrequency: "monthly" },
     { path: "/quarterly-totals-template", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/mtd-landlord-spreadsheet", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/mtd-deadline-calendar", priority: 0.8, changeFrequency: "monthly" },
     { path: "/software", priority: 0.6, changeFrequency: "monthly" },
     { path: "/hmrc-recognised-mtd-software", priority: 0.7, changeFrequency: "monthly" },
     { path: "/compare", priority: 0.6, changeFrequency: "monthly" },

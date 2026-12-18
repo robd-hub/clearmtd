@@ -16,6 +16,18 @@ export type ChangeEntry = {
 export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-18",
+    kind: "New page",
+    text: "Added a free MTD deadline calendar: every quarterly update and tax return date for the 2026 to 2027, 2027 to 2028 and 2028 to 2029 tax years, with a reminder a week before each one. Dates checked on GOV.UK on 18 December 2026.",
+    href: "/mtd-deadline-calendar",
+  },
+  {
+    date: "2026-12-18",
+    kind: "New page",
+    text: "Added a free landlord income and expenses spreadsheet. It uses HMRC’s UK property categories, keeps totals for each property, adds up each quarterly update and links every category to its SA105 tax return box (2025 to 2026 form, checked 18 December 2026).",
+    href: "/mtd-landlord-spreadsheet",
+  },
+  {
+    date: "2026-12-18",
     kind: "Scores",
     text: "Landlord Vision now has a hands-on Badger Score for landlords: 72 out of 100, down from its desk score of 76. We checked its pricing and terms and started the trial, which asks for a card. Its profile now shows the two-year 60% offer, the full price after it, the cancel terms, and what users say on review sites.",
     href: "/software/landlord-vision",
