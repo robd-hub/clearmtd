@@ -88,7 +88,11 @@ export default function DeadlinePage() {
       <div className="mt-6">
         <DeadlineChecker variant="full" />
         <p className="mt-3 text-sm text-muted-foreground">
-          Accountant or landlord site?{" "}
+          Not sure of your band?{" "}
+          <Link href="/mtd-threshold-calculator" className="font-medium text-primary hover:underline">
+            Add up your qualifying income
+          </Link>
+          . Accountant or landlord site?{" "}
           <Link href="/embed" className="font-medium text-primary hover:underline">
             Put this checker on your website for free
           </Link>
