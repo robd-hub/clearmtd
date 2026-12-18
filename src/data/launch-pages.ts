@@ -117,6 +117,16 @@ const registerFaq: Faq = {
     "No. The Register your rental property service comes from the Renters’ Rights Act and applies to private landlords in England. It is run by the housing ministry, not HMRC, and opens region by region from 15 December 2026. The £65 a year fee for each property is tax-deductible. Checked on GOV.UK on 12 December 2026.",
 };
 
+/** One-page printable cheat sheet for landlords. Every fact checked on GOV.UK on 18 December 2026. */
+export const landlordCheatSheetFile = "/downloads/mtdbadger-2027-landlord-mtd-cheat-sheet.pdf";
+
+const cheatSheetSection: Section = {
+  heading: "Free one-page cheat sheet",
+  paragraphs: [
+    `Everything a landlord needs for 2027 on one printable page: start dates by income, the quarterly deadlines, what to keep, jointly owned property and the England landlord register windows. Every fact is from GOV.UK, checked on 18 December 2026. Letting agents and bookkeepers are welcome to print it or send it to their landlords. [Download the 2027 landlord cheat sheet (PDF)](${landlordCheatSheetFile}).`,
+  ],
+};
+
 /**
  * Plain-English MTD sections for sole traders and landlords. Every fact is
  * from GOV.UK, linked inline, and was checked on 9 December 2026.
@@ -436,6 +446,7 @@ export const audiencePages: LaunchPage[] = [
       propertyRatesSection,
       cgtSection,
       registerSection,
+      cheatSheetSection,
       {
         heading: "Your next steps",
         paragraphs: [
@@ -1256,6 +1267,12 @@ export const segmentPages: LaunchPage[] = [
         ],
       },
       {
+        heading: "Free with no card at sign-up",
+        paragraphs: [
+          "When we signed up ourselves in December 2026, the free plans from Pandle, flonancial, Clear Books and Zoho Books took no card. Hammock, Landlord Studio, QuickBooks and Coconut ran free trials with no card too. [Which tools asked for a card, and which did not](/guides/free-mtd-software-no-credit-card).",
+        ],
+      },
+      {
         heading: "Free for now",
         paragraphs: [
           "ANNA says it will file your 2026/27 MTD Self Assessment free with an ANNA account. Its page did not show the price after the offer, so check it before 2027/28. Taxfix’s first three months are free, then it is £4.99 a month including VAT. Introductory offers are not treated as the ongoing price anywhere on this site.",
@@ -1296,9 +1313,9 @@ export const segmentPages: LaunchPage[] = [
         description: "Free and cheap plans sized for a small portfolio.",
       },
       {
-        href: "/how-we-test",
-        title: "How we test",
-        description: "What we check, and why a free tool can top the list.",
+        href: "/guides/free-mtd-software-no-credit-card",
+        title: "No card needed",
+        description: "Free plans and trials we signed up to without a card.",
       },
     ],
     crumbs: [
@@ -2640,6 +2657,7 @@ export const guidePages: LaunchPage[] = [
           "Add UK rent and any foreign property income that belongs in the qualifying total.",
           "Use gross amounts. Allowable expenses do not bring you back under the line.",
           "Check the return HMRC will read. An estimate of next year is not the test.",
+          "Add up your own figures in the [MTD threshold calculator](/mtd-threshold-calculator).",
         ],
       },
       {
@@ -3674,13 +3692,13 @@ export const guidePages: LaunchPage[] = [
   },
   {
     path: "/guides/mtd-if-you-are-also-employed",
-    title: "MTD If You’re Also Employed: Does Salary Count?",
+    title: "Does My Salary Count Towards the MTD Threshold?",
     description:
-      "Your PAYE salary does not count towards the MTD for Income Tax threshold; only self-employment and rental income do. What you send, and what HMRC fills in.",
+      "No. Your PAYE salary stays out of the £30,000 and £20,000 MTD tests. Only self-employed takings and rent count, before expenses. Try the calculator.",
     eyebrow: "Common worry",
-    h1: "“I’m also employed.” How does MTD work with a job?",
+    h1: "Does my PAYE salary count towards the £30,000 MTD threshold?",
     lede:
-      "Your salary does not count towards the MTD threshold. HMRC only adds up your self-employment and rental income, before expenses. If that total is over the limit, you need MTD for that income. Your job carries on as normal through PAYE.",
+      "No. Your salary stays out of the MTD test. HMRC adds up only your self-employment and rental income, before expenses. If that total is more than the threshold, you use MTD for that income. Your job carries on as normal through PAYE.",
     sections: [
       {
         heading: "What counts towards the threshold",
@@ -3690,6 +3708,14 @@ export const guidePages: LaunchPage[] = [
         bullets: [
           "Counts: sole trader takings and rent you receive.",
           "Does not count: your PAYE salary, dividends (including from your own company), the State Pension and private pensions.",
+          "Expenses are not taken off. HMRC tests your takings and rent, not your profit.",
+        ],
+      },
+      {
+        heading: "Check your figures this January",
+        paragraphs: [
+          "The 2025 to 2026 tax return you send by 31 January 2027 is the one HMRC uses for the £30,000 test. If your self-employed takings plus rent on it are more than £30,000, you start MTD on 6 April 2027. Your salary is on the same return, but it is not part of the sum. [GOV.UK lists the thresholds by tax year](https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax). Checked on GOV.UK on 18 December 2026.",
+          "The [MTD threshold calculator](/mtd-threshold-calculator) adds up your qualifying income from your takings, rent and salary, and shows your start date.",
         ],
       },
       {
@@ -3715,6 +3741,11 @@ export const guidePages: LaunchPage[] = [
           "No. GOV.UK says employment income taxed through PAYE does not count. Only gross self-employment and property income count.",
       },
       {
+        question: "Is it my profit or my takings that count?",
+        answer:
+          "Your takings. Qualifying income is self-employment and property income before expenses, so £24,000 of takings with £6,000 of costs is £24,000, not £18,000.",
+      },
+      {
         question: "Do I include my salary in quarterly updates?",
         answer:
           "No. Quarterly updates cover only your self-employment and property income and expenses. Your salary is included in the year-end tax return, where HMRC adds the PAYE details it already holds.",
@@ -3727,9 +3758,9 @@ export const guidePages: LaunchPage[] = [
     ],
     related: [
       {
-        href: "/deadline-checker",
-        title: "Start-date checker",
-        description: "Pick your income band and see when MTD starts for you.",
+        href: "/mtd-threshold-calculator",
+        title: "MTD threshold calculator",
+        description: "Takings plus rent, before expenses, with your salary left out.",
       },
       {
         href: "/guides/mtd-combined-rental-and-self-employed-income",
@@ -3745,7 +3776,7 @@ export const guidePages: LaunchPage[] = [
     crumbs: [
       { name: "Home", path: "/" },
       { name: "Guides", path: "/guides" },
-      { name: "Also employed", path: "/guides/mtd-if-you-are-also-employed" },
+      { name: "Salary and MTD", path: "/guides/mtd-if-you-are-also-employed" },
     ],
     preset: { yearEnd: true, sort: "recommended" },
     explorerTitle: "Software that also sends the tax return",
@@ -3862,6 +3893,7 @@ export const guidePages: LaunchPage[] = [
         heading: "In your first tax year",
         paragraphs: [
           "If you join from 6 April 2026 or 6 April 2027, there are no penalty points for late quarterly updates in your first tax year. You still need to send every update before you can submit your tax return. A late tax return still earns a point. [Read HMRC’s penalty rules](https://www.gov.uk/guidance/penalties-for-making-tax-digital-for-income-tax).",
+          "For a 6 April 2026 start, that covers the update due on 7 February 2027, for 6 April 2026 to 5 January 2027. The first quarterly deadline that can earn a point is 7 August 2027. [When penalty points start](/guides/mtd-penalty-points-from-august-2027). Checked on GOV.UK on 18 December 2026.",
         ],
       },
       {
@@ -5120,6 +5152,103 @@ export const guidePages: LaunchPage[] = [
     preset: { userType: "landlord", sort: "recommended" },
     explorerTitle: "Landlord software listed for foreign property",
     explorerIntro: "Only tools HMRC’s finder listed for foreign property, in our Recommended order.",
+  },  {
+    path: "/guides/free-mtd-software-no-credit-card",
+    title: "Free MTD Software With No Credit Card Needed",
+    description:
+      "Free MTD software you can sign up to without a card, from our own sign-ups: Pandle, flonancial, Clear Books, Zoho Books, and trials that skip the card.",
+    eyebrow: "Hands-on findings",
+    h1: "Free MTD software with no credit card needed",
+    lede:
+      "We signed up to the tools ourselves in December 2026. Pandle, flonancial, Clear Books and Zoho Books all have £0 plans that file both MTD submissions, and none asked for a card. Several paid tools also run a free trial with no card. One trial, Landlord Vision’s, went straight to a card checkout.",
+    sections: [
+      {
+        heading: "Free plans we signed up to",
+        paragraphs: [
+          "Each of these has a £0 plan, HMRC lists the product for quarterly updates and the tax return, and none asked for a card at sign-up. [How we test](/how-we-test).",
+        ],
+        bullets: [
+          "Pandle: easy sign-up with no card and a short setup wizard. Bank imports work on the free plan. Pro is £5 + VAT a month if you want more. Tested 3 December 2026.",
+          "flonancial: no card. You confirm your email and go straight to the dashboard, which fills up once you connect to HMRC. A free spreadsheet bridge with no paid plan, for straightforward cases under £90,000 a year. Tested 3 December 2026.",
+          "Clear Books: no card. We signed up for the £0 Free Property plan, confirmed the email and went straight into the app. There are free plans for sole traders and one foreign property too, and bank feeds come with the £5 + VAT plan. Tested 3 December 2026.",
+          "Zoho Books: no card on the sign-up form, which asks for a mobile number instead. A £0 plan that files both submissions, with bank feeds on paid plans. Tested 3 December 2026.",
+        ],
+      },
+      {
+        heading: "Free trials with no card",
+        paragraphs: [
+          "These are paid tools, so the trial ends and you choose a plan. None asked for a card to start.",
+        ],
+        bullets: [
+          "Hammock: a 30-day trial with a short sign-up and no card. Landlords only, from £8 + VAT a month. Tested 4 December 2026.",
+          "Landlord Studio: a 14-day Pro trial with no card. Its MTD Go plan is £0 a month for up to three units, plus £5 + VAT per submission. Tested 4 December 2026.",
+          "QuickBooks: a 30-day trial with no card. It needs a phone number for a text code. Checked 4 December 2026.",
+          "Coconut: a 14-day trial with no card. It needs a mobile number and passcode. Checked 4 December 2026.",
+          "QuickFile: a short sign-up with no card. Bookkeeping is free under 1,000 entries a year, and MTD filing is £60 + VAT a year on Power User. Checked 4 December 2026.",
+        ],
+      },
+      {
+        heading: "The trial that asked for a card",
+        paragraphs: [
+          "Landlord Vision’s “try for free” button went straight to a card checkout. We were asked for £115.03, to be taken automatically when the 14-day trial ends. Landlord Vision offers a 60-day money-back period on new subscriptions. If you try it, set a reminder for day 13. [Our Landlord Vision review](/software/landlord-vision). Checked 18 December 2026.",
+        ],
+      },
+      {
+        heading: "Also free: My Tax Digital",
+        paragraphs: [
+          "My Tax Digital is a free web app with no paid plan. HMRC lists it for quarterly updates and the tax return, for sole traders and UK and foreign property. We tried it on 16 December 2026: it has no upsells and uses HMRC’s own categories. You add your National Insurance number before you start, and there is no bank feed, so you type or import your figures.",
+        ],
+      },
+      {
+        heading: "What you do give at sign-up",
+        paragraphs: [
+          "A free plan with no card still asks for a few things. Expect an email address, often a mobile number, and your National Insurance number before the MTD screens open. Every tool then asks you to sign in to HMRC once to give it permission to send your updates. [How connecting to HMRC works](/guides/connect-mtd-software-to-hmrc).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Which free MTD software needs no credit card?",
+        answer:
+          "In our sign-ups in December 2026, Pandle, flonancial, Clear Books and Zoho Books took no card, and all four have £0 plans that file quarterly updates and the tax return. My Tax Digital is free too, with no paid plan at all.",
+      },
+      {
+        question: "Which MTD software trials need no card?",
+        answer:
+          "Hammock (30 days), Landlord Studio (14 days), QuickBooks (30 days) and Coconut (14 days) started without a card when we checked in December 2026. Landlord Vision’s trial went to a card checkout for £115.03.",
+      },
+      {
+        question: "Why does Landlord Vision ask for a card?",
+        answer:
+          "Its free trial is set up as a paid subscription that starts when the 14 days end. When we tried it on 18 December 2026 the checkout asked for £115.03, taken automatically at the end of the trial.",
+      },
+    ],
+    related: [
+      {
+        href: "/free-mtd-software",
+        title: "All free MTD software",
+        description: "Every £0 plan, bank deal and free offer on our shortlist.",
+      },
+      {
+        href: "/badger-score",
+        title: "Every Badger Score",
+        description: "How each tool did when we signed up and used it.",
+      },
+      {
+        href: "/mtd-threshold-calculator",
+        title: "MTD threshold calculator",
+        description: "Check you need MTD before you sign up to anything.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "No card needed", path: "/guides/free-mtd-software-no-credit-card" },
+    ],
+    onlyIds: ["pandle", "flonancial", "clear-books", "zoho-books"],
+    preset: { sort: "recommended" },
+    explorerTitle: "Free plans we signed up to",
+    explorerIntro: "The four £0 plans from our own sign-ups, in our Recommended order.",
   },
 ];
 

@@ -182,6 +182,11 @@ const dates = {};
 // --- Pages with their own file
 const filePages = {
   "/deadline-checker": ["src/app/deadline-checker/page.tsx", "src/lib/deadlines.ts"],
+  "/mtd-threshold-calculator": [
+    "src/app/mtd-threshold-calculator/page.tsx",
+    "src/components/threshold-calculator.tsx",
+    "src/lib/qualifying-income.ts",
+  ],
   "/take-home-pay-calculator": ["src/app/take-home-pay-calculator/page.tsx"],
   "/what-to-charge-calculator": ["src/app/what-to-charge-calculator/page.tsx"],
   "/quarterly-totals-template": ["src/app/quarterly-totals-template/page.tsx"],

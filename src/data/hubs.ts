@@ -30,6 +30,7 @@ function compare(slug: string) {
 
 const tools = [
   { href: "/deadline-checker", title: "Start-date checker" },
+  { href: "/mtd-threshold-calculator", title: "MTD threshold calculator" },
   { href: "/take-home-pay-calculator", title: "Take-home pay calculator" },
   { href: "/quarterly-totals-template", title: "Free quarterly totals spreadsheet" },
   { href: "/mtd-deadline-calendar", title: "Free MTD deadline calendar" },
@@ -80,6 +81,7 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
           page("/best-mtd-software"),
           page("/best-mtd-software-for-sole-traders"),
           page("/free-mtd-software"),
+          page("/guides/free-mtd-software-no-credit-card"),
           page("/free-mtd-software-via-uk-banks"),
           page("/mtd-bridging-software-for-spreadsheets"),
           page("/best-mtd-software-for-landlord-and-sole-trader"),
@@ -128,6 +130,7 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
           page("/best-mtd-software-for-landlords"),
           page("/best-mtd-software-for-small-landlords"),
           page("/free-mtd-software"),
+          page("/guides/free-mtd-software-no-credit-card"),
           page("/mtd-bridging-software-for-spreadsheets"),
           page("/best-mtd-software-for-landlord-and-sole-trader"),
         ],

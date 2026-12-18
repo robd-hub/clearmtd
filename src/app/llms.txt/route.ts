@@ -65,6 +65,7 @@ export function GET() {
     "",
     "## Tools",
     "",
+    link("/mtd-threshold-calculator", "MTD threshold calculator", "qualifying income is self-employed takings plus rent, before expenses; PAYE salary does not count"),
     link("/take-home-pay-calculator", "Sole trader take-home pay calculator"),
     link("/what-to-charge-calculator", "What to charge calculator"),
     link("/quarterly-totals-template", "Free quarterly totals spreadsheet"),

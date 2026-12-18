@@ -7,6 +7,7 @@ import { FaqList } from "@/components/faq-list";
 import { JsonLd } from "@/components/json-ld";
 import { SiteVideo } from "@/components/site-video";
 import { siteConfig } from "@/config/site";
+import { landlordCheatSheetFile } from "@/data/launch-pages";
 import { videoForPath } from "@/data/videos";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
 
@@ -68,7 +69,7 @@ const faqs = [
   {
     question: "I’m a letting agent. Is it useful for my landlords?",
     answer:
-      "Yes. Landlords use the same checker, and it covers people with rental income only as well as those who also have self-employed income. For landlords who want to go further, our guide to software for landlords compares the tools, and our free quarterly totals spreadsheet helps them get their figures ready. You are welcome to link to either.",
+      "Yes. Landlords use the same checker, and it covers people with rental income only as well as those who also have self-employed income. Our free one-page 2027 Landlord MTD Cheat Sheet covers start dates, quarterly deadlines, record keeping, joint ownership and the England landlord register, ready to print or forward. For landlords who want to go further, our guide to software for landlords compares the tools, and our free quarterly totals spreadsheet helps them get their figures ready. You are welcome to share or link to any of them.",
   },
   {
     question: "Something looks wrong. Who do I tell?",
@@ -128,6 +129,17 @@ export default function EmbedPage() {
             <li>Links to GOV.UK’s eligibility guidance in every answer.</li>
             <li>No cookies, no analytics and no adverts inside the frame.</li>
           </ul>
+          <h3 className="mt-6 font-heading text-xl tracking-tight">A cheat sheet for your landlords</h3>
+          <p className="mt-2 text-sm leading-6 text-foreground">
+            Getting the same MTD questions from landlords? Our free one-page 2027 Landlord MTD Cheat Sheet covers start dates, quarterly deadlines, what to keep, jointly owned property and the England landlord register. Every fact is from GOV.UK. Print it or forward it to your clients.
+          </p>
+          <a
+            href={landlordCheatSheetFile}
+            download
+            className="mt-3 inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+          >
+            Download the cheat sheet (PDF)
+          </a>
           <p className="mt-4 text-sm leading-6 text-muted-foreground">
             The checker is general information, not tax advice. Spotted a problem? <Link href="/contact" className="font-medium text-primary hover:underline">Tell us</Link>.
           </p>
