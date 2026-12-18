@@ -55,5 +55,5 @@ Keep content in these data files rather than hard-coding it in components.
 - **Honest rankings.** Affiliate URLs must never change sort order, badges or which providers appear. Affiliate links use `rel="sponsored"`. The owner decided (Dec 2026) not to label buttons; the footer, About, How we test and Terms carry the affiliate disclosure.
 - **Never fabricate contact or legal details** (names, emails, addresses, ICO numbers). Leave a value empty and ask the owner.
 - **Not HMRC.** Say once that we are independent and not HMRC or GOV.UK: in the footer disclosure, on About and in the home FAQ. Do not repeat it on other pages, in meta descriptions or in the embeddable checker; "General information, not tax advice" is enough there (owner decision, Dec 2026). Check MTD thresholds and dates against GOV.UK before changing them.
-- **Deploys.** Do not deploy from a local machine. Changes go through a pull request to `main`; putting a build live needs a manual promote in Vercel by the owner.
+- **Deploys.** Do not deploy from a local machine. Changes go through a pull request to `main`. Merging to `main` puts the change live on mtdbadger.co.uk automatically (owner confirmed Dec 2026), so merge only with the owner's OK.
 - Do not show code, file paths or config names in user-facing copy.
