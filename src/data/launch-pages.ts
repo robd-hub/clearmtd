@@ -5129,6 +5129,68 @@ export function requireSegment(path: string): LaunchPage {
   return page;
 }
 
+export type ComparisonGroup = { id: string; heading: string; intro: string; slugs: string[] };
+
+/** Themes for the written comparisons on the compare hub. Every comparison sits in exactly one group. */
+export const comparisonGroups: ComparisonGroup[] = [
+  {
+    id: "landlord-tools",
+    heading: "Landlord tools",
+    intro: "Property software for landlords, from free plans for one rental to tools that file the tax return.",
+    slugs: [
+      "hammock-vs-landlord-studio",
+      "hammock-vs-patma",
+      "patma-vs-landlord-studio",
+      "landlord-vision-vs-landlord-studio",
+      "hammock-vs-landlord-vision",
+      "patma-vs-getground",
+    ],
+  },
+  {
+    id: "big-names",
+    heading: "Big accounting names",
+    intro: "Full bookkeeping products from the best-known brands.",
+    slugs: [
+      "xero-vs-quickbooks-mtd",
+      "freeagent-vs-xero",
+      "quickbooks-vs-freeagent",
+      "xero-vs-sage",
+      "sage-vs-quickbooks",
+      "zoho-books-vs-xero",
+    ],
+  },
+  {
+    id: "bank-deals",
+    heading: "Free with your business bank",
+    intro: "MTD tools that come with a business bank account.",
+    slugs: ["tide-vs-starling", "monzo-vs-starling", "anna-vs-tide", "freeagent-vs-coconut"],
+  },
+  {
+    id: "free-and-simple",
+    heading: "Free plans and simple apps",
+    intro: "Low-cost and free plans, and simple apps for sole traders and landlords.",
+    slugs: ["pandle-vs-quickfile", "sage-vs-pandle", "clear-books-vs-sage", "freeagent-vs-sage", "coconut-vs-taxfix"],
+  },
+];
+
+/** Groups with their pages, checked so no comparison is missed or listed twice. */
+export function groupedComparisons() {
+  const seen = new Set<string>();
+  const groups = comparisonGroups.map((group) => ({
+    ...group,
+    pages: group.slugs.map((slug) => {
+      const found = comparisonPages.find((page) => page.slug === slug);
+      if (!found) throw new Error(`Unknown comparison in groups: ${slug}`);
+      if (seen.has(slug)) throw new Error(`Comparison in two groups: ${slug}`);
+      seen.add(slug);
+      return found;
+    }),
+  }));
+  const missing = comparisonPages.filter((page) => !seen.has(page.slug));
+  if (missing.length) throw new Error(`Comparisons with no group: ${missing.map((page) => page.slug).join(", ")}`);
+  return groups;
+}
+
 export function getComparison(slug: string) {
   return comparisonPages.find((page) => page.slug === slug);
 }
