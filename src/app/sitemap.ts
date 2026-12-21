@@ -42,6 +42,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/quarterly-totals-template", priority: 0.7, changeFrequency: "monthly" },
     { path: "/mtd-landlord-spreadsheet", priority: 0.7, changeFrequency: "monthly" },
     { path: "/mtd-deadline-calendar", priority: 0.8, changeFrequency: "monthly" },
+    // Listed only once the sign-up form is on.
+    ...(siteConfig.earlyAccess.formOn
+      ? [{ path: siteConfig.earlyAccess.path, priority: 0.4, changeFrequency: "monthly" as const }]
+      : []),
     { path: "/software", priority: 0.6, changeFrequency: "monthly" },
     { path: "/hmrc-recognised-mtd-software", priority: 0.7, changeFrequency: "monthly" },
     { path: "/compare", priority: 0.6, changeFrequency: "monthly" },

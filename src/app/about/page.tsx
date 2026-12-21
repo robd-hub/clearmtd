@@ -57,6 +57,12 @@ export default function AboutPage() {
                 <p>
                   Commission never changes the order of the list, the Badger Scores, the badges, or which tools are included. No provider can pay to be listed or to move up. Some of the tools we rank highly pay us nothing.
                 </p>
+                {siteConfig.earlyAccess.formOn ? (
+                  <p>
+                    We are also asking landlords whether they want{" "}
+                    <Link href={siteConfig.earlyAccess.path}>Tenant Inbox</Link>, our own product for answering tenants’ emails. It is not tax software, so it is not in our rankings and does not affect them.
+                  </p>
+                ) : null}
               </>
             ),
           },

@@ -15,6 +15,12 @@ export type ChangeEntry = {
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2026-12-21",
+    kind: "New page",
+    text: "Added an early access page for Tenant Inbox, our own product idea for answering tenants’ emails, with a box on the landlord guide. It is not tax software and is not in our rankings. The privacy page explains what the sign-up form collects.",
+    href: "/tenant-inbox",
+  },
+  {
     date: "2026-12-18",
     kind: "New page",
     text: "Added a free MTD deadline calendar: every quarterly update and tax return date for the 2026 to 2027, 2027 to 2028 and 2028 to 2029 tax years, with a reminder a week before each one. Dates checked on GOV.UK on 18 December 2026.",

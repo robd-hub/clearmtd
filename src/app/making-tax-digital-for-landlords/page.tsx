@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EarlyAccessBox } from "@/components/early-access-box";
 import { FreeDownloads } from "@/components/free-downloads";
 import { LaunchArticle } from "@/components/launch-page";
 import { requireAudiencePage } from "@/data/launch-pages";
@@ -18,7 +19,12 @@ export default function Page() {
       page={page}
       articleFirst
       hub="landlord"
-      afterArticle={<FreeDownloads placement="landlord-guide" heading="Free downloads for landlords" className="mt-12" />}
+      afterArticle={
+        <>
+          <EarlyAccessBox className="mt-12" />
+          <FreeDownloads placement="landlord-guide" heading="Free downloads for landlords" className="mt-12" />
+        </>
+      }
     />
   );
 }
