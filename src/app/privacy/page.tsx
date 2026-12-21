@@ -10,7 +10,7 @@ const description =
 export const metadata: Metadata = pageMeta({ title, description, path: "/privacy" });
 
 export default function PrivacyPage() {
-  const { legal } = siteConfig;
+  const { legal, earlyAccess } = siteConfig;
   return (
     <LegalPage
         description={description}
@@ -49,6 +49,12 @@ export default function PrivacyPage() {
               <li>
                 <strong>Emails you send us.</strong> If you email us, we keep your address and message so we can reply and act on it.
               </li>
+              {earlyAccess.formOn ? (
+                <li>
+                  <strong>Tenant Inbox sign-ups.</strong> If you ask for early access, we keep your name, your email address and your answers on the form. See{" "}
+                  <a href="#tenant-inbox">Tenant Inbox early access</a> below.
+                </li>
+              ) : null}
               <li>
                 <strong>Nothing from the checker or finder.</strong> The income band and filters you choose stay in your browser. We do not receive them.
               </li>
@@ -75,11 +81,37 @@ export default function PrivacyPage() {
             </>
           ),
         },
+        ...(earlyAccess.formOn
+          ? [
+              {
+                heading: "Tenant Inbox early access",
+                id: "tenant-inbox",
+                body: (
+                  <>
+                    <p>
+                      Tenant Inbox is our own product, and it is not ready yet. The sign-up form asks for your name, your email address, how many homes you let, how tenants usually contact you and, if you want to say, what they message you about most. We use this to decide whether to run a trial, to choose who to invite, and to email you about Tenant Inbox. We rely on your consent.
+                    </p>
+                    <p>
+                      The form sends your details straight to{" "}
+                      <a href={earlyAccess.providerPrivacyUrl} target="_blank" rel="noopener noreferrer">
+                        {earlyAccess.provider}
+                      </a>
+                      , the email list service we use. It stores the list for us and sends our emails. {earlyAccess.provider} is based in the United States, so your details are stored outside the UK. Its privacy notice explains how it handles data.
+                    </p>
+                    <p>
+                      You can withdraw your consent at any time with the unsubscribe link in any email, or by emailing{" "}
+                      <a href={`mailto:${legal.contactEmail}`}>{legal.contactEmail}</a>, and we will delete your details. If we decide not to run a trial, we will tell you and then delete the list. We will delete it by {earlyAccess.deleteBy} in any case, unless you are using Tenant Inbox by then.
+                    </p>
+                  </>
+                ),
+              },
+            ]
+          : []),
         {
           heading: "Why we use it",
           body: (
             <p>
-              We rely on legitimate interests under UK GDPR: keeping the site running and secure, understanding how the site is used so we can improve it, and answering messages you send us. We do not sell your data, and we do not use it for advertising profiles.
+              We rely on legitimate interests under UK GDPR: keeping the site running and secure, understanding how the site is used so we can improve it, and answering messages you send us.{earlyAccess.formOn ? " For Tenant Inbox sign-ups we rely on your consent." : ""} We do not sell your data, and we do not use it for advertising profiles.
             </p>
           ),
         },
@@ -95,7 +127,7 @@ export default function PrivacyPage() {
           heading: "Who we share it with",
           body: (
             <p>
-              Only with the services that run the site, mainly Vercel for hosting and visit statistics, which may process data outside the UK under approved safeguards. We do not share it with software providers.
+              Only with the services that run the site, mainly Vercel for hosting and visit statistics, which may process data outside the UK under approved safeguards{earlyAccess.formOn ? `, and ${earlyAccess.provider} for Tenant Inbox sign-ups` : ""}. We do not share it with software providers.
             </p>
           ),
         },

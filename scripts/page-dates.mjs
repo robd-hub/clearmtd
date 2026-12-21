@@ -193,6 +193,7 @@ const filePages = {
   "/mtd-landlord-spreadsheet": ["src/app/mtd-landlord-spreadsheet/page.tsx", "src/data/sa105-boxes.json"],
   "/mtd-deadline-calendar": ["src/app/mtd-deadline-calendar/page.tsx", "src/lib/calendar.ts"],
   "/embed": ["src/app/embed/page.tsx"],
+  "/tenant-inbox": ["src/app/tenant-inbox/page.tsx"],
   "/how-we-test": ["src/app/how-we-test/page.tsx"],
   "/badger-score": ["src/app/badger-score/page.tsx"],
   "/badges": ["src/app/badges/page.tsx"],

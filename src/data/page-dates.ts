@@ -7,7 +7,7 @@ export type PageDate = { published: string; updated: string };
 
 export const pageDates: Record<string, PageDate> = {
   "/": { published: "2026-11-26", updated: "2026-12-18" },
-  "/about": { published: "2026-11-28", updated: "2026-12-14" },
+  "/about": { published: "2026-11-28", updated: "2026-12-21" },
   "/about/rob-doughty": { published: "2026-12-02", updated: "2026-12-14" },
   "/badger-score": { published: "2026-12-04", updated: "2026-12-15" },
   "/badges": { published: "2026-12-10", updated: "2026-12-12" },
@@ -16,7 +16,7 @@ export const pageDates: Record<string, PageDate> = {
   "/best-mtd-software-for-landlords": { published: "2026-11-26", updated: "2026-12-16" },
   "/best-mtd-software-for-small-landlords": { published: "2026-11-30", updated: "2026-12-15" },
   "/best-mtd-software-for-sole-traders": { published: "2026-11-26", updated: "2026-12-15" },
-  "/changelog": { published: "2026-12-12", updated: "2026-12-18" },
+  "/changelog": { published: "2026-12-12", updated: "2026-12-21" },
   "/compare": { published: "2026-11-26", updated: "2026-12-18" },
   "/compare/anna-vs-tide": { published: "2026-12-12", updated: "2026-12-12" },
   "/compare/clear-books-vs-sage": { published: "2026-12-16", updated: "2026-12-16" },
@@ -83,7 +83,7 @@ export const pageDates: Record<string, PageDate> = {
   "/mtd-landlord-spreadsheet": { published: "2026-12-18", updated: "2026-12-18" },
   "/mtd-software-with-year-end-filing": { published: "2026-11-26", updated: "2026-12-16" },
   "/mtd-threshold-calculator": { published: "2026-12-18", updated: "2026-12-18" },
-  "/privacy": { published: "2026-11-28", updated: "2026-12-18" },
+  "/privacy": { published: "2026-11-28", updated: "2026-12-21" },
   "/quarterly-totals-template": { published: "2026-11-30", updated: "2026-12-18" },
   "/software": { published: "2026-11-30", updated: "2026-12-18" },
   "/software/123-sheets": { published: "2026-11-26", updated: "2026-12-15" },
@@ -112,6 +112,7 @@ export const pageDates: Record<string, PageDate> = {
   "/software/xero": { published: "2026-11-26", updated: "2026-12-15" },
   "/software/zoho-books": { published: "2026-11-29", updated: "2026-12-15" },
   "/take-home-pay-calculator": { published: "2026-12-09", updated: "2026-12-15" },
+  "/tenant-inbox": { published: "2026-12-21", updated: "2026-12-21" },
   "/terms": { published: "2026-11-28", updated: "2026-12-14" },
   "/what-to-charge-calculator": { published: "2026-12-09", updated: "2026-12-15" },
 };

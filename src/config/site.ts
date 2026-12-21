@@ -37,7 +37,7 @@ export const siteConfig = {
     /** ICO data protection fee reference, if you pay the fee. Leave empty to leave it off. */
     icoRegistration: "",
     /** Date the privacy notice and terms were last reviewed. */
-    lastUpdated: "30 November 2026",
+    lastUpdated: "21 December 2026",
   },
   /**
    * The person who writes and checks the site. Shown on /about, in the
@@ -66,6 +66,29 @@ export const siteConfig = {
     studioUrl: "https://www.designimp.com",
     /** Other public profiles for the same person (used in structured data). */
     sameAs: ["https://www.designimp.com/about"],
+  },
+  /**
+   * Early access sign-up for Tenant Inbox, the owner's own product, shown in a
+   * box on the landlord guide and on its own page.
+   *
+   * The form is a plain HTML form that posts straight to Buttondown, so the
+   * site stays static and sets no cookies. Set `formOn` to false to close the
+   * list: that takes the box, the page, its sitemap entry and the privacy
+   * wording off the site. Before you do, tell the people on the list.
+   *
+   * The owner confirmed in December 2026 that the ICO fee step is done. Add
+   * the reference to `legal.icoRegistration` if there is one.
+   */
+  earlyAccess: {
+    formOn: true,
+    path: "/tenant-inbox",
+    formAction: "https://buttondown.com/api/emails/embed-subscribe/MTDbadger",
+    /** The email list service, as named on the privacy page. */
+    provider: "Buttondown",
+    /** That service's own privacy notice. */
+    providerPrivacyUrl: "https://buttondown.com/legal/privacy",
+    /** The latest date we keep sign-ups, as promised on the privacy page. */
+    deleteBy: "31 December 2027",
   },
   /**
    * Site-ownership meta tags that affiliate networks ask for, rendered in the
