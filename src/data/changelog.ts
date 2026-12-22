@@ -17,8 +17,20 @@ export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-22",
     kind: "Scores",
-    text: "Sage Sole Trader, Monzo and Taxfix move from a desk score to Badger checked, using the same seven criteria as our tested tools. Sage scores 90 for sole traders and 86 for landlords (desk score 94), Monzo 85 (was 90) and Taxfix 81 (was 88). We have not used the apps yet, so ease of use has our cautious 3.",
+    text: "Tested Sage Sole Trader and Clear Books’ sole trader plan ourselves, up to connecting to HMRC. Sage moves from a desk score of 94 to Badger tested: 93 for sole traders and 86 for landlords. Clear Books keeps its landlord score of 82 and gets a sole trader score of 90, the same as its desk score.",
     href: "/badger-score",
+  },
+  {
+    date: "2026-12-22",
+    kind: "Scores",
+    text: "Monzo and Taxfix move from a desk score to Badger checked, using the same seven criteria as our tested tools. Monzo scores 85 (was 90) and Taxfix 81 (was 88). We have not used either app, so ease of use has our cautious 3.",
+    href: "/badger-score",
+  },
+  {
+    date: "2026-12-22",
+    kind: "Provider data",
+    text: "Added PaTMa’s discount to its profile: £10 a month off for the first three months when you sign up through our affiliate link.",
+    href: "/software/patma",
   },
   {
     date: "2026-12-22",

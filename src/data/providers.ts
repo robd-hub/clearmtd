@@ -67,6 +67,12 @@ export type Provider = {
     year: number;
     detail: string;
   };
+  /**
+   * A discount the provider gives people who sign up through our affiliate
+   * link. Shown on the profile only while the provider has an affiliate link.
+   * It is never part of the price we list or sort by.
+   */
+  linkOffer?: string;
   sources: ProviderSource[];
 };
 
@@ -599,6 +605,9 @@ export const providers: Provider[] = [
       "A landlord with one UK rental who wants a free property record and quarterly updates, and who will file the tax return somewhere else.",
     watchOut:
       "HMRC’s finder on 15 December 2026 listed it for quarterly updates only, not the tax return. You need a second recognised product for the final declaration. Not listed for sole-trader income or as bridging software. No bank feed on the free plan.",
+    // Terms confirmed to Rob by PaTMa Support by email, 22 December 2026.
+    linkOffer:
+      "Sign up through our affiliate link and PaTMa takes £10 a month off for your first three months. The link applies it for you, with no code to enter. Sign up on the same device and browser you clicked from, so PaTMa can match the discount to you.",
     hmrc: "HMRC finder, 15 December 2026: PaTMa Property Manager, free version, digital records, quarterly updates, UK property only. The tax return was not listed.",
     established: {
       year: 2006,

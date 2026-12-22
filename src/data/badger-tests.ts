@@ -1,7 +1,7 @@
 /**
  * Hands-on Badger Scores, from wave 1 of our testing (3 and 4 December 2026)
  * and later checks (Landlord Vision, 18 December 2026; Coconut, Sage,
- * Monzo and Taxfix, 22 December 2026).
+ * Clear Books sole trader, Monzo and Taxfix, 22 December 2026).
  *
  * We never connect a tool to HMRC or link a bank account, so filing coverage
  * still comes from HMRC's listing and the provider's own pages. "tested"
@@ -197,14 +197,28 @@ export const badgerTests: Record<string, HandsOnTest> = {
   },
   "clear-books": {
     kind: "tested",
-    date: "3 December 2026",
+    date: "22 December 2026",
     short: "Dec 2026",
-    howFar: "We signed up for the free property plan, added a test property and recorded test rent. MTD needs a National Insurance number and HMRC permission, so we stopped there. We have not tested the sole trader plan yet.",
+    howFar: "On 3 December 2026 we signed up for the free property plan, added a test property and recorded test rent. On 22 December 2026 we signed up for the free sole trader plan, recorded a test income and expense, and opened the reports, MTD and export screens. MTD needs a National Insurance number and HMRC permission, so we stopped there both times.",
     foundInTesting: [
       "MTD stops at a setup screen until you enter your National Insurance number and authorise HMRC.",
       "Money, contacts, bill uploads and the in-app assistant need the £5 + VAT plan, and an upgrade banner stays on screen.",
-      "Recording income means creating a contact first.",
+      "On the property plan, recording income means creating a contact first. On the sole trader plan you add the contact in the same row.",
+      "The free sole trader plan is manual entry only. CSV import, invoices, the bills inbox and bank feeds are locked until you pay £5 + VAT a month.",
+      "The profit and loss opens on 1 April to 31 March, not the 6 April tax year. You can change the dates.",
     ],
+    sole: {
+      marks: { filing: 5, ease: 4, records: 4, value: 5, fit: 4, support: 4, transparency: 5 },
+      reasons: {
+        filing: `HMRC lists it for quarterly updates and the tax return, on the free plan too, including PAYE, interest, dividends and pensions. ${notConnected}`,
+        ease: "A three-step checklist and one simple row for each entry, and you can use it before connecting to HMRC. Our first expense only saved once we clicked the account code in the list, and upgrade prompts stay on screen.",
+        records: "Income and expenses showed on the profit and loss at once. The free plan is manual entry only; bank feeds and receipt uploads need the £5 + VAT plan.",
+        value: "A £0 plan that files. The paid plan is £5 + VAT a month.",
+        fit: "Covers everyday income and expenses, with an optional tax estimate and a free CIS report. Invoices need the paid plan.",
+        support: "Help articles on the free plan, with email support on paid plans. We did not contact support.",
+        transparency: "Prices say they exclude VAT, locked features are clearly marked, and the export screen is open on the free plan.",
+      },
+    },
     landlord: {
       marks: { filing: 5, ease: 3, records: 4, value: 4, fit: 4, support: 4, transparency: 4 },
       reasons: {
@@ -217,7 +231,10 @@ export const badgerTests: Record<string, HandsOnTest> = {
         transparency: "Free and paid features are clearly marked in the app.",
       },
     },
-    sources: [{ label: "Clear Books (tested 3 December 2026)", url: "https://www.clearbooks.co.uk/" }],
+    sources: [
+      { label: "Clear Books (property plan tested 3 December 2026, sole trader plan tested 22 December 2026)", url: "https://www.clearbooks.co.uk/" },
+      { label: "Clear Books pricing (checked 22 December 2026)", url: "https://www.clearbooks.co.uk/pricing/" },
+    ],
   },
   "quickfile": {
     kind: "checked",
@@ -543,42 +560,44 @@ export const badgerTests: Record<string, HandsOnTest> = {
     ],
   },
   "sage-sole-trader": {
-    kind: "checked",
+    kind: "tested",
     date: "22 December 2026",
     short: "Dec 2026",
-    howFar: "We went through the website, pricing and help pages and HMRC's listing. We have not signed up yet, so we did not use the app.",
+    howFar: "We signed up for the free plan as a sole trader, went through setup, recorded a test income and expense, and opened the reports, income tax and settings screens. We stopped at connecting to HMRC. We did not set it up as a landlord, so that score uses the same app plus Sage's help pages.",
     foundInTesting: [
+      "The free plan has a trial balance and a tax summary that follows the self-employment pages of the tax return. Profit and loss needs the £7 + VAT plan.",
+      "The Sage Copilot assistant opens over the page, and most screens have a panel selling the paid plan.",
       "Each income source needs its own business in Sage. If you have a trade and a rental, one can stay on the free plan and the other needs the £7 + VAT plan.",
       "Sage uses one ownership share for all your UK property. If you own 50% of one rental and 75% of another, Sage's own help says it can't do that and points you to a specialist landlord product.",
       "You can't change the income source for a business after its first quarterly update, so pick the right one during setup.",
       "Help from a person starts on the £7 + VAT plan. The free plan has an AI assistant.",
     ],
     sole: {
-      marks: { filing: 5, ease: 3, records: 5, value: 5, fit: 4, support: 4, transparency: 5 },
+      marks: { filing: 5, ease: 4, records: 5, value: 5, fit: 4, support: 4, transparency: 5 },
       reasons: {
         filing: `HMRC lists it for quarterly updates and the tax return, on the free plan too, including PAYE, interest, dividends and pensions. ${notConnected}`,
-        ease: "We have not signed up, so this is our cautious mark.",
-        records: "One bank feed and spreadsheet upload on the free plan, which auto-categorises 25 transactions a month. Receipt scanning is on the £7 + VAT plan. Not tried.",
+        ease: "Setup asks a few plain questions, says nothing goes to HMRC while you do it, and offers a practice record. Both test entries saved first time and the tax summary was right to the penny. Copilot and upgrade panels get in the way.",
+        records: "One bank feed and spreadsheet upload on the free plan, which auto-categorises 25 transactions a month. Typing entries in was quick. Receipt scanning is on the £7 + VAT plan. We did not try the bank feed or upload.",
         value: "A £0 plan that files. The paid plan is £7 + VAT a month.",
         fit: "Built for sole traders who aren't VAT registered, with 5 invoices a month free. CIS is on the paid plan.",
         support: "Human webchat on the paid plan, an AI assistant on the free plan, and a public help site and community. We did not contact support.",
-        transparency: "Prices say they exclude VAT, the free plan's limits are listed, and the help pages show how to export reports and cancel.",
+        transparency: "Prices say they exclude VAT, the free plan's limits are listed, you can export transactions and the tax summary, and the help pages show how to cancel.",
       },
     },
     landlord: {
       marks: { filing: 5, ease: 3, records: 5, value: 5, fit: 2, support: 4, transparency: 5 },
       reasons: {
         filing: `HMRC lists it for quarterly updates and the tax return, on the free plan too, for UK property only. ${notConnected}`,
-        ease: "We have not signed up, so this is our cautious mark.",
-        records: "One bank feed and spreadsheet upload on the free plan, which auto-categorises 25 transactions a month. Receipt scanning is on the £7 + VAT plan. Not tried.",
+        ease: "The same tidy app, but we only set it up as a sole trader, so this is our cautious mark.",
+        records: "One bank feed and spreadsheet upload on the free plan, which auto-categorises 25 transactions a month. Typing entries in was quick. Receipt scanning is on the £7 + VAT plan. We did not try the bank feed or upload.",
         value: "A £0 plan that files. The paid plan is £7 + VAT a month.",
         fit: "It works out your share of jointly owned property, but only one share for everything you own. Sage says it suits landlords with straightforward needs.",
         support: "Human webchat on the paid plan, an AI assistant on the free plan, and a public help site and community. We did not contact support.",
-        transparency: "Prices say they exclude VAT, the free plan's limits are listed, and the help pages show how to export reports and cancel.",
+        transparency: "Prices say they exclude VAT, the free plan's limits are listed, you can export transactions and the tax summary, and the help pages show how to cancel.",
       },
     },
     sources: [
-      { label: "Sage Sole Trader (checked 22 December 2026)", url: "https://www.sage.com/en-gb/products/sage-sole-trader/" },
+      { label: "Sage Sole Trader (tested 22 December 2026)", url: "https://www.sage.com/en-gb/products/sage-sole-trader/" },
       { label: "Sage help: UK landlord and sole trader income (checked 22 December 2026)", url: "https://gb-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=260320114445347" },
       { label: "Sage help: export reports (checked 22 December 2026)", url: "https://gb-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=251016102903167" },
       { label: "Sage help: cancel your subscription (checked 22 December 2026)", url: "https://gb-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=222001000101018" },
