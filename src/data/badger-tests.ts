@@ -403,13 +403,14 @@ export const badgerTests: Record<string, HandsOnTest> = {
       "The plan that files MTD is £129.99 a year. The £99.99 Bookkeeping plan is for Self Assessment only.",
       "Bridging is £49.99 a year, but the year-end submission is another £49.99. That makes £99.98, not far off full MTD Filing.",
       "The 14-day trial needs no card, but you can't send anything to HMRC during it. Use it to check your bank connects properly before you pay for a year.",
+      "Check your other income before you rely on it for the tax return: HMRC's listing shows PAYE, interest, dividends, pensions and capital gains as \"In development\".",
       "To cancel, you fill in a form and wait for Coconut's team to process it. Fees are generally non-refundable.",
       "The pricing page says prices include VAT, but the user terms say fees exclude it.",
     ],
     sole: {
-      marks: { filing: 4, ease: 3, records: 5, value: 3, fit: 4, support: 3, transparency: 3 },
+      marks: { filing: 5, ease: 3, records: 5, value: 3, fit: 4, support: 4, transparency: 3 },
       reasons: {
-        filing: `HMRC lists it for quarterly updates and the tax return, but other income on the return, such as PAYE, interest, dividends and pensions, is still "In development". Bridging charges extra for the year-end submission. ${notConnected}`,
+        filing: `HMRC lists it for quarterly updates and the tax return. Other income on the return, such as PAYE, interest, dividends and pensions, is still "In development". Bridging charges extra for the year-end submission. ${notConnected}`,
         ease: "A 14-day trial with no card, but sign-up needs a mobile number and passcode. We did not use the app.",
         records: "Bank connection, receipt photos, unlimited invoices and a spreadsheet bridging plan are published. Not tried.",
         value: "Full MTD filing is £12.99 a month or £129.99 a year. Bridging is £49.99 a year, or £99.98 with the year-end submission.",
@@ -419,9 +420,9 @@ export const badgerTests: Record<string, HandsOnTest> = {
       },
     },
     landlord: {
-      marks: { filing: 4, ease: 3, records: 5, value: 3, fit: 3, support: 3, transparency: 3 },
+      marks: { filing: 5, ease: 3, records: 5, value: 3, fit: 3, support: 4, transparency: 3 },
       reasons: {
-        filing: `HMRC lists it for quarterly updates and the tax return, but other income on the return, such as PAYE, interest, dividends and pensions, is still "In development". Bridging charges extra for the year-end submission. ${notConnected}`,
+        filing: `HMRC lists it for quarterly updates and the tax return. Other income on the return, such as PAYE, interest, dividends and pensions, is still "In development". Bridging charges extra for the year-end submission. ${notConnected}`,
         ease: "A 14-day trial with no card, but sign-up needs a mobile number and passcode. We did not use the app.",
         records: "Bank connection, receipt photos, unlimited invoices and a spreadsheet bridging plan are published. Not tried.",
         value: "Full MTD filing is £12.99 a month or £129.99 a year. Bridging is £49.99 a year, or £99.98 with the year-end submission.",

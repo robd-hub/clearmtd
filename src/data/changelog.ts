@@ -17,7 +17,7 @@ export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-22",
     kind: "Scores",
-    text: "Re-checked Coconut from its public pages. Its Badger Score is now 73 for sole traders (was 78) and 71 for landlords (was 76). Filing coverage and help and support each drop a mark, and transparency gains one because the pricing page now says prices include VAT. Its profile now shows the cancel terms and what users say on review sites.",
+    text: "Re-checked Coconut from its public pages. Its Badger Score is now 80 for sole traders (was 78) and 78 for landlords (was 76), because the pricing page now says prices include VAT and the cancel terms are published. Its profile now shows how to cancel, which income types HMRC lists as still in development and what users say on review sites.",
     href: "/software/coconut",
   },
   {
