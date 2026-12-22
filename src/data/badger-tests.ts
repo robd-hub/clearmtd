@@ -9,7 +9,7 @@
  * "checked" means we went through the website, pricing and help pages but did
  * not get inside the app. Affiliate links never change a mark.
  */
-import { badgerTotal, getBadgerScore } from "@/data/badger-scores";
+import { badgerTotal, getBadgerScore, scoreCheckedShort } from "@/data/badger-scores";
 
 export type TestedCriterion =
   | "filing"
@@ -556,6 +556,21 @@ export function testedScores(id: string): { audience: TestAudience; total: numbe
   if (test.sole) list.push({ audience: "sole", total: testedTotal(test.sole) });
   if (test.landlord) list.push({ audience: "landlord", total: testedTotal(test.landlord) });
   return list;
+}
+
+/**
+ * The score to show for one kind of user, with how it was reached, such as
+ * "Badger tested, Dec 2026". Uses the desk score where we have not tested or
+ * checked the tool for them. Null when there is no score.
+ */
+export function scoreFor(id: string, audience: TestAudience): { total: number; how: string } | null {
+  const test = getBadgerTest(id);
+  const result = test?.[audience];
+  if (test && result) {
+    return { total: testedTotal(result), how: `${testKindLabel[test.kind]}, ${test.short}` };
+  }
+  const desk = getBadgerScore(id);
+  return desk ? { total: badgerTotal(desk), how: `Desk score, ${scoreCheckedShort}` } : null;
 }
 
 export type ScoreView = "all" | "sole" | "landlord" | "both";

@@ -16,6 +16,18 @@ export type ChangeEntry = {
 export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-22",
+    kind: "Site",
+    text: "Every comparison and shortlist now opens with a short verdict, and Badger Scores sit in plain tables on comparisons, shortlists, software profiles and the Badger Score page.",
+    href: "/badger-score",
+  },
+  {
+    date: "2026-12-22",
+    kind: "Provider data",
+    text: "Brought Landlord Vision’s price up to date on our comparison and landlord pages: Starter is £19.97 + VAT a month billed yearly, or £21.97 + VAT billed monthly, as checked on 18 December 2026.",
+    href: "/compare/hammock-vs-landlord-vision",
+  },
+  {
+    date: "2026-12-22",
     kind: "Scores",
     text: "Tested Coconut ourselves, up to connecting to HMRC, so it moves from Badger checked to Badger tested. Its Badger Score is now 74 for sole traders (was 80) and 72 for landlords (was 78). Ease of setup and getting records in each lost a mark, mainly for a welcome survey you can’t skip and trouble with receipts. Its property reports were right once we moved test rent to the property.",
     href: "/software/coconut",

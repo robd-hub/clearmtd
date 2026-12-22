@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BestSoftwareTable } from "@/components/best-software-table";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqList } from "@/components/faq-list";
 import { InlineText } from "@/components/inline-text";
@@ -11,7 +12,7 @@ import { TestingNote } from "@/components/testing-note";
 import { PageTips } from "@/components/tip-box";
 import { UpdatedStamp } from "@/components/updated-stamp";
 import { VerifiedStamp } from "@/components/verified-stamp";
-import type { LaunchPage } from "@/data/launch-pages";
+import { bestTableSize, type LaunchPage } from "@/data/launch-pages";
 import type { HubAudience } from "@/data/hubs";
 import { videoForPath } from "@/data/videos";
 import { defaultFilters, filterProviders } from "@/lib/filters";
@@ -33,7 +34,6 @@ export function LaunchArticle({
   page,
   articleFirst = false,
   beforeExplorer,
-  afterHeader,
   afterArticle,
   hub,
 }: {
@@ -41,8 +41,6 @@ export function LaunchArticle({
   articleFirst?: boolean;
   /** Shown just above the software tiles, such as a page-specific picker. */
   beforeExplorer?: React.ReactNode;
-  /** Shown straight after the header, such as a summary table. */
-  afterHeader?: React.ReactNode;
   /** Shown straight after the written article, such as a free downloads box. */
   afterArticle?: React.ReactNode;
   /** Show the hub of every page for this audience at the end. */
@@ -153,7 +151,10 @@ export function LaunchArticle({
         <h1 className="mt-2 font-heading text-4xl tracking-tight text-balance text-foreground sm:text-5xl">
           {page.h1}
         </h1>
-        <p className="mt-4 text-lg leading-8 text-muted-foreground">
+        {page.verdict ? (
+          <p className="mt-4 text-lg leading-8 font-semibold text-foreground">{page.verdict}</p>
+        ) : null}
+        <p className={cn("text-muted-foreground", page.verdict ? "mt-3 text-base leading-7" : "mt-4 text-lg leading-8")}>
           <InlineText text={page.lede} />
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -163,7 +164,9 @@ export function LaunchArticle({
         </div>
       </header>
       <PageTips path={page.path} className="mt-6" />
-      {afterHeader ? <div className="mt-8">{afterHeader}</div> : null}
+      {articleFirst ? null : (
+        <BestSoftwareTable size={bestTableSize} filters={page.preset} onlyIds={page.onlyIds} className="mt-8" />
+      )}
       {articleFirst ? null : <TestingNote className="mt-8" />}
 
       {articleFirst ? body : explorer}

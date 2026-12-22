@@ -74,6 +74,7 @@ export default async function ComparisonPage({
           description: page.description,
           path: `/compare/${page.slug}`,
           section: "Comparison",
+          abstract: page.verdict,
           byAuthor: false,
           citations: govCitations([page.lede, ...page.paragraphs, ...page.faqs.map((faq) => faq.answer)]),
         })}
@@ -90,7 +91,8 @@ export default async function ComparisonPage({
           <h1 className="mt-2 font-heading text-4xl tracking-tight text-balance text-foreground sm:text-5xl">
             {page.h1}
           </h1>
-          <p className="mt-4 text-lg leading-8 text-muted-foreground">{page.lede}</p>
+          <p className="mt-4 text-lg leading-8 font-semibold text-foreground">{page.verdict}</p>
+          <p className="mt-3 text-base leading-7 text-muted-foreground">{page.lede}</p>
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
             <UpdatedStamp path={`/compare/${page.slug}`} />
             <VerifiedStamp />
@@ -115,7 +117,7 @@ export default async function ComparisonPage({
 
       <section className="mt-8" aria-labelledby="verdict">
         <h2 id="verdict" className="font-heading text-3xl tracking-tight text-foreground">
-          Quick verdict
+          Which one to choose
         </h2>
         <div className="mt-4 grid gap-3 md:grid-cols-2">
           {page.pick.map((item) => (

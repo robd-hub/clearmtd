@@ -5,8 +5,10 @@
  */
 import { siteConfig } from "@/config/site";
 import { audiencePages, comparisonPages, guidePages, homeFaqs, segmentPages } from "@/data/launch-pages";
+import { badgerPicks } from "@/lib/picks";
 import { profilePath } from "@/data/provider-profiles";
-import { audienceLabel, lastVerifiedLabel, providers, yearEndLabel } from "@/data/providers";
+import { audienceWord, scoreFor } from "@/data/badger-tests";
+import { audienceLabel, lastVerifiedLabel, providers, yearEndLabel, type Provider } from "@/data/providers";
 
 function link(path: string, title: string, note?: string) {
   const url = path === "/" ? siteConfig.url : `${siteConfig.url}${path}`;
@@ -16,6 +18,15 @@ function link(path: string, title: string, note?: string) {
 /** Strip Markdown links, [text](url), down to their text. */
 function plain(text: string) {
   return text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+}
+
+/** "Badger Score: 88/100 for sole traders (Badger tested, Dec 2026), ..." */
+function scores(provider: Provider) {
+  const list = provider.audiences.flatMap((audience) => {
+    const score = scoreFor(provider.id, audience);
+    return score ? [`${score.total}/100 for ${audienceWord[audience]} (${score.how})`] : [];
+  });
+  return list.length ? `Badger Score: ${list.join(", ")}` : "No Badger Score yet";
 }
 
 export function GET() {
@@ -34,6 +45,15 @@ export function GET() {
     "",
     ...facts.map((faq) => `- **${faq.question}** ${plain(faq.answer)}`),
     "",
+    "## Which MTD software is best?",
+    "",
+    `${siteConfig.name}'s picks, one for each kind of user. Scores are Badger Scores out of 100, from our own testing and checks. Affiliate links never change a score or a pick.`,
+    "",
+    ...badgerPicks.map(
+      (pick) =>
+        `- **${pick.group.heading}:** [${pick.provider.name}](${siteConfig.url}${profilePath(pick.provider)}), ${pick.score}/100. ${pick.provider.priceLabel}. Best for: ${pick.provider.bestFor}`,
+    ),
+    "",
     "## Start here",
     "",
     link("/", "MTD software finder", "filter HMRC-recognised tools by income type, year-end filing, free UK bank deals and price"),
@@ -43,11 +63,11 @@ export function GET() {
     "",
     "## Software shortlists",
     "",
-    ...segmentPages.map((page) => link(page.path, page.h1, page.description)),
+    ...segmentPages.map((page) => link(page.path, page.h1, page.verdict ?? page.description)),
     "",
     "## Head-to-head comparisons",
     "",
-    ...comparisonPages.map((page) => link(`/compare/${page.slug}`, page.h1, page.description)),
+    ...comparisonPages.map((page) => link(`/compare/${page.slug}`, page.h1, page.verdict)),
     "",
     "## Guides",
     "",
@@ -59,7 +79,7 @@ export function GET() {
       link(
         profilePath(provider),
         provider.name,
-        `${audienceLabel(provider.audiences)}. ${provider.priceLabel}. ${yearEndLabel(provider.yearEnd)}. Last verified ${lastVerifiedLabel(provider)}.`,
+        `${audienceLabel(provider.audiences)}. ${provider.priceLabel}. ${yearEndLabel(provider.yearEnd)}. ${scores(provider)}. Last verified ${lastVerifiedLabel(provider)}.`,
       ),
     ),
     "",
