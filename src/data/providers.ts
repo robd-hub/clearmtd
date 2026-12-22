@@ -380,7 +380,7 @@ export const providers: Provider[] = [
     bankOffer:
       "New Zempler customers who open the account through Coconut, pay money in and connect it can get Coconut free for 2 years (Coconut values the offer at up to £238).",
     foreignProperty: true,
-    priceLabel: "From £129.99/year",
+    priceLabel: "£129.99/year inc. VAT, or £49.99/year for spreadsheet bridging",
     priceDetail:
       "MTD Filing includes quarterly updates and the annual submission. It is £12.99 a month, or £129.99 a year. MTD Bridging is £49.99 a year (no monthly option) for spreadsheet quarterly updates; the year-end submission is a £49.99 add-on on that plan, and Coconut’s help centre also shows it as not included. Coconut’s pricing page says its prices include VAT. Checked 15 December 2026.",
     sortMonthlyExVat: 129.99 / 1.2 / 12,
@@ -388,7 +388,7 @@ export const providers: Provider[] = [
     priceVerified: "provider",
     lastVerified: "2026-12-15",
     bestFor:
-      "Sole traders and landlords who want a simpler bookkeeping app with the year-end submission included, or a spreadsheet bridge, and who can use the Zempler two-year offer.",
+      "Sole traders, freelancers and landlords who like doing their books on their phone and want the year-end submission included.",
     watchOut:
       "The £49.99 bridging plan does not include the year-end submission, which is another £49.99. The Zempler deal is for new Zempler customers and ends after two years.",
     hmrc: "HMRC finder, 15 December 2026: Coconut, paid version, and Coconut Free, digital records and bridging, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
