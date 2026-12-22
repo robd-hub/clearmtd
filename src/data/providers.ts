@@ -380,7 +380,7 @@ export const providers: Provider[] = [
     bankOffer:
       "New Zempler customers who open the account through Coconut, pay money in and connect it within seven days can get Coconut free for 2 years (Coconut values the offer at up to £238).",
     foreignProperty: true,
-    priceLabel: "From £129.99/year",
+    priceLabel: "£129.99/year inc. VAT, or £49.99/year for spreadsheet bridging",
     priceDetail:
       "MTD Filing includes quarterly updates and the annual submission. It is £12.99 a month, or £129.99 a year. MTD Bridging is £49.99 a year (no monthly option) for spreadsheet quarterly updates; the year-end submission is a £49.99 add-on on that plan, and Coconut’s help centre also shows it as not included. Coconut’s pricing page says its prices include VAT. The 14-day trial needs no card, but you can’t send anything to HMRC during it. Checked 22 December 2026.",
     sortMonthlyExVat: 129.99 / 1.2 / 12,
@@ -388,9 +388,9 @@ export const providers: Provider[] = [
     priceVerified: "provider",
     lastVerified: "2026-12-22",
     bestFor:
-      "Sole traders and freelancers who like doing their books on their phone and want the year-end submission included. Landlords are catered for, but come second.",
+      "Sole traders, freelancers and landlords who like doing their books on their phone and want the year-end submission included.",
     watchOut:
-      "The £49.99 bridging plan does not include the year-end submission, which is another £49.99. Cancelling is by form, so use the 14-day trial to check your bank connects before you pay for a year. The Zempler deal is for new Zempler customers and ends after two years.",
+      "The £49.99 bridging plan covers the quarterly updates but not the year-end submission, which is another £49.99. Cancelling is by form, so use the 14-day trial to check your bank connects before you pay for a year. The Zempler deal is for new Zempler customers and ends after two years.",
     hmrc: "HMRC finder, 22 December 2026: Coconut is listed for digital records and bridging, with quarterly updates ready now for sole traders, UK property and foreign property. Other income on the tax return, including PAYE, interest, dividends, pensions, CIS, student loan and capital gains, is “In development”, which HMRC says means the provider has committed to build it in time for the 2026 to 2027 return. A separate Coconut Free version was also listed on 15 December 2026.",
     established: {
       year: 2015,
