@@ -42,6 +42,7 @@ MTDbadger is an independent UK guide to Making Tax Digital (MTD) for Income Tax 
 | Segment pages, comparisons and guides copy | `src/data/launch-pages.ts` |
 | Audience hubs and "Keep reading" links | `src/data/hubs.ts` |
 | Public changelog ("What changed" page) | `src/data/changelog.ts`: add an entry whenever a provider fact, score, rule or page changes |
+| Homepage picture and its date on each profile | `src/data/homepage-snapshots.ts`, with the files in `public/homepages/`: refresh both together, and add one for each new provider |
 | Per-provider "Last verified" date on cards and profiles | `lastVerified` in `src/data/providers.ts`: update it when you recheck a provider |
 | Start-date rules and quarterly deadlines | `src/lib/deadlines.ts` |
 | Filter and "Recommended" sort logic | `src/lib/filters.ts` |

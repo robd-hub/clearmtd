@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqList } from "@/components/faq-list";
+import { HomepageSnapshot } from "@/components/homepage-snapshot";
 import { JsonLd } from "@/components/json-ld";
 import { ProviderCard } from "@/components/provider-card";
 import { KeepReading } from "@/components/keep-reading";
@@ -137,14 +138,17 @@ export default async function SoftwareProfilePage({
           : null}
       <Breadcrumbs items={crumbs} />
 
-      <header className="mt-6 max-w-3xl">
-        <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">Software profile</p>
-        <h1 className="mt-2 font-heading text-4xl tracking-tight text-balance text-foreground sm:text-5xl">
-          {provider.name} for MTD for Income Tax
-        </h1>
-        <p className="mt-4 text-lg leading-8 text-muted-foreground">{profileLede(provider)}</p>
-        <VisitProviderButton provider={provider} className="mt-6" />
-        <VerifiedStamp className="mt-4" />
+      <header className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">Software profile</p>
+          <h1 className="mt-2 font-heading text-4xl tracking-tight text-balance text-foreground sm:text-5xl">
+            {provider.name} for MTD for Income Tax
+          </h1>
+          <p className="mt-4 text-lg leading-8 text-muted-foreground">{profileLede(provider)}</p>
+          <VisitProviderButton provider={provider} className="mt-6" />
+          <VerifiedStamp className="mt-4" />
+        </div>
+        <HomepageSnapshot provider={provider} className="lg:mt-2" />
       </header>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">

@@ -16,6 +16,12 @@ export type ChangeEntry = {
 export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-22",
+    kind: "Site",
+    text: "Added a dated picture of each provider’s homepage to its profile page.",
+    href: "/software",
+  },
+  {
+    date: "2026-12-22",
     kind: "Scores",
     text: "Re-checked Coconut from its public pages. Its Badger Score is now 80 for sole traders (was 78) and 78 for landlords (was 76), because the pricing page now says prices include VAT and the cancel terms are published. Its profile now shows how to cancel, which income types HMRC lists as still in development and what users say on review sites.",
     href: "/software/coconut",
