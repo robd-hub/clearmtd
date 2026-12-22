@@ -1,6 +1,7 @@
 /**
  * Hands-on Badger Scores, from wave 1 of our testing (3 and 4 December 2026)
- * and later checks (Landlord Vision, 18 December 2026).
+ * and later checks (Landlord Vision, 18 December 2026; Coconut, 22 December
+ * 2026).
  *
  * We never connect a tool to HMRC or link a bank account, so filing coverage
  * still comes from HMRC's listing and the provider's own pages. "tested"
@@ -395,38 +396,67 @@ export const badgerTests: Record<string, HandsOnTest> = {
   },
   "coconut": {
     kind: "checked",
-    date: "4 December 2026",
+    date: "22 December 2026",
     short: "Dec 2026",
-    howFar: "We went through the website and pricing. Sign-up needs a mobile number and passcode, so we did not use the app.",
+    howFar: "We went through the website, pricing, terms, help pages and HMRC's listing. Sign-up needs a mobile number and passcode, and we could not get past it, so we did not use the app.",
     foundInTesting: [
       "The plan that files MTD is £129.99 a year. The £99.99 Bookkeeping plan is for Self Assessment only.",
-      "Prices mix monthly and yearly figures with no VAT note.",
+      "Bridging is £49.99 a year, but the year-end submission is another £49.99. That makes £99.98, not far off full MTD Filing.",
+      "The 14-day trial needs no card, but you can't send anything to HMRC during it. Use it to check your bank connects properly before you pay for a year.",
+      "To cancel, you fill in a form and wait for Coconut's team to process it. Fees are generally non-refundable.",
+      "The pricing page says prices include VAT, but the user terms say fees exclude it.",
     ],
     sole: {
-      marks: { filing: 5, ease: 3, records: 5, value: 3, fit: 4, support: 4, transparency: 2 },
+      marks: { filing: 4, ease: 3, records: 5, value: 3, fit: 4, support: 3, transparency: 3 },
       reasons: {
-        filing: `On HMRC's list; the full MTD plan covers quarterly updates and the year-end declaration. ${notConnected}`,
+        filing: `HMRC lists it for quarterly updates and the tax return, but other income on the return, such as PAYE, interest, dividends and pensions, is still "In development". Bridging charges extra for the year-end submission. ${notConnected}`,
         ease: "A 14-day trial with no card, but sign-up needs a mobile number and passcode. We did not use the app.",
-        records: "Bank connection, receipt photos and a spreadsheet bridging plan are published. Not tried.",
-        value: "Bridging is £49.99 a year; full MTD filing is £12.99 a month or £129.99 a year.",
-        fit: "Built for the self-employed.",
-        support: "In-app chat and email are published. We did not contact support.",
-        transparency: "Mixed monthly and yearly prices with no VAT note, and no export or cancel terms found.",
+        records: "Bank connection, receipt photos, unlimited invoices and a spreadsheet bridging plan are published. Not tried.",
+        value: "Full MTD filing is £12.99 a month or £129.99 a year. Bridging is £49.99 a year, or £99.98 with the year-end submission.",
+        fit: "Built for the self-employed: a phone-first app with invoicing and CIS deductions, which also works in a browser.",
+        support: "In-app chat, email and a help centre, with an AI assistant outside support hours. We found no phone number. We did not contact support.",
+        transparency: "The pricing page now says prices include VAT, but the user terms say fees exclude it. The help centre explains exporting to CSV. Cancelling is by form, and fees are generally non-refundable.",
       },
     },
     landlord: {
-      marks: { filing: 5, ease: 3, records: 5, value: 3, fit: 3, support: 4, transparency: 2 },
+      marks: { filing: 4, ease: 3, records: 5, value: 3, fit: 3, support: 3, transparency: 3 },
       reasons: {
-        filing: `On HMRC's list; the full MTD plan covers quarterly updates and the year-end declaration. ${notConnected}`,
+        filing: `HMRC lists it for quarterly updates and the tax return, but other income on the return, such as PAYE, interest, dividends and pensions, is still "In development". Bridging charges extra for the year-end submission. ${notConnected}`,
         ease: "A 14-day trial with no card, but sign-up needs a mobile number and passcode. We did not use the app.",
-        records: "Bank connection, receipt photos and a spreadsheet bridging plan are published. Not tried.",
-        value: "Bridging is £49.99 a year; full MTD filing is £12.99 a month or £129.99 a year.",
-        fit: "UK property income is supported, but landlords come second to the self-employed.",
-        support: "In-app chat and email are published. We did not contact support.",
-        transparency: "Mixed monthly and yearly prices with no VAT note, and no export or cancel terms found.",
+        records: "Bank connection, receipt photos, unlimited invoices and a spreadsheet bridging plan are published. Not tried.",
+        value: "Full MTD filing is £12.99 a month or £129.99 a year. Bridging is £49.99 a year, or £99.98 with the year-end submission.",
+        fit: "A landlord page covers rent, several properties, repairs, agent fees and mortgage interest, and rental and self-employed income can share one account. Landlords still come second to the self-employed.",
+        support: "In-app chat, email and a help centre, with an AI assistant outside support hours. We found no phone number. We did not contact support.",
+        transparency: "The pricing page now says prices include VAT, but the user terms say fees exclude it. The help centre explains exporting to CSV. Cancelling is by form, and fees are generally non-refundable.",
       },
     },
-    sources: [{ label: "Coconut pricing (checked 4 December 2026)", url: "https://www.getcoconut.com/pricing" }],
+    sources: [
+      { label: "Coconut pricing (checked 22 December 2026)", url: "https://www.getcoconut.com/pricing" },
+      { label: "HMRC software finder: Coconut (checked 22 December 2026)", url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3150" },
+      { label: "Coconut for landlords (checked 22 December 2026)", url: "https://www.getcoconut.com/mtd-software/landlords" },
+      { label: "Coconut user terms (checked 22 December 2026)", url: "https://www.getcoconut.com/legal/terms" },
+      { label: "Coconut: cancel my subscription (checked 22 December 2026)", url: "https://help.getcoconut.com/en/articles/6550863-cancel-my-subscription" },
+      { label: "Coconut: exporting your data (checked 22 December 2026)", url: "https://help.getcoconut.com/en/articles/7034864-exporting-your-data" },
+      { label: "Coconut support (checked 22 December 2026)", url: "https://www.getcoconut.com/features/tax-help-support" },
+    ],
+    reviews: {
+      checked: "22 December 2026",
+      summary: "App Store 4.7 from 3,020 ratings. Google Play 4.3 from 1.11k reviews. Trustpilot 4.0 from 809 reviews.",
+      good: [
+        "Ratings are good on both phone app stores, and decent on Trustpilot.",
+      ],
+      bad: [
+        "Cancelling is the biggest complaint. Several Trustpilot reviewers in October and November 2026 said they couldn't cancel. Coconut told one of them it had found a bug in the cancellation process and was fixing it.",
+        "Reviewers in November 2026 said bank connections did not refresh and transactions were missing.",
+        "Recent reviewers describe slow replies from support and being stuck with an AI bot.",
+        "A couple of reviewers on the free Zempler deal say they were charged anyway.",
+      ],
+      sources: [
+        { label: "Trustpilot: Coconut (read 22 December 2026)", url: "https://uk.trustpilot.com/review/getcoconut.com" },
+        { label: "App Store: Coconut (read 22 December 2026)", url: "https://apps.apple.com/gb/app/coconut-tax-for-self-employed/id1318768066" },
+        { label: "Google Play: Coconut (read 22 December 2026)", url: "https://play.google.com/store/apps/details?id=com.getcoconut.coconut&hl=en_GB" },
+      ],
+    },
   },
   "xero": {
     kind: "checked",
