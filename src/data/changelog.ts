@@ -27,6 +27,8 @@ export const changelog: ChangeEntry[] = [
     href: "/compare/hammock-vs-landlord-vision",
   },
   {
+    date: "2026-12-22",
+    kind: "Site",
     text: "Four more free tools you can put on your own website: the MTD threshold calculator, a countdown to the next quarterly deadline, the take-home pay calculator and the day rate calculator. They join the start-date checker.",
     href: "/embed",
   },
