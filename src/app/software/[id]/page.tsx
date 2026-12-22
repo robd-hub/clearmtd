@@ -37,6 +37,7 @@ import {
 } from "@/data/badger-tests";
 import { providers, yearEndLabel } from "@/data/providers";
 import { featureSources } from "@/data/provider-features";
+import { isAffiliateLink } from "@/lib/links";
 import {
   badgerReviewJsonLd,
   breadcrumbJsonLd,
@@ -173,6 +174,12 @@ export default async function SoftwareProfilePage({
               <p className="text-base leading-7 text-foreground">
                 <span className="font-semibold">Free via a bank. </span>
                 {provider.bankOffer}
+              </p>
+            ) : null}
+            {provider.linkOffer && isAffiliateLink(provider.id) ? (
+              <p className="text-base leading-7 text-foreground">
+                <span className="font-semibold">Discount for MTDbadger readers. </span>
+                {provider.linkOffer}
               </p>
             ) : null}
           </section>

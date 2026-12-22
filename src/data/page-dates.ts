@@ -100,7 +100,7 @@ export const pageDates: Record<string, PageDate> = {
   "/software/lloyds-bank": { published: "2026-11-29", updated: "2026-12-15" },
   "/software/monzo": { published: "2026-11-29", updated: "2026-12-15" },
   "/software/pandle": { published: "2026-11-29", updated: "2026-12-15" },
-  "/software/patma": { published: "2026-11-26", updated: "2026-12-15" },
+  "/software/patma": { published: "2026-11-26", updated: "2026-12-22" },
   "/software/provestor": { published: "2026-11-26", updated: "2026-12-15" },
   "/software/quickbooks": { published: "2026-11-26", updated: "2026-12-15" },
   "/software/quickfile": { published: "2026-11-29", updated: "2026-12-15" },
