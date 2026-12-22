@@ -15,6 +15,12 @@ export type ChangeEntry = {
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2026-12-22",
+    kind: "Scores",
+    text: "Re-checked Coconut from its public pages. Its Badger Score is now 80 for sole traders (was 78) and 78 for landlords (was 76), because the pricing page now says prices include VAT and the cancel terms are published. Its profile now shows how to cancel, which income types HMRC lists as still in development and what users say on review sites.",
+    href: "/software/coconut",
+  },
+  {
     date: "2026-12-18",
     kind: "New page",
     text: "Added a free MTD deadline calendar: every quarterly update and tax return date for the 2026 to 2027, 2027 to 2028 and 2028 to 2029 tax years, with a reminder a week before each one. Dates checked on GOV.UK on 18 December 2026.",

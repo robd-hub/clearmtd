@@ -142,7 +142,7 @@ export const bankAccounts: BankAccount[] = [
       kind: "new-customers",
       summary: "New Zempler customers can get Coconut free for 2 years (Coconut values this at up to £238).",
       conditions: [
-        "Only if you open the Zempler account through Coconut, pay money in and connect it. An existing Zempler account does not qualify.",
+        "Only if you open the Zempler account through Coconut, pay money in and connect it within seven days. An existing Zempler account does not qualify.",
         "After 2 years, Coconut’s MTD Filing plan is £129.99 a year.",
       ],
       source: {

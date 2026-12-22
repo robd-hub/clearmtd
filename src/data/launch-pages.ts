@@ -984,7 +984,7 @@ export const segmentPages: LaunchPage[] = [
         heading: "Bridges that also file the return",
         paragraphs: [
           "flonancial says quarterly updates and the year-end return stay free, and that you can upload a spreadsheet. VitalTax is an Excel add-in with the first submission free; we could not confirm its current Income Tax price on its own site. 123 Sheets is £19.75 + VAT for the first year, a 50% discount, and works with Excel, Google Sheets, Numbers and LibreOffice. Its renewal price was not published.",
-          "Coconut’s MTD Bridging plan is £49.99 a year and uses Coconut’s template. The pricing page says the year-end declaration is a further £49.99. The help centre has also described that submission as included in the 12-month bridging subscription. Check the checkout, not a review, before you assume the return is in the £49.99.",
+          "Coconut’s MTD Bridging plan is £49.99 a year and uses Coconut’s template. The year-end declaration is a further £49.99, and the help centre also shows it as not included, so budget £99.98 for the full year. Checked 22 December 2026.",
         ],
       },
       {
@@ -1477,7 +1477,7 @@ export const comparisonPages: ComparisonPage[] = [
       "Both cover sole traders and UK property, and both can file the year-end submission on their main MTD plan. FreeAgent is the permanent bank perk. Coconut is the simpler app with a two-year Zempler offer and a spreadsheet bridge.",
     paragraphs: [
       "FreeAgent’s sole trader price is £19 + VAT a month or £190 + VAT a year. The unincorporated landlord price is £10 + VAT a month or £100 + VAT a year. It is £0 with NatWest, RBS or Ulster Bank for as long as you keep the account, or with Mettle if you transact monthly. One income stream needs one account. There is no bridging and no foreign-property listing in the checks we used.",
-      "Coconut MTD Filing is £129.99 a year, or £12.99 a month, and includes quarterly updates and the annual submission. Coconut’s pricing page says its prices include VAT. Bridging is £49.99 a year, and the year-end declaration is a £49.99 add-on on that plan. New Zempler customers can get two years free if they open the account through Coconut, pay money in and connect it. Checked 15 December 2026.",
+      "Coconut MTD Filing is £129.99 a year, or £12.99 a month, and includes quarterly updates and the annual submission. Coconut’s pricing page says its prices include VAT. Bridging is £49.99 a year, and the year-end declaration is a £49.99 add-on on that plan. New Zempler customers can get two years free if they open the account through Coconut, pay money in and connect it within seven days. Checked 22 December 2026.",
       "Neither link on this page is an affiliate link. The order of the two cards follows the same year-end-then-price rule as the rest of the finder.",
     ],
     pick: [
@@ -1500,12 +1500,12 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Do both file the final declaration?",
         answer:
-          "FreeAgent does, on the paid plans and on the bank-funded licence. Coconut’s MTD Filing plan includes the annual submission. Coconut’s £49.99 bridging plan is the one where the year-end charge is ambiguous — confirm it at checkout.",
+          "FreeAgent does, on the paid plans and on the bank-funded licence. Coconut’s MTD Filing plan includes the annual submission. Coconut’s £49.99 bridging plan does not: the year-end submission is another £49.99.",
       },
       {
         question: "Can I use either for a rental and a trade?",
         answer:
-          "Both are listed for sole traders and UK property. FreeAgent needs a separate account for each income stream. Check Coconut’s current income-source limits in the product if you have several businesses. Neither was listed for foreign property in the checks behind this page.",
+          "Both are listed for sole traders and UK property. FreeAgent needs a separate account for each income stream. Check Coconut’s current income-source limits in the product if you have several businesses. HMRC’s finder lists Coconut for foreign property too. FreeAgent was not listed for it in the checks behind this page.",
       },
       {
         question: "Which bank do I need?",
