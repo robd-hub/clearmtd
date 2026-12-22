@@ -110,7 +110,7 @@ export const pageDates: Record<string, PageDate> = {
   "/software/tide": { published: "2026-11-26", updated: "2026-12-15" },
   "/software/vitaltax": { published: "2026-11-26", updated: "2026-12-15" },
   "/software/xero": { published: "2026-11-26", updated: "2026-12-15" },
-  "/software/zoho-books": { published: "2026-11-29", updated: "2026-12-15" },
+  "/software/zoho-books": { published: "2026-11-29", updated: "2026-12-22" },
   "/take-home-pay-calculator": { published: "2026-12-09", updated: "2026-12-22" },
   "/terms": { published: "2026-11-28", updated: "2026-12-14" },
   "/what-to-charge-calculator": { published: "2026-12-09", updated: "2026-12-22" },

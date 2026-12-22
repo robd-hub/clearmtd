@@ -170,24 +170,24 @@ export const badgerTests: Record<string, HandsOnTest> = {
       "It feels like a general small-business app, with nothing aimed at landlords up front.",
     ],
     sole: {
-      marks: { filing: 5, ease: 2, records: 5, value: 4, fit: 3, support: 4, transparency: 4 },
+      marks: { filing: 5, ease: 2, records: 5, value: 5, fit: 3, support: 4, transparency: 4 },
       reasons: {
         filing: `HMRC lists it, and the free plan claims quarterly updates and the tax return. ${notConnected}`,
         ease: "The hardest sign-up we tried, ending in a support error, though the dashboard does put MTD up front.",
         records: "Bank feeds and receipt scanning, on paid plans.",
-        value: "A real £0 plan that files, but bank feeds need a paid plan.",
+        value: "A £0 plan that files. Paid plans start at £10 + VAT a month billed yearly.",
         fit: "A general small-business app with MTD added: items, projects and time tracking come first.",
         support: "UK phone and email support are published. We did not contact support.",
         transparency: "Paid plans are clearly priced.",
       },
     },
     landlord: {
-      marks: { filing: 5, ease: 2, records: 5, value: 4, fit: 2, support: 4, transparency: 4 },
+      marks: { filing: 5, ease: 2, records: 5, value: 5, fit: 2, support: 4, transparency: 4 },
       reasons: {
         filing: `HMRC lists it, and the free plan claims quarterly updates and the tax return. ${notConnected}`,
         ease: "The hardest sign-up we tried, ending in a support error, though the dashboard does put MTD up front.",
         records: "Bank feeds and receipt scanning, on paid plans.",
-        value: "A real £0 plan that files, but bank feeds need a paid plan.",
+        value: "A £0 plan that files. Paid plans start at £10 + VAT a month billed yearly.",
         fit: "It claims UK and foreign property, but nothing landlord-specific shows up in the app.",
         support: "UK phone and email support are published. We did not contact support.",
         transparency: "Paid plans are clearly priced.",
@@ -220,12 +220,12 @@ export const badgerTests: Record<string, HandsOnTest> = {
       },
     },
     landlord: {
-      marks: { filing: 5, ease: 3, records: 4, value: 4, fit: 4, support: 4, transparency: 4 },
+      marks: { filing: 5, ease: 3, records: 4, value: 5, fit: 4, support: 4, transparency: 4 },
       reasons: {
         filing: `HMRC lists it for quarterly updates and the tax return. ${notConnected}`,
         ease: "Straightforward sign-up and a clear setup checklist, but MTD is locked until you connect, income needs a contact first, and a £ sign came out garbled.",
         records: "Test rent showed on the dashboard and profit and loss at once, and there's a bills inbox. Bank feeds and uploads need the £5 plan.",
-        value: "The free property plan works, but key features need the £5 + VAT plan.",
+        value: "A £0 property plan that files. The paid plan is £5 + VAT a month.",
         fit: "Properties come first. The reports list is full of accountant terms such as trial balance and CIS.",
         support: "Email and phone on paid plans; the in-app assistant is paid only. We did not contact support.",
         transparency: "Free and paid features are clearly marked in the app.",
