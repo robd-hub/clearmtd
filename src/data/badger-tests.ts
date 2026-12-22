@@ -1,7 +1,7 @@
 /**
  * Hands-on Badger Scores, from wave 1 of our testing (3 and 4 December 2026)
- * and later checks (Landlord Vision, 18 December 2026; Coconut, 22 December
- * 2026).
+ * and later checks (Landlord Vision, 18 December 2026; Coconut, Sage,
+ * Monzo and Taxfix, 22 December 2026).
  *
  * We never connect a tool to HMRC or link a bank account, so filing coverage
  * still comes from HMRC's listing and the provider's own pages. "tested"
@@ -540,6 +540,137 @@ export const badgerTests: Record<string, HandsOnTest> = {
       { label: "QuickBooks pricing (checked 4 December 2026)", url: "https://quickbooks.intuit.com/uk/pricing/" },
       { label: "QuickBooks: export data (checked 4 December 2026)", url: "https://quickbooks.intuit.com/learn-support/en-uk/help-article/list-management/export-data-reports-lists-quickbooks-online/L1xleDrLp_GB_en_GB" },
       { label: "QuickBooks: cancel a subscription (checked 4 December 2026)", url: "https://quickbooks.intuit.com/learn-support/en-uk/help-article/cancel-products-services/cancel-quickbooks-online-subscription/L0MFTXlbw_GB_en_GB" },
+    ],
+  },
+  "sage-sole-trader": {
+    kind: "checked",
+    date: "22 December 2026",
+    short: "Dec 2026",
+    howFar: "We went through the website, pricing and help pages and HMRC's listing. We have not signed up yet, so we did not use the app.",
+    foundInTesting: [
+      "Each income source needs its own business in Sage. If you have a trade and a rental, one can stay on the free plan and the other needs the £7 + VAT plan.",
+      "Sage uses one ownership share for all your UK property. If you own 50% of one rental and 75% of another, Sage's own help says it can't do that and points you to a specialist landlord product.",
+      "You can't change the income source for a business after its first quarterly update, so pick the right one during setup.",
+      "Help from a person starts on the £7 + VAT plan. The free plan has an AI assistant.",
+    ],
+    sole: {
+      marks: { filing: 5, ease: 3, records: 5, value: 5, fit: 4, support: 4, transparency: 5 },
+      reasons: {
+        filing: `HMRC lists it for quarterly updates and the tax return, on the free plan too, including PAYE, interest, dividends and pensions. ${notConnected}`,
+        ease: "We have not signed up, so this is our cautious mark.",
+        records: "One bank feed and spreadsheet upload on the free plan, which auto-categorises 25 transactions a month. Receipt scanning is on the £7 + VAT plan. Not tried.",
+        value: "A £0 plan that files. The paid plan is £7 + VAT a month.",
+        fit: "Built for sole traders who aren't VAT registered, with 5 invoices a month free. CIS is on the paid plan.",
+        support: "Human webchat on the paid plan, an AI assistant on the free plan, and a public help site and community. We did not contact support.",
+        transparency: "Prices say they exclude VAT, the free plan's limits are listed, and the help pages show how to export reports and cancel.",
+      },
+    },
+    landlord: {
+      marks: { filing: 5, ease: 3, records: 5, value: 5, fit: 2, support: 4, transparency: 5 },
+      reasons: {
+        filing: `HMRC lists it for quarterly updates and the tax return, on the free plan too, for UK property only. ${notConnected}`,
+        ease: "We have not signed up, so this is our cautious mark.",
+        records: "One bank feed and spreadsheet upload on the free plan, which auto-categorises 25 transactions a month. Receipt scanning is on the £7 + VAT plan. Not tried.",
+        value: "A £0 plan that files. The paid plan is £7 + VAT a month.",
+        fit: "It works out your share of jointly owned property, but only one share for everything you own. Sage says it suits landlords with straightforward needs.",
+        support: "Human webchat on the paid plan, an AI assistant on the free plan, and a public help site and community. We did not contact support.",
+        transparency: "Prices say they exclude VAT, the free plan's limits are listed, and the help pages show how to export reports and cancel.",
+      },
+    },
+    sources: [
+      { label: "Sage Sole Trader (checked 22 December 2026)", url: "https://www.sage.com/en-gb/products/sage-sole-trader/" },
+      { label: "Sage help: UK landlord and sole trader income (checked 22 December 2026)", url: "https://gb-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=260320114445347" },
+      { label: "Sage help: export reports (checked 22 December 2026)", url: "https://gb-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=251016102903167" },
+      { label: "Sage help: cancel your subscription (checked 22 December 2026)", url: "https://gb-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=222001000101018" },
+      { label: "HMRC software finder: Sage Sole Trader & Landlord Free (checked 22 December 2026)", url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3473" },
+    ],
+  },
+  "monzo": {
+    kind: "checked",
+    date: "22 December 2026",
+    short: "Dec 2026",
+    howFar: "We went through the website, the help pages and HMRC's listing. The tool sits inside a Monzo Business account, which we have not opened, so we did not use it.",
+    foundInTesting: [
+      "It is only for people who aren't VAT registered and who use cash basis accounting.",
+      "Monzo says you need a separate bank account for each income source, so a trade and a rental means two accounts.",
+      "Setup asks for your National Insurance number and Government Gateway login before you see your tax timeline.",
+      "Your accountant can't send updates for you. You have to do that yourself as the account's admin.",
+      "Check your other income before you rely on it for the tax return: HMRC's listing shows PAYE, interest, dividends, pensions and CIS as \"In development\".",
+    ],
+    sole: {
+      marks: { filing: 5, ease: 3, records: 4, value: 5, fit: 3, support: 5, transparency: 4 },
+      reasons: {
+        filing: `HMRC lists it for quarterly updates and the tax return. Other income on the return, such as PAYE, interest, dividends and pensions, is still "In development". ${notConnected}`,
+        ease: "We have not opened an account, so this is our cautious mark.",
+        records: "Monzo transactions come in by themselves, and you can attach receipts. Money from elsewhere is typed in, unless you pay for Pro and connect your other bank. Not tried.",
+        value: "£0 with the free Monzo Business account.",
+        fit: "Simple or detailed HMRC categories and split transactions, but no VAT or accruals. Invoices need Pro, from £9 a month.",
+        support: "24/7 in-app chat with people, plus phone and email. We did not contact support.",
+        transparency: "The price is clear and you can stop using it at any time. Automatic exports need Pro, and we found no page on exporting your MTD records.",
+      },
+    },
+    landlord: {
+      marks: { filing: 5, ease: 3, records: 4, value: 5, fit: 3, support: 5, transparency: 4 },
+      reasons: {
+        filing: `HMRC lists it for quarterly updates and the tax return, for UK property only. Other income on the return, such as PAYE, interest, dividends and pensions, is still "In development". ${notConnected}`,
+        ease: "We have not opened an account, so this is our cautious mark.",
+        records: "Monzo transactions come in by themselves, and you can attach receipts. Money from elsewhere is typed in, unless you pay for Pro and connect your other bank. Not tried.",
+        value: "£0 with the free Monzo Business account.",
+        fit: "It has landlord tax categories. For a jointly owned property you split each transaction to your share by hand, and we found no records for each property.",
+        support: "24/7 in-app chat with people, plus phone and email. We did not contact support.",
+        transparency: "The price is clear and you can stop using it at any time. Automatic exports need Pro, and we found no page on exporting your MTD records.",
+      },
+    },
+    sources: [
+      { label: "Monzo MTD (checked 22 December 2026)", url: "https://monzo.com/business-banking/features/making-tax-digital" },
+      { label: "Monzo help: setting up the tool (checked 22 December 2026)", url: "https://monzo.com/help/business-category-making-tax-digital/business-mtd-it-onboard-how" },
+      { label: "Monzo help: several income sources (checked 22 December 2026)", url: "https://monzo.com/help/business-category-making-tax-digital/business-mtd-it-multiple-income-sources" },
+      { label: "Monzo help: split ownership (checked 22 December 2026)", url: "https://monzo.com/help/business-category-making-tax-digital/business-mtd-it-landlord-split-ownership" },
+      { label: "Monzo help: adding an accountant (checked 22 December 2026)", url: "https://monzo.com/help/business-category-making-tax-digital/business-mtd-it-add-accountant" },
+      { label: "Monzo help: leaving the tool (checked 22 December 2026)", url: "https://monzo.com/help/business-category-making-tax-digital/business-mtd-it-leave-submission-tool" },
+      { label: "Monzo auto-exports (checked 22 December 2026)", url: "https://monzo.com/business-banking/features/auto-exports" },
+      { label: "HMRC software finder: Monzo (checked 22 December 2026)", url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3258" },
+    ],
+  },
+  "taxfix": {
+    kind: "checked",
+    date: "22 December 2026",
+    short: "Dec 2026",
+    howFar: "We went through the website, the terms and HMRC's listing. We have not signed up yet, so we did not use the software.",
+    foundInTesting: [
+      "£4.99 a month is the plan where you file yourself. An accountant checking and sending your updates is £24.99 a month, and full bookkeeping is £39.99.",
+      "Setup includes a call with an accountant.",
+      "Check your other income before you rely on it for the tax return: HMRC's listing shows PAYE, interest, dividends, pensions and capital gains as \"In development\", and CIS as not included.",
+      "We found no page explaining how to export your records.",
+    ],
+    sole: {
+      marks: { filing: 5, ease: 3, records: 5, value: 4, fit: 3, support: 4, transparency: 3 },
+      reasons: {
+        filing: `HMRC lists it for quarterly updates and the tax return. Other income on the return, such as PAYE, interest, dividends and pensions, is still "In development". ${notConnected}`,
+        ease: "We have not signed up, so this is our cautious mark.",
+        records: "Bank connection, receipt scanning and spreadsheet upload are published. Not tried.",
+        value: "£4.99 a month including VAT, after 3 free months.",
+        fit: "Covers self-employment and invoicing, but HMRC's listing shows CIS as not included.",
+        support: "A setup call, plus a phone number and email in the terms. More accountant help is on the dearer plans. We did not contact support.",
+        transparency: "Prices include VAT and the terms show how to cancel, but the page gives both £4.99 and £24.99 as the starting price, and we found nothing on exporting your data.",
+      },
+    },
+    landlord: {
+      marks: { filing: 5, ease: 3, records: 5, value: 4, fit: 3, support: 4, transparency: 3 },
+      reasons: {
+        filing: `HMRC lists it for quarterly updates and the tax return, for UK and foreign property. Other income on the return, such as PAYE, interest, dividends and pensions, is still "In development". ${notConnected}`,
+        ease: "We have not signed up, so this is our cautious mark.",
+        records: "Bank connection, receipt scanning and spreadsheet upload are published. Not tried.",
+        value: "£4.99 a month including VAT, after 3 free months.",
+        fit: "Covers UK and foreign property, and the page talks about mortgage interest and repairs, but we found nothing on records for each property or joint ownership.",
+        support: "A setup call, plus a phone number and email in the terms. More accountant help is on the dearer plans. We did not contact support.",
+        transparency: "Prices include VAT and the terms show how to cancel, but the page gives both £4.99 and £24.99 as the starting price, and we found nothing on exporting your data.",
+      },
+    },
+    sources: [
+      { label: "Taxfix MTD (checked 22 December 2026)", url: "https://taxfix.com/en-uk/making-tax-digital" },
+      { label: "Taxfix terms of service (checked 22 December 2026)", url: "https://taxfix.com/en-uk/terms-of-service/" },
+      { label: "HMRC software finder: Taxfix (checked 22 December 2026)", url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3740" },
     ],
   },
 };

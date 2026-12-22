@@ -16,6 +16,12 @@ export type ChangeEntry = {
 export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-22",
+    kind: "Scores",
+    text: "Sage Sole Trader, Monzo and Taxfix move from a desk score to Badger checked, using the same seven criteria as our tested tools. Sage scores 90 for sole traders and 86 for landlords (desk score 94), Monzo 85 (was 90) and Taxfix 81 (was 88). We have not used the apps yet, so ease of use has our cautious 3.",
+    href: "/badger-score",
+  },
+  {
+    date: "2026-12-22",
     kind: "Site",
     text: "Every comparison and shortlist now opens with a short verdict, and Badger Scores sit in plain tables on comparisons, shortlists, software profiles and the Badger Score page.",
     href: "/badger-score",
