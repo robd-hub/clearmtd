@@ -17,6 +17,12 @@ export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-22",
     kind: "Scores",
+    text: "Corrected the value mark for Clear Books (landlords) and Zoho Books from 4 to 5, because our marking guide gives 5 to any £0 plan that files. Clear Books is now 85 for landlords (was 82), and Zoho Books is 83 for sole traders (was 80) and 81 for landlords (was 78).",
+    href: "/badger-score",
+  },
+  {
+    date: "2026-12-22",
+    kind: "Scores",
     text: "Tested Sage Sole Trader and Clear Books’ sole trader plan ourselves, up to connecting to HMRC. Sage moves from a desk score of 94 to Badger tested: 93 for sole traders and 86 for landlords. Clear Books keeps its landlord score of 82 and gets a sole trader score of 90, the same as its desk score.",
     href: "/badger-score",
   },
