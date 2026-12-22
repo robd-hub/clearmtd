@@ -5183,7 +5183,7 @@ export const guidePages: LaunchPage[] = [
           "Hammock: a 30-day trial with a short sign-up and no card. Landlords only, from £8 + VAT a month. Tested 4 December 2026.",
           "Landlord Studio: a 14-day Pro trial with no card. Its MTD Go plan is £0 a month for up to three units, plus £5 + VAT per submission. Tested 4 December 2026.",
           "QuickBooks: a 30-day trial with no card. It needs a phone number for a text code. Checked 4 December 2026.",
-          "Coconut: a 14-day trial with no card. It needs a mobile number and passcode. Checked 4 December 2026.",
+          "Coconut: a 14-day trial with no card. It needs a mobile number, and you can’t skip the welcome survey. Tested 22 December 2026.",
           "QuickFile: a short sign-up with no card. Bookkeeping is free under 1,000 entries a year, and MTD filing is £60 + VAT a year on Power User. Checked 4 December 2026.",
         ],
       },

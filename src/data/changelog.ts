@@ -16,6 +16,12 @@ export type ChangeEntry = {
 export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-22",
+    kind: "Scores",
+    text: "Tested Coconut ourselves, up to connecting to HMRC, so it moves from Badger checked to Badger tested. Its Badger Score is now 74 for sole traders (was 80) and 72 for landlords (was 78). Ease of setup and getting records in each lost a mark, mainly for a welcome survey you can’t skip and trouble with receipts. Its property reports were right once we moved test rent to the property.",
+    href: "/software/coconut",
+  },
+  {
+    date: "2026-12-22",
     kind: "Site",
     text: "Each tool now shows its own icon beside its name, in place of its initials.",
     href: "/software",
