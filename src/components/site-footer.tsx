@@ -33,7 +33,7 @@ const columns = [
       { href: "/quarterly-totals-template", label: "Quarterly spreadsheet" },
       { href: "/mtd-landlord-spreadsheet", label: "Landlord spreadsheet" },
       { href: "/mtd-deadline-calendar", label: "Deadline calendar" },
-      { href: "/embed", label: "Embed the checker" },
+      { href: "/embed", label: "Tools for your website" },
     ],
   },
   {

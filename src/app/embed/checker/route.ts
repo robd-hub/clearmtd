@@ -15,6 +15,7 @@ import {
   personTypes,
   type DeadlineResult,
 } from "@/lib/deadlines";
+import { embedResponse, escapeHtml } from "@/lib/embed/shell";
 
 const govUkUrl =
   "https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax";
@@ -23,21 +24,12 @@ function absolute(href: string) {
   return href.startsWith("/") ? `${siteConfig.url}${href}` : href;
 }
 
-function escapeHtml(text: string) {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
 type EmbedResult = Pick<DeadlineResult, "status" | "when" | "test" | "steps"> & {
   verdict: string;
   /** First quarterly due date ("YYYY-MM-DD") before joining, or "next" once in, or null. */
   due: string | null;
   links: { href: string; label: string }[];
 };
-
 
 function buildResults() {
   const results: Record<string, EmbedResult> = {};
@@ -72,41 +64,9 @@ function choiceButtons(group: string, items: { id: string; label: string; detail
     .join("");
 }
 
-const styles = `
-*{box-sizing:border-box}
-html,body{margin:0;background:transparent}
-body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#2b3440}
-.box{border:1px solid #ddd5c6;border-radius:12px;background:#fdfcf8;padding:16px;max-width:720px}
-h1{font:600 1.35rem/1.2 Georgia,"Times New Roman",serif;margin:0}
-p{margin:.5rem 0 0}
-.muted{color:#5b6470;font-size:.875rem}
-fieldset{border:0;margin:14px 0 0;padding:0}
-legend{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5b6470;margin-bottom:6px}
-.grid{display:grid;gap:8px}
-.bands{grid-template-columns:repeat(2,minmax(0,1fr))}
-.people{grid-template-columns:repeat(3,minmax(0,1fr))}
-button{min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid #ddd5c6;background:#fff;color:#2b3440;font:500 .875rem/1.25 system-ui,sans-serif;cursor:pointer}
-button small{display:block;font-size:.75rem;font-weight:400;opacity:.8}
-button:hover{border-color:#1f5c52}
-button[aria-pressed="true"]{background:#1f5c52;border-color:#1f5c52;color:#fbf9f3}
-button:focus-visible,a:focus-visible{outline:2px solid #1f5c52;outline-offset:2px}
-.result{margin-top:14px;border:1px solid #c7ddd6;border-radius:8px;background:#ecf6f1;padding:14px}
-.label{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#1f5c52;margin:0}
-.status{font:600 2rem/1.1 Georgia,"Times New Roman",serif;margin:4px 0 0}
-ol{margin:10px 0 0;padding-left:20px;font-size:.875rem}
-li+li{margin-top:6px}
-.links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:.875rem;font-weight:500}
-a{color:#1f5c52}
-.credit{margin-top:14px;font-size:.75rem;color:#5b6470}
-.verdict{font-weight:600;color:#1f5c52;margin-top:6px}
-.count{font:600 1.2rem/1.3 Georgia,"Times New Roman",serif;margin-top:8px}
-.count b{color:#1f5c52}
-@media (prefers-reduced-motion:no-preference){.result{animation:pop .38s ease-out both}@keyframes pop{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
-`;
-
 const script = `
 (function(){
-  var data = JSON.parse(document.getElementById("results").textContent);
+  var data = JSON.parse(document.getElementById("data").textContent);
   var chosen = { band: null, person: null };
   var out = document.getElementById("result");
   function el(tag, cls, text){ var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
@@ -126,14 +86,6 @@ const script = `
       }
     }
     return null;
-  }
-  // Report the height of the checker itself. The page's scrollHeight is never less than the frame, so it could not shrink.
-  var lastHeight = 0;
-  function postHeight(){
-    var h = Math.ceil(document.body.getBoundingClientRect().height);
-    if (!h || h === lastHeight) return;
-    lastHeight = h;
-    try { parent.postMessage({ mtdbadgerHeight: h }, "*"); } catch (e) {}
   }
   function render(){
     out.textContent = "";
@@ -170,47 +122,21 @@ const script = `
       render();
     });
   });
-  if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
-  addEventListener("load", postHeight);
-  addEventListener("resize", postHeight);
-  postHeight();
 })();
 `;
 
-function page() {
-  const results = JSON.stringify(buildResults()).replace(/</g, "\\u003c");
-  const name = escapeHtml(siteConfig.name);
-  return `<!doctype html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>MTD start-date checker · ${name}</title>
-<link rel="canonical" href="${siteConfig.url}/deadline-checker">
-<style>${styles}</style>
-</head>
-<body>
-<main class="box">
-<h1>When do you start Making Tax Digital?</h1>
-<p class="muted">Qualifying income is gross self-employment plus property income, before expenses. HMRC’s test is “more than” the threshold, on an earlier tax return.</p>
-<fieldset><legend>Income band</legend><div class="grid bands">${choiceButtons("band", incomeBands)}</div></fieldset>
-<fieldset><legend>You are</legend><div class="grid people">${choiceButtons("person", personTypes)}</div></fieldset>
-<section id="result" class="result" aria-live="polite" hidden></section>
-<p class="credit">Checker by <a href="${siteConfig.url}/" target="_blank" rel="noopener">${name}</a>. General information, not tax advice.</p>
-</main>
-<script type="application/json" id="results">${results}</script>
-<script>${script}</script>
-</body>
-</html>`;
-}
-
 export function GET() {
-  return new Response(page(), {
-    headers: {
-      "Content-Type": "text/html; charset=utf-8",
-      "X-Robots-Tag": "noindex",
-      "Content-Security-Policy": "frame-ancestors *",
-    },
+  return embedResponse({
+    title: "MTD start-date checker",
+    canonicalPath: "/deadline-checker",
+    heading: "When do you start Making Tax Digital?",
+    intro:
+      "Qualifying income is gross self-employment plus property income, before expenses. HMRC’s test is “more than” the threshold, on an earlier tax return.",
+    body: `<fieldset><legend>Income band</legend><div class="grid bands">${choiceButtons("band", incomeBands)}</div></fieldset>
+<fieldset><legend>You are</legend><div class="grid people">${choiceButtons("person", personTypes)}</div></fieldset>
+<section id="result" class="result" aria-live="polite" hidden></section>`,
+    creditLabel: "Checker",
+    data: buildResults(),
+    script,
   });
 }

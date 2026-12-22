@@ -27,6 +27,10 @@ export const changelog: ChangeEntry[] = [
     href: "/compare/hammock-vs-landlord-vision",
   },
   {
+    text: "Four more free tools you can put on your own website: the MTD threshold calculator, a countdown to the next quarterly deadline, the take-home pay calculator and the day rate calculator. They join the start-date checker.",
+    href: "/embed",
+  },
+  {
     date: "2026-12-22",
     kind: "Scores",
     text: "Tested Coconut ourselves, up to connecting to HMRC, so it moves from Badger checked to Badger tested. Its Badger Score is now 74 for sole traders (was 80) and 72 for landlords (was 78). Ease of setup and getting records in each lost a mark, mainly for a welcome survey you can’t skip and trouble with receipts. Its property reports were right once we moved test rent to the property.",

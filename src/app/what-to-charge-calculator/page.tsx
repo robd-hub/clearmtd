@@ -94,6 +94,10 @@ export default function WhatToChargePage() {
           <Link href="/take-home-pay-calculator" className="font-medium text-primary hover:underline">
             Use the take-home pay calculator
           </Link>
+          . Have your own site?{" "}
+          <Link href="/embed#day-rate-calculator" className="font-medium text-primary hover:underline">
+            Put this calculator on your website for free
+          </Link>
           .
         </p>
       </div>
