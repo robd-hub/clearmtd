@@ -45,7 +45,7 @@ const faqs = [
   {
     question: "What does the badge show?",
     answer:
-      "Your current Badger Score out of 100, how we scored it and the date. “Badger tested” means we used the app up to connecting to HMRC. “Badger checked” means we went through the website, pricing and help pages. “Badger desk score” means we scored it from published information only. If we scored you separately for sole traders and landlords, the badge shows both.",
+      "Your current Badger Score out of 100, how we scored it and the date. “Badger tested” means we used the app, at least up to connecting to HMRC. “Badger checked” means we went through the website, pricing and help pages. “Badger desk score” means we scored it from published information only. If we scored you separately for sole traders and landlords, the badge shows both.",
   },
   {
     question: "Will it change if you rescore us?",

@@ -560,7 +560,7 @@ export const segmentPages: LaunchPage[] = [
         heading: "How this list is ordered",
         paragraphs: [
           "Four things decide the order, in this order. First, whether HMRC lists the tool for the year-end tax return as well as quarterly updates. Second, whether we have tested or checked it ourselves. Third, its Badger Score out of 100. Fourth, the ongoing price, ignoring short introductory offers.",
-          "“Badger tested” means we signed up and used the app ourselves, up to the step where it connects to HMRC. “Badger checked” means we went through the tool’s website, pricing and help pages, but not inside the app. We never connect a tool to HMRC or link a bank account, so filing coverage comes from HMRC’s software list and each provider’s own pages. [How we test](/how-we-test) has the full method, and [the Badger Score page](/badger-score) shows every mark.",
+          "“Badger tested” means we signed up and used the app ourselves, at least up to the step where it connects to HMRC. “Badger checked” means we went through the tool’s website, pricing and help pages, but not inside the app. We don’t connect to HMRC to test a tool or link a bank account, so filing coverage comes from HMRC’s software list and each provider’s own pages. The one tool we have connected is Hammock, which we have used for real for five months and filed quarterly through. [How we test](/how-we-test) has the full method, and [the Badger Score page](/badger-score) shows every mark.",
           "Affiliate links never change the order, a score or a pick. MTDbadger does not sell accounting software or accounting services.",
         ],
       },
@@ -606,7 +606,7 @@ export const segmentPages: LaunchPage[] = [
       },
       {
         question: "How did you test the software?",
-        answer: `We signed up and used ${testedCount} tools in the app, up to the step where they connect to HMRC, and checked ${checkedCount} more from their websites and help pages. We do not connect to HMRC or link a bank, so filing coverage comes from HMRC’s list and the provider’s own pages.`,
+        answer: `We signed up and used ${testedCount} tools in the app, up to the step where they connect to HMRC, and checked ${checkedCount} more from their websites and help pages. We do not connect to HMRC to test a tool or link a bank, so filing coverage comes from HMRC’s list and the provider’s own pages. The one tool we have connected is Hammock, which we have used for real for five months and filed quarterly through.`,
       },
       {
         question: "Do affiliate links change the ranking?",

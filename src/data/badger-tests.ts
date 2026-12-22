@@ -3,9 +3,11 @@
  * and later checks (Landlord Vision, 18 December 2026; Coconut, Sage,
  * Clear Books sole trader, Monzo and Taxfix, 22 December 2026).
  *
- * We never connect a tool to HMRC or link a bank account, so filing coverage
- * still comes from HMRC's listing and the provider's own pages. "tested"
- * means we signed up and used the app up to the HMRC connection step.
+ * We don't connect a tool to HMRC or link a bank account for a test, so filing
+ * coverage still comes from HMRC's listing and the provider's own pages. The
+ * one exception is Hammock, which we use for real and have filed through; set
+ * `detail` on a test like that. "tested" means we signed up and used the app,
+ * at least up to the HMRC connection step.
  * "checked" means we went through the website, pricing and help pages but did
  * not get inside the app. Affiliate links never change a mark.
  */
@@ -30,6 +32,8 @@ export type TestedScore = {
 
 export type HandsOnTest = {
   kind: TestKind;
+  /** Replaces the usual line for this kind when a test went further. */
+  detail?: string;
   /** Long date, for profiles. */
   date: string;
   /** Month and year, for cards. */
@@ -74,6 +78,11 @@ export const testKindDetail: Record<TestKind, string> = {
   tested: "used in the app, up to connecting to HMRC",
   checked: "from its website and help pages, not inside the app",
 };
+
+/** How a test was done, in a few words. */
+export function testDetail(test: HandsOnTest) {
+  return test.detail ?? testKindDetail[test.kind];
+}
 
 export const audienceWord: Record<TestAudience, string> = {
   sole: "sole traders",
@@ -278,27 +287,34 @@ export const badgerTests: Record<string, HandsOnTest> = {
   },
   "hammock": {
     kind: "tested",
-    date: "4 December 2026",
+    detail: "five months of real use, including quarterly filing to HMRC",
+    date: "22 December 2026",
     short: "Dec 2026",
-    howFar: "We signed up for the 30-day trial and used the overview, transactions, MTD, tax statement and reports screens. We did not connect to HMRC.",
+    howFar: "We have used Hammock for five months to run three rental properties, with the income and expenses typed in by hand. Our quarterly filing to HMRC went through. We did not link a bank, contact support or file a year-end return.",
     foundInTesting: [
-      "No free plan, only a 30-day trial. It doesn't say whether the trial needs a card or what happens when it ends.",
-      "You only see a price after choosing a property count, and only excluding VAT.",
-      "The MTD screen shows the HMRC connection but not quarterly deadlines or what you've sent.",
+      "The Obligations screen under Tax shows each quarter's due date and whether it has been filed. The main MTD screen only shows the HMRC connection, so look under Tax instead.",
+      "You can't save a rent payment until you have set up the tenant.",
+      "If you say a letting agent manages the property, it insists on a fee percentage.",
+      "Rent that arrives in irregular lumps is awkward to record.",
+      "No free plan, only a 30-day trial. A separate trial we opened in early December 2026 didn't ask for a card, but the pricing page doesn't say that or what happens when it ends.",
     ],
     landlord: {
       marks: { filing: 5, ease: 4, records: 5, value: 3, fit: 5, support: 4, transparency: 3 },
       reasons: {
-        filing: `On HMRC's list; quarterly filings are included. ${notConnected}`,
-        ease: "Short sign-up with no card, a clean dashboard and clear menus. The MTD screen doesn't show deadlines, and banners and offers add clutter.",
-        records: "Bank feeds, CSV import, mileage and documents, plus personal bank feeds so you can leave out personal spending.",
+        filing: "HMRC lists it for quarterly updates and the tax return, and our own quarterly filing went through. We have not filed a year-end return with it.",
+        ease: "Clear menus, and it held up over five months of real use. It loses a mark for small annoyances: no rent without a tenant set up, a compulsory letting-agent fee percentage, and awkward handling of irregular rent.",
+        records: "Bank feeds, file import, receipts and mileage, marked from what Hammock publishes. We only typed entries in by hand.",
         value: "No free plan. Basic is £8 + VAT a month for 1 to 3 properties.",
-        fit: "A proper landlord tool: occupancy, arrears, rent roll, property cashflow and an SA105-style tax statement. Covers joint ownership, HMOs, and holiday and student lets.",
-        support: "A well-organised help centre and weekday live chat. We did not contact support.",
-        transparency: "Prices are hidden behind a property picker and shown without VAT, and trial terms aren't stated.",
+        fit: "Built for landlords, and it handled all three of our properties. It tracks occupancy, arrears and rent, and produces a tax statement. Hammock says it handles joint ownership too.",
+        support: "A well-organised help centre, plus weekday live chat and email. We did not contact support, so how well it answers is untested.",
+        transparency: "Prices are published but shown without VAT. The terms say you can stop at any time by contacting them, but we found no refund terms, no steps for cancelling and nothing on taking your data with you.",
       },
     },
-    sources: [{ label: "Hammock pricing (tested 4 December 2026)", url: "https://www.usehammock.com/pricing/" }],
+    sources: [
+      { label: "Hammock pricing (checked 15 December 2026)", url: "https://www.usehammock.com/pricing/" },
+      { label: "Hammock terms and conditions (copy dated 1 December 2026)", url: "https://www.usehammock.com/legal/terms-and-conditions/" },
+      { label: "Hammock help: jointly owned properties (checked 22 December 2026)", url: "https://help.usehammock.com/jointly-owned-properties-for-making-tax-digital" },
+    ],
   },
   "landlord-studio": {
     kind: "tested",

@@ -18,8 +18,8 @@ export function TestingNote({ className }: { className?: string }) {
       <h2 className="text-xs font-semibold tracking-wide text-primary uppercase">How we tested</h2>
       <p className="mt-2 text-sm leading-6 text-foreground">
         {siteConfig.author.name} signed up and used {tested} tools in {months.join(" and ")}, up to the
-        step where they connect to HMRC, and checked {checked} more from their websites and help pages. We never
-        connect to HMRC or link a bank, so filing coverage comes from HMRC’s software list and each provider’s own
+        step where they connect to HMRC, and checked {checked} more from their websites and help pages. Hammock is
+        the one we also use for real and have filed quarterly through. We never link a bank, and filing marks come from HMRC’s software list and each provider’s own
         pages. {siteConfig.name} does not sell accounting software or accounting services, and affiliate links
         never change the order.
       </p>

@@ -31,7 +31,7 @@ import {
   getBadgerTest,
   testedCriteria,
   testedTotal,
-  testKindDetail,
+  testDetail,
   testKindLabel,
   type TestAudience,
 } from "@/data/badger-tests";
@@ -118,7 +118,7 @@ export default async function SoftwareProfilePage({
                 name: `${provider.name} Badger Score for ${audienceWord[audience]}`,
                 score: testedTotal(result!),
                 date: test.date,
-                body: `${testKindLabel[test.kind]}: ${testKindDetail[test.kind]}. ${test.howFar} Best for: ${provider.bestFor} Watch out for: ${provider.watchOut}`,
+                body: `${testKindLabel[test.kind]}: ${testDetail(test)}. ${test.howFar} Best for: ${provider.bestFor} Watch out for: ${provider.watchOut}`,
                 byAuthor: test.kind === "tested",
               })}
             />
@@ -205,7 +205,7 @@ export default async function SoftwareProfilePage({
                   .join(", ")}
               </h2>
               <p className="text-sm leading-6 text-muted-foreground">
-                {testKindLabel[test.kind]} on {test.date}: {testKindDetail[test.kind]}. {test.howFar} We never connect to HMRC or link a bank account, and affiliate links never change a mark.{" "}
+                {testKindLabel[test.kind]} on {test.date}: {testDetail(test)}. {test.howFar} {test.detail ? "" : "We did not connect to HMRC or link a bank account. "}Affiliate links never change a mark.{" "}
                 <Link href="/badger-score" className="font-medium text-primary hover:underline">
                   How the score works
                 </Link>
