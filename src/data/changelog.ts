@@ -16,6 +16,12 @@ export type ChangeEntry = {
 export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-22",
+    kind: "Provider data",
+    text: "Added PaTMa’s discount to its profile: £10 a month off for the first three months when you sign up through our affiliate link.",
+    href: "/software/patma",
+  },
+  {
+    date: "2026-12-22",
     kind: "Site",
     text: "Every comparison and shortlist now opens with a short verdict, and Badger Scores sit in plain tables on comparisons, shortlists, software profiles and the Badger Score page.",
     href: "/badger-score",
