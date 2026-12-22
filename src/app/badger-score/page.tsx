@@ -64,7 +64,7 @@ const faqs = [
   {
     question: "Why do you not connect to HMRC?",
     answer:
-      "Connecting needs a real Government Gateway account and a live tax record. We test everything up to that step, and take filing coverage from HMRC’s own software finder.",
+      "Connecting needs a real Government Gateway account and a live tax record. We test everything up to that step, and take filing coverage from HMRC’s own software finder. The one tool we have connected is Hammock, which we have used for real for five months and filed quarterly through.",
   },
   {
     question: "Why does a tool have two scores?",
@@ -107,7 +107,7 @@ export default function BadgerScorePage() {
             <li>A tool that HMRC does not list for filing cannot score more than 40.</li>
             <li>Tools for both sole traders and landlords get a score for each.</li>
             <li>Marks come from using the tool and from published facts: HMRC’s software finder and the provider’s own pages. Never from reviews or third-party sites.</li>
-            <li>We never connect to HMRC, file a return or link a bank account.</li>
+            <li>We don’t connect to HMRC to test a tool, and we never link a bank account. The one tool we have connected is Hammock, which we have used for real for five months and filed quarterly through.</li>
             <li>Affiliate links never change a mark.</li>
           </ul>
         </section>
@@ -165,7 +165,7 @@ export default function BadgerScorePage() {
           <h2 className="font-heading text-3xl tracking-tight">Tested, checked and desk scores</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>
-              <span className="font-semibold">{testKindLabel.tested}</span>: we signed up and used the app, up to the point where it asks to connect to HMRC.
+              <span className="font-semibold">{testKindLabel.tested}</span>: we signed up and used the app, at least up to the point where it asks to connect to HMRC.
             </li>
             <li>
               <span className="font-semibold">{testKindLabel.checked}</span>: we went through the website, pricing and help pages but did not use the app, so ease of use gets a cautious 3.

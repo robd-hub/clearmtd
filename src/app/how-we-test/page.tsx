@@ -31,7 +31,7 @@ const faqs = [
   {
     question: "Do you test the software by filing a return?",
     answer:
-      "No. We never connect a tool to HMRC or send a return, and we never link a bank account. In December 2026 we signed up to the most-viewed tools and used them up to the HMRC connection step. Filing coverage still comes from HMRC’s listing and the provider’s own pages.",
+      "Not as part of a test. We don’t connect a tool to HMRC to score it, and we never link a bank account. The one tool we have connected is Hammock, which we have used for real for five months and filed quarterly through. In December 2026 we signed up to the most-viewed tools and used them up to the HMRC connection step. The filing mark still comes from HMRC’s listing and the provider’s own pages.",
   },
   {
     question: "Is the Badger Score a star rating?",
@@ -79,7 +79,7 @@ export default function HowWeTestPage() {
         <section>
           <h2 className="font-heading text-3xl tracking-tight">What is not checked</h2>
           <p className="mt-3">
-            We do not file returns, connect to HMRC or link bank accounts, so filing coverage always comes from HMRC’s listing and the provider’s own pages. HMRC’s finder lists well over 170 products. This shortlist is for sole traders and landlords choosing a tool, not a dump of every name on the finder. If a price was only a third-party catalogue line and the provider sells several service levels, the card says Check provider site. Provestor is in that category.
+            We do not connect to HMRC to test a tool or link bank accounts, so filing coverage always comes from HMRC’s listing and the provider’s own pages. The one tool we have connected is Hammock, which we have used for real for five months and filed quarterly through. We have not filed a year-end return with any tool. HMRC’s finder lists well over 170 products. This shortlist is for sole traders and landlords choosing a tool, not a dump of every name on the finder. If a price was only a third-party catalogue line and the provider sells several service levels, the card says Check provider site. Provestor is in that category.
           </p>
         </section>
         <section id="badger-score" className="scroll-mt-6">
@@ -92,7 +92,7 @@ export default function HowWeTestPage() {
           </p>
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>
-              <span className="font-semibold">Badger tested</span>: we signed up and used the app, up to the point where it asks to connect to HMRC.
+              <span className="font-semibold">Badger tested</span>: we signed up and used the app, at least up to the point where it asks to connect to HMRC.
             </li>
             <li>
               <span className="font-semibold">Badger checked</span>: we went through the website, pricing and help pages and started sign-up, but did not get inside the app. Ease of use gets a cautious 3 out of 5.

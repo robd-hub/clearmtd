@@ -15,7 +15,7 @@ import {
   type Provider,
 } from "@/data/providers";
 import { badgerTotal, getBadgerScore, scoreCheckedShort } from "@/data/badger-scores";
-import { audienceWord, getBadgerTest, testedScores, testKindDetail, testKindLabel } from "@/data/badger-tests";
+import { audienceWord, getBadgerTest, testedScores, testDetail, testKindLabel } from "@/data/badger-tests";
 import { featureSources } from "@/data/provider-features";
 import { getOutboundUrl, isAffiliateLink, outboundRel } from "@/lib/links";
 import { getPickFor } from "@/lib/picks";
@@ -102,7 +102,7 @@ export function ProviderCard({
           </span>
           {" · "}
           <Link href="/badger-score" className="underline decoration-border underline-offset-4 hover:text-foreground">
-            {testKindLabel[test.kind]}, {test.short}: {testKindDetail[test.kind]}
+            {testKindLabel[test.kind]}, {test.short}: {testDetail(test)}
           </Link>
         </p>
       ) : score ? (

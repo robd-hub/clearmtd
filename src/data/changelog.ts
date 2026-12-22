@@ -17,6 +17,12 @@ export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-22",
     kind: "Scores",
+    text: "Hammock’s Badger Score stays at 85, now backed by five months of our own use, including quarterly filing to HMRC. We corrected one point: it does show each quarter’s due date and whether it has been filed, on the Obligations screen under Tax.",
+    href: "/software/hammock",
+  },
+  {
+    date: "2026-12-22",
+    kind: "Scores",
     text: "Corrected the value mark for Clear Books (landlords) and Zoho Books from 4 to 5, because our marking guide gives 5 to any £0 plan that files. Clear Books is now 85 for landlords (was 82), and Zoho Books is 83 for sole traders (was 80) and 81 for landlords (was 78).",
     href: "/badger-score",
   },
