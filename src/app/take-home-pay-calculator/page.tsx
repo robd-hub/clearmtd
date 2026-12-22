@@ -159,6 +159,10 @@ export default function TakeHomePayPage() {
           <Link href="/what-to-charge-calculator" className="font-medium text-primary hover:underline">
             Use the what to charge calculator
           </Link>
+          . Have your own site?{" "}
+          <Link href="/embed#take-home-calculator" className="font-medium text-primary hover:underline">
+            Put this calculator on your website for free
+          </Link>
           .
         </p>
       </div>

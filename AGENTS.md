@@ -22,6 +22,7 @@ Next.js 16 App Router (statically rendered, `cacheComponents` on), React 19, Typ
 - `npm run dev`: dev server on port 38471.
 - `npm run lint`: ESLint.
 - `npm run typecheck`: `tsc --noEmit`. It needs generated route types (`LayoutProps`), so run `npx next typegen` or `npm run build` first on a fresh clone.
+- `npm run check-embeds`: checks the embeddable calculators against the site's own sums. Run it after changing `src/lib/take-home.ts` or `src/lib/qualifying-income.ts`.
 - `npm run build`: production build. It must pass before a change is done.
 
 There are no tests. Before finishing, run lint, typecheck and build.

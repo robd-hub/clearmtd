@@ -94,7 +94,7 @@ export default function DeadlinePage() {
             Add up your qualifying income
           </Link>
           . Accountant or landlord site?{" "}
-          <Link href="/embed" className="font-medium text-primary hover:underline">
+          <Link href="/embed#start-date-checker" className="font-medium text-primary hover:underline">
             Put this checker on your website for free
           </Link>
           .
