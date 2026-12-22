@@ -7,6 +7,7 @@ import { useCompare } from "@/components/compare-context";
 import { DayToDayFeatureDetails, DayToDayFeatures } from "@/components/day-to-day-features";
 import { FeatureBadges } from "@/components/feature-badges";
 import { PickTag } from "@/components/pick-tag";
+import { ProviderIcon } from "@/components/provider-icon";
 import { Button } from "@/components/ui/button";
 import {
   audienceLabel,
@@ -18,18 +19,6 @@ import { audienceWord, getBadgerTest, testedScores, testKindDetail, testKindLabe
 import { featureSources } from "@/data/provider-features";
 import { getOutboundUrl, isAffiliateLink, outboundRel } from "@/lib/links";
 import { getPickFor } from "@/lib/picks";
-
-function monogram(name: string) {
-  const words = name
-    .replace(/\(.*?\)/g, "")
-    .split(/\s+/)
-    .filter(Boolean);
-  return words
-    .slice(0, 2)
-    .map((word) => word[0])
-    .join("")
-    .toUpperCase();
-}
 
 export function ProviderCard({
   provider,
@@ -62,12 +51,7 @@ export function ProviderCard({
       {pick ? <PickTag pick={pick} className="mb-3" /> : null}
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
-          <span
-            aria-hidden
-            className="grid size-10 shrink-0 place-items-center rounded-lg bg-good-soft font-heading text-sm text-primary"
-          >
-            {monogram(provider.name)}
-          </span>
+          <ProviderIcon provider={provider} />
           <div className="min-w-0">
             <h3 className="font-heading text-xl leading-tight tracking-tight text-foreground sm:text-2xl">
               {provider.name}

@@ -17,6 +17,12 @@ export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-22",
     kind: "Site",
+    text: "Each tool now shows its own icon beside its name, in place of its initials.",
+    href: "/software",
+  },
+  {
+    date: "2026-12-22",
+    kind: "Site",
     text: "Added a dated picture of each provider’s homepage to its profile page.",
     href: "/software",
   },
