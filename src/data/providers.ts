@@ -390,7 +390,7 @@ export const providers: Provider[] = [
     bestFor:
       "Sole traders, freelancers and landlords who like doing their books on their phone and want the year-end submission included.",
     watchOut:
-      "The £49.99 bridging plan does not include the year-end submission, which is another £49.99. The Zempler deal is for new Zempler customers and ends after two years.",
+      "The £49.99 bridging plan covers the quarterly updates but not the year-end submission, which is another £49.99. The Zempler deal is for new Zempler customers and ends after two years.",
     hmrc: "HMRC finder, 15 December 2026: Coconut, paid version, and Coconut Free, digital records and bridging, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
     established: {
       year: 2015,
