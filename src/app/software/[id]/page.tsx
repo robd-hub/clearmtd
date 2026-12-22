@@ -6,6 +6,7 @@ import { FaqList } from "@/components/faq-list";
 import { HomepageSnapshot } from "@/components/homepage-snapshot";
 import { JsonLd } from "@/components/json-ld";
 import { ProviderCard } from "@/components/provider-card";
+import { ScoreTable } from "@/components/score-table";
 import { KeepReading } from "@/components/keep-reading";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { keepReading } from "@/data/hubs";
@@ -217,19 +218,13 @@ export default async function SoftwareProfilePage({
                       For {audienceWord[audience]}: {testedTotal(result!)}/100
                     </h3>
                   ) : null}
-                  <dl className="divide-y divide-border rounded-xl border border-border bg-card">
-                    {testedCriteria.map((criterion) => (
-                      <div key={criterion.id} className="grid gap-1 px-4 py-3 sm:grid-cols-[12rem_1fr]">
-                        <dt className="text-sm font-medium text-muted-foreground">
-                          {criterion.label}
-                          <span className="block text-foreground">
-                            {result!.marks[criterion.id]}/5 · {criterion.weight} points
-                          </span>
-                        </dt>
-                        <dd className="text-sm leading-6 text-foreground">{result!.reasons[criterion.id]}</dd>
-                      </div>
-                    ))}
-                  </dl>
+                  <ScoreTable
+                    caption={`${provider.name} Badger Score for ${audienceWord[audience]}`}
+                    total={testedTotal(result!)}
+                    criteria={testedCriteria}
+                    marks={result!.marks}
+                    reasons={result!.reasons}
+                  />
                 </div>
               ))}
               {test.reviews ? (
@@ -295,19 +290,13 @@ export default async function SoftwareProfilePage({
                   How the score works
                 </Link>
               </p>
-              <dl className="divide-y divide-border rounded-xl border border-border bg-card">
-                {scoreCriteria.map((criterion) => (
-                  <div key={criterion.id} className="grid gap-1 px-4 py-3 sm:grid-cols-[12rem_1fr]">
-                    <dt className="text-sm font-medium text-muted-foreground">
-                      {criterion.label}
-                      <span className="block text-foreground">
-                        {score.marks[criterion.id]}/5 · {criterion.weight} points
-                      </span>
-                    </dt>
-                    <dd className="text-sm leading-6 text-foreground">{score.reasons[criterion.id]}</dd>
-                  </div>
-                ))}
-              </dl>
+              <ScoreTable
+                caption={`${provider.name} desk score`}
+                total={badgerTotal(score)}
+                criteria={scoreCriteria}
+                marks={score.marks}
+                reasons={score.reasons}
+              />
             </section>
           ) : null}
 

@@ -6,7 +6,9 @@ import { JsonLd } from "@/components/json-ld";
 import { SiteVideo } from "@/components/site-video";
 import { siteConfig } from "@/config/site";
 import {
+  audienceWord,
   badgerTests,
+  scoreFor,
   testedCriteria,
   testedTotal,
   testKindLabel,
@@ -14,6 +16,7 @@ import {
 } from "@/data/badger-tests";
 import { profilePath } from "@/data/provider-profiles";
 import { getProvider } from "@/data/providers";
+import { defaultFilters, filterProviders } from "@/lib/filters";
 import { videoForPath } from "@/data/videos";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
 import { KeepReading } from "@/components/keep-reading";
@@ -77,17 +80,7 @@ const faqs = [
 
 export default function BadgerScorePage() {
   const video = videoForPath("/badger-score");
-  const tested = Object.entries(badgerTests)
-    .flatMap(([id, test]) => {
-      const provider = getProvider(id);
-      return [
-        test.sole ? { provider, kind: test.kind, audience: "Sole traders", total: testedTotal(test.sole) } : null,
-        test.landlord ? { provider, kind: test.kind, audience: "Landlords", total: testedTotal(test.landlord) } : null,
-      ];
-    })
-    .filter((row) => row !== null);
-  const rowsFor = (audience: string) =>
-    tested.filter((row) => row.audience === audience).sort((a, b) => b.total - a.total);
+  const ranked = filterProviders(defaultFilters);
   const contactEmail = siteConfig.legal.contactEmail;
 
   return (
@@ -198,26 +191,46 @@ export default function BadgerScorePage() {
 
         <section>
           <h2 className="font-heading text-3xl tracking-tight">Current scores</h2>
-          <div className="mt-4 grid gap-6 sm:grid-cols-2">
-            {["Sole traders", "Landlords"].map((audience) => (
-              <div key={audience}>
-                <h3 className="font-semibold">{audience}</h3>
-                <ol className="mt-2 space-y-1">
-                  {rowsFor(audience).map((row) => (
-                    <li key={row.provider.id} className="flex justify-between gap-4 border-b border-border py-1 last:border-0">
-                      <Link href={profilePath(row.provider)} className="text-primary hover:underline">
-                        {row.provider.name}
+          <p className="mt-3">
+            All {ranked.length} tools, in Recommended order. Each score says how we reached it.
+          </p>
+          <ScrollTable className="mt-4">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-border bg-card">
+                  <th scope="col" className="p-3 font-semibold">Software</th>
+                  <th scope="col" className="p-3 font-semibold">Sole traders</th>
+                  <th scope="col" className="p-3 font-semibold">Landlords</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ranked.map((provider) => (
+                  <tr key={provider.id} className="border-b border-border align-top last:border-0">
+                    <th scope="row" className="p-3 font-medium">
+                      <Link href={profilePath(provider)} className="text-primary hover:underline">
+                        {provider.name}
                       </Link>
-                      <span>
-                        {row.total}
-                        <span className="text-muted-foreground"> · {testKindLabel[row.kind]}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))}
-          </div>
+                    </th>
+                    {(["sole", "landlord"] as const).map((audience) => {
+                      const score = provider.audiences.includes(audience) ? scoreFor(provider.id, audience) : null;
+                      return (
+                        <td key={audience} className="p-3">
+                          {score ? (
+                            <>
+                              <span className="font-semibold">{score.total}/100</span>
+                              <span className="block text-xs text-muted-foreground">{score.how}</span>
+                            </>
+                          ) : (
+                            <span className="text-muted-foreground">Not listed for {audienceWord[audience]}</span>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </ScrollTable>
           <p className="mt-3 text-sm text-muted-foreground">
             Each tool’s page shows its marks, the reason for each one and the pages we used.
           </p>

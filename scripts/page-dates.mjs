@@ -8,8 +8,8 @@
  *
  * - Pages kept in `src/data/launch-pages.ts` use the lines of their own entry,
  *   plus any shared section or FAQ constant that the entry uses.
- * - Software profiles use the tool's entry in `providers.ts` and its Badger
- *   Score in `badger-scores.ts`.
+ * - Software profiles use the tool's entry in `providers.ts`, its desk score in
+ *   `badger-scores.ts` and its hands-on test in `badger-tests.ts`.
  * - Other pages use their own `page.tsx` (and any extra data file listed).
  * - Hub pages (/guides, /compare, /software) are updated when a page they
  *   list is updated.
@@ -144,11 +144,9 @@ const dates = {};
 // --- Software profiles
 {
   const providerFile = "src/data/providers.ts";
-  const scoreFile = "src/data/badger-scores.ts";
+  const scoreFiles = ["src/data/badger-scores.ts", "src/data/badger-tests.ts"];
   const pLines = readFileSync(providerFile, "utf8").split("\n");
   const pDays = blameDays(providerFile);
-  const sLines = readFileSync(scoreFile, "utf8").split("\n");
-  const sDays = blameDays(scoreFile);
 
   const providerStarts = [];
   pLines.forEach((line, i) => {
@@ -157,21 +155,28 @@ const dates = {};
   });
   const providersEnd = pLines.findIndex((line, i) => i > (providerStarts[0]?.line ?? 0) && /^\];/.test(line));
 
-  const scoreStarts = [];
-  sLines.forEach((line, i) => {
-    const match = /^ {2}"([^"]+)": \{/.exec(line);
-    if (match) scoreStarts.push({ id: match[1], line: i });
-  });
-  const scoresEnd = sLines.findIndex((line, i) => i > (scoreStarts[0]?.line ?? 0) && /^\};/.test(line));
+  /** Change dates of every line in each tool's own entry, by tool id. */
+  const scoreDays = new Map();
+  for (const file of scoreFiles) {
+    const lines = readFileSync(file, "utf8").split("\n");
+    const days = blameDays(file);
+    const starts = [];
+    lines.forEach((line, i) => {
+      const match = /^ {2}"([^"]+)": \{/.exec(line);
+      if (match) starts.push({ id: match[1], line: i });
+    });
+    const fileEnd = lines.findIndex((line, i) => i > (starts[0]?.line ?? 0) && /^\};/.test(line));
+    starts.forEach((start, index) => {
+      const end = starts[index + 1]?.line ?? fileEnd;
+      const own = contentDays(lines, days, start.line, end);
+      scoreDays.set(start.id, [...(scoreDays.get(start.id) ?? []), ...own]);
+    });
+  }
 
   providerStarts.forEach((entry, index) => {
     const end = providerStarts[index + 1]?.line ?? providersEnd;
     const updated = contentDays(pLines, pDays, entry.line, end);
-    const scoreIndex = scoreStarts.findIndex((score) => score.id === entry.id);
-    if (scoreIndex >= 0) {
-      const scoreEnd = scoreStarts[scoreIndex + 1]?.line ?? scoresEnd;
-      updated.push(...contentDays(sLines, sDays, scoreStarts[scoreIndex].line, scoreEnd));
-    }
+    updated.push(...(scoreDays.get(entry.id) ?? []));
     dates[`/software/${entry.id}`] = {
       published: firstAdded(providerFile, `id: "${entry.id}"`),
       updated: maxDay(updated),

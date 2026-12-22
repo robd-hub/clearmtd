@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { BestSoftwareTable } from "@/components/best-software-table";
 import { LaunchArticle } from "@/components/launch-page";
-import { bestTableSize, requireSegment } from "@/data/launch-pages";
+import { requireSegment } from "@/data/launch-pages";
 import { pageMeta } from "@/lib/seo";
 
 const page = requireSegment("/best-mtd-software");
@@ -13,5 +12,5 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function Page() {
-  return <LaunchArticle page={page} afterHeader={<BestSoftwareTable size={bestTableSize} />} />;
+  return <LaunchArticle page={page} />;
 }

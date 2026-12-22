@@ -17,6 +17,18 @@ export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-22",
     kind: "Site",
+    text: "Every comparison and shortlist now opens with a short verdict, and Badger Scores sit in plain tables on comparisons, shortlists, software profiles and the Badger Score page.",
+    href: "/badger-score",
+  },
+  {
+    date: "2026-12-22",
+    kind: "Provider data",
+    text: "Brought Landlord Vision’s price up to date on our comparison and landlord pages: Starter is £19.97 + VAT a month billed yearly, or £21.97 + VAT billed monthly, as checked on 18 December 2026.",
+    href: "/compare/hammock-vs-landlord-vision",
+  },
+  {
+    date: "2026-12-22",
+    kind: "Site",
     text: "Four more free tools you can put on your own website: the MTD threshold calculator, a countdown to the next quarterly deadline, the take-home pay calculator and the day rate calculator. They join the start-date checker.",
     href: "/embed",
   },

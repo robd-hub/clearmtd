@@ -2,20 +2,39 @@ import Link from "next/link";
 import { getBadgerTest, rankingScore, testKindLabel } from "@/data/badger-tests";
 import { profilePath } from "@/data/provider-profiles";
 import { audienceLabel, yearEndLabel } from "@/data/providers";
-import { defaultFilters, filterProviders } from "@/lib/filters";
+import { defaultFilters, filterProviders, type Filters } from "@/lib/filters";
 import { ScrollTable } from "@/components/scroll-table";
 
 /**
- * The top of the Recommended list as a plain table, so the answer is on the
- * first screen. Same order and same facts as the cards below it.
+ * The top of a shortlist as a plain table, so the answer is on the first
+ * screen and easy to read for people, search engines and AI tools. Same order
+ * and same facts as the cards below it.
  */
-export function BestSoftwareTable({ size, className }: { size: number; className?: string }) {
-  const rows = filterProviders(defaultFilters).slice(0, size);
+export function BestSoftwareTable({
+  size,
+  filters = {},
+  onlyIds,
+  className,
+}: {
+  size: number;
+  /** The page's own filters and order. */
+  filters?: Partial<Filters>;
+  onlyIds?: string[];
+  className?: string;
+}) {
+  const applied = { ...defaultFilters, ...filters };
+  const all = filterProviders(applied, onlyIds);
+  const rows = all.slice(0, size);
+  const order = {
+    recommended: "In Recommended order",
+    price: "Lowest price first",
+    landlord: "Landlord-only tools first, then Recommended order",
+  }[applied.sort];
   return (
     <section className={className}>
-      <h2 className="font-heading text-3xl tracking-tight text-foreground">The top {rows.length} at a glance</h2>
+      <h2 className="font-heading text-3xl tracking-tight text-foreground">{all.length > rows.length ? `The top ${rows.length}` : `All ${rows.length}`} at a glance</h2>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-        In Recommended order. Prices are ongoing list prices, as on each tool’s card, not introductory offers.
+        {order}. Tools we have tested or checked rank before tools with only a desk score. Prices are ongoing list prices, as on each tool’s card, not introductory offers.
       </p>
       <ScrollTable className="mt-4">
         <table className="w-full min-w-[44rem] text-left text-sm">
@@ -32,7 +51,7 @@ export function BestSoftwareTable({ size, className }: { size: number; className
           </thead>
           <tbody className="divide-y divide-border">
             {rows.map((provider, index) => {
-              const score = rankingScore(provider.id);
+              const score = rankingScore(provider.id, applied.userType);
               const test = getBadgerTest(provider.id);
               return (
                 <tr key={provider.id} className="align-top">
@@ -48,7 +67,7 @@ export function BestSoftwareTable({ size, className }: { size: number; className
                   <td className="px-3 py-3">
                     <span className="font-semibold text-foreground">{score.total}</span>
                     <span className="block text-xs text-muted-foreground">
-                      {test ? testKindLabel[test.kind] : "Desk score"}
+                      {score.tested && test ? testKindLabel[test.kind] : "Desk score"}
                     </span>
                   </td>
                   <td className="px-3 py-3 text-foreground">{audienceLabel(provider.audiences)}</td>

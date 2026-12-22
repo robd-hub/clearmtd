@@ -180,6 +180,7 @@ export function articleJsonLd({
   description,
   path,
   section,
+  abstract,
   citations = [],
   byAuthor = true,
 }: {
@@ -188,6 +189,8 @@ export function articleJsonLd({
   path: string;
   /** Such as "Guide" or "Comparison". */
   section: string;
+  /** The page's one-line verdict, as shown under its heading. */
+  abstract?: string;
   /** Outside pages the article links to as evidence. */
   citations?: string[];
   /** True on pages that show the "Written by" line; otherwise MTDbadger is the author. */
@@ -201,6 +204,7 @@ export function articleJsonLd({
     "@id": `${url}#article`,
     headline,
     description,
+    abstract,
     url,
     mainEntityOfPage: { "@id": `${url}#webpage` },
     articleSection: section,

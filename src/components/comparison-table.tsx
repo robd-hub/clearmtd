@@ -4,6 +4,7 @@ import {
   getProvider,
   yearEndLabel,
 } from "@/data/providers";
+import { audienceWord, scoreFor, type TestAudience } from "@/data/badger-tests";
 import { featureOptions, featureStatusLabel, getFeatureSet } from "@/data/provider-features";
 import { getOutboundUrl, isAffiliateLink, outboundRel } from "@/lib/links";
 import { ScrollTable } from "@/components/scroll-table";
@@ -11,7 +12,20 @@ import { ScrollTable } from "@/components/scroll-table";
 export function ComparisonTable({ ids }: { ids: string[] }) {
   const rows = ids.map((id) => getProvider(id));
 
+  // One score row for each kind of user that at least one of these tools covers.
+  const scoreLines = (["sole", "landlord"] as TestAudience[])
+    .filter((audience) => rows.some((provider) => provider.audiences.includes(audience)))
+    .map((audience) => ({
+      label: `Badger Score for ${audienceWord[audience]}`,
+      values: rows.map((provider) => {
+        if (!provider.audiences.includes(audience)) return `Not listed for ${audienceWord[audience]}`;
+        const score = scoreFor(provider.id, audience);
+        return score ? `${score.total}/100 (${score.how})` : "Not scored";
+      }),
+    }));
+
   const lines: { label: string; values: string[] }[] = [
+    ...scoreLines,
     { label: "Price", values: rows.map((provider) => provider.priceLabel) },
     {
       label: "Year-end tax return",
