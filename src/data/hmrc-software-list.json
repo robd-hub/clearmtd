@@ -1358,7 +1358,8 @@
    "taxReturn": true,
    "soleTrader": true,
    "ukProperty": true,
-   "foreignProperty": true
+   "foreignProperty": true,
+   "providerId": "my-tax-digital"
   },
   {
    "name": "My-Therapy-Suite",

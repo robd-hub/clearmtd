@@ -132,6 +132,31 @@ export const badgerTests: Record<string, HandsOnTest> = {
     },
     sources: [{ label: "flonancial (tested 3 December 2026)", url: "https://www.flonancial.co.uk/" }],
   },
+  "my-tax-digital": {
+    kind: "tested",
+    date: "16 December 2026",
+    short: "Dec 2026",
+    howFar: "We signed up, set up a UK property business and recorded rent, repairs and agent fees. The quarterly update screens need a National Insurance number and an HMRC connection, so we stopped there.",
+    foundInTesting: [
+      "Free with no upgrade prompts anywhere in the app.",
+      "No bank feeds: you type transactions in or import a spreadsheet or CSV.",
+      "There is no separate property list. Each business is one property, which gets clunky with a few.",
+      "You can't reach the quarterly update side without entering your National Insurance number.",
+    ],
+    landlord: {
+      marks: { filing: 5, ease: 4, records: 4, value: 5, fit: 3, support: 3, transparency: 5 },
+      reasons: {
+        filing: `HMRC lists it for quarterly updates and the tax return, including foreign property. ${notConnected}`,
+        ease: "Setup took about 8 clicks and recording income and expenses was easy. Dates only go in through a calendar picker, the expense list needs scrolling, and the setup page autoplays a video.",
+        records: "Typing in, spreadsheet or CSV import with templates, and receipt attachments. No bank feeds yet.",
+        value: "Free, with no paid plan and no upgrade prompts.",
+        fit: "“UK Property (Private Landlord)” is a proper business type and the categories match HMRC’s property pages, which it fills in for you. But there is no property list, and bridging has no ownership split for joint owners.",
+        support: "Email only, plus FAQs, videos and an AI helper that answered our bridging question correctly. We did not email support.",
+        transparency: "Says plainly that it is free, how support works, how to export and how to delete your account.",
+      },
+    },
+    sources: [{ label: "My Tax Digital (tested 16 December 2026)", url: "https://mytaxdigital.co.uk/" }],
+  },
   "pandle": {
     kind: "tested",
     date: "3 December 2026",

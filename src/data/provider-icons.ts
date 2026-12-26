@@ -45,4 +45,6 @@ export const providerIcons: Record<string, { source: string }> = {
   },
   "iris-kashflow": { source: "https://kashflow.b-cdn.net/wp-content/uploads/2019/11/kashflow-icon-2.png" },
   getground: { source: "https://www.getground.co.uk/apple-touch-icon.png" },
+  // Taken on 26 December 2026.
+  "my-tax-digital": { source: "https://mytaxdigital.co.uk/favicon-large.png" },
 };

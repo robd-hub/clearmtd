@@ -170,7 +170,7 @@ const testedCount = Object.values(badgerTests).filter((test) => test.kind === "t
 const checkedCount = Object.values(badgerTests).filter((test) => test.kind === "checked").length;
 /** How many tools the summary table at the top of /best-mtd-software shows. */
 export const bestTableSize = 10;
-const bestTitle = `Best MTD Software 2026/27: ${providers.length} Compared, ${testedCount} Tested`;
+const bestTitle = `Best MTD Software 2026/27: ${providers.length} Tools, ${testedCount} Tested`;
 
 /** Where each Badger’s pick group has its own page. */
 const pickPages: Record<PickGroup, { href: string; title: string }> = {
@@ -1029,6 +1029,7 @@ export const segmentPages: LaunchPage[] = [
         heading: "Bridges that also file the return",
         paragraphs: [
           "flonancial says quarterly updates and the year-end return stay free, and that you can upload a spreadsheet. VitalTax is an Excel add-in with the first submission free; we could not confirm its current Income Tax price on its own site. 123 Sheets is £19.75 + VAT for the first year, a 50% discount, and works with Excel, Google Sheets, Numbers and LibreOffice. Its renewal price was not published.",
+          "My Tax Digital is also free, for quarterly updates and the year-end return. Its bridging mode imports your figures from its own templates in Excel, OpenOffice, Numbers or CSV formats, and it can keep records too (checked 26 December 2026).",
           "Coconut’s MTD Bridging plan is £49.99 a year and uses Coconut’s template. The year-end declaration is a further £49.99, and the help centre also shows it as not included, so budget £99.98 for the full year. Checked 22 December 2026.",
         ],
       },
@@ -1056,7 +1057,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "What is the cheapest MTD bridging software?",
         answer:
-          "flonancial says it stays free, including the year-end return. 123 Sheets is £19.75 + VAT in the first year. VitalTax did not show a current Income Tax price we could confirm. Coconut’s bridging plan is £49.99 a year before any year-end add-on. Confirm each price on the provider’s site.",
+          "flonancial and My Tax Digital say they stay free, including the year-end return. 123 Sheets is £19.75 + VAT in the first year. VitalTax did not show a current Income Tax price we could confirm. Coconut’s bridging plan is £49.99 a year before any year-end add-on. Confirm each price on the provider’s site.",
       },
       {
         question: "Is Hammock bridging software?",
@@ -1297,6 +1298,7 @@ export const segmentPages: LaunchPage[] = [
           "Zoho Books Free: £0, and Zoho lists MTD for Income Tax for sole traders and landlords on it. Listed for foreign property. Add-ons are not available on the free plan.",
           "QuickFile: bookkeeping is free under 1,000 entries a year, but MTD filing needs Power User at £60 + VAT a year (checked 4 December 2026). Bank feeds are an extra £15 + VAT a year.",
           "flonancial: a free spreadsheet bridge that files quarterly updates and the tax return, for straightforward cases under £90,000 a year before expenses.",
+          "My Tax Digital: £0 with no paid plan (checked 26 December 2026). You can keep records in it or bridge a spreadsheet, and it covers foreign property. There are no bank feeds yet, so you type figures in or import a CSV.",
         ],
       },
       {
@@ -1334,7 +1336,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "Which free MTD software files the tax return?",
         answer:
-          "On our shortlist: Sage Sole Trader Free, Pandle, Clear Books, Zoho Books and flonancial, plus FreeAgent and Monzo when you have the qualifying bank account. Each free plan has limits, so check them on the provider’s site.",
+          "On our shortlist: Sage Sole Trader Free, Pandle, Clear Books, Zoho Books, flonancial and My Tax Digital, plus FreeAgent and Monzo when you have the qualifying bank account. Each free plan has limits, so check them on the provider’s site.",
       },
       {
         question: "What is the catch with free MTD software?",
@@ -1344,7 +1346,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "Is there free MTD software for landlords?",
         answer:
-          "Yes. PaTMa is free for one unit and GetGround Basic is free, both for quarterly updates only. Clear Books has free plans for UK property and for one foreign property. Pandle, Zoho Books, Sage Sole Trader and flonancial also cover UK property on a £0 plan.",
+          "Yes. PaTMa is free for one unit and GetGround Basic is free, both for quarterly updates only. Clear Books has free plans for UK property and for one foreign property. Pandle, Zoho Books, Sage Sole Trader, flonancial and My Tax Digital also cover UK property on a £0 plan.",
       },
       {
         question: "Why do free tools rank above paid ones here?",
@@ -5281,7 +5283,7 @@ export const guidePages: LaunchPage[] = [
       {
         heading: "Also free: My Tax Digital",
         paragraphs: [
-          "My Tax Digital is a free web app with no paid plan. HMRC lists it for quarterly updates and the tax return, for sole traders and UK and foreign property. We tried it on 16 December 2026: it has no upsells and uses HMRC’s own categories. You add your National Insurance number before you start, and there is no bank feed, so you type or import your figures.",
+          "My Tax Digital is a free web app with no paid plan. HMRC lists it for quarterly updates and the tax return, for sole traders and UK and foreign property. We tried it on 16 December 2026: it has no upsells and uses HMRC’s own categories. You add your National Insurance number before you start, and there is no bank feed, so you type or import your figures. [Our My Tax Digital review](/software/my-tax-digital).",
         ],
       },
       {
