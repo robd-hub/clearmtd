@@ -18,7 +18,7 @@ export const siteConfig = {
    * verifiedLabel. Pages have their own dates in `src/data/page-dates.ts`;
    * this is only the fallback for a page missing from that file.
    */
-  lastReviewed: "2026-12-15",
+  lastReviewed: "2026-12-26",
   disclosure:
     "MTDbadger is an independent UK guide. We are not HMRC and we are not GOV.UK. Some buttons to providers are affiliate links. If you visit a provider through one, we may earn a commission, at no extra cost to you. Tools with no affiliate link — including Hammock and FreeAgent — are ordered with the same rules as every other tool: year-end filing first, then a lower ongoing price.",
   /**

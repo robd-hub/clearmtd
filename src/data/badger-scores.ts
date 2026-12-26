@@ -241,9 +241,9 @@ export const badgerScores: Record<string, BadgerScore> = {
   },
   "landlord-studio": {
     bankFeeds: "feeds",
-    marks: { filing: 3, records: 5, value: 4, fit: 5, support: 4, transparency: 5 },
+    marks: { filing: 5, records: 5, value: 4, fit: 5, support: 4, transparency: 5 },
     reasons: {
-      filing: "HMRC lists it for quarterly updates only, so you need a second tool for the tax return.",
+      filing: "HMRC lists it for quarterly updates and the tax return.",
       records: "Bank feeds, receipts and spreadsheet bridging.",
       value: "£0 + £5 a submission, or Pro from £12 + VAT.",
       fit: "Built for landlords.",
@@ -251,8 +251,9 @@ export const badgerScores: Record<string, BadgerScore> = {
       transparency: "Publishes prices, support, tax-ready exports and cancel-any-time.",
     },
     sources: [
-      { label: "Landlord Studio pricing (checked 30 November 2026)", url: "https://www.landlordstudio.com/uk/pricing" },
+      { label: "Landlord Studio pricing (checked 26 December 2026)", url: "https://www.landlordstudio.com/uk/pricing" },
     ],
+    checked: { label: "26 December 2026", short: "Dec 2026" },
   },
   "coconut": {
     bankFeeds: "feeds",
@@ -415,18 +416,19 @@ export const badgerScores: Record<string, BadgerScore> = {
   },
   "vitaltax": {
     bankFeeds: "none",
-    marks: { filing: 5, records: 3, value: 2, fit: 3, support: 5, transparency: 3 },
+    marks: { filing: 5, records: 3, value: 4, fit: 3, support: 5, transparency: 4 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",
       records: "Excel bridging only, which is what it is built for.",
-      value: "Price not clearly published.",
+      value: "£30 + VAT a year for one taxpayer, about £2.50 a month.",
       fit: "Sole traders and landlords who keep Excel records.",
       support: "Phone and email on weekdays.",
-      transparency: "Publishes support and works from your own Excel file; price and cancel terms not found.",
+      transparency: "Publishes prices and support, and works from your own Excel file; cancel terms not found.",
     },
     sources: [
-      { label: "VitalTax home page (checked 30 November 2026)", url: "https://vitaltax.uk/" },
+      { label: "VitalTax home page and prices (checked 26 December 2026)", url: "https://vitaltax.uk/" },
     ],
+    checked: { label: "26 December 2026", short: "Dec 2026" },
   },
   "lloyds-bank": {
     bankFeeds: "own-bank",
