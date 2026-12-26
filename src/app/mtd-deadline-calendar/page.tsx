@@ -22,9 +22,9 @@ import { calendarChecked, calendarSources, calendarTaxYears } from "@/lib/deadli
 import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
 
 const path = calendarPagePath;
-const title = "Free MTD Deadline Calendar: Add Every Date to Your Phone";
+const title = "Free MTD Deadline Calendar for Your Phone";
 const description =
-  "Every Making Tax Digital quarterly update and tax return deadline in one free calendar file, with a reminder a week before. Works on iPhone, Android and Outlook.";
+  "Every Making Tax Digital quarterly update and tax return deadline in one free calendar file, with reminders a week before. For iPhone, Android and Outlook.";
 
 export const metadata: Metadata = pageMeta({ title, description, path });
 

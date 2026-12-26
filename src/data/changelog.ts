@@ -15,6 +15,24 @@ export type ChangeEntry = {
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2026-12-26",
+    kind: "Provider data",
+    text: "Provestor now publishes its prices, so we show them: £99 a year including VAT for the DIY plan, £69 in the first year. It used to say “Check provider site”.",
+    href: "/software/provestor",
+  },
+  {
+    date: "2026-12-26",
+    kind: "Scores",
+    text: "Provestor’s desk score goes from 68 to 80. Its price is now published, and we corrected its filing mark from 4 to 5, because our marking guide gives 5 to any tool HMRC lists for quarterly updates and the tax return.",
+    href: "/software/provestor",
+  },
+  {
+    date: "2026-12-26",
+    kind: "Provider data",
+    text: "Rechecked QuickBooks and GetGround against their own pages and HMRC’s software finder. QuickBooks Sole Trader Plus is still £10 + VAT a month, and we added its annual price of £108 + VAT. GetGround is still free, for quarterly updates only.",
+    href: "/software/quickbooks",
+  },
+  {
     date: "2026-12-22",
     kind: "Scores",
     text: "Hammock’s Badger Score stays at 85, now backed by five months of our own use, including quarterly filing to HMRC. We corrected one point: it does show each quarter’s due date and whether it has been filed, on the Obligations screen under Tax.",

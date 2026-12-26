@@ -682,7 +682,7 @@ export const segmentPages: LaunchPage[] = [
         heading: "What it costs to start",
         paragraphs: [
           "PaTMa is £0 for one rental unit, then £15 a month including VAT for five units. Landlord Studio’s MTD Go plan is £0 for up to three units plus £5 per submission. Hammock is £8 + VAT a month for one to three properties, or £76.80 + VAT a year. FreeAgent’s unincorporated landlord plan is £10 + VAT a month, or £100 + VAT a year, and it is £0 with a qualifying NatWest, RBS, Ulster Bank or Mettle account.",
-          "Landlord Vision’s Starter plan is £19.97 + VAT a month billed yearly, or £21.97 + VAT billed monthly, checked on 18 December 2026. Provestor’s service levels change the price — this site will not pretend the October catalogue figure is today’s rate.",
+          "Landlord Vision’s Starter plan is £19.97 + VAT a month billed yearly, or £21.97 + VAT billed monthly, checked on 18 December 2026. Provestor’s DIY plan is £99 a year including VAT (£69 in the first year), and £249 a year if you want an accountant to check your updates and file the return, checked on 26 December 2026.",
         ],
       },
       cgtSection,
@@ -1035,7 +1035,7 @@ export const segmentPages: LaunchPage[] = [
       {
         heading: "Property software that is also a bridge",
         paragraphs: [
-          "On 14 November 2026 HMRC listed Hammock, Landlord Studio and Provestor as both record-keeping and bridging software. Hammock files the final declaration and covers foreign property, from £8 + VAT a month. Landlord Studio was listed for quarterly updates only. Provestor was listed for the tax return; its current price has to be checked on the provider’s site because the service level changes it.",
+          "On 14 November 2026 HMRC listed Hammock, Landlord Studio and Provestor as both record-keeping and bridging software. Hammock files the final declaration and covers foreign property, from £8 + VAT a month. Landlord Studio was listed for quarterly updates only. Provestor was listed for the tax return, and its DIY plan is £99 a year including VAT.",
           "FreeAgent, Xero, QuickBooks, Sage and Landlord Vision were not listed as bridging. They replace the spreadsheet rather than connect to it.",
         ],
       },
@@ -1592,7 +1592,7 @@ export const comparisonPages: ComparisonPage[] = [
       "Both are HMRC-recognised for quarterly updates and the tax return, for sole traders and UK property. Xero is the one listed for foreign property and the one that keeps several income sources in a single subscription. QuickBooks is £10 + VAT on Sole Trader Plus and wants a separate account per source.",
     paragraphs: [
       "Xero Simple is £7 + VAT a month after an introductory £0.70 for six months. It is for businesses that are not VAT registered, includes up to 10 invoices or quotes, and has no annual plan at that price. VAT-registered users move to Ignite at £18 + VAT a month. Xero’s MTD page says final declarations are included. A separate note published on 20 November 2026 still called them beta for some users — confirm eligibility in your own file.",
-      "QuickBooks Sole Trader Plus is £10 + VAT a month. Annual billing has been listed near £9; the UK price is often injected by the page and wrapped in a large new-customer discount, so confirm it. There is a 30-day trial and no free plan. Foreign property is not supported. Two income sources means two subscriptions.",
+      "QuickBooks Sole Trader Plus is £10 + VAT a month. Annual billing is £108 + VAT a year. New customers can get 90% off for six months, or half off the first year. There is a 30-day trial and no free plan. Foreign property is not supported. Two income sources means two subscriptions.",
       "Neither is a spreadsheet bridge, and neither is free with a UK bank on the evidence used here.",
     ],
     pick: [
@@ -1855,7 +1855,7 @@ export const comparisonPages: ComparisonPage[] = [
     lede:
       "HMRC lists both for quarterly updates and the tax return, for sole traders and UK property. QuickBooks Sole Trader Plus is £10 + VAT a month. FreeAgent is £19 + VAT for sole traders, £10 + VAT for landlords, or £0 if you bank with NatWest Group or Mettle.",
     paragraphs: [
-      "QuickBooks Sole Trader Plus is £10 a month excluding VAT, with a 30-day trial and no free plan. The “90% off for six months” offer is introductory, not the ongoing price. VAT-registered businesses need a higher plan. Intuit’s UK pricing page often loads prices in the browser, so confirm the live figure before you buy.",
+      "QuickBooks Sole Trader Plus is £10 a month excluding VAT, with a 30-day trial and no free plan. The “90% off for six months” offer is introductory, not the ongoing price. Annual billing is £108 + VAT a year. VAT-registered businesses need a higher plan.",
       "FreeAgent’s sole trader plan is £19 + VAT a month or £190 + VAT a year. The unincorporated landlord plan is £10 + VAT a month or £100 + VAT a year. Both are £0 with a NatWest, Royal Bank of Scotland or Ulster Bank business current account, or with Mettle if you make at least one transaction a month.",
       "Mixed income costs more on both. QuickBooks says you need a separate account for each business income source, and FreeAgent needs a second account for property income. Neither was listed for foreign property or as spreadsheet bridging software.",
     ],
@@ -2181,7 +2181,7 @@ export const comparisonPages: ComparisonPage[] = [
       "HMRC lists both for quarterly updates and the tax return, for sole traders and UK property. Neither covers foreign property or bridging. The difference is the price and the free plan.",
     paragraphs: [
       "Sage Sole Trader Free is £0, capped at 25 auto-categorised transactions a month, one bank account and 5 sales invoices a month. The paid plan is £7 a month excluding VAT, billed monthly. Sage says each income source is a separate business: one can sit on the free plan, and the others need the paid plan.",
-      "QuickBooks Sole Trader Plus is £10 a month excluding VAT. Its “90% off for six months” offer is introductory, not the ongoing price, and the UK pricing page changes often, so confirm it on Intuit. QuickBooks says you need a separate account for each business income source, so a landlord who also trades pays for two. There is a 30-day trial and no free plan.",
+      "QuickBooks Sole Trader Plus is £10 a month excluding VAT. Its “90% off for six months” offer is introductory, not the ongoing price. Annual billing is £108 + VAT a year. QuickBooks says you need a separate account for each business income source, so a landlord who also trades pays for two. There is a 30-day trial and no free plan.",
       "HMRC’s finder lists both for quarterly updates and the tax return, for sole traders and UK property. Neither was listed for foreign property, and neither is bridging software.",
     ],
     pick: [
@@ -5003,7 +5003,7 @@ export const guidePages: LaunchPage[] = [
   },
   {
     path: "/guides/mtd-pension-and-rental-income",
-    title: "MTD for Retired Landlords: Does My Pension Count?",
+    title: "MTD for Retired Landlords: Do Pensions Count?",
     description:
       "Your State Pension and private pensions do not count towards MTD qualifying income. Only your rent and self-employment do. Worked examples from GOV.UK rules.",
     eyebrow: "Common worry",

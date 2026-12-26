@@ -23,7 +23,7 @@ import {
 import {
   badgerTotal,
   getBadgerScore,
-  scoreCheckedLabel,
+  scoreChecked,
   scoreCriteria,
 } from "@/data/badger-scores";
 import {
@@ -131,7 +131,7 @@ export default async function SoftwareProfilePage({
                   path,
                   name: `${provider.name} Badger Score`,
                   score: badgerTotal(score),
-                  date: scoreCheckedLabel,
+                  date: scoreChecked(score).label,
                   body: `Desk score from ${provider.name}’s published information and HMRC’s listing. Best for: ${provider.bestFor} Watch out for: ${provider.watchOut}`,
                   byAuthor: false,
                 })}
@@ -292,7 +292,7 @@ export default async function SoftwareProfilePage({
                 {test ? "Desk score before testing" : "Badger Score"}: {badgerTotal(score)}/100
               </h2>
               <p className="text-sm leading-6 text-muted-foreground">
-                A desk score from {provider.name}’s published information and HMRC’s listing, checked on {scoreCheckedLabel}.{test ? " It used different weights, with no mark for ease of use." : " We have not tested it hands-on yet."}{" "}
+                A desk score from {provider.name}’s published information and HMRC’s listing, checked on {scoreChecked(score).label}.{test ? " It used different weights, with no mark for ease of use." : " We have not tested it hands-on yet."}{" "}
                 <Link href="/how-we-test#badger-score" className="font-medium text-primary hover:underline">
                   How the score works
                 </Link>
