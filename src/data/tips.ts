@@ -8,6 +8,8 @@ export type Tip = {
   text: string;
   source: { label: string; href: string };
   checked: string;
+  /** Last day to show it, YYYY-MM-DD. It hides itself after that. */
+  until: string;
   paths: string[];
 };
 
@@ -15,7 +17,8 @@ export type Tip = {
  * HMRC's November 2026 letter to people in MTD from 6 April 2026 (also in
  * Agent Update issue 149): their 31 January 2027 payments may be split across
  * two accounts. Wording checked against the letter on 9 December 2026.
- * Remove after 31 January 2027, when it no longer applies.
+ * It hides itself after 31 January 2027 (`until`), when it no longer applies.
+ * Delete it from this file after that.
  */
 export const twoAccountsTip: Tip = {
   id: "two-accounts-january-2027",
@@ -26,6 +29,7 @@ export const twoAccountsTip: Tip = {
     href: "https://www.gov.uk/guidance/get-ready-for-mtd-an-agent-toolkit/guidance-and-other-useful-information",
   },
   checked: "9 December 2026",
+  until: "2027-01-31",
   paths: [
     "/deadline-checker",
     "/best-mtd-software-for-landlords",

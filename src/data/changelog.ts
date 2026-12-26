@@ -17,6 +17,36 @@ export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-26",
     kind: "Provider data",
+    text: "HMRC’s software finder now lists Landlord Studio for the year-end tax return as well as quarterly updates. It was quarterly only on 15 December 2026. We updated its profile, our three comparisons and the landlord pages. We also took five short comparison videos off the site until they are re-made, because they give old listings, prices or scores.",
+    href: "/software/landlord-studio",
+  },
+  {
+    date: "2026-12-26",
+    kind: "Scores",
+    text: "Landlord Studio’s landlord score goes from 67 to 77. Our marking guide gives 5 for filing to any tool HMRC lists for quarterly updates and the tax return. No other mark changed.",
+    href: "/software/landlord-studio",
+  },
+  {
+    date: "2026-12-26",
+    kind: "Provider data",
+    text: "VitalTax publishes its Income Tax price, so we show it: £30 + VAT a year for one taxpayer. It used to say “Check provider site”. Its desk score goes from 72 to 82.",
+    href: "/software/vitaltax",
+  },
+  {
+    date: "2026-12-26",
+    kind: "Provider data",
+    text: "Read HMRC’s software finder again: it now shows 201 products, up from 194. We rechecked prices for the tools on our shortlist too. Xero’s 90% introductory offer has gone, and it now offers one month free. Coconut has added a two-year free deal with Revolut Pro.",
+    href: "/hmrc-recognised-mtd-software",
+  },
+  {
+    date: "2026-12-26",
+    kind: "Rules and dates",
+    text: "Added the new exemptions from Autumn Budget 2026, including foster carers and people HMRC cannot offer a digital service. Rechecked start dates, thresholds and quarterly deadlines on GOV.UK: no changes.",
+    href: "/guides/mtd-exemptions",
+  },
+  {
+    date: "2026-12-26",
+    kind: "Provider data",
     text: "Added My Tax Digital, a free tool from Open Answers that files quarterly updates and the year-end return for sole traders and landlords. We tested it as a landlord on 16 December 2026 and rechecked its own pages and HMRC’s software finder on 26 December. It has no bank feeds yet. The shortlist now has 26 tools.",
     href: "/software/my-tax-digital",
   },

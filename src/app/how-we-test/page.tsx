@@ -175,7 +175,7 @@ export default function HowWeTestPage() {
         <section>
           <h2 className="font-heading text-3xl tracking-tight">Where the HMRC status came from</h2>
           <p className="mt-3">
-            HMRC’s software finder is an interactive tool. We first read it in November 2026 and read its full list again on 15 December 2026, when it showed 194 products, and we read each provider’s pricing page at the same time. Where a provider page would not show a price, the card says so and keeps its earlier date. Prices that a provider states as excluding VAT are shown as “+ VAT”. PaTMa and Coconut state that their prices include VAT.
+            HMRC’s software finder is an interactive tool. We first read it in November 2026 and read its full list again on 26 December 2026, when it showed 201 products, and we read each provider’s pricing page at the same time. Where a provider page would not show a price, the card says so and keeps its earlier date. Prices that a provider states as excluding VAT are shown as “+ VAT”. PaTMa and Coconut state that their prices include VAT.
           </p>
           <p className="mt-3">
             Before you buy, confirm the product is still listed for your income type and, if you need it, for the final declaration. Start with{" "}

@@ -352,9 +352,9 @@ export const badgerTests: Record<string, HandsOnTest> = {
       "The free plan charges £5 per submission, has a 10-document limit and no bank feeds.",
     ],
     landlord: {
-      marks: { filing: 3, ease: 2, records: 5, value: 3, fit: 3, support: 4, transparency: 4 },
+      marks: { filing: 5, ease: 2, records: 5, value: 3, fit: 3, support: 4, transparency: 4 },
       reasons: {
-        filing: `HMRC lists it for quarterly updates only, so you need a second tool for the tax return. ${notConnected}`,
+        filing: `HMRC lists it for quarterly updates and the tax return, as checked on 26 December 2026. It was quarterly updates only when we tested the app. ${notConnected}`,
         ease: "Easy sign-up with no card and tidy menus, but we couldn't find MTD anywhere in the app.",
         records: "Bank feeds and receipt scanning on Pro, and a rent ledger in the app.",
         value: "Free to start, but £5 per submission and no bank feeds. Pro is £12 + VAT a month billed yearly.",
@@ -363,7 +363,10 @@ export const badgerTests: Record<string, HandsOnTest> = {
         transparency: "The Pro price differs between pages, and a \"get started for free\" button sits on a plan with no trial.",
       },
     },
-    sources: [{ label: "Landlord Studio UK (tested 4 December 2026)", url: "https://www.landlordstudio.com/uk/" }],
+    sources: [
+      { label: "Landlord Studio UK (tested 4 December 2026)", url: "https://www.landlordstudio.com/uk/" },
+      { label: "HMRC software finder: Landlord Studio (checked 26 December 2026)", url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3336" },
+    ],
   },
   "landlord-vision": {
     kind: "checked",
@@ -536,7 +539,7 @@ export const badgerTests: Record<string, HandsOnTest> = {
         filing: `Quarterly updates and the final declaration on the Simple plan. ${notConnected}`,
         ease: "The trial sign-up page didn't load. Xero's help shows MTD under Tax, but you can't use it until you connect to HMRC.",
         records: "Bank feeds and Hubdoc capture are published. Not tried.",
-        value: "Simple is £7 + VAT a month after a 90% off offer for six months.",
+        value: "Simple is £7 + VAT a month.",
         fit: "Xero says Simple is built for sole traders and landlords.",
         support: "24/7 online support and Xero Central. We did not contact support.",
         transparency: "Export and cancel steps are in its help pages, but the Simple plan is hidden on the default pricing view.",
@@ -548,7 +551,7 @@ export const badgerTests: Record<string, HandsOnTest> = {
         filing: `Quarterly updates and the final declaration on the Simple plan. ${notConnected}`,
         ease: "The trial sign-up page didn't load. Xero's help shows MTD under Tax, but you can't use it until you connect to HMRC.",
         records: "Bank feeds and Hubdoc capture are published. Not tried.",
-        value: "Simple is £7 + VAT a month after a 90% off offer for six months.",
+        value: "Simple is £7 + VAT a month.",
         fit: "A landlord page covers property tracking, joint ownership splits and rent collection, though it doesn't say which of these are on Simple.",
         support: "24/7 online support and Xero Central. We did not contact support.",
         transparency: "Export and cancel steps are in its help pages, but the Simple plan is hidden on the default pricing view.",
