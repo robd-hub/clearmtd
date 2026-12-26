@@ -205,6 +205,24 @@ export const badgerScores: Record<string, BadgerScore> = {
       { label: "flonancial about (checked 30 November 2026)", url: "https://www.flonancial.co.uk/about" },
     ],
   },
+  "my-tax-digital": {
+    bankFeeds: "none",
+    checked: { label: "26 December 2026", short: "Dec 2026" },
+    marks: { filing: 5, records: 4, value: 5, fit: 4, support: 3, transparency: 5 },
+    reasons: {
+      filing: "HMRC lists it for quarterly updates and the tax return, including foreign property.",
+      records: "Record-keeping, spreadsheet bridging, CSV import and receipt attachments, but no bank feeds yet.",
+      value: "£0, with no paid plan.",
+      fit: "Covers sole traders and landlords, including CIS, joint lets and a wide range of other income at year end.",
+      support: "Email, FAQs, videos and an AI helper. No phone line.",
+      transparency: "Publishes that it is free, how to get support, CSV export and how to delete your account.",
+    },
+    sources: [
+      { label: "My Tax Digital FAQs (checked 26 December 2026)", url: "https://mytaxdigital.co.uk/docs/faqs" },
+      { label: "My Tax Digital bank accounts guide (checked 26 December 2026)", url: "https://mytaxdigital.co.uk/docs/bank_accounts" },
+      { label: "My Tax Digital terms (checked 16 December 2026)", url: "https://mytaxdigital.co.uk/docs/ts_and_cs" },
+    ],
+  },
   "hammock": {
     bankFeeds: "feeds",
     marks: { filing: 5, records: 5, value: 3, fit: 5, support: 4, transparency: 3 },

@@ -17,6 +17,12 @@ export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-26",
     kind: "Provider data",
+    text: "Added My Tax Digital, a free tool from Open Answers that files quarterly updates and the year-end return for sole traders and landlords. We tested it as a landlord on 16 December 2026 and rechecked its own pages and HMRC’s software finder on 26 December. It has no bank feeds yet. The shortlist now has 26 tools.",
+    href: "/software/my-tax-digital",
+  },
+  {
+    date: "2026-12-26",
+    kind: "Provider data",
     text: "Provestor now publishes its prices, so we show them: £99 a year including VAT for the DIY plan, £69 in the first year. It used to say “Check provider site”.",
     href: "/software/provestor",
   },

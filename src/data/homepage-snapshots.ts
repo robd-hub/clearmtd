@@ -40,4 +40,5 @@ export const homepageSnapshots: Record<string, HomepageSnapshot> = {
   taxfix: { url: "https://taxfix.com/en-uk/", date: "2026-12-22" },
   "iris-kashflow": { url: "https://www.kashflow.com/", date: "2026-12-22" },
   getground: { url: "https://www.getground.co.uk/", date: "2026-12-22" },
+  "my-tax-digital": { url: "https://mytaxdigital.co.uk/", date: "2026-12-26" },
 };

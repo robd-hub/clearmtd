@@ -113,6 +113,44 @@ export const providers: Provider[] = [
     ],
   },
   {
+    id: "my-tax-digital",
+    name: "My Tax Digital",
+    url: "https://mytaxdigital.co.uk/",
+    audiences: ["sole", "landlord"],
+    yearEnd: "yes",
+    bridging: true,
+    freeViaBank: false,
+    bankOffer: null,
+    foreignProperty: true,
+    priceLabel: "£0",
+    priceDetail:
+      "My Tax Digital says it is “completely free” for MTD for Income Tax and VAT, including record-keeping and submissions, with no hidden charges or subscriptions. There is no paid plan. Checked on My Tax Digital’s site on 26 December 2026.",
+    sortMonthlyExVat: 0,
+    under15: true,
+    priceVerified: "provider",
+    lastVerified: "2026-12-26",
+    bestFor:
+      "Landlords and sole traders who are happy to type in their figures or upload a spreadsheet, and want quarterly updates and the year-end return for free.",
+    watchOut:
+      "No bank feeds yet: you type transactions in or import a CSV. Support is by email only, with no phone line. Each business is one property, with no separate property list. Bridging has no ownership split, so joint owners enter their own share. It only files under MTD, not the old-style return, and Income Tax deadline reminders are not available yet.",
+    hmrc: "HMRC finder, 26 December 2026: My Tax Digital (Free), record-keeping and bridging software, quarterly updates and the tax return, for sole traders, UK property and foreign property. Partner income is listed as in development.",
+    sources: [
+      { label: "My Tax Digital (checked 26 December 2026)", url: "https://mytaxdigital.co.uk/" },
+      {
+        label: "HMRC finder: My Tax Digital (Free) (checked 26 December 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3255",
+      },
+      {
+        label: "Companies House: Open Answers Limited (incorporated 25 October 1993, checked 16 December 2026)",
+        url: "https://find-and-update.company-information.service.gov.uk/company/02865597",
+      },
+      {
+        label: "My Tax Digital FAQs (checked 26 December 2026)",
+        url: "https://mytaxdigital.co.uk/docs/faqs",
+      },
+    ],
+  },
+  {
     id: "sage-sole-trader",
     name: "Sage Sole Trader",
     url: "https://www.sage.com/en-gb/products/sage-sole-trader/",
