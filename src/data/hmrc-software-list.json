@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-16",
+ "checked": "2026-12-26",
  "source": "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/",
  "products": [
   {
@@ -68,6 +68,17 @@
    "soleTrader": true,
    "ukProperty": true,
    "foreignProperty": true
+  },
+  {
+   "name": "Aarvo",
+   "productId": 3773,
+   "free": false,
+   "records": true,
+   "bridging": false,
+   "taxReturn": true,
+   "soleTrader": true,
+   "ukProperty": true,
+   "foreignProperty": false
   },
   {
    "name": "AATAX",
@@ -669,6 +680,17 @@
    "foreignProperty": false
   },
   {
+   "name": "!Easy MTD",
+   "productId": 3770,
+   "free": false,
+   "records": false,
+   "bridging": true,
+   "taxReturn": false,
+   "soleTrader": true,
+   "ukProperty": true,
+   "foreignProperty": true
+  },
+  {
    "name": "EasyBooks",
    "productId": 3512,
    "free": false,
@@ -773,7 +795,7 @@
    "free": false,
    "records": true,
    "bridging": false,
-   "taxReturn": false,
+   "taxReturn": true,
    "soleTrader": true,
    "ukProperty": true,
    "foreignProperty": false
@@ -862,6 +884,17 @@
   {
    "name": "Graft",
    "productId": 3494,
+   "free": false,
+   "records": true,
+   "bridging": false,
+   "taxReturn": false,
+   "soleTrader": true,
+   "ukProperty": false,
+   "foreignProperty": false
+  },
+  {
+   "name": "Graftit",
+   "productId": 3776,
    "free": false,
    "records": true,
    "bridging": false,
@@ -1021,7 +1054,7 @@
    "free": false,
    "records": true,
    "bridging": true,
-   "taxReturn": false,
+   "taxReturn": true,
    "soleTrader": false,
    "ukProperty": true,
    "foreignProperty": true,
@@ -1184,6 +1217,17 @@
    "foreignProperty": true
   },
   {
+   "name": "Mekavo",
+   "productId": 3791,
+   "free": true,
+   "records": true,
+   "bridging": false,
+   "taxReturn": true,
+   "soleTrader": true,
+   "ukProperty": true,
+   "foreignProperty": true
+  },
+  {
    "name": "MileClear by SOYO Studios",
    "productId": 3713,
    "free": false,
@@ -1234,9 +1278,9 @@
    "free": true,
    "records": true,
    "bridging": false,
-   "taxReturn": false,
+   "taxReturn": true,
    "soleTrader": true,
-   "ukProperty": false,
+   "ukProperty": true,
    "foreignProperty": false
   },
   {
@@ -1422,7 +1466,7 @@
    "free": false,
    "records": true,
    "bridging": true,
-   "taxReturn": false,
+   "taxReturn": true,
    "soleTrader": false,
    "ukProperty": true,
    "foreignProperty": true
@@ -1448,6 +1492,17 @@
    "soleTrader": true,
    "ukProperty": true,
    "foreignProperty": true
+  },
+  {
+   "name": "Nule",
+   "productId": 3782,
+   "free": false,
+   "records": true,
+   "bridging": false,
+   "taxReturn": false,
+   "soleTrader": true,
+   "ukProperty": false,
+   "foreignProperty": false
   },
   {
    "name": "Otis Tax",
@@ -1732,6 +1787,17 @@
    "foreignProperty": false
   },
   {
+   "name": "Simple MTD",
+   "productId": 3785,
+   "free": false,
+   "records": true,
+   "bridging": false,
+   "taxReturn": false,
+   "soleTrader": true,
+   "ukProperty": true,
+   "foreignProperty": false
+  },
+  {
    "name": "Simple Tax Flow",
    "productId": 3548,
    "free": false,
@@ -1750,6 +1816,17 @@
    "bridging": true,
    "taxReturn": false,
    "soleTrader": false,
+   "ukProperty": true,
+   "foreignProperty": true
+  },
+  {
+   "name": "Simply Accounts Bridge",
+   "productId": 3788,
+   "free": false,
+   "records": false,
+   "bridging": true,
+   "taxReturn": false,
+   "soleTrader": true,
    "ukProperty": true,
    "foreignProperty": true
   },

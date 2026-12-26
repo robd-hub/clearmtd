@@ -21,7 +21,7 @@ export const personTypes: { id: PersonType; label: string }[] = [
 
 /**
  * Standard update periods as GOV.UK lists them on "Send quarterly updates"
- * (checked 9 December 2026). Each update covers from 6 April to the end of
+ * (checked 26 December 2026). Each update covers from 6 April to the end of
  * the period.
  */
 export const quarterlyDeadlines = [
@@ -113,7 +113,7 @@ export function countdownFor(band: IncomeBand, today: string): Countdown | null 
 /**
  * MTD for Income Tax start dates and the qualifying income they apply to, as
  * GOV.UK lists them on "Find out if and when you need to use Making Tax
- * Digital for Income Tax" (checked 16 December 2026). Add a row here when HMRC
+ * Digital for Income Tax" (checked 26 December 2026). Add a row here when HMRC
  * announces the next stage; the home page countdown moves on by itself.
  */
 export const mtdStartDates: { date: string; threshold: string }[] = [
@@ -129,7 +129,7 @@ export const mtdStartDates: { date: string; threshold: string }[] = [
  * checked on `calendarChecked`. Add a year here to extend the calendar.
  */
 export const calendarTaxYears = [2026, 2027, 2028];
-export const calendarChecked = "2026-12-18";
+export const calendarChecked = "2026-12-26";
 export const calendarSources = [
   {
     label: "GOV.UK: Send quarterly updates (updated 18 November 2026)",
@@ -274,7 +274,7 @@ function baseResult(band: IncomeBand, person: PersonType): DeadlineResult {
       steps: [
         `Sign up for Making Tax Digital for Income Tax if you have not already. You need to be registered for Self Assessment and to have sent a return in the last two years.`,
         `Use software that covers you as a ${who}. Quarterly updates are summaries of income and expenses, not the tax bill.`,
-        "As of December 2026, the next quarterly update for people already in MTD is due 7 February 2027, for 6 April 2026 to 5 January 2027. The one after that, for 6 April 2026 to 5 April 2027, is due 7 May 2027.",
+        "The last two quarterly updates for 2026 to 2027 are due 7 February 2027, for 6 April 2026 to 5 January 2027, and 7 May 2027, for 6 April 2026 to 5 April 2027.",
         "The final declaration for the 2026 to 2027 tax year is due by 31 January 2028. Pick a tool that files it, or plan a second recognised product for that submission.",
       ],
       ...software,

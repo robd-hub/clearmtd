@@ -1,13 +1,13 @@
 /**
  * MTD for Income Tax qualifying income, as GOV.UK defines it on "Work out
  * your qualifying income" (page updated 11 September 2026) and "Check if
- * you're eligible" (thresholds by tax year). Both checked 18 December 2026.
+ * you're eligible" (thresholds by tax year). Both checked 26 December 2026.
  *
  * Qualifying income is gross self-employment income plus gross property
  * income (your share of a jointly owned let), before expenses. Employment
  * (PAYE) income, partnership profit, dividends and pensions are left out.
  */
-export const qualifyingChecked = "18 December 2026";
+export const qualifyingChecked = "26 December 2026";
 
 export const qualifyingSources = [
   {

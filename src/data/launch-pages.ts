@@ -667,22 +667,22 @@ export const segmentPages: LaunchPage[] = [
       {
         heading: "Quarterly updates are not the tax return",
         paragraphs: [
-          "On 14 November 2026, HMRC’s finder listed Landlord Studio and — for the return itself — PaTMa as quarterly tools. PaTMa’s tax return was marked intended, not available. Landlord Studio’s marketing talks about being ready for the final declaration. That is not the same as being listed to submit it.",
-          "If the January deadline has to leave the same product, look for the Quarterly + year-end badge: Hammock, FreeAgent’s landlord plan, Xero, QuickBooks, Landlord Vision, Sage Sole Trader, Coconut’s MTD Filing plan, and the spreadsheet bridges that say they file the return. [Read the difference](/guides/mtd-quarterly-updates-vs-year-end-tax-return).",
+          "On 26 December 2026, HMRC’s finder listed PaTMa and GetGround for quarterly updates only. Landlord Studio is newly listed for the tax return as well: it was quarterly only until mid-December. Marketing about being “ready” for the final declaration is not the same as being listed to submit it, so check the finder.",
+          "If the January deadline has to leave the same product, look for the Quarterly + year-end badge: Hammock, Landlord Studio, FreeAgent’s landlord plan, Xero, QuickBooks, Landlord Vision, Sage Sole Trader, Coconut’s MTD Filing plan, and the spreadsheet bridges that say they file the return. [Read the difference](/guides/mtd-quarterly-updates-vs-year-end-tax-return).",
         ],
       },
       {
         heading: "Foreign property and joint owners",
         paragraphs: [
-          "Hammock and Landlord Vision were listed for foreign property on 14 November 2026. Xero was listed for it too, and Landlord Studio was on 4 December 2026. Provestor says UK property only. PaTMa was not listed for overseas lets.",
+          "Hammock, Landlord Studio, Landlord Vision and Xero were listed for foreign property on 26 December 2026. Provestor says UK property only. PaTMa was not listed for overseas lets.",
           "Joint owners do not have to share one digital record. HMRC says you are not required to link your records to the other landlord’s. FreeAgent, Landlord Studio, Landlord Vision and PaTMa each describe a way to split or share a portfolio. Confirm the one you will actually use before you put both names on an account.",
         ],
       },
       {
         heading: "What it costs to start",
         paragraphs: [
-          "PaTMa is £0 for one rental unit, then £15 a month including VAT for five units. Landlord Studio’s MTD Go plan is £0 for up to three units plus £5 per submission. Hammock is £8 + VAT a month for one to three properties, or £76.80 + VAT a year. FreeAgent’s unincorporated landlord plan is £10 + VAT a month, or £100 + VAT a year, and it is £0 with a qualifying NatWest, RBS, Ulster Bank or Mettle account.",
-          "Landlord Vision’s Starter plan is £19.97 + VAT a month billed yearly, or £21.97 + VAT billed monthly, checked on 18 December 2026. Provestor’s DIY plan is £99 a year including VAT (£69 in the first year), and £249 a year if you want an accountant to check your updates and file the return, checked on 26 December 2026.",
+          "PaTMa is £0 for one rental unit, then £15 a month including VAT for five units. Landlord Studio’s MTD Go plan is £0 for up to three units plus £5 + VAT per submission. Hammock is £8 + VAT a month for one to three properties, or £76.80 + VAT a year. FreeAgent’s unincorporated landlord plan is £10 + VAT a month, or £100 + VAT a year, and it is £0 with a qualifying NatWest, RBS, Ulster Bank or Mettle account.",
+          "Landlord Vision’s Starter plan is £19.97 + VAT a month billed yearly, or £21.97 + VAT billed monthly. Provestor’s DIY plan is £99 a year including VAT (£69 in the first year), and £249 a year if you want an accountant to check your updates and file the return, checked on 26 December 2026.",
         ],
       },
       cgtSection,
@@ -691,7 +691,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "What is the best MTD software for a UK landlord?",
         answer:
-          "It depends on whether you need the year-end tax return in the same product. Hammock files quarterly updates and the final declaration and is listed for UK and foreign property, from £8 + VAT a month for one to three properties. PaTMa is £0 for one UK unit but, as of November 2026, HMRC listed it for quarterly updates only. Landlord Studio’s entry plan is £0 plus £5 per submission and was also listed for quarterly updates only.",
+          "It depends on whether you need the year-end tax return in the same product. Hammock files quarterly updates and the final declaration and is listed for UK and foreign property, from £8 + VAT a month for one to three properties. Landlord Studio is now listed for both too, and its entry plan is £0 plus £5 + VAT per submission for up to three units. PaTMa is £0 for one UK unit, but on 26 December 2026 HMRC listed it for quarterly updates only.",
       },
       {
         question: "Can landlords keep using a spreadsheet?",
@@ -724,7 +724,7 @@ export const segmentPages: LaunchPage[] = [
       {
         href: "/compare/hammock-vs-landlord-studio",
         title: "Hammock vs Landlord Studio",
-        description: "Year-end filing against a cheaper quarterly plan.",
+        description: "A flat monthly price against pay-per-submission.",
       },
       {
         href: "/guides/mtd-30000-threshold-april-2027",
@@ -766,9 +766,9 @@ export const segmentPages: LaunchPage[] = [
         ],
       },
       {
-        heading: "Ongoing prices, not the first six months",
+        heading: "Ongoing prices, not the introductory ones",
         paragraphs: [
-          "Xero Simple is £7 + VAT a month after six months at £0.70. It is for people who are not VAT registered, and it stops at 10 invoices or quotes a month. QuickBooks Sole Trader Plus is £10 + VAT a month. Coconut’s MTD Filing plan is £12.99 a month or £129.99 a year and includes the annual submission.",
+          "Xero Simple is £7 + VAT a month. It is for people who are not VAT registered, and it stops at 10 invoices or quotes a month. QuickBooks Sole Trader Plus is £10 + VAT a month. Coconut’s MTD Filing plan is £12.99 a month or £129.99 a year and includes the annual submission.",
           "Large “percent off” banners are introductory. This guide sorts on the price after that period. If you are VAT registered, Xero Simple and QuickBooks Sole Trader Plus are the wrong tier: Xero Ignite is £18 + VAT a month, and QuickBooks moves you to a higher plan.",
         ],
       },
@@ -923,7 +923,7 @@ export const segmentPages: LaunchPage[] = [
     verdict:
       topPickVerdict("MTD software you can get free through a UK bank", { freeBank: true }),
     lede:
-      "Several banks include MTD software with a business account. “Free” usually lasts only as long as the account does, and it does not always include the year-end tax return. The deals below are the ones we could read on the provider or bank pages on 14 and 15 December 2026, and the HMRC listings are from its software finder on 15 December 2026.",
+      "Several banks include MTD software with a business account. “Free” usually lasts only as long as the account does, and it does not always include the year-end tax return. The deals below are the ones we could read on the provider or bank pages on 26 December 2026, and the HMRC listings are from its software finder on the same day.",
     sections: [
       {
         heading: "NatWest, RBS, Ulster Bank and Mettle — FreeAgent",
@@ -933,16 +933,17 @@ export const segmentPages: LaunchPage[] = [
         ],
       },
       {
-        heading: "Zempler — Coconut for two years",
+        heading: "Zempler or Revolut Pro: Coconut for two years",
         paragraphs: [
           "New Zempler customers who apply inside Coconut, pay money in and connect the account can get Coconut free for two years. Coconut values that at up to £238.",
           "After the offer, MTD Filing is £129.99 a year, or £12.99 a month, including the annual submission. Coconut’s pricing page says its prices include VAT. This is a new-customer deal, not a permanent perk of an existing Zempler account.",
+          "Coconut now has a similar deal with Revolut. If you are new to both, open a Revolut Pro account through Coconut, add money and make a £5 transaction to get Coconut free for two years. Checked on Coconut’s site on 26 December 2026.",
         ],
       },
       {
         heading: "Monzo and Lloyds",
         paragraphs: [
-          "Monzo includes its MTD tools with a Monzo Business account, which has a free plan. On 15 December 2026 HMRC’s finder listed Monzo for quarterly updates and the tax return, for sole traders and UK property.",
+          "Monzo includes its MTD tools with a Monzo Business account, which has a free plan. On 26 December 2026 HMRC’s finder listed Monzo for quarterly updates and the tax return, for sole traders and UK property.",
           "Lloyds includes its MTD software free for Lloyds business customers. The account has no monthly fee for the first year, then £10 a month. HMRC’s finder listed Lloyds Bank for quarterly updates only, so plan a second product for the tax return.",
         ],
       },
@@ -950,7 +951,7 @@ export const segmentPages: LaunchPage[] = [
         heading: "Tide and Starling",
         paragraphs: [
           "Tide lists free Making Tax Digital tools on every plan, including Lite with no plan fee. HMRC’s finder lists Tide Accounting for sole traders only, and for quarterly updates only. Tide’s own page says it helps you submit the final declaration, but until HMRC lists it, plan a second product for the tax return. A review of Tide’s pages in October 2026 said the free tools exclude Construction Industry Scheme sole traders; we could not find that line on Tide’s pages in December, so ask Tide if it applies to you.",
-          "Starling includes Accounting Essentials with its sole trader account and is listed for sole traders and UK property. On 15 December 2026 Starling’s page still said end-of-year declarations are coming soon, and HMRC listed it for quarterly updates only. Keep a second route for the final declaration.",
+          "Starling includes Accounting Essentials with its sole trader account and is listed for sole traders and UK property. On 26 December 2026 Starling’s page still said end-of-year declarations are coming soon, and HMRC listed it for quarterly updates only. Keep a second route for the final declaration.",
         ],
       },
       {
@@ -974,7 +975,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "Does free bank software file the tax return?",
         answer:
-          "FreeAgent and Monzo do. Coconut’s MTD Filing plan, which the Zempler offer covers, includes the annual submission. On 15 December 2026 HMRC listed Lloyds, Tide and Starling for quarterly updates only, and Starling’s year-end return was still “coming soon”.",
+          "FreeAgent and Monzo do. Coconut’s MTD Filing plan, which the Zempler offer covers, includes the annual submission. On 26 December 2026 HMRC listed Lloyds, Tide and Starling for quarterly updates only, and Starling’s year-end return was still “coming soon”.",
       },
       {
         question: "What happens if I close the account?",
@@ -1028,7 +1029,7 @@ export const segmentPages: LaunchPage[] = [
       {
         heading: "Bridges that also file the return",
         paragraphs: [
-          "flonancial says quarterly updates and the year-end return stay free, and that you can upload a spreadsheet. VitalTax is an Excel add-in with the first submission free; we could not confirm its current Income Tax price on its own site. 123 Sheets is £19.75 + VAT for the first year, a 50% discount, and works with Excel, Google Sheets, Numbers and LibreOffice. Its renewal price was not published.",
+          "flonancial says quarterly updates and the year-end return stay free, and that you can upload a spreadsheet. VitalTax is an Excel add-in with the first submission free; a licence is £30 + VAT a year for one taxpayer. 123 Sheets is £19.75 + VAT for the first year, a 50% discount, and works with Excel, Google Sheets, Numbers and LibreOffice. Its renewal price was not published.",
           "My Tax Digital is also free, for quarterly updates and the year-end return. Its bridging mode imports your figures from its own templates in Excel, OpenOffice, Numbers or CSV formats, and it can keep records too (checked 26 December 2026).",
           "Coconut’s MTD Bridging plan is £49.99 a year and uses Coconut’s template. The year-end declaration is a further £49.99, and the help centre also shows it as not included, so budget £99.98 for the full year. Checked 22 December 2026.",
         ],
@@ -1036,7 +1037,7 @@ export const segmentPages: LaunchPage[] = [
       {
         heading: "Property software that is also a bridge",
         paragraphs: [
-          "On 14 November 2026 HMRC listed Hammock, Landlord Studio and Provestor as both record-keeping and bridging software. Hammock files the final declaration and covers foreign property, from £8 + VAT a month. Landlord Studio was listed for quarterly updates only. Provestor was listed for the tax return, and its DIY plan is £99 a year including VAT.",
+          "On 26 December 2026 HMRC listed Hammock, Landlord Studio and Provestor as both record-keeping and bridging software. Hammock files the final declaration and covers foreign property, from £8 + VAT a month. Landlord Studio is now listed for the tax return too, with a £0 plan that charges £5 + VAT per submission. Provestor was listed for the tax return, and its DIY plan is £99 a year including VAT.",
           "FreeAgent, Xero, QuickBooks, Sage and Landlord Vision were not listed as bridging. They replace the spreadsheet rather than connect to it.",
         ],
       },
@@ -1057,17 +1058,17 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "What is the cheapest MTD bridging software?",
         answer:
-          "flonancial and My Tax Digital say they stay free, including the year-end return. 123 Sheets is £19.75 + VAT in the first year. VitalTax did not show a current Income Tax price we could confirm. Coconut’s bridging plan is £49.99 a year before any year-end add-on. Confirm each price on the provider’s site.",
+          "flonancial and My Tax Digital say they stay free, including the year-end return. 123 Sheets is £19.75 + VAT in the first year. VitalTax is £30 + VAT a year for one taxpayer. Coconut’s bridging plan is £49.99 a year before any year-end add-on. Confirm each price on the provider’s site.",
       },
       {
         question: "Is Hammock bridging software?",
         answer:
-          "HMRC’s finder on 14 November 2026 listed Hammock for landlords as software that creates digital records and as bridging software, for quarterly updates and the tax return, including foreign property.",
+          "HMRC’s finder on 26 December 2026 listed Hammock for landlords as software that creates digital records and as bridging software, for quarterly updates and the tax return, including foreign property.",
       },
       {
         question: "Does bridging software file the final declaration?",
         answer:
-          "Some does. flonancial, VitalTax and 123 Sheets were listed for the tax return. Landlord Studio was listed as bridging but for quarterly updates only. Coconut’s £49.99 bridging plan may charge again for the year-end declaration. Check the product, not the category.",
+          "Some does. flonancial, VitalTax, 123 Sheets and Landlord Studio were listed for the tax return on 26 December 2026. GetGround was listed as bridging but for quarterly updates only. Coconut’s £49.99 bridging plan may charge again for the year-end declaration. Check the product, not the category.",
       },
     ],
     related: [
@@ -1111,8 +1112,8 @@ export const segmentPages: LaunchPage[] = [
       {
         heading: "Listed for the tax return",
         paragraphs: [
-          "From the November 2026 checks behind this guide, these file quarterly updates and the year-end return: FreeAgent, Hammock, Xero, QuickBooks, Sage Sole Trader, Coconut’s MTD Filing plan, Landlord Vision, Provestor, 123 Sheets, VitalTax, flonancial, Monzo, ANNA, Pandle, Clear Books, Zoho Books, QuickFile, Taxfix and IRIS KashFlow.",
-          "Landlord Studio was listed for quarterly updates only on 14 November 2026. PaTMa’s tax return was intended, not available. On 29 November 2026 HMRC listed Lloyds, Tide, Starling and GetGround for quarterly updates only. Starling still said “coming soon” for the year-end declaration.",
+          "On 26 December 2026 HMRC’s finder listed these for quarterly updates and the tax return: My Tax Digital, FreeAgent, Hammock, Landlord Studio, Xero, QuickBooks, Sage Sole Trader, Coconut’s MTD Filing plan, Landlord Vision, Provestor, 123 Sheets, VitalTax, flonancial, Monzo, ANNA, Pandle, Clear Books, Zoho Books, QuickFile, Taxfix and IRIS KashFlow.",
+          "On the same day it listed PaTMa, GetGround, Lloyds, Tide and Starling for quarterly updates only. Landlord Studio moved from that group in December 2026. Starling still said “coming soon” for the year-end declaration.",
         ],
       },
       {
@@ -1132,7 +1133,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "Which MTD software files the year-end tax return?",
         answer:
-          "FreeAgent, Hammock, Xero, QuickBooks, Sage Sole Trader, Coconut MTD Filing, Landlord Vision, Provestor, 123 Sheets, VitalTax and flonancial were listed for the tax return as well as quarterly updates in the November 2026 checks used here. Landlord Studio was quarterly only. PaTMa’s return was still intended, not live.",
+          "FreeAgent, Hammock, Xero, QuickBooks, Sage Sole Trader, Coconut MTD Filing, Landlord Vision, Provestor, 123 Sheets, VitalTax, flonancial, My Tax Digital and Landlord Studio were among those listed for the tax return as well as quarterly updates on 26 December 2026. PaTMa, GetGround, Lloyds, Tide and Starling were quarterly only.",
       },
       {
         question: "Is the final declaration the same as Self Assessment?",
@@ -1140,9 +1141,9 @@ export const segmentPages: LaunchPage[] = [
           "It replaces the Self Assessment return for people inside MTD for Income Tax. It is due by 31 January after the tax year. For people who started in April 2026, the 2026 to 2027 final declaration is due by 31 January 2028. You still file an ordinary Self Assessment return for the tax year before you join.",
       },
       {
-        question: "Why does Landlord Studio talk about the final declaration if it cannot file it?",
+        question: "Does Landlord Studio file the final declaration now?",
         answer:
-          "Its pages describe keeping records organised for the end of the year and, in places, submitting a final declaration. HMRC’s finder on 14 November 2026 listed the product for quarterly updates only. This guide follows the finder. Check both again before you rely on one login in January.",
+          "Yes, according to HMRC. Its finder listed Landlord Studio for quarterly updates only on 15 December 2026, and for the tax return as well on 26 December 2026. Employment (PAYE) and capital gains were still “in development”, and private pension income was not included. Check your other income is covered before you rely on it.",
       },
       {
         question: "Does year-end filing cost more?",
@@ -1201,9 +1202,9 @@ export const segmentPages: LaunchPage[] = [
           "Several tools price by unit or by property, so a small portfolio often fits a free or entry plan. The question is what that plan leaves out. Usually it is the year-end tax return.",
         ],
         bullets: [
-          "PaTMa: £0 for one rental unit. Accounts, which PaTMa calls its MTD-focused plan, is £9 a month with unlimited units. In November 2026 HMRC showed PaTMa’s tax return as intended, not available.",
-          "Landlord Studio MTD Go: £0 a month for up to three units, then £5 + VAT per MTD submission, so four quarterly updates cost £20 + VAT a year. HMRC listed it for quarterly updates only on 14 November 2026, and again on 15 December 2026.",
-          "GetGround Basic: £0. HMRC listed it for quarterly updates only on 29 November 2026, and GetGround says you still file the year-end return yourself.",
+          "PaTMa: £0 for one rental unit. Accounts, which PaTMa calls its MTD-focused plan, is £9 a month with unlimited units. On 26 December 2026 HMRC showed PaTMa’s tax return as in development, not ready.",
+          "Landlord Studio MTD Go: £0 a month for up to three units, then £5 + VAT per MTD submission, so four quarterly updates cost £20 + VAT a year. HMRC now lists it for the tax return as well (checked 26 December 2026). Allow another £5 + VAT if that counts as a submission.",
+          "GetGround Basic: £0. HMRC listed it for quarterly updates only on 26 December 2026, and GetGround says you still file the year-end return yourself.",
           "Clear Books, Pandle, Zoho Books and Sage Sole Trader each have a £0 plan, and HMRC lists each product for quarterly updates and the tax return. QuickFile’s bookkeeping is free, but filing needs its £60 + VAT a year Power User plan. Free plans have limits. Check them on the provider’s pricing page before you rely on one.",
           "flonancial: £0 for quarterly updates and the tax return, for straightforward cases under £90,000 a year before expenses. It is a spreadsheet bridge, so your spreadsheet stays the record.",
         ],
@@ -1219,7 +1220,7 @@ export const segmentPages: LaunchPage[] = [
         heading: "Joint owners and a let abroad",
         paragraphs: [
           "Joint owners do not have to share one digital record. HMRC says you are not required to link your records to the other landlord’s.",
-          "If one of your lets is overseas, filter for foreign property. Hammock, Xero, Clear Books, Zoho Books, Taxfix and Landlord Vision were listed for it. Clear Books’ free foreign property plan covers one property. Landlord Studio was listed for it on 4 December 2026, for quarterly updates only. PaTMa and GetGround were not listed for overseas lets.",
+          "If one of your lets is overseas, filter for foreign property. Hammock, Xero, Clear Books, Zoho Books, Taxfix and Landlord Vision were listed for it. Clear Books’ free foreign property plan covers one property. Landlord Studio was listed for it too on 26 December 2026. PaTMa and GetGround were not listed for overseas lets.",
         ],
       },
       cgtSection,
@@ -1228,7 +1229,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "What is the cheapest MTD software for one rental property?",
         answer:
-          "Several plans are £0. PaTMa is free for one unit, GetGround Basic is free, and Landlord Studio MTD Go is £0 a month plus £5 + VAT per submission. In November 2026 HMRC listed all three for quarterly updates only. Clear Books, Pandle, Zoho Books and Sage Sole Trader have £0 plans and are listed for the tax return too, and flonancial is a free bridge that files both.",
+          "Several plans are £0. PaTMa is free for one unit and GetGround Basic is free, but on 26 December 2026 HMRC listed both for quarterly updates only. Landlord Studio MTD Go is £0 a month plus £5 + VAT per submission, and is listed for the tax return. Clear Books, Pandle, Zoho Books and Sage Sole Trader have £0 plans and are listed for the tax return too, and flonancial is a free bridge that files both.",
       },
       {
         question: "Do I need MTD software if I only have one buy-to-let?",
@@ -1238,7 +1239,7 @@ export const segmentPages: LaunchPage[] = [
       {
         question: "Which is better for two or three properties, Hammock or Landlord Studio?",
         answer:
-          "Landlord Studio MTD Go costs £20 a year for four quarterly updates but was listed for quarterly updates only. Hammock is £8 + VAT a month for one to three properties and was listed for the tax return and foreign property. If you would pay someone to file the return anyway, the cheaper plan can make sense.",
+          "HMRC lists both for quarterly updates and the tax return. Landlord Studio MTD Go is cheaper: £20 + VAT a year for four quarterly updates, or £25 + VAT if the return counts as a fifth submission. It has no bank feeds. Hammock is £8 + VAT a month for one to three properties with bank feeds included, and it scored higher when we used both.",
       },
       {
         question: "Can I keep my rental accounts in a spreadsheet?",
@@ -1256,7 +1257,7 @@ export const segmentPages: LaunchPage[] = [
       {
         href: "/compare/hammock-vs-landlord-studio",
         title: "Hammock vs Landlord Studio",
-        description: "Year-end filing against a pay-per-submission plan.",
+        description: "A flat monthly price against a pay-per-submission plan.",
       },
       {
         href: "/free-mtd-software",
@@ -1296,7 +1297,7 @@ export const segmentPages: LaunchPage[] = [
           "Pandle: £0 with no time limit. Pandle Pro is £5 + VAT a month. Also listed as bridging software.",
           "Clear Books: free plans for sole traders, UK property and foreign property (one property). Paid plans start at £5 a month.",
           "Zoho Books Free: £0, and Zoho lists MTD for Income Tax for sole traders and landlords on it. Listed for foreign property. Add-ons are not available on the free plan.",
-          "QuickFile: bookkeeping is free under 1,000 entries a year, but MTD filing needs Power User at £60 + VAT a year (checked 4 December 2026). Bank feeds are an extra £15 + VAT a year.",
+          "QuickFile: bookkeeping is free under 1,000 entries a year, but MTD filing needs Power User at £60 + VAT a year (checked 26 December 2026). Bank feeds are an extra £15 + VAT a year.",
           "flonancial: a free spreadsheet bridge that files quarterly updates and the tax return, for straightforward cases under £90,000 a year before expenses.",
           "My Tax Digital: £0 with no paid plan (checked 26 December 2026). You can keep records in it or bridge a spreadsheet, and it covers foreign property. There are no bank feeds yet, so you type figures in or import a CSV.",
         ],
@@ -1304,19 +1305,18 @@ export const segmentPages: LaunchPage[] = [
       {
         heading: "Free plans that only send quarterly updates",
         paragraphs: [
-          "These cost nothing, or close to it, for the quarters. In November 2026 HMRC did not list them for the tax return, so plan a second product or an accountant for 31 January. [Why that matters](/guides/mtd-quarterly-updates-vs-year-end-tax-return).",
+          "These cost nothing for the quarters. On 26 December 2026 HMRC did not list them for the tax return, so plan a second product or an accountant for 31 January. [Why that matters](/guides/mtd-quarterly-updates-vs-year-end-tax-return).",
         ],
         bullets: [
-          "PaTMa: £0 for one rental unit. The tax return was shown as intended, not available.",
+          "PaTMa: £0 for one rental unit. The tax return was shown as in development, not ready.",
           "GetGround Basic: £0 for UK landlords. GetGround says you still file the year-end return yourself.",
-          "Landlord Studio MTD Go: £0 a month for up to three units, but £5 per MTD submission, which is £20 for four quarters.",
         ],
       },
       {
         heading: "Free with a business bank account",
         paragraphs: [
           "FreeAgent is £0 with a NatWest, Royal Bank of Scotland or Ulster Bank business current account, or with Mettle if you make at least one transaction a month. Monzo includes its MTD tools, listed for the tax return, with a free Monzo Business plan. New Zempler customers who open the account through Coconut can get Coconut free for two years.",
-          "Lloyds, Tide and Starling also include MTD tools with a business account, but HMRC listed them for quarterly updates only on 29 November 2026. The [bank deals page](/free-mtd-software-via-uk-banks) has the conditions.",
+          "Lloyds, Tide and Starling also include MTD tools with a business account, but HMRC listed them for quarterly updates only on 26 December 2026. The [bank deals page](/free-mtd-software-via-uk-banks) has the conditions.",
         ],
       },
       {
@@ -1391,22 +1391,22 @@ export const comparisonPages: ComparisonPage[] = [
       "Hammock and Landlord Studio compared for UK landlord MTD: price, year-end filing, bridging and foreign property, with HMRC’s listing for each.",
     h1: "Hammock vs Landlord Studio",
     verdict:
-      "Hammock is the better choice if you want the tax return filed from the same tool. Landlord Studio is cheaper if you have up to three units and will file the return elsewhere.",
+      "Hammock is the better choice if you want bank feeds and a tool we found easier to use, from £8 + VAT a month. Landlord Studio is cheaper for up to three units, at £5 + VAT per submission. HMRC now lists both for the tax return.",
     lede:
-      "Both are HMRC-recognised property tools, and both were listed as bridging software on 14 November 2026. Both cover UK and foreign property. They split on the tax return and on how the entry price is built.",
+      "Both are HMRC-recognised property tools, and both were listed as bridging software on 26 December 2026. Both cover UK and foreign property, quarterly updates and the tax return. They split on how the entry price is built and what it includes.",
     paragraphs: [
       "Hammock’s 1–3 property tier is £8 + VAT a month or £76.80 + VAT a year, and every tier lists quarterly updates and the final declaration. It was listed for UK property and foreign property. It was not listed for sole traders.",
-      "Landlord Studio MTD Go is £0 for up to three units and £5 per MTD submission, with no VAT shown on that £5. Four quarterly updates cost £20. Pro, which includes submissions, is £12 + VAT a month on an annual plan or £15 + VAT monthly. On 4 December 2026 HMRC listed it for quarterly updates only, for UK and foreign property.",
-      "Choose on the January problem, not the monthly headline. A £0 plan that cannot file the return is not cheaper than £8 if you then pay someone else to file.",
+      "Landlord Studio MTD Go is £0 for up to three units and £5 + VAT per MTD submission. Four quarterly updates cost £20 + VAT, or £25 + VAT if the final declaration is charged as a fifth. Pro, which includes submissions and bank feeds, is £12 + VAT a month on an annual plan or £15 + VAT monthly. HMRC added the tax return to its listing in December 2026. Employment (PAYE) and capital gains were still “in development” on 26 December.",
+      "Choose on how you keep records, not the monthly headline. MTD Go means typing in rent and costs yourself. Hammock connects to your bank on every plan. We have filed quarterly updates with Hammock. When we tried Landlord Studio on 4 December 2026 we could not find the MTD screens in the app.",
     ],
     pick: [
       {
         name: "Choose Hammock",
-        text: "You want the final declaration in the same product, or you would rather pay £8 + VAT a month than assemble a second tool for 31 January.",
+        text: "You want bank feeds, a UK-first landlord tool and one flat price from £8 + VAT a month, with quarterly updates and the final declaration included.",
       },
       {
         name: "Choose Landlord Studio",
-        text: "You have one to three UK lets, you will file the tax return elsewhere, and £5 per quarterly submission is acceptable. Do not buy it for sole-trader income.",
+        text: "You have one to three lets, you are happy to enter figures yourself, and paying £5 + VAT per submission suits you better than a monthly fee. Do not buy it for sole-trader income.",
       },
     ],
     ids: ["hammock", "landlord-studio"],
@@ -1414,12 +1414,12 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Does Landlord Studio file the MTD tax return?",
         answer:
-          "Not according to HMRC’s finder on 4 December 2026, which listed Landlord Studio for quarterly updates only. Hammock was listed for quarterly updates and the tax return.",
+          "Yes, according to HMRC’s finder on 26 December 2026, which listed Landlord Studio for quarterly updates and the tax return. It was quarterly only on 15 December. Hammock was listed for both too.",
       },
       {
         question: "Which is cheaper, Hammock or Landlord Studio?",
         answer:
-          "Landlord Studio’s MTD Go plan has no monthly fee and charges £5 per submission, so four quarters are £20. Hammock is £8 + VAT a month (£96 + VAT a year before the annual discount, or £76.80 + VAT if you pay yearly) for one to three properties, and that price includes the final declaration.",
+          "Landlord Studio’s MTD Go plan has no monthly fee and charges £5 + VAT per submission, so four quarters are £20 + VAT. Hammock is £8 + VAT a month (£96 + VAT a year before the annual discount, or £76.80 + VAT if you pay yearly) for one to three properties, and that price includes the final declaration.",
       },
       {
         question: "Do either of them cover a sole trader business?",
@@ -1461,7 +1461,7 @@ export const comparisonPages: ComparisonPage[] = [
     lede:
       "PaTMa is the £0 option for a single UK rental. Hammock is the paid option that HMRC has actually listed for the final declaration and for foreign property. They are not substitutes.",
     paragraphs: [
-      "PaTMa’s free plan covers one rental unit and includes a downloadable tax report. It does not include Open Banking. Pro is £15 a month including VAT for five units, then £1.50 including VAT per extra unit, with a 14-day trial and no minimum term. In November 2026 HMRC showed the tax return as intended, not available, and did not list sole traders, foreign property or bridging.",
+      "PaTMa’s free plan covers one rental unit and includes a downloadable tax report. It does not include Open Banking. Pro is £15 a month including VAT for five units, then £1.50 including VAT per extra unit, with a 14-day trial and no minimum term. On 26 December 2026 HMRC showed the tax return as in development, not ready, and did not list sole traders, foreign property or bridging.",
       "Hammock has no free tier. One to three properties are £8 + VAT a month or £76.80 + VAT a year, with quarterly updates and the final declaration on every tier. It was listed for foreign property and as bridging software.",
       "A landlord who only needs quarterly updates for one UK flat can start on PaTMa and add a return product later. A landlord who wants one product for January, or who has a property abroad, is in Hammock’s list rather than PaTMa’s.",
     ],
@@ -1480,7 +1480,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Is PaTMa really free?",
         answer:
-          "The free plan is £0 for one rental unit. Pro is £15 a month including VAT for five units. The free plan does not include Open Banking. MTD quarterly updates are the part HMRC has listed; the tax return was still marked intended in November 2026.",
+          "The free plan is £0 for one rental unit. Pro is £15 a month including VAT for five units. The free plan does not include Open Banking. MTD quarterly updates are the part HMRC has listed; the tax return was still marked in development on 26 December 2026.",
       },
       {
         question: "Does Hammock include VAT in the £8?",
@@ -1490,7 +1490,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Which one files the final declaration?",
         answer:
-          "Hammock. HMRC listed Hammock for the tax return. PaTMa’s return was intended, not available, on the November 2026 finder checks.",
+          "Hammock. HMRC listed Hammock for the tax return. PaTMa’s return was in development, not ready, on HMRC’s finder on 26 December 2026.",
       },
       {
         question: "Can either tool record a sole trader business?",
@@ -1593,7 +1593,7 @@ export const comparisonPages: ComparisonPage[] = [
     lede:
       "Both are HMRC-recognised for quarterly updates and the tax return, for sole traders and UK property. Xero is the one listed for foreign property and the one that keeps several income sources in a single subscription. QuickBooks is £10 + VAT on Sole Trader Plus and wants a separate account per source.",
     paragraphs: [
-      "Xero Simple is £7 + VAT a month after an introductory £0.70 for six months. It is for businesses that are not VAT registered, includes up to 10 invoices or quotes, and has no annual plan at that price. VAT-registered users move to Ignite at £18 + VAT a month. Xero’s MTD page says final declarations are included. A separate note published on 20 November 2026 still called them beta for some users — confirm eligibility in your own file.",
+      "Xero Simple is £7 + VAT a month, with one month free for new customers. It is for businesses that are not VAT registered, includes up to 10 invoices or quotes, and has no annual plan at that price. VAT-registered users move to Ignite at £18 + VAT a month. Xero’s MTD page says final declarations are included. A separate note published on 20 November 2026 still called them beta for some users — confirm eligibility in your own file.",
       "QuickBooks Sole Trader Plus is £10 + VAT a month. Annual billing is £108 + VAT a year. New customers can get 90% off for six months, or half off the first year. There is a 30-day trial and no free plan. Foreign property is not supported. Two income sources means two subscriptions.",
       "Neither is a spreadsheet bridge, and neither is free with a UK bank on the evidence used here.",
     ],
@@ -1652,25 +1652,25 @@ export const comparisonPages: ComparisonPage[] = [
     slug: "landlord-vision-vs-landlord-studio",
     title: "Landlord Vision vs Landlord Studio for MTD",
     description:
-      "Landlord Vision and Landlord Studio compared: year-end filing, sole-trader income, foreign property and verified 2026 prices for UK landlords.",
+      "Landlord Vision and Landlord Studio compared: tax return filing, sole-trader income, foreign property and verified 2026 prices for UK landlords.",
     h1: "Landlord Vision vs Landlord Studio",
     verdict:
-      "Landlord Vision is the better choice if you want the tax return or self-employment income in your landlord software. Landlord Studio is much cheaper if you only need quarterly updates for up to three units.",
+      "Landlord Vision is the better choice if you also have self-employment income, because HMRC does not list Landlord Studio for it. Landlord Studio is much cheaper for up to three units, and HMRC now lists both for the tax return.",
     lede:
-      "Landlord Studio is the cheaper way to send UK quarterly updates. Landlord Vision is the property-management product HMRC has listed for the tax return and for sole traders. Both were listed for foreign property. The price gap is the point of the comparison.",
+      "HMRC lists both for quarterly updates and the tax return, for UK and foreign property. Landlord Vision also covers sole traders. Landlord Studio costs far less to start. The price gap is the point of the comparison.",
     paragraphs: [
-      "Landlord Vision prices by active tenancies and says every plan includes MTD submissions at no extra fee. On 18 December 2026 Starter was £19.97 + VAT a month billed yearly, or £21.97 + VAT billed monthly. It was not listed as bridging software. There is a two-week trial.",
-      "Landlord Studio MTD Go is £0 up to three units and £5 + VAT per submission. Pro is £12 + VAT a month billed annually. It was listed as bridging, for UK property, quarterly updates only, on 14 November 2026.",
-      "Pay for Vision if the return or the trade has to live in the property software. Stay with Studio if the portfolio is small and the tax return has another home.",
+      "Landlord Vision prices by active tenancies and says every plan includes MTD submissions at no extra fee. On 26 December 2026 Starter was £19.97 + VAT a month billed yearly, or £21.97 + VAT billed monthly. It was not listed as bridging software. There is a two-week trial.",
+      "Landlord Studio MTD Go is £0 up to three units and £5 + VAT per submission. Pro is £12 + VAT a month billed annually. On 26 December 2026 it was listed as bridging software, for UK and foreign property, with quarterly updates and the tax return.",
+      "Pay for Vision if the trade has to live in the property software, or you want its fuller property management. Stay with Studio if the portfolio is small and you only let property.",
     ],
     pick: [
       {
         name: "Choose Landlord Vision",
-        text: "You want the final declaration or self-employment income inside the landlord product, and a price from £19.97 + VAT a month is acceptable.",
+        text: "You want self-employment income inside the landlord product, or fuller property management, and a price from £19.97 + VAT a month is acceptable.",
       },
       {
         name: "Choose Landlord Studio",
-        text: "You want the lowest cost for UK quarterly updates on up to three units, you can bridge from a spreadsheet, and another product will file the return.",
+        text: "You want the lowest cost for up to three units, you only have rental income, and you are happy to enter figures yourself or bridge from a spreadsheet.",
       },
     ],
     ids: ["landlord-vision", "landlord-studio"],
@@ -1678,12 +1678,12 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Which one files the MTD tax return?",
         answer:
-          "Landlord Vision. On 14 November 2026 HMRC listed it for quarterly updates and the tax return. Landlord Studio was listed for quarterly updates only.",
+          "Both, according to HMRC’s finder on 26 December 2026. Landlord Studio is the newer of the two: it was listed for quarterly updates only until mid-December.",
       },
       {
         question: "Why is Landlord Vision so much more expensive?",
         answer:
-          "You are paying for property-management software with MTD included, not for a thin filing tool. Starter is from £19.97 + VAT a month and is sized by tenancies. Landlord Studio’s entry cost is £5 per submission on a free plan. Compare the job, not only the pound figure.",
+          "You are paying for property-management software with MTD included, not for a thin filing tool. Starter is from £19.97 + VAT a month and is sized by tenancies. Landlord Studio’s entry cost is £5 + VAT per submission on a free plan. Compare the job, not only the pound figure.",
       },
       {
         question: "Can Landlord Vision record my sole trader income?",
@@ -1725,7 +1725,7 @@ export const comparisonPages: ComparisonPage[] = [
     lede:
       "Both are full bookkeeping products that HMRC lists for quarterly updates and the tax return. Xero is cheaper at list price and was listed for foreign property. FreeAgent is free if you bank with NatWest Group or Mettle.",
     paragraphs: [
-      "Xero Simple is £7 + VAT a month, after £0.70 + VAT a month for the first six months. It is for businesses that are not VAT registered and includes up to 10 invoices or quotes a month. MTD for Income Tax is included. VAT-registered businesses need Ignite at £18 + VAT a month. Xero says you can report several income sources in one subscription, and HMRC listed it for sole traders, UK property and foreign property.",
+      "Xero Simple is £7 + VAT a month, with one month free for new customers. It is for businesses that are not VAT registered and includes up to 10 invoices or quotes a month. MTD for Income Tax is included. VAT-registered businesses need Ignite at £18 + VAT a month. Xero says you can report several income sources in one subscription, and HMRC listed it for sole traders, UK property and foreign property.",
       "FreeAgent’s sole trader plan is £19 + VAT a month or £190 + VAT a year. The unincorporated landlord plan is £10 + VAT a month or £100 + VAT a year. Both are £0 with a NatWest, Royal Bank of Scotland or Ulster Bank business current account, or with Mettle if you make a transaction each month. A sole trader with rental income needs a second FreeAgent account. Foreign property was not on the HMRC listing we used.",
       "If you already bank with NatWest Group, FreeAgent at £0 beats Xero at £7 + VAT. If you do not, and you have a trade and a rental, two FreeAgent accounts at list price (£29 + VAT a month) cost far more than one Xero Simple subscription.",
     ],
@@ -1784,25 +1784,25 @@ export const comparisonPages: ComparisonPage[] = [
     slug: "patma-vs-landlord-studio",
     title: "PaTMa vs Landlord Studio for MTD",
     description:
-      "PaTMa vs Landlord Studio for small landlords: £0 for one unit against £0 plus £5 per submission, the paid plans, bridging, and the tax return.",
+      "PaTMa vs Landlord Studio for small landlords: £0 for one unit against £0 plus £5 + VAT per submission, the paid plans, bridging, and the tax return.",
     h1: "PaTMa vs Landlord Studio",
     verdict:
-      "PaTMa is the better choice for one UK rental, because its free plan has no filing fee. Landlord Studio suits two or three, at £5 + VAT per quarterly update. Neither is listed by HMRC for the tax return.",
+      "PaTMa is the better choice for one UK rental, because its free plan has no filing fee. Landlord Studio suits two or three, at £5 + VAT per submission. HMRC lists only Landlord Studio for the tax return.",
     lede:
-      "These are two of the cheapest ways for a small UK landlord to send quarterly updates. Both have a £0 plan. Neither was listed by HMRC for the tax return in November 2026, so either way you need a plan for 31 January.",
+      "These are two of the cheapest ways for a small UK landlord to send quarterly updates. Both have a £0 plan. They split on the tax return: on 26 December 2026 HMRC listed Landlord Studio for it, but not PaTMa.",
     paragraphs: [
-      "PaTMa’s free plan is £0 for one rental unit, with no Open Banking. Accounts is £9 a month with unlimited units, and PaTMa describes it as the MTD-focused plan. Pro is £15 a month for 5 units. The plan prices do not say whether VAT is included. HMRC listed PaTMa for UK property and quarterly updates, with the tax return marked intended, not available. It was not listed as bridging software.",
-      "Landlord Studio MTD Go is £0 a month for up to three units, then £5 per MTD submission, with no VAT shown on the £5. Four quarterly updates cost £20 a year. Pro is £12 + VAT a month billed annually, or £15 + VAT monthly, with submissions included. On 4 December 2026 HMRC listed it for quarterly updates only, for UK and foreign property, as record-keeping and bridging software.",
-      "For one unit, PaTMa’s free plan is £20 a year cheaper than MTD Go. For two or three units, MTD Go’s £20 a year is cheaper than PaTMa Accounts at £9 a month. If you want one product that also files the return, look at [Hammock](/compare/hammock-vs-landlord-studio) instead.",
+      "PaTMa’s free plan is £0 for one rental unit, with no Open Banking. Accounts is £9 a month with unlimited units, and PaTMa describes it as the MTD-focused plan. Pro is £15 a month for 5 units. The plan prices do not say whether VAT is included. HMRC listed PaTMa for UK property and quarterly updates, with the tax return marked in development. It was not listed as bridging software.",
+      "Landlord Studio MTD Go is £0 a month for up to three units, then £5 + VAT per MTD submission. Four quarterly updates cost £20 + VAT a year. Pro is £12 + VAT a month billed annually, or £15 + VAT monthly, with submissions included. On 26 December 2026 HMRC listed it for quarterly updates and the tax return, for UK and foreign property, as record-keeping and bridging software.",
+      "For one unit, PaTMa’s free plan saves the £20 + VAT a year MTD Go charges for four updates, but you need another way to file the return. For two or three units, MTD Go is cheaper than PaTMa Accounts at £9 a month. If you want bank feeds as well as the return, [compare Hammock](/compare/hammock-vs-landlord-studio).",
     ],
     pick: [
       {
         name: "Choose PaTMa",
-        text: "You have one UK rental and want £0 with no per-submission fee, or you have a larger portfolio and want a flat monthly price with unlimited units.",
+        text: "You have one UK rental, want £0 with no per-submission fee and will file the tax return elsewhere, or you have a larger portfolio and want a flat monthly price with unlimited units.",
       },
       {
         name: "Choose Landlord Studio",
-        text: "You have two or three UK lets and £5 per quarterly update suits you, or you want to keep a spreadsheet and bridge it.",
+        text: "You have two or three lets, £5 + VAT per submission suits you and you want the tax return in the same tool, or you want to keep a spreadsheet and bridge it.",
       },
     ],
     ids: ["patma", "landlord-studio"],
@@ -1810,17 +1810,17 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Which is cheaper for one property?",
         answer:
-          "PaTMa. Its free plan is £0 for one rental unit. Landlord Studio MTD Go is £0 a month but £5 per submission, so four quarterly updates cost £20 a year.",
+          "PaTMa. Its free plan is £0 for one rental unit. Landlord Studio MTD Go is £0 a month but £5 + VAT per submission, so four quarterly updates cost £20 + VAT a year.",
       },
       {
         question: "Which is cheaper for three properties?",
         answer:
-          "On the published prices, Landlord Studio MTD Go: £0 a month for up to three units plus £5 per submission, £20 a year in total. PaTMa’s free plan covers one unit, and Accounts is £9 a month.",
+          "On the published prices, Landlord Studio MTD Go: £0 a month for up to three units plus £5 + VAT per submission, £20 + VAT a year for four quarterly updates. PaTMa’s free plan covers one unit, and Accounts is £9 a month.",
       },
       {
         question: "Does either one file the tax return?",
         answer:
-          "Not on HMRC’s finder in November 2026. PaTMa’s tax return was marked intended, not available, and Landlord Studio was listed for quarterly updates only. Use a second recognised product or an accountant for the final declaration.",
+          "Landlord Studio does, according to HMRC’s finder on 26 December 2026. PaTMa was listed for quarterly updates only, so with PaTMa you need a second recognised product or an accountant for the final declaration.",
       },
       {
         question: "Can I keep a spreadsheet?",
@@ -1842,7 +1842,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         href: "/compare/hammock-vs-landlord-studio",
         title: "Hammock vs Landlord Studio",
-        description: "Landlord Studio against a paid tool that files the return.",
+        description: "Landlord Studio against a flat-price tool with bank feeds.",
       },
     ],
   },
@@ -1924,7 +1924,7 @@ export const comparisonPages: ComparisonPage[] = [
       "Both are landlord tools that HMRC lists for quarterly updates and the tax return, including foreign property. Hammock starts at £8 + VAT a month and can bridge spreadsheets. Landlord Vision starts at £19.97 + VAT and also covers self-employment income.",
     paragraphs: [
       "Hammock is priced by the number of properties: £8 + VAT a month for 1 to 3, £15 for 4 to 10, £25 for 11 to 20 and £31.50 for 21 or more, all plus VAT, with 20% off for annual billing. Every tier lists quarterly updates and the final declaration. There is a 30-day free trial. HMRC listed it as both record-keeping and bridging software.",
-      "Landlord Vision is property-management software with plans sized by active tenancies. On 18 December 2026 its pricing page showed Starter at £19.97 + VAT a month billed yearly, or £21.97 + VAT billed monthly. It says every plan includes MTD for Income Tax at no extra cost. There is a two-week trial.",
+      "Landlord Vision is property-management software with plans sized by active tenancies. On 26 December 2026 its pricing page showed Starter at £19.97 + VAT a month billed yearly, or £21.97 + VAT billed monthly. It says every plan includes MTD for Income Tax at no extra cost. There is a two-week trial.",
       "The deciding question is usually whether you also trade. Hammock was not listed for sole trader income, so a landlord who is also self-employed needs a second product. Landlord Vision was listed for sole traders, UK property and foreign property in one place, but it was not listed as bridging software.",
     ],
     pick: [
@@ -1942,12 +1942,12 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Is Hammock or Landlord Vision cheaper?",
         answer:
-          "Hammock. It starts at £8 + VAT a month for 1 to 3 properties, against £19.97 + VAT a month billed yearly, or £21.97 + VAT billed monthly, for Landlord Vision Starter. Checked on 18 December 2026.",
+          "Hammock. It starts at £8 + VAT a month for 1 to 3 properties, against £19.97 + VAT a month billed yearly, or £21.97 + VAT billed monthly, for Landlord Vision Starter. Checked on 26 December 2026.",
       },
       {
         question: "Do both cover foreign property?",
         answer:
-          "Yes. On 14 November 2026 HMRC’s finder listed both for UK property and foreign property, for quarterly updates and the tax return.",
+          "Yes. On 26 December 2026 HMRC’s finder listed both for UK property and foreign property, for quarterly updates and the tax return.",
       },
       {
         question: "Which one covers self-employment income as well?",
@@ -1987,10 +1987,10 @@ export const comparisonPages: ComparisonPage[] = [
     verdict:
       "Starling is the better choice if you have rental income, because HMRC lists Tide for sole traders only. Both are free with the bank account, and neither is listed for the tax return.",
     lede:
-      "Both banks include MTD tools at no extra cost with a business account. On 29 November 2026 HMRC listed both for quarterly updates only, not the tax return, so you need a second product for the final declaration. Starling also covers UK property income. Tide is for sole traders only.",
+      "Both banks include MTD tools at no extra cost with a business account. On 26 December 2026 HMRC listed both for quarterly updates only, not the tax return, so you need a second product for the final declaration. Starling also covers UK property income. Tide is for sole traders only.",
     paragraphs: [
       "Tide lists free MTD tools on every plan, including Lite, which has no plan fee. Paid plans start at £12.49 a month if you want the wider banking package. “Tide Accounting” as a named product sits on the Pro plan at £27.49 a month, separately from the free MTD tools, so confirm which one you are being offered.",
-      "Starling includes its accounting tools, Accounting Essentials, free with its sole trader account (checked 15 December 2026). No separate software price is published.",
+      "Starling includes its accounting tools, Accounting Essentials, free with its sole trader account (checked 26 December 2026). No separate software price is published.",
       "Neither was listed for the tax return. Tide’s MTD page says the app helps you submit the final declaration, and Starling’s page said end-of-year declarations are coming soon, but until HMRC lists them, plan to file the return with another recognised product. Neither was listed for foreign property or as bridging software.",
     ],
     pick: [
@@ -2013,7 +2013,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Can Tide or Starling file my MTD tax return?",
         answer:
-          "Not according to HMRC’s finder on 29 November 2026, which listed both for quarterly updates only. Plan to file the final declaration with a second recognised product.",
+          "Not according to HMRC’s finder on 26 December 2026, which listed both for quarterly updates only. Plan to file the final declaration with a second recognised product.",
       },
       {
         question: "Which one works for landlords?",
@@ -2055,8 +2055,8 @@ export const comparisonPages: ComparisonPage[] = [
     lede:
       "Both are listed by HMRC for quarterly updates and the tax return, for sole traders and UK property. Pandle files on its free plan; QuickFile needs Power User to file. Pandle can also bridge a spreadsheet. QuickFile charges extra for bank feeds.",
     paragraphs: [
-      "Pandle’s free plan is £0 with no time limit. Pandle Pro is £5 + VAT a month. HMRC’s finder on 29 November 2026 listed Pandle’s free version for digital records and bridging, quarterly updates and the tax return. Check which features are on the free plan and which need Pro before you rely on it.",
-      "QuickFile’s bookkeeping is free under 1,000 entries a year, but its own MTD guide says you cannot submit MTD updates on the free plan (checked 4 December 2026). Power User is £60 + VAT a year, which works out at £5 + VAT a month, and does not renew automatically. Bank feeds are an extra £15 + VAT a year. HMRC’s finder on 29 November 2026 listed QuickFile for digital records, quarterly updates and the tax return. It was not listed as bridging software.",
+      "Pandle’s free plan is £0 with no time limit. Pandle Pro is £5 + VAT a month. HMRC’s finder on 26 December 2026 listed Pandle’s free version for digital records and bridging, quarterly updates and the tax return. Check which features are on the free plan and which need Pro before you rely on it.",
+      "QuickFile’s bookkeeping is free under 1,000 entries a year, but its own MTD guide says you cannot submit MTD updates on the free plan (checked 26 December 2026). Power User is £60 + VAT a year, which works out at £5 + VAT a month, and does not renew automatically. Bank feeds are an extra £15 + VAT a year. HMRC’s finder on 26 December 2026 listed QuickFile for digital records, quarterly updates and the tax return. It was not listed as bridging software.",
       "Neither was listed for foreign property. To file, Pandle is £0, and Pandle Pro is £5 + VAT a month. QuickFile is £60 + VAT a year for Power User, plus £15 + VAT a year if you want bank feeds.",
     ],
     pick: [
@@ -2121,7 +2121,7 @@ export const comparisonPages: ComparisonPage[] = [
     lede:
       "HMRC lists both for quarterly updates and the tax return. Both paid plans are £7 + VAT a month. Sage also has a free plan with caps. Xero covers foreign property and several income sources in one subscription.",
     paragraphs: [
-      "Xero Simple is £0.70 + VAT a month for the first six months, then £7 + VAT a month. It is for businesses that are not VAT registered and includes up to 10 invoices or quotes a month. HMRC’s finder lists Xero for quarterly updates and the tax return, for sole traders, UK property and foreign property. Xero says you can report several income sources inside one subscription.",
+      "Xero Simple is £7 + VAT a month, with one month free for new customers. It is for businesses that are not VAT registered and includes up to 10 invoices or quotes a month. HMRC’s finder lists Xero for quarterly updates and the tax return, for sole traders, UK property and foreign property. Xero says you can report several income sources inside one subscription.",
       "Sage Sole Trader Free is £0. Sage’s page caps it at 25 auto-categorised transactions a month, one bank account and 5 sales invoices a month. The paid Sole Trader plan is £7 a month excluding VAT. Sage says each income source is a separate business: one can sit on the free plan, and the others need the paid plan. HMRC’s finder lists it for quarterly updates and the tax return, for sole traders and UK property.",
       "Neither is listed as bridging software, so neither suits someone who wants to keep a spreadsheet as the main record.",
     ],
@@ -2243,8 +2243,8 @@ export const comparisonPages: ComparisonPage[] = [
     lede:
       "Both banks include MTD tools with a business account at no extra charge. The big difference is the year-end tax return: HMRC listed Monzo for it and Starling for quarterly updates only.",
     paragraphs: [
-      "Monzo includes its MTD tools with a Monzo Business account, which has a free plan. Paid Pro and Team plans start at £9 a month if you want the extra banking features. On 29 November 2026 HMRC’s finder listed Monzo for digital records, quarterly updates and the tax return, for sole traders and UK property. Monzo says its MTD tool is built on Sage’s technology.",
-      "Starling includes Accounting Essentials free with its sole trader account (checked 15 December 2026). No separate software price is published. On 29 November 2026 HMRC’s finder listed Starling for digital records and quarterly updates, for sole traders and UK property, and Starling’s own page said end-of-year declarations are coming soon. Plan to file the tax return with a second recognised product.",
+      "Monzo includes its MTD tools with a Monzo Business account, which has a free plan. Paid Pro and Team plans start at £9 a month if you want the extra banking features. On 26 December 2026 HMRC’s finder listed Monzo for digital records, quarterly updates and the tax return, for sole traders and UK property. Monzo says its MTD tool is built on Sage’s technology.",
+      "Starling includes Accounting Essentials free with its sole trader account (checked 26 December 2026). No separate software price is published. On 26 December 2026 HMRC’s finder listed Starling for digital records and quarterly updates, for sole traders and UK property, and Starling’s own page said end-of-year declarations are coming soon. Plan to file the tax return with a second recognised product.",
       "Neither was listed for foreign property or as bridging software. Both are free only while you bank with them.",
     ],
     pick: [
@@ -2262,7 +2262,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Does Starling file the MTD tax return?",
         answer:
-          "Not on HMRC’s finder on 29 November 2026, which listed Starling for quarterly updates only. Starling’s page said end-of-year declarations are coming soon. Monzo was listed for the tax return.",
+          "Not on HMRC’s finder on 26 December 2026, which listed Starling for quarterly updates only. Starling’s page said end-of-year declarations are coming soon. Monzo was listed for the tax return.",
       },
       {
         question: "Are Monzo and Starling’s MTD tools really free?",
@@ -2302,10 +2302,10 @@ export const comparisonPages: ComparisonPage[] = [
     verdict:
       "ANNA is the better choice for 2026/27 if you want the tax return filed too, because HMRC lists Tide for quarterly updates only. ANNA’s free price is an offer for that year.",
     lede:
-      "Both are aimed at small businesses that bank with them. On 29 November 2026 HMRC listed ANNA for the tax return and Tide for quarterly updates only. ANNA’s free price is a 2026/27 offer.",
+      "Both are aimed at small businesses that bank with them. On 26 December 2026 HMRC listed ANNA for the tax return and Tide for quarterly updates only. ANNA’s free price is a 2026/27 offer.",
     paragraphs: [
-      "ANNA says it will file your 2026/27 MTD Self Assessment for free with an ANNA account. You connect your business bank account and ANNA’s automated accountant prepares and sends the updates. ANNA’s page did not show what it charges after the offer. HMRC’s finder on 29 November 2026 listed ANNA for digital records and bridging, quarterly updates and the tax return, for sole traders and UK property.",
-      "Tide lists free MTD tools on every plan, including Lite at no plan fee. They come with a Tide account, not as a standalone app. HMRC’s finder on 29 November 2026 listed Tide Accounting for quarterly updates only, for sole traders only. Tide’s own page says the app helps you submit the final declaration, but until HMRC lists it, plan a second product for the tax return. A 16 October 2026 review of Tide’s pages said the free tools are not for sole traders on the Construction Industry Scheme.",
+      "ANNA says it will file your 2026/27 MTD Self Assessment for free with an ANNA account. You connect your business bank account and ANNA’s automated accountant prepares and sends the updates. ANNA’s page did not show what it charges after the offer. HMRC’s finder on 26 December 2026 listed ANNA for digital records and bridging, quarterly updates and the tax return, for sole traders and UK property.",
+      "Tide lists free MTD tools on every plan, including Lite at no plan fee. They come with a Tide account, not as a standalone app. HMRC’s finder on 26 December 2026 listed Tide Accounting for quarterly updates only, for sole traders only. Tide’s own page says the app helps you submit the final declaration, but until HMRC lists it, plan a second product for the tax return. A 16 October 2026 review of Tide’s pages said the free tools are not for sole traders on the Construction Industry Scheme.",
       "Neither was listed for foreign property.",
     ],
     pick: [
@@ -2328,7 +2328,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Does Tide file the MTD tax return?",
         answer:
-          "Not on HMRC’s finder on 29 November 2026, which listed Tide Accounting for quarterly updates only. ANNA was listed for the tax return.",
+          "Not on HMRC’s finder on 26 December 2026, which listed Tide Accounting for quarterly updates only. ANNA was listed for the tax return.",
       },
       {
         question: "Can landlords use ANNA or Tide?",
@@ -2363,11 +2363,11 @@ export const comparisonPages: ComparisonPage[] = [
     verdict:
       "Taxfix is cheaper than Coconut, from £4.99 a month including VAT. Coconut is the better choice if you can open a new Zempler account through it, because it is then free for two years.",
     lede:
-      "Both are simple apps for sole traders and landlords, listed for quarterly updates and the tax return, and both can bridge a spreadsheet. Both were listed for foreign property on HMRC’s finder on 15 December 2026. Coconut has a two-year deal with Zempler.",
+      "Both are simple apps for sole traders and landlords, listed for quarterly updates and the tax return, and both can bridge a spreadsheet. Both were listed for foreign property on HMRC’s finder on 26 December 2026. Coconut has two-year free deals with Zempler and Revolut Pro.",
     paragraphs: [
       "Coconut MTD Filing is £129.99 a year, or £12.99 a month, including VAT, and includes quarterly updates and the annual submission. MTD Bridging is £49.99 a year. New Zempler customers who open the account through Coconut can get Coconut free for 2 years. Coconut describes MTD Filing as HMRC-recognised for sole traders and landlords.",
-      "Taxfix says MTD starts at £4.99 a month including VAT, with the first 3 months free. HMRC’s finder on 29 November 2026 listed Taxfix for digital records and bridging, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
-      "HMRC’s finder on 15 December 2026 listed Coconut for foreign property too, alongside sole traders and UK property.",
+      "Taxfix says MTD starts at £4.99 a month including VAT, with the first 3 months free. HMRC’s finder on 26 December 2026 listed Taxfix for digital records and bridging, quarterly updates and the tax return, for sole traders, UK property and foreign property.",
+      "HMRC’s finder on 26 December 2026 listed Coconut for foreign property too, alongside sole traders and UK property.",
     ],
     pick: [
       {
@@ -2394,7 +2394,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Which covers foreign property?",
         answer:
-          "Both. HMRC’s finder listed Taxfix for foreign property on 29 November 2026, and listed Coconut for it on 15 December 2026.",
+          "Both. HMRC’s finder listed both for foreign property on 26 December 2026.",
       },
     ],
     related: [
@@ -2426,8 +2426,8 @@ export const comparisonPages: ComparisonPage[] = [
     lede:
       "Both are big accounting brands, and HMRC lists both for quarterly updates and the tax return, for sole traders, UK property and foreign property. Zoho has a free plan and was listed as bridging software. Xero was not.",
     paragraphs: [
-      "Zoho’s Free plan is £0 and lists MTD for Income Tax for sole traders and landlords. Paid plans start at £10 + VAT a month billed annually, or £12 + VAT a month billed monthly (Zoho says its prices exclude VAT, checked 15 December 2026). Add-ons are not available on the Free plan. HMRC’s finder on 29 November 2026 listed Zoho for digital records and bridging, quarterly updates and the tax return.",
-      "Xero Simple is £0.70 + VAT a month for six months, then £7 + VAT a month, for businesses that are not VAT registered, with up to 10 invoices or quotes a month. VAT-registered businesses need Ignite at £18 + VAT a month. There is no free plan. Xero says you can report several income sources inside one subscription.",
+      "Zoho’s Free plan is £0 and lists MTD for Income Tax for sole traders and landlords. Paid plans start at £10 + VAT a month billed annually, or £12 + VAT a month billed monthly (Zoho says its prices exclude VAT, checked 26 December 2026). Add-ons are not available on the Free plan. HMRC’s finder on 26 December 2026 listed Zoho for digital records and bridging, quarterly updates and the tax return.",
+      "Xero Simple is £7 + VAT a month, with one month free for new customers, for businesses that are not VAT registered, with up to 10 invoices or quotes a month. VAT-registered businesses need Ignite at £18 + VAT a month. There is no free plan. Xero says you can report several income sources inside one subscription.",
       "Zoho is a large general business suite, so expect more settings than a simple tax app. Check the Free plan limits on Zoho’s pricing page.",
     ],
     pick: [
@@ -2488,8 +2488,8 @@ export const comparisonPages: ComparisonPage[] = [
       "Both have a free plan that HMRC lists for quarterly updates and the tax return, for sole traders and UK property. The differences are the limits on the free plan, the price of the paid upgrade, and whether you can keep a spreadsheet.",
     paragraphs: [
       "Sage Sole Trader Free is £0. Sage’s page caps it at 25 auto-categorised transactions a month, one bank account and 5 sales invoices a month. The paid plan is £7 + VAT a month. Sage says each income source is a separate business: one can sit on the free plan, and the others need the paid plan.",
-      "Pandle’s free plan is £0 with no time limit, and Pandle Pro is £5 + VAT a month. HMRC’s finder on 15 December 2026 listed Pandle for digital records and bridging, so you can send updates from a spreadsheet instead of keeping your books in the app.",
-      "Neither was listed for foreign property on HMRC’s finder on 15 December 2026. Check on each provider’s own site which features sit on the free plan before you rely on it.",
+      "Pandle’s free plan is £0 with no time limit, and Pandle Pro is £5 + VAT a month. HMRC’s finder on 26 December 2026 listed Pandle for digital records and bridging, so you can send updates from a spreadsheet instead of keeping your books in the app.",
+      "Neither was listed for foreign property on HMRC’s finder on 26 December 2026. Check on each provider’s own site which features sit on the free plan before you rely on it.",
     ],
     pick: [
       {
@@ -2546,7 +2546,7 @@ export const comparisonPages: ComparisonPage[] = [
     verdict:
       "Clear Books is the better choice if you let a property abroad, or want the cheaper paid plan, at £5 + VAT a month against £7 + VAT. Both have a free plan that files the tax return.",
     lede:
-      "Both have a free plan and a paid plan, and HMRC lists both for quarterly updates and the tax return. HMRC’s finder also listed Clear Books for foreign property on 15 December 2026. It did not list Sage for it.",
+      "Both have a free plan and a paid plan, and HMRC lists both for quarterly updates and the tax return. HMRC’s finder also listed Clear Books for foreign property on 26 December 2026. It did not list Sage for it.",
     paragraphs: [
       "Clear Books has free plans for sole traders, UK property and foreign property. The free foreign property plan covers one property. The paid Sole Trader and Property plans are £5 + VAT a month, and Sole Trader Plus is £15 + VAT a month. HMRC lists Clear Books Free and Clear Books separately, and both file the tax return.",
       "Sage Sole Trader Free is £0, capped at 25 auto-categorised transactions a month, one bank account and 5 sales invoices a month. The paid plan is £7 + VAT a month. Sage says each income source is a separate business, so a second income source needs the paid plan.",
@@ -2567,7 +2567,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Which is better for foreign property, Clear Books or Sage?",
         answer:
-          "Clear Books. HMRC’s finder listed it for foreign property on 15 December 2026, and it has a free foreign property plan for one property. Sage was not listed for foreign property.",
+          "Clear Books. HMRC’s finder listed it for foreign property on 26 December 2026, and it has a free foreign property plan for one property. Sage was not listed for foreign property.",
       },
       {
         question: "Do both free plans file the tax return?",
@@ -2611,7 +2611,7 @@ export const comparisonPages: ComparisonPage[] = [
     paragraphs: [
       "FreeAgent’s sole trader plan is £19 + VAT a month or £190 + VAT a year, and the unincorporated landlord plan is £10 + VAT a month or £100 + VAT a year. Both are £0 with a NatWest, Royal Bank of Scotland or Ulster Bank business current account while you keep it, or with Mettle if you make at least one transaction a month. A sole trader who also has property income needs a second FreeAgent account.",
       "Sage Sole Trader Free is £0, capped at 25 auto-categorised transactions a month, one bank account and 5 sales invoices a month. The paid plan is £7 + VAT a month. Sage says each income source is a separate business: one can sit on the free plan, and the others need the paid plan.",
-      "Without a qualifying bank account, Sage’s paid plan at £7 + VAT a month costs less than FreeAgent’s sole trader plan at £19 + VAT. Neither was listed for foreign property or as bridging software on HMRC’s finder on 15 December 2026.",
+      "Without a qualifying bank account, Sage’s paid plan at £7 + VAT a month costs less than FreeAgent’s sole trader plan at £19 + VAT. Neither was listed for foreign property or as bridging software on HMRC’s finder on 26 December 2026.",
     ],
     pick: [
       {
@@ -2638,7 +2638,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Do both file the tax return?",
         answer:
-          "Yes. HMRC’s finder on 15 December 2026 listed both for quarterly updates and the tax return, for sole traders and UK property.",
+          "Yes. HMRC’s finder on 26 December 2026 listed both for quarterly updates and the tax return, for sole traders and UK property.",
       },
     ],
     related: [
@@ -2668,7 +2668,7 @@ export const comparisonPages: ComparisonPage[] = [
     verdict:
       "PaTMa is the better choice for a free property record of one UK rental. GetGround is the better choice if you keep your rent in a spreadsheet. HMRC lists both for quarterly updates only.",
     lede:
-      "Both are free ways for a UK landlord to send quarterly updates. HMRC’s finder on 15 December 2026 listed both for quarterly updates only, so neither files the year-end tax return. You need a second recognised product for that.",
+      "Both are free ways for a UK landlord to send quarterly updates. HMRC’s finder on 26 December 2026 listed both for quarterly updates only, so neither files the year-end tax return. You need a second recognised product for that.",
     paragraphs: [
       "PaTMa’s free plan is £0 for one rental unit, with no Open Banking. Its Accounts plan is £9 a month with unlimited units, and PaTMa describes it as the MTD-focused plan. Pro is £15 a month for 5 units. HMRC listed PaTMa Property Manager for digital records and quarterly updates, for UK property.",
       "GetGround says its MTD tools are free on the Basic plan. HMRC listed GetGround for digital records and bridging, and for quarterly updates, for UK property. GetGround’s own page says you still file the year-end return yourself.",
@@ -2689,7 +2689,7 @@ export const comparisonPages: ComparisonPage[] = [
       {
         question: "Do PaTMa or GetGround file the tax return?",
         answer:
-          "No. HMRC’s finder on 15 December 2026 listed both for quarterly updates only. You need another recognised product to submit the tax return by 31 January.",
+          "No. HMRC’s finder on 26 December 2026 listed both for quarterly updates only. You need another recognised product to submit the tax return by 31 January.",
       },
       {
         question: "Which one works with a spreadsheet?",
@@ -3025,7 +3025,7 @@ export const guidePages: LaunchPage[] = [
       {
         heading: "How to read the badges on this site",
         paragraphs: [
-          "Quarterly + year-end means the November 2026 checks listed the product for both submissions. Quarterly only means the tax return was absent or still intended, which is where Landlord Studio, PaTMa, GetGround and the Lloyds, Tide and Starling bank tools sat. Confirm year-end means a product whose return we could not verify. [The filtered list is here](/mtd-software-with-year-end-filing).",
+          "Quarterly + year-end means HMRC’s finder listed the product for both submissions on 26 December 2026. Quarterly only means the tax return was not listed, which is where PaTMa, GetGround and the Lloyds, Tide and Starling bank tools sat. Confirm year-end means a product whose return we could not verify. [The filtered list is here](/mtd-software-with-year-end-filing).",
         ],
       },
     ],
@@ -3150,7 +3150,7 @@ export const guidePages: LaunchPage[] = [
       {
         question: "Does every MTD tool file the final declaration?",
         answer:
-          "No. Some tools were listed by HMRC for quarterly updates only in November 2026. The tools below are filtered to those listed for both submissions.",
+          "No. Some tools were listed by HMRC for quarterly updates only on 26 December 2026. The tools below are filtered to those listed for both submissions.",
       },
     ],
     related: [
@@ -3200,7 +3200,20 @@ export const guidePages: LaunchPage[] = [
           "No National Insurance number before the start of the tax year.",
           "Partnerships, for now. HMRC will set a timetable for them later.",
           "Trustees filing a trust return (SA900), non-resident companies (SA700), and personal representatives of someone who has died. Your own trading or rental income can still bring you in.",
+          "Foster and kinship carers who qualify for qualifying care relief, until further notice. See the Autumn Budget changes below.",
           "Your 2024 to 2025 return said you cannot deal with HMRC because of physical or mental incapacity, and a power of attorney, deputy, controller or guardian is in place.",
+        ],
+      },
+      {
+        heading: "New exemptions from Autumn Budget 2026",
+        paragraphs: [
+          "GOV.UK added these on 10 December 2026 and says more guidance will follow. You still send a Self Assessment tax return as normal. Checked on GOV.UK on 26 December 2026.",
+        ],
+        bullets: [
+          "Exempt until further notice: people eligible for qualifying care relief, such as foster carers.",
+          "Exempt until further notice: non-UK resident foreign entertainers and sportspeople.",
+          "Exempt until further notice: people HMRC cannot provide a digital service for, for example if you are insolvent and blocked from signing up.",
+          "Exempt until your residence status is confirmed: you become non-UK resident in the 2026 to 2027 tax year, or reasonably expect to be non-UK resident in 2027 to 2028.",
         ],
       },
       {
@@ -3209,7 +3222,7 @@ export const guidePages: LaunchPage[] = [
           "Some claims or pages on the 2024 to 2025 return give an automatic exemption. A few last only until April 2027. Others last longer, and HMRC says it will publish a timetable for them later.",
         ],
         bullets: [
-          "Until April 2027: averaging relief (farmers, market gardeners, and people who create literary or artistic work), qualifying care relief (for example foster or kinship carers), the trusts page (SA107) and the residence page (SA109).",
+          "Until April 2027: averaging relief (farmers, market gardeners, and people who create literary or artistic work), the trusts page (SA107) and the residence page (SA109). If your qualifying income for 2025 to 2026 is more than £30,000, you then start on 6 April 2027. Qualifying care relief was on this list too, but the Autumn Budget extended it until further notice.",
           "Beyond April 2027: ministers of religion (SA102M), Lloyd’s members (SA103L), and anyone who received or transferred Married Couple’s Allowance or Blind Person’s Allowance.",
           "Not on your 2024 to 2025 return, but you reasonably expect it on the 2025 to 2026 or 2026 to 2027 return? Then you have to apply.",
         ],
@@ -5177,7 +5190,7 @@ export const guidePages: LaunchPage[] = [
         heading: "Does foreign rent count?",
         paragraphs: [
           `If you are UK tax resident, yes. GOV.UK’s example is a UK sole trader who lets a property in France: both incomes count towards qualifying income. If you are not UK tax resident, only UK property income and self-employment declared on your UK return count. [Read GOV.UK’s rules](${govUk.qualifying}). ${nowChecked}`,
-          "If you filled in the residence pages (SA109) on your 2024 to 2025 return, read the exemptions first: that was an automatic exemption until April 2027. [See exemptions](/guides/mtd-exemptions).",
+          "If you filled in the residence pages (SA109) on your 2024 to 2025 return, read the exemptions first: that was an automatic exemption until April 2027. Autumn Budget 2026 also added an exemption for people who become non-UK resident. [See exemptions](/guides/mtd-exemptions).",
         ],
       },
       {
@@ -5271,7 +5284,7 @@ export const guidePages: LaunchPage[] = [
           "Landlord Studio: a 14-day Pro trial with no card. Its MTD Go plan is £0 a month for up to three units, plus £5 + VAT per submission. Tested 4 December 2026.",
           "QuickBooks: a 30-day trial with no card. It needs a phone number for a text code. Checked 4 December 2026.",
           "Coconut: a 14-day trial with no card. It needs a mobile number, and you can’t skip the welcome survey. Tested 22 December 2026.",
-          "QuickFile: a short sign-up with no card. Bookkeeping is free under 1,000 entries a year, and MTD filing is £60 + VAT a year on Power User. Checked 4 December 2026.",
+          "QuickFile: a short sign-up with no card. Bookkeeping is free under 1,000 entries a year, and MTD filing is £60 + VAT a year on Power User. Checked 26 December 2026.",
         ],
       },
       {
@@ -5429,7 +5442,7 @@ export const homeFaqs: Faq[] = [
   {
     question: "Does every tool file the year-end tax return?",
     answer:
-      `No. Quarterly updates and the tax return are different submissions. On 15 December 2026 HMRC’s finder listed ${quarterlyOnlyNames.join(", ")} for quarterly updates only. The Quarterly + year-end badge is reserved for products listed for both.`,
+      `No. Quarterly updates and the tax return are different submissions. On 26 December 2026 HMRC’s finder listed ${quarterlyOnlyNames.join(", ")} for quarterly updates only. The Quarterly + year-end badge is reserved for products listed for both.`,
   },
   {
     question: "How is Recommended ordered?",

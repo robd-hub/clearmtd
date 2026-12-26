@@ -1,4 +1,5 @@
 import { BadgerMark } from "@/components/badger-mark";
+import { ShowUntil } from "@/components/show-until";
 import { tipsForPath, type Tip } from "@/data/tips";
 import { cn } from "@/lib/utils";
 
@@ -39,10 +40,12 @@ export function PageTips({ path, className }: { path: string; className?: string
   const tips = tipsForPath(path);
   if (tips.length === 0) return null;
   return (
-    <div className={cn("space-y-4", className)}>
+    <>
       {tips.map((tip) => (
-        <TipBox key={tip.id} tip={tip} />
+        <ShowUntil key={tip.id} date={tip.until}>
+          <TipBox tip={tip} className={className} />
+        </ShowUntil>
       ))}
-    </div>
+    </>
   );
 }
