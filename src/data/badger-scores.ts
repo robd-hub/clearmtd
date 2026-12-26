@@ -28,10 +28,17 @@ export type BadgerScore = {
   marks: Record<ScoreCriterion, number>;
   reasons: Record<ScoreCriterion, string>;
   sources: { label: string; url: string }[];
+  /** When this score was last checked, if later than `scoreCheckedLabel`. */
+  checked?: { label: string; short: string };
 };
 
 export const scoreCheckedLabel = "30 November 2026";
 export const scoreCheckedShort = "Nov 2026";
+
+/** The date to show beside one tool's desk score. */
+export function scoreChecked(score: BadgerScore) {
+  return score.checked ?? { label: scoreCheckedLabel, short: scoreCheckedShort };
+}
 
 export const scoreCriteria: { id: ScoreCriterion; label: string; weight: number }[] = [
   { id: "filing", label: "Filing coverage", weight: 30 },
@@ -420,16 +427,18 @@ export const badgerScores: Record<string, BadgerScore> = {
   },
   "provestor": {
     bankFeeds: "none",
-    marks: { filing: 4, records: 3, value: 2, fit: 5, support: 5, transparency: 2 },
+    checked: { label: "26 December 2026", short: "Dec 2026" },
+    marks: { filing: 5, records: 3, value: 3, fit: 5, support: 5, transparency: 3 },
     reasons: {
-      filing: "Its accountants prepare and file your property tax return for you.",
+      filing: "HMRC lists it for quarterly updates and the tax return.",
       records: "Spreadsheet bridging.",
-      value: "Price not published as one figure.",
+      value: "£99 a year including VAT on the DIY plan (about £6.88 a month before VAT).",
       fit: "Built for landlords, by property tax accountants.",
       support: "Live chat, phone and email.",
-      transparency: "Publishes support only; price, export and cancel terms not found.",
+      transparency: "Publishes prices with and without VAT, and support; export and cancel terms not found.",
     },
     sources: [
+      { label: "Provestor MTD plans and prices (checked 26 December 2026)", url: "https://www.provestor.co.uk/tour/mtd" },
       { label: "Provestor home page (checked 30 November 2026)", url: "https://www.provestor.co.uk/" },
       { label: "Provestor contact (checked 30 November 2026)", url: "https://www.provestor.co.uk/about/contact" },
     ],

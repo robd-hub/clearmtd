@@ -352,23 +352,38 @@ export const providers: Provider[] = [
     foreignProperty: false,
     priceLabel: "£10 + VAT/month (Sole Trader Plus)",
     priceDetail:
-      "Sole Trader Plus is £10 a month excluding VAT. A November 2026 comparison also listed about £9 a month on annual billing — confirm that on Intuit, because the UK pricing page often loads prices in the browser and discounts heavily for new customers. The “90% off for six months” offer is introductory, not the ongoing price. VAT-registered businesses need a higher plan (Simple Start has been listed around £16–£18 + VAT). 30-day trial. No free plan.",
+      "Sole Trader Plus is £10 a month or £108 a year, excluding VAT. New customers can get 90% off for six months on monthly billing, or 50% off the first year on annual billing. It is for people who are not VAT registered. VAT-registered businesses need Simple Start at £18 + VAT a month. 30-day trial. No free plan.",
     sortMonthlyExVat: 10,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-11",
+    lastVerified: "2026-12-26",
     bestFor:
       "Sole traders, and landlords with a single UK property business, who want MTD for Income Tax including the year-end return on a £10 + VAT plan.",
     watchOut:
-      "QuickBooks says you need a separate account for each business income source, so a landlord who also trades pays for two. Foreign property is not supported — Intuit’s help has pointed those landlords to Hammock. Not bridging software. Confirm the live price on Intuit before you buy.",
-    hmrc: "HMRC’s finder on 15 December 2026 listed QuickBooks for quarterly updates and the tax return, for sole traders and UK property. It was not listed for foreign property.",
+      "QuickBooks says you need a separate account for each business income source, so a landlord who also trades pays for two. Foreign property is not supported, and Intuit’s help points those landlords to Hammock. Not bridging software.",
+    hmrc: "HMRC’s finder on 26 December 2026 listed QuickBooks for quarterly updates and the tax return, for sole traders and UK property. It was not listed for foreign property.",
     established: {
       year: 1983,
       detail:
         "Intuit, which makes QuickBooks, says it started in 1983. Checked on 7 December 2026.",
     },
     sources: [
-      { label: "QuickBooks UK", url: "https://quickbooks.intuit.com/uk/" },
+      {
+        label: "QuickBooks MTD software and prices (checked 26 December 2026)",
+        url: "https://quickbooks.intuit.com/uk/making-tax-digital/software/",
+      },
+      {
+        label: "QuickBooks sole trader plans (checked 26 December 2026)",
+        url: "https://quickbooks.intuit.com/uk/pricing/sole-trader/",
+      },
+      {
+        label: "QuickBooks help: set up MTD for Income Tax (checked 26 December 2026)",
+        url: "https://quickbooks.intuit.com/learn-support/en-uk/help-article/sole-proprietorship/set-making-tax-digital-income-tax-quickbooks/L4x3723oJ_GB_en_GB",
+      },
+      {
+        label: "HMRC software finder: QuickBooks (checked 26 December 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3204",
+      },
       {
         label: "Intuit: origins (checked 7 December 2026)",
         url: "https://www.intuit.com/company/origins/",
@@ -475,25 +490,40 @@ export const providers: Provider[] = [
     freeViaBank: false,
     bankOffer: null,
     foreignProperty: false,
-    priceLabel: "Check provider site",
+    priceLabel: "£99/year inc. VAT (DIY plan)",
     priceDetail:
-      "Pricing varies. Provestor sells the same software at three service levels — DIY, Assisted (an accountant checks the quarterly updates and prepares the return) and Done For You. A catalogue reconciled on 26 October 2026 listed about £99 a year including VAT for the lowest tier. That is a dated third-party figure, not a price we are prepared to treat as current. Check provestor.co.uk.",
-    sortMonthlyExVat: null,
-    under15: false,
-    priceVerified: "check",
-    lastVerified: "2026-11",
+      "Provestor sells the same software at three service levels, all priced here including VAT. DIY is £99 a year (£69 in the first year). Assisted is £249 a year (£199 in the first year): an accountant checks each quarterly update, then prepares and sends the tax return. Done For You is £499 a year (£399 in the first year), for up to 10 properties. DIY without VAT is £82.50 a year, about £6.88 a month.",
+    sortMonthlyExVat: 6.88,
+    under15: true,
+    priceVerified: "provider",
+    lastVerified: "2026-12-26",
     bestFor:
       "UK landlords who want quarterly updates and the tax return, with the option of an accountant checking the figures rather than a pure DIY app.",
     watchOut:
-      "Not listed for sole-trader income. Provestor says it supports UK property only and the cash basis only, so trading income and foreign lets need another product. Do not budget using the old £99 catalogue line without opening the current pricing page.",
-    hmrc: "On 15 December 2026 HMRC’s finder listed Provestor for Landlords for quarterly updates and the tax return, for UK property, as record-keeping and bridging software.",
+      "Not listed for sole-trader income. Provestor says it supports UK property only and the cash basis only, so trading income and foreign lets need another product. The first-year prices are a discount, so budget for the full price from year two.",
+    hmrc: "On 26 December 2026 HMRC’s finder listed Provestor for Landlords for quarterly updates and the tax return, for UK property, as record-keeping and bridging software.",
     established: {
       year: 2016,
       detail:
         "Companies House shows Provestor Accounts Ltd (company 10510713), the company behind it, was incorporated on 5 December 2016. Checked on 7 December 2026.",
     },
     sources: [
-      { label: "Provestor", url: "https://www.provestor.co.uk/" },
+      {
+        label: "Provestor MTD plans and prices (checked 26 December 2026)",
+        url: "https://www.provestor.co.uk/tour/mtd",
+      },
+      {
+        label: "Provestor help: self-employment and foreign property (checked 26 December 2026)",
+        url: "https://www.provestor.co.uk/help/mtd/advanced-topics/other-business-types",
+      },
+      {
+        label: "Provestor help: cash basis (checked 26 December 2026)",
+        url: "https://www.provestor.co.uk/help/mtd/key-concepts-rules/cash-basis-accounting",
+      },
+      {
+        label: "HMRC software finder: Provestor (checked 26 December 2026)",
+        url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3294",
+      },
       {
         label: "Companies House: Provestor Accounts Ltd (incorporated 5 December 2016, checked 7 December 2026)",
         url: "https://find-and-update.company-information.service.gov.uk/company/10510713",
@@ -1062,16 +1092,16 @@ export const providers: Provider[] = [
     foreignProperty: false,
     priceLabel: "£0 on the Basic plan",
     priceDetail:
-      "GetGround says its MTD tools are free on the Basic plan.",
+      "GetGround says its MTD tools are free on the Basic plan, with no credit card needed.",
     sortMonthlyExVat: 0,
     under15: true,
     priceVerified: "provider",
-    lastVerified: "2026-11-29",
+    lastVerified: "2026-12-26",
     bestFor:
       "UK landlords who want free quarterly updates and will file the tax return with another product.",
     watchOut:
-      "On 15 December 2026 HMRC’s finder listed GetGround for quarterly updates only, and GetGround’s own page says you still file the year-end return yourself. Not listed for sole-trader income or foreign property.",
-    hmrc: "HMRC finder, 15 December 2026: GetGround, free version, digital records and bridging, quarterly updates, UK property only. The tax return was not listed.",
+      "On 26 December 2026 HMRC’s finder listed GetGround for quarterly updates only, and GetGround’s own page says you still file the year-end return yourself. Not listed for sole-trader income or foreign property.",
+    hmrc: "HMRC finder, 26 December 2026: GetGround, free version, digital records and bridging, quarterly updates, UK property only. The tax return was not listed.",
     established: {
       year: 2018,
       detail:
@@ -1079,11 +1109,11 @@ export const providers: Provider[] = [
     },
     sources: [
       {
-        label: "GetGround MTD (checked 29 November 2026)",
+        label: "GetGround MTD (checked 26 December 2026)",
         url: "https://www.getground.co.uk/features/making-tax-digital-landlords",
       },
       {
-        label: "HMRC software finder: GetGround (checked 15 December 2026)",
+        label: "HMRC software finder: GetGround (checked 26 December 2026)",
         url: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3234",
       },
       {

@@ -50,7 +50,10 @@ export function ScrollTable({
   const showHint = state?.overflow ?? false;
 
   return (
-    <div className={className}>
+    // min-w-0 lets the table scroll inside its own box when this sits in a grid or
+    // flex row. "relative" on the scroller keeps screen-reader-only text in the
+    // table from widening the page.
+    <div className={cn("min-w-0", className)}>
       {showHint ? (
         <p className="mb-2 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
           {label}
@@ -58,7 +61,7 @@ export function ScrollTable({
         </p>
       ) : null}
       <div className="relative">
-        <div ref={ref} className={cn("overflow-x-auto rounded-xl border border-border", surface === "card" && "bg-card")}>
+        <div ref={ref} className={cn("relative overflow-x-auto rounded-xl border border-border", surface === "card" && "bg-card")}>
           {children}
         </div>
         <div

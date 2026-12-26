@@ -37,10 +37,16 @@ function yearEndShort(provider: Provider) {
   return "Year-end filing not confirmed";
 }
 
+/** Search results cut descriptions off at about this many characters. */
+const maxDescription = 160;
+
 export function profileMeta(provider: Provider) {
+  const start = `${provider.name} for MTD: ${provider.priceLabel}. ${yearEndShort(provider)}.`;
+  const end = `Checked ${lastVerifiedLabel(provider)}.`;
+  const full = `${start} For ${audiencePhrase(provider)}. ${end}`;
   return {
     title: `${provider.name} for MTD: Price and HMRC Status`,
-    description: `${provider.name} for MTD: ${provider.priceLabel}. ${yearEndShort(provider)}. For ${audiencePhrase(provider)}. Checked ${lastVerifiedLabel(provider)}.`,
+    description: full.length <= maxDescription ? full : `${start} ${end}`,
   };
 }
 

@@ -11,7 +11,7 @@
  * "checked" means we went through the website, pricing and help pages but did
  * not get inside the app. Affiliate links never change a mark.
  */
-import { badgerTotal, getBadgerScore, scoreCheckedShort } from "@/data/badger-scores";
+import { badgerTotal, getBadgerScore, scoreChecked } from "@/data/badger-scores";
 
 export type TestedCriterion =
   | "filing"
@@ -736,7 +736,7 @@ export function scoreFor(id: string, audience: TestAudience): { total: number; h
     return { total: testedTotal(result), how: `${testKindLabel[test.kind]}, ${test.short}` };
   }
   const desk = getBadgerScore(id);
-  return desk ? { total: badgerTotal(desk), how: `Desk score, ${scoreCheckedShort}` } : null;
+  return desk ? { total: badgerTotal(desk), how: `Desk score, ${scoreChecked(desk).short}` } : null;
 }
 
 export type ScoreView = "all" | "sole" | "landlord" | "both";

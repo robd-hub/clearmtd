@@ -79,7 +79,7 @@ export default function HowWeTestPage() {
         <section>
           <h2 className="font-heading text-3xl tracking-tight">What is not checked</h2>
           <p className="mt-3">
-            We do not connect to HMRC to test a tool or link bank accounts, so filing coverage always comes from HMRC’s listing and the provider’s own pages. The one tool we have connected is Hammock, which we have used for real for five months and filed quarterly through. We have not filed a year-end return with any tool. HMRC’s finder lists well over 170 products. This shortlist is for sole traders and landlords choosing a tool, not a dump of every name on the finder. If a price was only a third-party catalogue line and the provider sells several service levels, the card says Check provider site. Provestor is in that category.
+            We do not connect to HMRC to test a tool or link bank accounts, so filing coverage always comes from HMRC’s listing and the provider’s own pages. The one tool we have connected is Hammock, which we have used for real for five months and filed quarterly through. We have not filed a year-end return with any tool. HMRC’s finder lists well over 170 products. This shortlist is for sole traders and landlords choosing a tool, not a dump of every name on the finder. If a price was only a third-party catalogue line and the provider sells several service levels, the card says Check provider site. VitalTax is in that category.
           </p>
         </section>
         <section id="badger-score" className="scroll-mt-6">

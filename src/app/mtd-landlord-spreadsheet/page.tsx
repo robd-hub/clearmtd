@@ -15,7 +15,7 @@ import { longDate } from "@/lib/calendar";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
 
 const path = landlordSpreadsheetPath;
-const title = "Free MTD Landlord Spreadsheet: Income, Expenses and SA105";
+const title = "Free MTD Landlord Spreadsheet with SA105 Boxes";
 const description =
   "Free landlord income and expenses spreadsheet for Making Tax Digital. HMRC’s property categories, totals by property, quarterly updates and SA105 boxes.";
 

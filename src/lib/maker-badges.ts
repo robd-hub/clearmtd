@@ -7,7 +7,7 @@
  * badge changes as soon as we rescore a tool.
  */
 import { siteConfig } from "@/config/site";
-import { badgerTotal, getBadgerScore, scoreCheckedLabel } from "@/data/badger-scores";
+import { badgerTotal, getBadgerScore, scoreChecked } from "@/data/badger-scores";
 import { audienceWord, getBadgerTest, testedScores, testKindLabel } from "@/data/badger-tests";
 import { providers } from "@/data/providers";
 
@@ -71,7 +71,7 @@ export function getMakerBadge(id: string): MakerBadge | null {
     const desk = getBadgerScore(id);
     if (!desk) return null;
     kindLabel = deskLabel;
-    date = scoreCheckedLabel;
+    date = scoreChecked(desk).label;
     lines = [{ total: badgerTotal(desk) }];
   }
 
