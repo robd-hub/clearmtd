@@ -7,6 +7,7 @@ import { FaqList } from "@/components/faq-list";
 import { FreeDownloads } from "@/components/free-downloads";
 import { JsonLd } from "@/components/json-ld";
 import { MtdCountdown } from "@/components/mtd-countdown";
+import { PhoneFold } from "@/components/phone-fold";
 import { ProviderExplorer } from "@/components/provider-explorer";
 import { SiteVideo } from "@/components/site-video";
 import { VerifiedStamp } from "@/components/verified-stamp";
@@ -82,12 +83,13 @@ export default function HomePage() {
         <ProviderExplorer
           title="The shortlist"
           intro={`${providers.length} HMRC-recognised products that sole traders and landlords actually choose between. HMRC’s full finder lists more than 170. Every one here is priced.`}
+          foldOnPhone
         />
       </div>
 
       <section className="mt-16">
         <h2 className="font-heading text-3xl tracking-tight text-foreground sm:text-4xl">Start with your situation</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <PhoneFold limit={4} noun="situations" className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[...audiencePages, ...segmentPages].map((page) => (
             <Link
               key={page.path}
@@ -98,13 +100,13 @@ export default function HomePage() {
               <span className="mt-2 block font-heading text-xl leading-snug tracking-tight text-foreground group-hover:text-primary">{page.h1}</span>
             </Link>
           ))}
-        </div>
+        </PhoneFold>
       </section>
 
       <section className="mt-16 grid gap-10 lg:grid-cols-2">
         <div>
           <h2 className="font-heading text-3xl tracking-tight sm:text-4xl">Head to head</h2>
-          <ul className="mt-4 divide-y divide-border border-y border-border">
+          <PhoneFold as="ul" limit={6} noun="comparisons" className="mt-4 divide-y divide-border border-y border-border">
             {comparisonPages.map((page) => (
               <li key={page.slug}>
                 <Link href={`/compare/${page.slug}`} className="flex items-center justify-between gap-3 py-3 text-base font-medium text-foreground hover:text-primary">
@@ -113,11 +115,11 @@ export default function HomePage() {
                 </Link>
               </li>
             ))}
-          </ul>
+          </PhoneFold>
         </div>
         <div>
           <h2 className="font-heading text-3xl tracking-tight sm:text-4xl">Guides</h2>
-          <ul className="mt-4 divide-y divide-border border-y border-border">
+          <PhoneFold as="ul" limit={6} noun="guides" className="mt-4 divide-y divide-border border-y border-border">
             {guidePages.map((page) => (
               <li key={page.path}>
                 <Link href={page.path} className="flex items-center justify-between gap-3 py-3 text-base font-medium text-foreground hover:text-primary">
@@ -126,7 +128,7 @@ export default function HomePage() {
                 </Link>
               </li>
             ))}
-          </ul>
+          </PhoneFold>
         </div>
       </section>
 
