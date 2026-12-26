@@ -3,6 +3,7 @@
 import { ChevronDown, SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { PhoneFold } from "@/components/phone-fold";
 import { ProviderCard } from "@/components/provider-card";
 import { Button } from "@/components/ui/button";
 import {
@@ -183,11 +184,14 @@ export function ProviderExplorer({
   onlyIds,
   title = "Recognised software",
   intro,
+  foldOnPhone = false,
 }: {
   preset?: Partial<Filters>;
   onlyIds?: string[];
   title?: string;
   intro?: string;
+  /** Show the first six cards on phones, with a button for the rest. */
+  foldOnPhone?: boolean;
 }) {
   const initial = useMemo<Filters>(() => ({ ...defaultFilters, ...preset }), [preset]);
   const [filters, setFilters] = useState<Filters>(initial);
@@ -197,6 +201,8 @@ export function ProviderExplorer({
   );
   const universe = onlyIds ? onlyIds.length : providers.length;
   const trade = activeTrade(filters.features);
+  const grid = "grid gap-5 lg:grid-cols-2";
+  const cards = results.map((provider) => <ProviderCard key={provider.id} provider={provider} />);
 
   return (
     <section id="software" className="scroll-mt-6">
@@ -311,10 +317,14 @@ export function ProviderExplorer({
           </Button>
         </div>
       ) : (
-        <div className="mt-5 grid gap-5 lg:grid-cols-2">
-          {results.map((provider) => (
-            <ProviderCard key={provider.id} provider={provider} />
-          ))}
+        <div className="mt-5">
+          {foldOnPhone ? (
+            <PhoneFold limit={6} noun="tools" className={grid}>
+              {cards}
+            </PhoneFold>
+          ) : (
+            <div className={grid}>{cards}</div>
+          )}
         </div>
       )}
     </section>
