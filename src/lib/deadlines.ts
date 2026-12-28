@@ -21,7 +21,7 @@ export const personTypes: { id: PersonType; label: string }[] = [
 
 /**
  * Standard update periods as GOV.UK lists them on "Send quarterly updates"
- * (checked 26 December 2026). Each update covers from 6 April to the end of
+ * (checked 28 December 2026). Each update covers from 6 April to the end of
  * the period.
  */
 export const quarterlyDeadlines = [
@@ -113,7 +113,7 @@ export function countdownFor(band: IncomeBand, today: string): Countdown | null 
 /**
  * MTD for Income Tax start dates and the qualifying income they apply to, as
  * GOV.UK lists them on "Find out if and when you need to use Making Tax
- * Digital for Income Tax" (checked 26 December 2026). Add a row here when HMRC
+ * Digital for Income Tax" (checked 28 December 2026). Add a row here when HMRC
  * announces the next stage; the home page countdown moves on by itself.
  */
 export const mtdStartDates: { date: string; threshold: string }[] = [
@@ -129,7 +129,7 @@ export const mtdStartDates: { date: string; threshold: string }[] = [
  * checked on `calendarChecked`. Add a year here to extend the calendar.
  */
 export const calendarTaxYears = [2026, 2027, 2028];
-export const calendarChecked = "2026-12-26";
+export const calendarChecked = "2026-12-28";
 export const calendarSources = [
   {
     label: "GOV.UK: Send quarterly updates (updated 18 November 2026)",

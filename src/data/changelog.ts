@@ -15,6 +15,24 @@ export type ChangeEntry = {
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2026-12-28",
+    kind: "Provider data",
+    text: "Read HMRC’s software finder again: still 201 products, with no change to any listing. We rechecked prices for all 26 tools on our shortlist and none had moved.",
+    href: "/hmrc-recognised-mtd-software",
+  },
+  {
+    date: "2026-12-28",
+    kind: "Provider data",
+    text: "Two bank offers added. Existing Revolut Pro customers can get one year of Coconut free; we used to say only new Revolut customers qualified. Lloyds offers two years with no account fee, instead of one, if you apply by 31 January 2027 and meet its conditions.",
+    href: "/free-mtd-software-via-uk-banks",
+  },
+  {
+    date: "2026-12-28",
+    kind: "Rules and dates",
+    text: "Rechecked start dates, thresholds, quarterly deadlines, exemptions, penalties and the England landlord register dates on GOV.UK: no changes.",
+    href: "/deadline-checker",
+  },
+  {
     date: "2026-12-26",
     kind: "Provider data",
     text: "HMRC’s software finder now lists Landlord Studio for the year-end tax return as well as quarterly updates. It was quarterly only on 15 December 2026. We updated its profile, our three comparisons and the landlord pages. We also took five short comparison videos off the site until they are re-made, because they give old listings, prices or scores.",

@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
+import { siteConfig } from "@/config/site";
 
 export const alt = "MTDbadger — independent UK MTD software finder";
 export const size = { width: 1200, height: 630 };
@@ -40,7 +41,7 @@ export default async function OgImage() {
           Independent UK guide to MTD software
         </div>
         <div style={{ display: "flex", fontSize: 28, color: "#0e4f46" }}>
-          HMRC status and pricing verified Dec 2026
+          {`HMRC status and pricing verified ${siteConfig.verifiedMonth}`}
         </div>
       </div>
     ),

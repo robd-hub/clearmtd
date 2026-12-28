@@ -6,19 +6,33 @@
  * Leave a provider out of that map to send people to its own website.
  */
 
+/**
+ * The day HMRC's software finder and every provider's prices were last read
+ * in full (YYYY-MM-DD). The "verified" stamp, the footer, the share image and
+ * the fallback page date all follow it. Only move it after a real recheck.
+ */
+const lastReviewed = "2026-12-28";
+
+/** "2026-12-28" to "Dec 2026" or "December 2026". */
+function monthOf(date: string, month: "short" | "long") {
+  return new Intl.DateTimeFormat("en-GB", { month, year: "numeric", timeZone: "UTC" }).format(
+    new Date(`${date}T00:00:00Z`),
+  );
+}
+
+const verifiedMonth = monthOf(lastReviewed, "short");
+
 export const siteConfig = {
   name: "MTDbadger",
   url: "https://mtdbadger.co.uk",
   description:
     "Check your Making Tax Digital start date, then compare HMRC-recognised MTD software for sole traders and landlords: price, year-end filing, bank deals.",
   locale: "en_GB",
-  verifiedLabel: "HMRC status & pricing verified Dec 2026, tools tested and features checked Dec 2026",
-  /**
-   * Date the site's content was last reviewed (YYYY-MM-DD). Update it with
-   * verifiedLabel. Pages have their own dates in `src/data/page-dates.ts`;
-   * this is only the fallback for a page missing from that file.
-   */
-  lastReviewed: "2026-12-26",
+  verifiedMonth,
+  verifiedMonthLong: monthOf(lastReviewed, "long"),
+  verifiedLabel: `HMRC status & pricing verified ${verifiedMonth}, tools tested and features checked Dec 2026`,
+  /** Pages have their own dates in `src/data/page-dates.ts`; this is the fallback. */
+  lastReviewed,
   disclosure:
     "MTDbadger is an independent UK guide. We are not HMRC and we are not GOV.UK. Some buttons to providers are affiliate links. If you visit a provider through one, we may earn a commission, at no extra cost to you. Tools with no affiliate link — including Hammock and FreeAgent — are ordered with the same rules as every other tool: year-end filing first, then a lower ongoing price.",
   /**

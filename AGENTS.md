@@ -51,7 +51,7 @@ Keep content in these data files rather than hard-coding it in components.
 - **Layout:** keep the centred layout (`mx-auto max-w-6xl` with side padding). Nothing sticks to the top of the page: no sticky or fixed headers or bars at the top.
 - **No invented facts.** Never make up prices, plan limits, HMRC status or other claims. If a figure cannot be checked on the provider's own site, show "Check provider site" or "Pricing varies" and set `sortMonthlyExVat` to `null`.
 - **Cite the provider.** Every provider fact needs a `sources` entry pointing to the provider's own page (or HMRC/GOV.UK for HMRC status), not a third-party site.
-- **Update the verified date.** When provider data changes, update the check date in the provider's text and sources, and `verifiedLabel` in `src/config/site.ts`.
+- **Update the verified date.** When provider data changes, update the check date in the provider's text and sources, and, after a full recheck, `lastReviewed` in `src/config/site.ts` (the "verified" stamp, footer and share image follow it).
 - **Update page dates.** After changing what a page says, run `npm run page-dates` before you commit, so its "Updated" date, structured data and sitemap entry move. Do not run it just to make pages look fresh, and add a new page to the script if it is not covered.
 - **Honest rankings.** Affiliate URLs must never change sort order, badges or which providers appear. Affiliate links use `rel="sponsored"`. The owner decided (Dec 2026) not to label buttons; the footer, About, How we test and Terms carry the affiliate disclosure.
 - **Never fabricate contact or legal details** (names, emails, addresses, ICO numbers). Leave a value empty and ask the owner.
