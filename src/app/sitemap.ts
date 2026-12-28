@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
+import { depositPages, depositPath, depositsPath } from "@/data/deposit-guides";
 import { audiencePages, comparisonPages, guidePages, segmentPages } from "@/data/launch-pages";
 import { profilePath } from "@/data/provider-profiles";
 import { providers } from "@/data/providers";
@@ -34,6 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...providers.map((provider) => ({
       path: profilePath(provider),
       priority: 0.7,
+      changeFrequency: "monthly" as const,
+    })),
+    { path: depositsPath, priority: 0.6, changeFrequency: "monthly" },
+    ...depositPages.map((page) => ({
+      path: depositPath(page.slug),
+      priority: 0.6,
       changeFrequency: "monthly" as const,
     })),
     { path: "/mtd-threshold-calculator", priority: 0.8, changeFrequency: "monthly" },

@@ -15,6 +15,12 @@ export type ChangeEntry = {
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2026-12-28",
+    kind: "New page",
+    text: "New deposit guides for landlords: the rules in England, Wales, Scotland and Northern Ireland, a deadline calculator, 15 common questions and a page for each approved scheme. Every rule comes from the official government page, read on 28 December 2026. They have not yet been checked by a solicitor.",
+    href: "/deposits",
+  },
+  {
     date: "2026-12-26",
     kind: "Provider data",
     text: "HMRC’s software finder now lists Landlord Studio for the year-end tax return as well as quarterly updates. It was quarterly only on 15 December 2026. We updated its profile, our three comparisons and the landlord pages. We also took five short comparison videos off the site until they are re-made, because they give old listings, prices or scores.",

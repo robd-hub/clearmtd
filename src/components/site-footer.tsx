@@ -7,6 +7,7 @@ const columns = [
     links: [
       { href: "/making-tax-digital-for-sole-traders", label: "MTD for sole traders" },
       { href: "/making-tax-digital-for-landlords", label: "MTD for landlords" },
+      { href: "/deposits", label: "Deposit guides for landlords" },
       { href: "/deadline-checker", label: "Start-date checker" },
       { href: "/guides", label: "All guides" },
     ],
