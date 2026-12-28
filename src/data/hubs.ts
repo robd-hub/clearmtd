@@ -47,6 +47,12 @@ const rules = [
   page("/guides/mtd-exemptions"),
   page("/guides/mtd-penalties"),
   page("/guides/mtd-penalty-points-from-august-2027"),
+  page("/guides/self-assessment-january-2027-and-mtd"),
+  page("/guides/hmrc-mtd-letter"),
+  page("/guides/mtd-digital-records"),
+  page("/guides/mtd-with-an-accountant"),
+  page("/guides/mtd-business-bank-account"),
+  page("/guides/mtd-limited-companies-and-partnerships"),
 ];
 
 /** "What do I do now?" guides for people already using MTD. */
@@ -68,6 +74,9 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
           page("/guides/mtd-for-uber-and-taxi-drivers"),
           page("/guides/mtd-for-cis-subcontractors"),
           page("/guides/mtd-for-online-sellers"),
+          page("/guides/mtd-for-delivery-drivers"),
+          page("/guides/mtd-for-childminders"),
+          page("/guides/mtd-vat-registered-sole-traders"),
           page("/guides/mtd-if-you-are-also-employed"),
           page("/guides/mtd-two-businesses"),
           page("/guides/mtd-if-you-use-spreadsheets"),
@@ -98,6 +107,10 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
           compare("monzo-vs-starling"),
           compare("freeagent-vs-sage"),
           compare("sage-vs-pandle"),
+          compare("quickbooks-vs-coconut"),
+          compare("pandle-vs-xero"),
+          compare("123-sheets-vs-vitaltax"),
+          compare("flonancial-vs-my-tax-digital"),
         ],
       },
       {
@@ -112,6 +125,7 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
       {
         heading: "Your lets",
         links: [
+          page("/guides/mtd-letting-agent-landlords"),
           page("/guides/mtd-for-airbnb-hosts"),
           page("/guides/mtd-for-holiday-lets"),
           page("/guides/mtd-for-foreign-property-landlords"),
@@ -144,7 +158,10 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
           compare("landlord-vision-vs-landlord-studio"),
           compare("hammock-vs-landlord-vision"),
           compare("patma-vs-getground"),
+          compare("hammock-vs-provestor"),
+          compare("hammock-vs-freeagent"),
           compare("clear-books-vs-sage"),
+          compare("flonancial-vs-my-tax-digital"),
         ],
       },
       {
