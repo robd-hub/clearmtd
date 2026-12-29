@@ -89,6 +89,8 @@ export const siteConfig = {
     "landlord-vision": "https://www.landlordvision.co.uk?fpr=robert-9d4e85",
     /** PaTMa affiliate programme, approved December 2026. */
     patma: "https://www.patma.co.uk/mtdbadger",
+    /** Coconut affiliate link, sent by the owner December 2026. */
+    coconut: "https://www.getcoconut.com/?utm_source=MTDBadger&utm_medium=affiliate",
   } as Record<string, string>,
 };
 
