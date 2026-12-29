@@ -252,6 +252,46 @@ const rentARoom = "https://www.gov.uk/rent-room-in-your-home/the-rent-a-room-sch
 const fhlPaper =
   "https://www.gov.uk/government/publications/furnished-holiday-lettings-tax-regime-abolition/abolition-of-the-furnished-holiday-lettings-tax-regime";
 
+/** Long-tail guides for the January 2027 peak. Checked on GOV.UK on 28 December 2026. */
+const longTailChecked = "Checked on GOV.UK on 28 December 2026.";
+const januaryGovUk = {
+  deadlines: "https://www.gov.uk/self-assessment-tax-returns/deadlines",
+  penalties: "https://www.gov.uk/self-assessment-tax-returns/penalties",
+  letters: "https://www.gov.uk/guidance/check-if-a-letter-youve-received-from-hmrc-is-genuine",
+  eligible: "https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax",
+  signedUp:
+    "https://www.gov.uk/guidance/check-what-to-do-if-hmrc-has-signed-you-up-for-making-tax-digital-for-income-tax",
+  exempt:
+    "https://www.gov.uk/guidance/find-out-if-you-can-get-an-exemption-from-making-tax-digital-for-income-tax",
+  agents: "https://www.gov.uk/guidance/choose-agents-for-making-tax-digital-for-income-tax",
+  selfEmployedRecords: "https://www.gov.uk/self-employed-records/what-records-to-keep",
+  chooseSoftware: "https://www.gov.uk/guidance/choose-the-right-software-for-making-tax-digital-for-income-tax",
+};
+const childminderPage =
+  "https://www.gov.uk/guidance/claiming-expenses-and-keeping-records-if-youre-a-childminder";
+const childminderCampaign = "https://www.corampacey.org.uk/coram-pacey-responds-to-budget-2026/";
+
+/** Tools whose own pages say they handle VAT as well, checked 28 December 2026. */
+const vatToolIds = ["xero", "quickbooks", "my-tax-digital", "vitaltax", "123-sheets"];
+
+const thresholdCalculatorLink: RelatedLink = {
+  href: "/mtd-threshold-calculator",
+  title: "MTD threshold calculator",
+  description: "Takings plus rent, before expenses, with your start date.",
+};
+
+const hmrcLetterLink: RelatedLink = {
+  href: "/guides/hmrc-mtd-letter",
+  title: "Had an HMRC letter?",
+  description: "Check it is real, and what to do next.",
+};
+
+const digitalRecordsLink: RelatedLink = {
+  href: "/guides/mtd-digital-records",
+  title: "Digital records",
+  description: "What each record needs, and what you can leave out.",
+};
+
 /** Every tool with a free route, for /free-mtd-software. */
 const freeToolIds = providers
   .filter(
@@ -2717,6 +2757,382 @@ export const comparisonPages: ComparisonPage[] = [
         href: "/best-mtd-software-for-small-landlords",
         title: "Landlords with 1 to 3 properties",
         description: "Free and cheap plans sized for a small portfolio.",
+      },
+    ],
+  },
+  {
+    slug: "123-sheets-vs-vitaltax",
+    title: "123 Sheets vs VitalTax: MTD Bridging Compared",
+    description:
+      "123 Sheets vs VitalTax for MTD: £19.75 + VAT in the first year or £30 + VAT a year. Which works with Google Sheets, and which has a clear price.",
+    h1: "123 Sheets vs VitalTax",
+    verdict:
+      "VitalTax is the better choice if you use Excel, because its £30 + VAT yearly price is published in full. 123 Sheets is the better choice for Google Sheets or Numbers, at £19.75 + VAT for the first year.",
+    lede:
+      "Both let you keep your own spreadsheet and send it to HMRC. HMRC’s finder on 26 December 2026 listed both for quarterly updates and the tax return, for sole traders, UK property and foreign property. One licence covers all of one person’s trades and lets on either tool.",
+    paragraphs: [
+      "123 Sheets costs £19.75 + VAT a year for one taxpayer, and its page says that includes a 50% discount for the first year. It does not show the price after that, so ask before you buy. You add its free worksheet to your spreadsheet, then upload the file to its website. It gives instructions for Excel, Google Sheets, Numbers, LibreOffice and OpenOffice. Its own bookkeeping spreadsheet is £40 + VAT extra.",
+      "VitalTax costs £30 + VAT a year for one taxpayer or £54 + VAT for two, and your first submission is free. It is an add-in that works inside Excel on Windows, Mac, the web, iOS and Android. You pick the cells in your own workbook, with no set template. It does not work in Google Sheets.",
+      "Neither keeps your books or connects to your bank. Both also handle VAT. We checked both sites on 28 December 2026. We have not tested either one hands-on.",
+    ],
+    pick: [
+      {
+        name: "Choose 123 Sheets",
+        text: "You use Google Sheets, Numbers or LibreOffice, or you want the lowest first-year price and will ask what year two costs.",
+      },
+      {
+        name: "Choose VitalTax",
+        text: "You use Excel, want to send from inside your own workbook, or need one licence for two people, such as a couple with a joint let.",
+      },
+    ],
+    ids: ["123-sheets", "vitaltax"],
+    faqs: [
+      {
+        question: "Which works with Google Sheets?",
+        answer:
+          "123 Sheets. It gives instructions for Google Sheets, Numbers, LibreOffice and OpenOffice as well as Excel. VitalTax is an Excel add-in.",
+      },
+      {
+        question: "Which is cheaper?",
+        answer:
+          "123 Sheets in the first year, at £19.75 + VAT against £30 + VAT. Its first-year price includes a 50% discount and it does not publish the price after that.",
+      },
+      {
+        question: "Do both file the tax return?",
+        answer:
+          "Yes. HMRC’s finder on 26 December 2026 listed both for quarterly updates and the tax return.",
+      },
+      {
+        question: "Is there a free alternative?",
+        answer:
+          "Yes. flonancial and My Tax Digital both send figures from a spreadsheet for £0. Check their limits first.",
+      },
+    ],
+    related: [
+      {
+        href: "/compare/flonancial-vs-my-tax-digital",
+        title: "flonancial vs My Tax Digital",
+        description: "Two free ways to send a spreadsheet.",
+      },
+      {
+        href: "/mtd-bridging-software-for-spreadsheets",
+        title: "All bridging software",
+        description: "Every tool on the shortlist that links a spreadsheet.",
+      },
+      {
+        href: "/guides/mtd-if-you-use-spreadsheets",
+        title: "Keeping your spreadsheet",
+        description: "What a digital link is, and which ones count.",
+      },
+    ],
+  },
+  {
+    slug: "flonancial-vs-my-tax-digital",
+    title: "flonancial vs My Tax Digital: Free MTD Software",
+    description:
+      "flonancial vs My Tax Digital: both are £0 and file the quarterly updates and tax return. Compare limits, foreign property, capital gains and records.",
+    h1: "flonancial vs My Tax Digital",
+    verdict:
+      "Both are free and both file the tax return. My Tax Digital does more: it keeps records, covers property abroad and handles VAT. flonancial is simpler if you only want to send totals from your own spreadsheet.",
+    lede:
+      "Neither has a paid plan for individuals or asks for a bank connection. HMRC’s finder on 26 December 2026 listed both for quarterly updates and the tax return, for sole traders and UK property. My Tax Digital was also listed for foreign property.",
+    paragraphs: [
+      "flonancial is bridging software only. You upload your spreadsheet, pick the cells with your totals and send them. It is for businesses taking under £90,000 a year. Its site says it does not yet cover capital gains, foreign property or pay as a company director on the tax return, so you would need other software for that year’s return. It does cover common extras such as PAYE jobs, pensions, interest and dividends.",
+      "When we tested flonancial on 3 December 2026, its uploader only read its own template. On 28 December 2026 its site said you can use your own layout and click the cells you want. We have not retested that, so try its demo with your own file first. The demo does not need an account.",
+      "My Tax Digital works two ways. You can type in or import your transactions and let it keep the records, or send totals from a spreadsheet. It has no bank feeds, and support is by email only. We tested it as a landlord on 16 December 2026: setup took about eight clicks, but there is no property list, so it gets clunky with several lets.",
+    ],
+    pick: [
+      {
+        name: "Choose flonancial",
+        text: "You already keep a spreadsheet, your tax is simple, each business takes under £90,000, and you want the fewest steps.",
+      },
+      {
+        name: "Choose My Tax Digital",
+        text: "You want somewhere to keep your records, have a property abroad, or are VAT registered and want one free tool for both.",
+      },
+    ],
+    ids: ["flonancial", "my-tax-digital"],
+    faqs: [
+      {
+        question: "Are flonancial and My Tax Digital really free?",
+        answer:
+          "Yes, for individuals. My Tax Digital says it is completely free with no paid plan. flonancial says the updates and tax return will always be free, and that its only paid plans are for accountants.",
+      },
+      {
+        question: "Which one covers foreign property?",
+        answer:
+          "My Tax Digital. flonancial’s site says foreign property income is not included yet.",
+      },
+      {
+        question: "Can I use either one if I sold a property this year?",
+        answer:
+          "Not flonancial for that year’s tax return, because its site says capital gains are not included yet. HMRC’s finder listed capital gains as ready in My Tax Digital on 28 December 2026.",
+      },
+      {
+        question: "Do either of them connect to my bank?",
+        answer:
+          "No. flonancial reads a spreadsheet. My Tax Digital lets you type entries in or import a file from your bank.",
+      },
+    ],
+    related: [
+      {
+        href: "/free-mtd-software",
+        title: "Free MTD software",
+        description: "Every £0 plan on the shortlist, and what each one leaves out.",
+      },
+      {
+        href: "/guides/free-mtd-software-no-credit-card",
+        title: "Free with no card",
+        description: "What we were asked for when we signed up.",
+      },
+      {
+        href: "/compare/123-sheets-vs-vitaltax",
+        title: "123 Sheets vs VitalTax",
+        description: "Two low-cost paid ways to send a spreadsheet.",
+      },
+    ],
+  },
+  {
+    slug: "quickbooks-vs-coconut",
+    title: "QuickBooks vs Coconut for MTD: Sole Traders",
+    description:
+      "QuickBooks vs Coconut for MTD: with VAT added, a year costs almost the same. Compare foreign property, several income sources, trials and other income.",
+    h1: "QuickBooks vs Coconut",
+    verdict:
+      "They cost almost the same over a year once VAT is added. QuickBooks is the better choice for a sole trader with one business. Coconut is the better choice if you have a trade and a rental, or property abroad.",
+    lede:
+      "QuickBooks Sole Trader Plus is £108 + VAT a year, which is £129.60. Coconut MTD Filing is £129.99 a year, and its pricing page says that includes VAT. HMRC lists both for quarterly updates and the tax return, for sole traders and UK property.",
+    paragraphs: [
+      "QuickBooks Sole Trader Plus is £10 + VAT a month or £108 + VAT a year. New customers can get 90% off for six months, or half price for the first year. It is for people who are not VAT registered. QuickBooks says you need a separate account for each business income source, so a sole trader with a rental pays twice. It was not listed for foreign property.",
+      "Coconut MTD Filing is £12.99 a month or £129.99 a year and covers several income sources. HMRC’s finder lists it for foreign property too. The catch is other income: on 28 December 2026 HMRC listed PAYE, interest, dividends and pensions on Coconut’s tax return as “In development”, and all four as “Ready now” for QuickBooks. That matters if you also have a job or savings. New customers can get two years free by opening a Zempler or Revolut Pro account through Coconut, with conditions.",
+      "Coconut also has a £49.99 a year plan for sending a spreadsheet, but the year-end submission is another £49.99. We tested Coconut hands-on on 22 December 2026 and had trouble uploading receipts, so try yours in its 14-day trial, which needs no card. We checked QuickBooks from its website and help pages, not inside the app.",
+    ],
+    pick: [
+      {
+        name: "Choose QuickBooks",
+        text: "You have one sole trader business, also have a job or savings to report, or want phone support and a big-name product.",
+      },
+      {
+        name: "Choose Coconut",
+        text: "You have a trade and a rental and want one subscription, have property abroad, or can use one of its two-year bank offers.",
+      },
+    ],
+    ids: ["quickbooks", "coconut"],
+    faqs: [
+      {
+        question: "Is QuickBooks or Coconut cheaper?",
+        answer:
+          "Over a full year at normal prices they are within 40p of each other: £129.60 with VAT for QuickBooks and £129.99 for Coconut. QuickBooks’ new customer discounts make its first year cheaper.",
+      },
+      {
+        question: "Which is better for a landlord who also has a trade?",
+        answer:
+          "Coconut covers both in one subscription. QuickBooks says you need a separate account for each business income source.",
+      },
+      {
+        question: "Can I try them before I pay?",
+        answer:
+          "Yes. QuickBooks has a 30-day trial and Coconut has a 14-day trial with no card. You cannot send anything to HMRC during Coconut’s trial.",
+      },
+    ],
+    related: [
+      {
+        href: "/compare/xero-vs-quickbooks-mtd",
+        title: "Xero vs QuickBooks",
+        description: "Xero is cheaper and covers several incomes.",
+      },
+      {
+        href: "/compare/freeagent-vs-coconut",
+        title: "FreeAgent vs Coconut",
+        description: "Which one your bank account decides.",
+      },
+      {
+        href: "/best-mtd-software-for-sole-traders",
+        title: "Best for sole traders",
+        description: "The full sole trader shortlist, with prices.",
+      },
+    ],
+  },
+  {
+    slug: "pandle-vs-xero",
+    title: "Pandle vs Xero for MTD: Free or £7 a Month?",
+    description:
+      "Pandle vs Xero for MTD: Pandle has a free plan that files the tax return, Xero Simple is £7 + VAT a month. See when Xero is worth paying for.",
+    h1: "Pandle vs Xero",
+    verdict:
+      "Pandle is the better choice for most simple sole traders and landlords, because its free plan files the quarterly updates and the tax return. Xero is worth £7 + VAT a month if you have property abroad.",
+    lede:
+      "HMRC’s finder on 26 December 2026 listed both for quarterly updates and the tax return, for sole traders and UK property. Pandle is £0, or £5 + VAT a month for Pro. Xero has no free plan and starts at £7 + VAT a month.",
+    paragraphs: [
+      "Pandle’s free plan has no time limit and needs no card. You can send invoices and import bank statements on it. Receipt uploads and the mileage tracker need Pro, at £5 + VAT a month. HMRC also lists Pandle as bridging software, so you can send a spreadsheet. It was not listed for foreign property.",
+      "Xero Simple is £7 + VAT a month, with one month free for new customers. It is for businesses that are not VAT registered. It includes 10 invoices a month, receipt capture and Construction Industry Scheme calculations. HMRC listed it for foreign property, and Xero says you can report several income sources in one subscription. If you are VAT registered you need Ignite, at £18 + VAT a month.",
+      "We tested Pandle on 3 December 2026. Sign-up was easy, but the MTD section is hard to find and needs your National Insurance number before it shows you anything. It has no property list, so landlords with several lets may prefer a landlord tool. We checked Xero from its website and help pages, not inside the app.",
+    ],
+    pick: [
+      {
+        name: "Choose Pandle",
+        text: "You want to pay nothing, your income is all in the UK, and you are happy with simple bookkeeping.",
+      },
+      {
+        name: "Choose Xero",
+        text: "You have property abroad, work under the Construction Industry Scheme, or your accountant already uses Xero.",
+      },
+    ],
+    ids: ["pandle", "xero"],
+    faqs: [
+      {
+        question: "Is Pandle really free for MTD?",
+        answer:
+          "Yes. HMRC lists Pandle’s free version for quarterly updates and the tax return. Pro is £5 + VAT a month and adds extras such as receipt uploads.",
+      },
+      {
+        question: "Does Xero have a free plan?",
+        answer:
+          "No. New customers can get one month free, then Xero Simple is £7 + VAT a month.",
+      },
+      {
+        question: "Which is better for landlords?",
+        answer:
+          "Pandle if you have one or two simple UK lets and want it free. Xero if any property is abroad. Neither is built for landlords, so compare a landlord tool if you have several properties.",
+      },
+    ],
+    related: [
+      {
+        href: "/compare/sage-vs-pandle",
+        title: "Sage vs Pandle",
+        description: "Two free plans that file the tax return.",
+      },
+      {
+        href: "/compare/xero-vs-sage",
+        title: "Xero vs Sage",
+        description: "Two big names at £7 + VAT a month.",
+      },
+      {
+        href: "/free-mtd-software",
+        title: "Free MTD software",
+        description: "Every £0 plan on the shortlist, and what each one leaves out.",
+      },
+    ],
+  },
+  {
+    slug: "hammock-vs-provestor",
+    title: "Hammock vs Provestor for Landlords: MTD Compared",
+    description:
+      "Hammock vs Provestor for MTD: similar yearly prices for 1 to 3 properties. Compare bank feeds, property abroad and accountant checks.",
+    h1: "Hammock vs Provestor",
+    verdict:
+      "Hammock is the better choice if you want live bank feeds or have property abroad. Provestor is the better choice if you would like an accountant to check your figures, or have four or more UK properties.",
+    lede:
+      "Both are built for landlords, and HMRC’s finder on 26 December 2026 listed both for quarterly updates and the tax return on UK property. For one to three properties they cost about the same over a year. Neither covers sole trader income.",
+    paragraphs: [
+      "Hammock’s price depends on how many properties you have. One to three is £8 + VAT a month, or £76.80 + VAT a year, which is £92.16 with VAT. Four to ten is £15 + VAT a month. It connects to your bank, matches rent to tenants and was listed for foreign property. There is a 30-day free trial.",
+      "Provestor’s DIY plan is £99 a year including VAT, or £69 in the first year. You upload bank statements and receipts, and its software sorts them for you to check. Assisted is £249 a year (£199 in the first year): an accountant checks each update, then prepares and sends your tax return. Done For You is £499 a year (£399 in the first year), for up to 10 properties. It covers UK property only, on the cash basis only.",
+      "We use Hammock for three rental properties of our own and have sent quarterly updates through it. That is why its score says Badger tested. We have only checked Provestor from its website and help pages. We have not filed a tax return with either.",
+    ],
+    pick: [
+      {
+        name: "Choose Hammock",
+        text: "You want rent to come in from your bank and match to tenants, or you have a property abroad.",
+      },
+      {
+        name: "Choose Provestor",
+        text: "You want the option of an accountant for the return, or you have four or more UK lets and want one flat yearly price.",
+      },
+    ],
+    ids: ["hammock", "provestor"],
+    faqs: [
+      {
+        question: "Which is cheaper, Hammock or Provestor?",
+        answer:
+          "For one to three properties, Hammock is £92.16 a year with VAT if you pay yearly, and Provestor DIY is £99 (£69 in the first year). From four properties Hammock goes up to £144 + VAT a year, so Provestor DIY costs less.",
+      },
+      {
+        question: "Which one covers property abroad?",
+        answer:
+          "Hammock. HMRC listed it for foreign property. Provestor says it supports UK property only.",
+      },
+      {
+        question: "Can an accountant do it for me?",
+        answer:
+          "Provestor sells that. Its Assisted plan has accountants check each quarterly update and file your tax return, for £249 a year including VAT.",
+      },
+    ],
+    related: [
+      {
+        href: "/compare/hammock-vs-landlord-studio",
+        title: "Hammock vs Landlord Studio",
+        description: "Hammock against a pay-per-submission plan.",
+      },
+      {
+        href: "/compare/hammock-vs-freeagent",
+        title: "Hammock vs FreeAgent",
+        description: "A landlord tool against a plan that can be free.",
+      },
+      {
+        href: "/best-mtd-software-for-landlords",
+        title: "Best for landlords",
+        description: "The landlord shortlist, sorted landlord-first.",
+      },
+    ],
+  },
+  {
+    slug: "hammock-vs-freeagent",
+    title: "Hammock vs FreeAgent for Landlords: MTD Compared",
+    description:
+      "Hammock vs FreeAgent for landlords and MTD: FreeAgent can be £0 with a NatWest or Mettle account, Hammock is built for lets and covers property abroad.",
+    h1: "Hammock vs FreeAgent for landlords",
+    verdict:
+      "FreeAgent is the better choice if you have a NatWest, RBS, Ulster Bank or Mettle business account, because it is free. Hammock is the better choice if you want software built for rentals, or have property abroad.",
+    lede:
+      "HMRC’s finder on 26 December 2026 listed both for quarterly updates and the tax return on UK property. FreeAgent’s landlord plan is £10 + VAT a month without a bank deal. Hammock starts at £8 + VAT a month for one to three properties.",
+    paragraphs: [
+      "FreeAgent’s plan for landlords without a limited company is £10 + VAT a month or £100 + VAT a year, with half price for the first six months or the first year. It is £0 with a NatWest, Royal Bank of Scotland or Ulster Bank business current account while you keep it, or with Mettle if you make at least one transaction a month. Its page shows one landlord price, with no tiers by number of properties. It was not listed for foreign property.",
+      "Hammock is £8 + VAT a month for one to three properties, £15 + VAT for four to ten and £25 + VAT for 11 to 20. Paying yearly takes 20% off. It tracks rent, tenants and arrears for each property, and it was listed for foreign property. It has no free plan, only a 30-day trial.",
+      "If you also have a sole trade, neither is simple. Hammock does not cover it at all. FreeAgent does, but needs a second account, and its sole trader plan is £19 + VAT a month without a bank deal. We use Hammock for our own rentals and have sent quarterly updates through it.",
+    ],
+    pick: [
+      {
+        name: "Choose Hammock",
+        text: "You want to see rent, tenants and arrears by property, or you have a property abroad.",
+      },
+      {
+        name: "Choose FreeAgent",
+        text: "You can get it free through your bank, or you have four or more UK properties and want a price that does not go up.",
+      },
+    ],
+    ids: ["hammock", "freeagent"],
+    faqs: [
+      {
+        question: "Is FreeAgent free for landlords?",
+        answer:
+          "Only through a bank. It is £0 with a NatWest, Royal Bank of Scotland or Ulster Bank business current account, or with Mettle if you make a transaction each month. Otherwise it is £10 + VAT a month.",
+      },
+      {
+        question: "Which is cheaper without a bank deal?",
+        answer:
+          "Hammock for one to three properties, at £76.80 + VAT a year against £100 + VAT. FreeAgent from four properties, because Hammock goes up to £144 + VAT a year.",
+      },
+      {
+        question: "Can I use either for a rental and a sole trade?",
+        answer:
+          "Not in one account. Hammock covers property only. FreeAgent needs a second account for the other income.",
+      },
+    ],
+    related: [
+      {
+        href: "/compare/hammock-vs-provestor",
+        title: "Hammock vs Provestor",
+        description: "Two tools built for landlords.",
+      },
+      {
+        href: "/free-mtd-software-via-uk-banks",
+        title: "Free via a UK bank",
+        description: "Every bank deal, with the catch spelled out.",
+      },
+      {
+        href: "/best-mtd-software-for-landlord-and-sole-trader",
+        title: "Rental and a sole trade",
+        description: "Tools that cover both kinds of income.",
       },
     ],
   },
@@ -5350,6 +5766,891 @@ export const guidePages: LaunchPage[] = [
     explorerTitle: "Free plans we signed up to",
     explorerIntro: "The four £0 plans from our own sign-ups, in our Recommended order.",
   },
+  {
+    path: "/guides/self-assessment-january-2027-and-mtd",
+    title: "January 2027 Tax Return: What It Means for MTD",
+    description:
+      "Your 2025 to 2026 tax return, due 31 January 2027, decides whether MTD starts for you in April 2027. How to file it, and what to check first.",
+    eyebrow: "Common worry",
+    h1: "Your January 2027 tax return and MTD",
+    lede:
+      "You send the tax return due on 31 January 2027 the normal way, not through MTD. It covers 2025 to 2026, and it is the one HMRC uses to decide whether you start Making Tax Digital on 6 April 2027. The test is more than £30,000 of self-employed and rental income, before expenses.",
+    sections: [
+      {
+        heading: "What is due by 31 January 2027",
+        paragraphs: [
+          `Your online return for 2025 to 2026 and the tax you owe are both due by 11:59pm on 31 January 2027. If you make payments on account, the first one towards your 2026 to 2027 bill is due the same day. [GOV.UK lists the deadlines](${januaryGovUk.deadlines}). ${longTailChecked}`,
+          "This is true even if you already use MTD. GOV.UK says you still send a Self Assessment tax return as normal for the tax year before you started.",
+        ],
+      },
+      {
+        heading: "Why this return matters for April",
+        paragraphs: [
+          `HMRC adds up the self-employment and property income on this return, before expenses. More than £30,000 means MTD starts for you on 6 April 2027. [Read GOV.UK’s rules on qualifying income](${govUk.qualifying}).`,
+          "An example: a decorator takes £24,000 and has £8,000 of rent. That is £32,000, so MTD starts in April 2027, even if the profit is far lower. [Add up your own figures](/mtd-threshold-calculator).",
+        ],
+        bullets: [
+          "£30,000 or less this time? The next test is more than £20,000 on your 2026 to 2027 return, for a start on 6 April 2028.",
+          "Wages, dividends and pensions are on the return but are not part of the sum.",
+          "Your share of a jointly owned rental counts, not the whole rent.",
+        ],
+      },
+      {
+        heading: "Check the figures before you send it",
+        paragraphs: [
+          `A mistake can put you in the wrong group. GOV.UK says that if you correct the return before the tax year starts, and the change takes you above or below the threshold, that decides whether you need MTD for the coming year. After the year has started, a correction that takes you below the threshold means you do not need MTD that year. One that takes you above it is not considered for that year. [GOV.UK explains changes to a return](${govUk.qualifying}).`,
+        ],
+        bullets: [
+          "Enter your full takings and rent, before any fees or costs are taken off.",
+          "Show the date a business or letting stopped, if it did.",
+          "If all your self-employment and rental income has stopped, tell HMRC before the next tax year starts.",
+        ],
+      },
+      {
+        heading: "Late? The old penalties still apply",
+        paragraphs: [
+          `MTD’s points system does not cover this return. A late one costs £100 straight away. After 3 months it is £10 a day, up to £900, with more to pay after 6 and 12 months. [See GOV.UK’s penalties](${januaryGovUk.penalties}).`,
+        ],
+      },
+      {
+        heading: "What to do next",
+        paragraphs: [
+          "If you are over £30,000, choose software and sign up before 6 April 2027. Your first quarterly update is then due by 7 August 2027. [How to sign up](/guides/sign-up-for-mtd-income-tax).",
+          "If you joined MTD in April 2026, you also have a quarterly update due by 7 February 2027, one week after this return.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do I send my January 2027 tax return through MTD software?",
+        answer:
+          "No, you do not have to. The 2025 to 2026 return is a normal Self Assessment return. If you start MTD in April 2027, the first return you must send through MTD software is for 2027 to 2028, due by 31 January 2029.",
+      },
+      {
+        question: "Which tax return decides if I start MTD in April 2027?",
+        answer:
+          "The 2025 to 2026 return, due by 31 January 2027. If it shows more than £30,000 of self-employment and property income before expenses, you start on 6 April 2027.",
+      },
+      {
+        question: "Do I still send a return for 2026 to 2027?",
+        answer:
+          "Yes. If you start MTD on 6 April 2027, you send your 2026 to 2027 return the normal way by 31 January 2028.",
+      },
+    ],
+    related: [
+      thresholdCalculatorLink,
+      {
+        href: "/guides/mtd-30000-threshold-april-2027",
+        title: "The £30,000 threshold",
+        description: "The April 2027 group and its checklist.",
+      },
+      hmrcLetterLink,
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "January 2027 return", path: "/guides/self-assessment-january-2027-and-mtd" },
+    ],
+    preset: { yearEnd: true, sort: "recommended" },
+    explorerTitle: "Software to have ready for April",
+    explorerIntro: "Filtered to tools HMRC lists for the quarterly updates and the tax return.",
+  },
+  {
+    path: "/guides/hmrc-mtd-letter",
+    title: "HMRC Letter About Making Tax Digital: What to Do",
+    description:
+      "Had an HMRC letter about Making Tax Digital for Income Tax? How to check it is real, what it means, and what to do if you think HMRC is wrong.",
+    eyebrow: "Common worry",
+    h1: "Had an HMRC letter about Making Tax Digital?",
+    lede:
+      "A letter saying you need Making Tax Digital means HMRC has seen self-employment and property income over the threshold on your tax return. Check the letter is real, check the figure, then sign up before 6 April. If you have had no letter, you still have to check for yourself.",
+    sections: [
+      {
+        heading: "1. Check the letter is real",
+        paragraphs: [
+          `GOV.UK keeps a list of letters HMRC is sending. [Check your letter against the list](${januaryGovUk.letters}). On 28 December 2026 it had one for MTD for Income Tax: a payment letter for people who started in April 2026, sent between 9 November and 31 December 2026. HMRC says that letter does not ask for personal or financial information.`,
+          "A real letter may not be on the list yet. If yours is missing, do not use the links or phone numbers in it. Go to GOV.UK yourself and sign in to your HMRC account from there.",
+        ],
+      },
+      {
+        heading: "2. Work out which letter you have",
+        paragraphs: [],
+        bullets: [
+          "“You need to use MTD”: HMRC has checked your tax return and your income is over the threshold. For a start on 6 April 2027 that is the 2025 to 2026 return and more than £30,000.",
+          "“We have signed you up”: from September 2026 HMRC began signing up people who had to start in April 2026 and had not done it. The letter may be in your online account rather than in the post.",
+          "“How to check your tax bill”: the payment letter above. It tells you where to find your bill after the move to MTD.",
+        ],
+      },
+      {
+        heading: "3. Check HMRC’s figure",
+        paragraphs: [
+          `HMRC looks at income before expenses, from self-employment and property together. Wages, dividends, pensions and a share of partnership profit are left out. [Read GOV.UK’s rules](${govUk.qualifying}), or [use our calculator](/mtd-threshold-calculator). ${longTailChecked}`,
+          `If you do not think you need MTD, GOV.UK says to contact HMRC. [See who has to use it](${januaryGovUk.eligible}). You may also be [exempt](/guides/mtd-exemptions).`,
+        ],
+      },
+      {
+        heading: "4. Do what it asks, before the date",
+        paragraphs: [
+          "If HMRC is right, choose your software first, then sign up. For April 2027, sign up before 6 April 2027. If you have an accountant, show them the letter, because they can sign you up instead. [Our sign-up guide has the steps](/guides/sign-up-for-mtd-income-tax).",
+          `If HMRC has already signed you up, sign in and check the businesses and properties it has for you. It used the details it already held, so anything that has started or stopped since may be missing. [GOV.UK has the steps](${januaryGovUk.signedUp}).`,
+        ],
+      },
+      {
+        heading: "No letter? You still have to check",
+        paragraphs: [
+          "GOV.UK says it is your responsibility to check whether you need MTD, even if HMRC has not written to you. A missing letter does not move your start date.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is the HMRC letter about Making Tax Digital genuine?",
+        answer:
+          "HMRC does write to people about it. Check yours against GOV.UK’s list of genuine letters, and go to GOV.UK yourself rather than using a link in the letter.",
+      },
+      {
+        question: "I did not get a letter. Do I still need MTD?",
+        answer:
+          "You might. GOV.UK says it is still your responsibility to check. If your 2025 to 2026 return shows more than £30,000 of self-employment and property income before expenses, you start on 6 April 2027.",
+      },
+      {
+        question: "What if I think HMRC is wrong?",
+        answer:
+          "Check the income on your return first, before expenses. If you still do not think you need MTD, contact HMRC. If the return itself is wrong, correct it.",
+      },
+    ],
+    related: [
+      thresholdCalculatorLink,
+      {
+        href: "/guides/sign-up-for-mtd-income-tax",
+        title: "How to sign up",
+        description: "What you need and what happens if HMRC signs you up.",
+      },
+      {
+        href: "/guides/mtd-exemptions",
+        title: "Exemptions",
+        description: "Who does not have to use MTD.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "HMRC letters", path: "/guides/hmrc-mtd-letter" },
+    ],
+    preset: { yearEnd: true, sort: "recommended" },
+    explorerTitle: "Choose software before you sign up",
+    explorerIntro: "Filtered to tools HMRC lists for the quarterly updates and the tax return.",
+  },
+  {
+    path: "/guides/mtd-limited-companies-and-partnerships",
+    title: "MTD for Limited Companies and Partnerships",
+    description:
+      "MTD for Income Tax does not cover limited companies, and partnerships are not in yet. When directors and partners still need it for their own income.",
+    eyebrow: "Who is in",
+    h1: "Does MTD apply to limited companies or partnerships?",
+    lede:
+      "No, not for the business itself. Making Tax Digital for Income Tax is for sole traders and landlords. Limited companies are outside it, and partnerships do not have to use it yet. But a director or partner who also has their own trade or rental may still need it for that income.",
+    sections: [
+      {
+        heading: "Limited companies",
+        paragraphs: [
+          `GOV.UK says you need MTD for Income Tax if you are a sole trader or landlord registered for Self Assessment and your qualifying income is over the threshold. A limited company is neither. It sends a Company Tax Return and pays Corporation Tax. [See who needs MTD](${januaryGovUk.eligible}). ${longTailChecked}`,
+          "If the company is registered for VAT, Making Tax Digital for VAT is a separate set of rules and does apply to it.",
+        ],
+      },
+      {
+        heading: "Company directors",
+        paragraphs: [
+          `Your salary and dividends do not count towards the threshold, including dividends from your own company. [GOV.UK lists what is left out](${govUk.qualifying}). What does count is anything you earn in your own name.`,
+        ],
+        bullets: [
+          "A rental you own personally counts. A rental the company owns is the company’s income, not yours.",
+          "A sole trade you run beside the company counts.",
+          "An example: a director has a £12,570 salary, £30,000 in dividends and £22,000 of rent on a flat in their own name. Only the £22,000 counts. That is under £30,000, but over the £20,000 limit that starts in April 2028.",
+          "If you do join MTD, your salary and dividends still go on your year-end tax return, so check your software can add them.",
+        ],
+      },
+      {
+        heading: "Partnerships",
+        paragraphs: [
+          `GOV.UK says partnerships do not currently need to use MTD for Income Tax, and that the timeline will be set out later. [See GOV.UK’s exemptions page](${januaryGovUk.exempt}). The partnership carries on sending its own tax return.`,
+          "Your share of the profit does not count towards your own threshold, and you do not keep MTD records or send quarterly updates for it. If you use MTD for something else, you add your share to your tax return through your software. Not every tool can do that. On 28 December 2026, HMRC’s finder showed partnership income as “Not included” in QuickBooks and “In development” in My Tax Digital and Coconut, so check before you choose.",
+        ],
+      },
+      {
+        heading: "Owning a rental with someone else is not always a partnership",
+        paragraphs: [
+          "Many couples and siblings simply own a property together. In that case each person counts their own share of the rent. [Our jointly owned property guide](/guides/mtd-jointly-owned-property) has the example. If you are not sure which you have, ask an accountant.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do limited companies need MTD for Income Tax?",
+        answer:
+          "No. It is for sole traders and landlords who file Self Assessment. Limited companies pay Corporation Tax and send a Company Tax Return.",
+      },
+      {
+        question: "Do dividends from my own company count towards the MTD threshold?",
+        answer:
+          "No. GOV.UK says dividends do not count, including those from your own company. Salary does not count either.",
+      },
+      {
+        question: "When do partnerships have to join MTD?",
+        answer:
+          "There is no date yet. GOV.UK says partnerships will need to use it in the future and that the timeline will be set out later.",
+      },
+    ],
+    related: [
+      thresholdCalculatorLink,
+      {
+        href: "/guides/mtd-if-you-are-also-employed",
+        title: "Salary and MTD",
+        description: "Why PAYE income stays out of the sum.",
+      },
+      {
+        href: "/guides/mtd-jointly-owned-property",
+        title: "Jointly owned property",
+        description: "Only your share of the rent counts.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Companies and partnerships", path: "/guides/mtd-limited-companies-and-partnerships" },
+    ],
+    preset: { yearEnd: true, sort: "recommended" },
+    explorerTitle: "Software for your own trade or rental",
+    explorerIntro: "Filtered to tools HMRC lists for the quarterly updates and the tax return.",
+  },
+  {
+    path: "/guides/mtd-with-an-accountant",
+    title: "MTD With an Accountant: Who Does What",
+    description:
+      "Can your accountant do MTD for you? Yes. How main and supporting agents work, what a bookkeeper can and cannot do, and what to agree before April.",
+    eyebrow: "Common worry",
+    h1: "Can my accountant do Making Tax Digital for me?",
+    lede:
+      "Yes. An accountant or bookkeeper can sign you up, keep your digital records, send your quarterly updates and file your tax return. You can also split the work, such as a bookkeeper for the updates and an accountant for the return. You need to agree who does each part before April.",
+    sections: [
+      {
+        heading: "Main agent or supporting agent",
+        paragraphs: [
+          `HMRC has two kinds of agent for MTD. You can have one main agent and any number of supporting agents. [GOV.UK compares them](${januaryGovUk.agents}). ${longTailChecked}`,
+        ],
+        bullets: [
+          "A main agent can do almost everything you can, including your tax return. This is usually your accountant.",
+          "A supporting agent can sign you up, keep records and send quarterly updates. This may suit a bookkeeper.",
+          "A supporting agent cannot file your tax return, see your tax calculation or see your other income.",
+          "Neither can set up a Direct Debit for you.",
+        ],
+      },
+      {
+        heading: "If you already have an accountant",
+        paragraphs: [
+          "Do not assume they have signed you up. GOV.UK says an agent can carry over an existing Self Assessment authorisation and become your main agent, but you still have to be signed up for MTD, either by them or by you.",
+          "Only one main agent can act at a time. If you authorise a different one, the first loses access, and GOV.UK says it is up to you to tell them.",
+        ],
+      },
+      {
+        heading: "Five things to agree now",
+        paragraphs: [],
+        bullets: [
+          "Who signs you up, and by when. For April 2027 it must be before 6 April 2027.",
+          "Who keeps the digital records: you, them, or you with their check.",
+          "Which software you both use, and who pays for it.",
+          "When they need your figures. Updates are due by 7 August, 7 November, 7 February and 7 May.",
+          "What the extra work costs. There are now four updates a year as well as the return, so ask for one yearly price.",
+        ],
+      },
+      {
+        heading: "Doing part of it yourself",
+        paragraphs: [
+          "Many people can send the quarterly updates themselves, because they are totals from your records and need no tax adjustments. You could then pay an accountant for the year-end return only.",
+          "Some software sells both together. Provestor, for UK landlords, lists an Assisted plan at £249 a year including VAT (£199 in the first year). Its accountants check each update, then prepare and send the return. We checked that price on 28 December 2026.",
+          `If you change accountant, GOV.UK says old digital records do not move across by themselves. Keep your own copy, and remove the old agent’s access in your HMRC account. [Read GOV.UK’s advice](${nowGovUk.circumstances}).`,
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can my accountant submit my MTD quarterly updates?",
+        answer:
+          "Yes. Both a main agent and a supporting agent can send quarterly updates for you, once you have authorised them.",
+      },
+      {
+        question: "Do I still need software if I have an accountant?",
+        answer:
+          "Someone does. You or your agent must use software that works with MTD to keep the digital records and send the updates. Ask your accountant which product they use and whether you need your own login.",
+      },
+      {
+        question: "Can I have a bookkeeper and an accountant?",
+        answer:
+          "Yes. GOV.UK gives that as its example: a bookkeeper as a supporting agent for the quarterly updates, and an accountant as the main agent for the tax return.",
+      },
+      {
+        question: "Do I need an accountant for MTD?",
+        answer:
+          "No. You can do all of it yourself with suitable software. An accountant is worth considering if your tax affairs are not simple.",
+      },
+    ],
+    related: [
+      {
+        href: "/guides/how-much-does-mtd-cost",
+        title: "What MTD costs",
+        description: "Software prices, and what HMRC expects people to spend.",
+      },
+      {
+        href: "/guides/sign-up-for-mtd-income-tax",
+        title: "How to sign up",
+        description: "What you or your agent will need.",
+      },
+      {
+        href: "/guides/first-mtd-quarterly-update",
+        title: "Your first quarterly update",
+        description: "What goes in it, step by step.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Using an accountant", path: "/guides/mtd-with-an-accountant" },
+    ],
+    preset: { yearEnd: true, sort: "recommended" },
+    explorerTitle: "Software if you do some of it yourself",
+    explorerIntro: "Filtered to tools HMRC lists for the quarterly updates and the tax return.",
+  },
+  {
+    path: "/guides/mtd-digital-records",
+    title: "MTD Digital Records: What You Must Keep",
+    description:
+      "What counts as a digital record for MTD, the three things each one needs, the simpler option under £90,000, and what you can leave out.",
+    eyebrow: "Digital records",
+    h1: "What digital records do I need for MTD?",
+    lede:
+      "For each piece of self-employed or rental income, and each expense, you need a digital record of the amount, the date and the category. It has to be made in software that works with MTD, or in a spreadsheet linked to it. You do not have to scan every receipt.",
+    sections: [
+      {
+        heading: "The three things in every record",
+        paragraphs: [
+          `The categories are the same ones Self Assessment uses. [GOV.UK sets out the records](${govUk.records}). ${longTailChecked}`,
+        ],
+        bullets: [
+          "The amount.",
+          "The date you received the income or had the expense.",
+          "The category, such as sales, travel, rent or repairs.",
+        ],
+      },
+      {
+        heading: "The simpler option under £90,000",
+        paragraphs: [
+          "If a sole trade takes less than £90,000 a year, you only need to mark each record as income or expense. The same goes for UK property income under £90,000, with one extra: for a residential let, you must also mark which expenses are finance costs, such as mortgage interest.",
+          "If you go over £90,000 later, you have to put every record for that income into full categories, back to the start of the tax year. If you may get close, use full categories from the start.",
+        ],
+      },
+      {
+        heading: "What you can leave out",
+        paragraphs: [],
+        bullets: [
+          "Wages, dividends, pensions and savings interest. They go on the year-end return instead.",
+          "Personal spending. If a bill is part business, you can record just the business part.",
+          "Actual vehicle costs, if you are sure you will use the flat mileage rate.",
+          "Each till sale, if you are a retailer. You can record your daily takings as one figure.",
+          "Each joint-property expense during the year, if you let with someone else. You can add your share after the year ends.",
+        ],
+      },
+      {
+        heading: "When to make them, and how long to keep them",
+        paragraphs: [
+          "Make each record as close to the day as you can, and before the update for that quarter goes in. If you find a mistake, correct the record and it is picked up in your next update.",
+          "Keep digital records for at least 5 years after the 31 January deadline for that tax year. You also need to keep the paperwork behind them, such as bank statements and invoices. It can stay on paper.",
+        ],
+      },
+      {
+        heading: "Using a spreadsheet",
+        paragraphs: [
+          "A spreadsheet is fine if bridging software links it to HMRC. Once a figure has gone to HMRC in an update, you must not move it by copy and paste or by retyping. [Our spreadsheet guide](/guides/mtd-if-you-use-spreadsheets) explains the links that count.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Do I have to scan my receipts for MTD?",
+        answer:
+          "No. You need a digital record of the amount, date and category. GOV.UK says to keep the original documents or copies of them, but not that they must be scanned.",
+      },
+      {
+        question: "Can I keep paper records under MTD?",
+        answer:
+          "Not on their own. You need digital records of your self-employed and rental income and expenses. Supporting documents, such as invoices and bank statements, can stay on paper.",
+      },
+      {
+        question: "How long do I keep MTD records?",
+        answer:
+          "At least 5 years after the 31 January deadline for the tax year. For 2026 to 2027 that means until at least 31 January 2033.",
+      },
+      {
+        question: "Do I need a separate record for each property?",
+        answer:
+          "Not in the UK. All your UK properties count as one property business. For property abroad, you do need separate records for each one.",
+      },
+    ],
+    related: [
+      {
+        href: "/guides/mtd-if-you-use-spreadsheets",
+        title: "Keeping your spreadsheet",
+        description: "What a digital link is, and which ones count.",
+      },
+      {
+        href: "/quarterly-totals-template",
+        title: "Free quarterly spreadsheet",
+        description: "HMRC’s categories, with the quarter totals worked out.",
+      },
+      {
+        href: "/guides/mtd-business-bank-account",
+        title: "Do I need a business account?",
+        description: "What GOV.UK says, and what makes records easier.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Digital records", path: "/guides/mtd-digital-records" },
+    ],
+    preset: { sort: "recommended" },
+    explorerTitle: "Software that keeps your digital records",
+    explorerIntro: "Sorted by our Recommended order: tools that also file the tax return come first.",
+  },
+  {
+    path: "/guides/mtd-business-bank-account",
+    title: "Do I Need a Business Bank Account for MTD?",
+    description:
+      "MTD does not make sole traders or landlords open a business bank account. What GOV.UK says, why a separate account helps, and which banks add free tools.",
+    eyebrow: "Common worry",
+    h1: "Do I need a business bank account for MTD?",
+    lede:
+      "No. GOV.UK’s Making Tax Digital rules ask for digital records and compatible software, not a business bank account. But check your own bank’s rules on business use, and think about a separate account anyway, because it makes the records much quicker.",
+    sections: [
+      {
+        heading: "What GOV.UK says",
+        paragraphs: [
+          `GOV.UK’s advice for the self-employed is that you might be able to use a personal or a business account, and to check with your bank which type you can use for business. You must be able to pick out your business transactions. [Read the advice](${januaryGovUk.selfEmployedRecords}). ${longTailChecked}`,
+          "You do not have to connect a bank account to your software either. You can type entries in, or use a spreadsheet with bridging software.",
+        ],
+      },
+      {
+        heading: "Why a separate account helps",
+        paragraphs: [],
+        bullets: [
+          "If you connect your bank, everything that comes through is business, so there is less to sort.",
+          "Your personal spending stays out of your tax software.",
+          "It is easier to check your totals against the bank before each quarterly update.",
+          "Landlords can do the same with one account just for rent and property costs.",
+        ],
+      },
+      {
+        heading: "Bank feeds do not finish the job",
+        paragraphs: [
+          `GOV.UK says you may need to add details, such as the category, to transactions that come from your bank, and that some will need a record of their own. Checking them is your job, not the software’s. [See GOV.UK on bank connections](${govUk.records}).`,
+          "Watch for payments that arrive after a fee has been taken off, such as rent from a letting agent. The bank shows the smaller figure, but MTD needs the full amount and the fee.",
+        ],
+      },
+      {
+        heading: "Accounts that include MTD tools",
+        paragraphs: [
+          "Some banks give business customers MTD software at no extra cost. Several of those tools are listed by HMRC for quarterly updates only, so you would need something else for the tax return. [Compare free MTD software from UK banks](/free-mtd-software-via-uk-banks).",
+          "Do not switch bank only for this. Some tools are free with no bank account at all. [See every free plan](/free-mtd-software).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I use my personal bank account for MTD?",
+        answer:
+          "MTD does not stop you. GOV.UK says you might be able to use a personal account for your business, and to check with your bank. You need to be able to identify the business transactions.",
+      },
+      {
+        question: "Do landlords need a business bank account for MTD?",
+        answer:
+          "MTD does not ask for one. A separate account for rent and property costs makes the records easier, but you should check with your bank which type it allows.",
+      },
+      {
+        question: "Do I have to link my bank account to MTD software?",
+        answer:
+          "No. GOV.UK lists linking a bank account, scanning receipts and typing entries in by hand as ways to create digital records.",
+      },
+    ],
+    related: [
+      {
+        href: "/free-mtd-software-via-uk-banks",
+        title: "Free via a UK bank",
+        description: "Every bank deal, with the catch spelled out.",
+      },
+      digitalRecordsLink,
+      {
+        href: "/compare/tide-vs-starling",
+        title: "Tide vs Starling",
+        description: "Two banks with MTD tools, side by side.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Bank accounts", path: "/guides/mtd-business-bank-account" },
+    ],
+    preset: { sort: "recommended" },
+    explorerTitle: "Compare software, with or without a bank",
+    explorerIntro: "Sorted by our Recommended order: tools that also file the tax return come first.",
+  },
+  {
+    path: "/guides/mtd-for-childminders",
+    title: "MTD for Childminders: Wear and Tear Changes",
+    description:
+      "Childminders on Making Tax Digital lose the flat 10% wear and tear claim. What you claim instead, how household costs and food work, and when it starts.",
+    eyebrow: "Trade guide",
+    h1: "MTD for childminders",
+    lede:
+      "Once you use Making Tax Digital, you can no longer claim a flat 10% of your childminding income for wear and tear. You claim what you actually spend instead. Household costs, food and receipts change too. Until MTD starts for you, the old childminder rules still apply.",
+    sections: [
+      {
+        heading: "When it starts for you",
+        paragraphs: [
+          `HMRC counts your childminding income before expenses, plus any other self-employment or rental income. More than £30,000 on your 2025 to 2026 tax return means MTD starts on 6 April 2027. More than £20,000 on the 2026 to 2027 return means 6 April 2028. [Read GOV.UK’s rules](${govUk.qualifying}). ${longTailChecked}`,
+          "At £20,000 or less you stay out of MTD, and you keep the old rules.",
+        ],
+      },
+      {
+        heading: "What changes in your expenses",
+        paragraphs: [
+          `HMRC published new guidance for childminders in March 2026. [Read it on GOV.UK](${childminderPage}).`,
+        ],
+        bullets: [
+          "Wear and tear: no flat 10%. You claim the business share of what you spend on buying, repairing or replacing things such as sofas and carpets.",
+          "Household costs: no set percentages by hours. You work out a fair business share, for example by rooms used or time spent.",
+          "Food and drink: you claim what you actually spend, not an estimate. If your family shares it, claim a reasonable part.",
+          "Records: the cash book and the rule on skipping receipts under £10 no longer apply. You need a digital record of each expense.",
+        ],
+      },
+      {
+        heading: "What that can mean in pounds",
+        paragraphs: [
+          "Take a childminder with £32,000 of income, all from care in their own home. Under the old rules, 10% is a £3,200 claim. Under MTD, they claim real costs. HMRC’s own example is a £400 sofa used 80% for childminding, which gives a £320 claim.",
+          "If you spend little on furniture in a year, your claim will be smaller and your tax bill higher. If you replace a lot, it could go the other way.",
+        ],
+      },
+      {
+        heading: "Get ready before you join",
+        paragraphs: [],
+        bullets: [
+          "Choose how you will split household bills, such as by rooms or hours, and write down how you worked it out.",
+          "Keep receipts for furniture, toys, food and cleaning, including small ones.",
+          "Pick software that lets you add entries on your phone.",
+          "Work out the difference to your tax now. [Our take-home calculator](/take-home-pay-calculator) uses your profit after expenses.",
+        ],
+      },
+      {
+        heading: "Could the 10% come back?",
+        paragraphs: [
+          `The childminding charity Coram PACEY has asked the government to bring it back for childminders on MTD. It said on 29 October 2026 that the Budget had not done so. [Read its response](${childminderCampaign}). GOV.UK’s guidance had not changed when we checked on 28 December 2026.`,
+        ],
+      },
+      sendSection,
+    ],
+    faqs: [
+      {
+        question: "Can childminders still claim 10% wear and tear under MTD?",
+        answer:
+          "No. HMRC’s guidance says childminders using MTD claim the actual business cost of buying, repairing or replacing household items. Childminders who are not on MTD can still claim the 10%.",
+      },
+      {
+        question: "Do childminders have to use Making Tax Digital?",
+        answer:
+          "Only above the threshold. It is more than £50,000 now, more than £30,000 from 6 April 2027 and more than £20,000 from 6 April 2028. That is income before expenses.",
+      },
+      {
+        question: "Can I still claim for food I give the children?",
+        answer:
+          "Yes. On MTD you claim what you actually spend, with a digital record. If the food is shared with your household, you claim a reasonable part of the cost.",
+      },
+      {
+        question: "Can I still use my childminder cash book?",
+        answer:
+          "Not on its own once you are on MTD. You need digital records of your income and expenses. If you are not on MTD, you can carry on with a cash book and attendance register.",
+      },
+    ],
+    related: [checkerLink, digitalRecordsLink, calculatorLink],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Childminders", path: "/guides/mtd-for-childminders" },
+    ],
+    preset: { userType: "sole", yearEnd: true, sort: "recommended" },
+    explorerTitle: "Software for self-employed childminders",
+    explorerIntro: "Filtered to sole trader tools HMRC lists for the quarterly updates and the tax return.",
+  },
+  {
+    path: "/guides/mtd-for-delivery-drivers",
+    title: "MTD for Delivery Drivers and Couriers",
+    description:
+      "MTD for self-employed couriers and food delivery riders: what counts as income, 2026 to 2027 mileage rates, working for several apps, and what apps report.",
+    eyebrow: "Trade guide",
+    h1: "MTD for delivery drivers and couriers",
+    lede:
+      "If you deliver parcels or food as self-employed, Making Tax Digital works for you as it does for any sole trader. Add up what you earn from every app and courier firm, before fees and fuel. Over £30,000 on your 2025 to 2026 tax return means you start on 6 April 2027.",
+    sections: [
+      {
+        heading: "Check that you are self-employed",
+        paragraphs: [
+          "MTD is only for self-employed and rental income. If a firm pays you through PAYE, those wages do not count. Some people have both: only the self-employed part goes into the sum.",
+        ],
+      },
+      {
+        heading: "Add up every app and firm",
+        paragraphs: [
+          `Qualifying income is your total before expenses. If an app or a depot takes off a fee, van hire or other charge before it pays you, count the full amount and record the charge as an expense. [Read GOV.UK’s rules](${govUk.qualifying}). ${longTailChecked}`,
+          "An example: a courier is paid £29,000 in a year after £4,000 of van hire is taken off. Their income is £33,000, so they are over £30,000.",
+          "GOV.UK treats each different trade as its own business, with its own records and updates. Delivering for two apps is usually the same trade. If you are not sure, ask HMRC or an accountant. [Our two businesses guide](/guides/mtd-two-businesses) has more.",
+        ],
+      },
+      {
+        heading: "Mileage and vehicle costs",
+        paragraphs: [
+          `You can use a flat rate for each business mile instead of adding up fuel, repairs and insurance. If you are sure you will use it, you do not need digital records of those costs, but you do need a record of your miles. [See GOV.UK’s rates](${govUk.vehicles}).`,
+        ],
+        bullets: [
+          "Cars and vans, first 10,000 business miles: 55p a mile for 2026 to 2027. It was 45p before 6 April 2026.",
+          "Cars and vans, after 10,000 miles: 25p a mile.",
+          "Motorcycles: 24p a mile.",
+          "Once you use the flat rate for a vehicle, you stay on it for as long as you use that vehicle for the business.",
+          "GOV.UK’s rates cover cars, goods vehicles and motorcycles. A bicycle is not on the list.",
+        ],
+      },
+      {
+        heading: "What the apps tell HMRC",
+        paragraphs: [
+          `Delivery apps have to send HMRC your details and earnings each year by the following January, and give you a copy. That report shows what you earned after the app’s fees, by calendar year. MTD uses income before fees, by tax year, so the two will not match. [Read GOV.UK’s page on platforms](${platformsPage}).`,
+        ],
+      },
+      sendSection,
+    ],
+    faqs: [
+      {
+        question: "Do Deliveroo, Uber Eats and Just Eat riders need MTD?",
+        answer:
+          "Self-employed riders do if their total self-employed and rental income, before expenses, is over the threshold. That is more than £30,000 for a start in April 2027.",
+      },
+      {
+        question: "Do I need MTD if I work for several apps?",
+        answer:
+          "Add them all together. HMRC tests your total self-employed income, not each app on its own.",
+      },
+      {
+        question: "Can I claim mileage for deliveries under MTD?",
+        answer:
+          "Yes. For 2026 to 2027 a car or van is 55p a mile for the first 10,000 business miles and 25p after that. A motorcycle is 24p a mile.",
+      },
+    ],
+    related: [
+      {
+        href: "/guides/mtd-for-uber-and-taxi-drivers",
+        title: "Uber, Bolt and taxi drivers",
+        description: "The same rules for people who carry passengers.",
+      },
+      checkerLink,
+      calculatorLink,
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Delivery drivers", path: "/guides/mtd-for-delivery-drivers" },
+    ],
+    preset: { userType: "sole", yearEnd: true, sort: "recommended" },
+    explorerTitle: "Software for self-employed drivers",
+    explorerIntro: "Filtered to sole trader tools HMRC lists for the quarterly updates and the tax return.",
+  },
+  {
+    path: "/guides/mtd-vat-registered-sole-traders",
+    title: "VAT Registered? MTD for Income Tax Explained",
+    description:
+      "Already on MTD for VAT? MTD for Income Tax is separate. What you add, whether your VAT software covers it, and which cheap plans leave VAT out.",
+    eyebrow: "VAT and MTD",
+    h1: "Already on MTD for VAT? What changes for Income Tax",
+    lede:
+      "Being on Making Tax Digital for VAT does not put you on Making Tax Digital for Income Tax. They are separate, with their own sign-up, deadlines and penalty points. If you are a VAT-registered sole trader over the Income Tax threshold, you do both.",
+    sections: [
+      {
+        heading: "What is different",
+        paragraphs: [
+          `GOV.UK says to check whether your VAT software also works with MTD for Income Tax. [Read GOV.UK’s software advice](${januaryGovUk.chooseSoftware}). ${longTailChecked}`,
+        ],
+        bullets: [
+          "Sign-up: VAT-registered businesses are put on MTD for VAT automatically. For Income Tax, you or your agent should sign up.",
+          "What you send: VAT Returns carry on as now. Income Tax adds quarterly totals of income and expenses, then a tax return.",
+          "Dates: Income Tax updates are due by 7 August, 7 November, 7 February and 7 May. Your VAT dates depend on your VAT periods, so they may not line up.",
+          "Penalties: GOV.UK says points for Income Tax are kept separate from points for VAT.",
+        ],
+      },
+      {
+        heading: "Does VAT count towards the threshold?",
+        paragraphs: [
+          `If you use the cash basis, GOV.UK says you can choose whether to include VAT when you declare your business income. If you include it, it counts towards your qualifying income. [Read GOV.UK’s rules](${govUk.qualifying}).`,
+          "An example: a VAT-registered trader has £28,000 of sales and charges £5,600 of VAT. Declared without VAT, that is £28,000. Declared with VAT, it is £33,600, which is over the £30,000 limit for April 2027. Ask your accountant which way your return is done.",
+        ],
+      },
+      {
+        heading: "Records: one set can do both jobs",
+        paragraphs: [
+          "If your bookkeeping software handles both, you record each sale and cost once. If it does not, you can use a second product for Income Tax, but the records must be digitally linked rather than retyped.",
+          "The option to record only “income” or “expense”, without full categories, is for businesses under £90,000 a year. That is also the turnover at which you must register for VAT.",
+        ],
+      },
+      {
+        heading: "Check the plan, not just the brand",
+        paragraphs: [
+          "The cheapest MTD for Income Tax plans often leave VAT out. We checked these on each provider’s own site on 28 December 2026. Other tools may handle VAT too.",
+        ],
+        bullets: [
+          "Xero: Simple (£7 + VAT a month) is for businesses that are not VAT registered. Ignite, at £18 + VAT a month, sends VAT Returns.",
+          "QuickBooks: Sole Trader Plus (£10 + VAT a month) is for people not registered for VAT. Simple Start is £18 + VAT a month and sends VAT Returns.",
+          "My Tax Digital: free for VAT and Income Tax. You set yourself up twice, once as a business for VAT and once as an individual for Income Tax.",
+          "VitalTax and 123 Sheets: spreadsheet tools that handle both VAT and Income Tax. Check whether you need a licence for each.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Does MTD for VAT cover MTD for Income Tax?",
+        answer:
+          "No. They are separate. You sign up for Income Tax separately, keep income and expense records, and send quarterly updates as well as your VAT Returns.",
+      },
+      {
+        question: "Can I use the same software for VAT and Income Tax?",
+        answer:
+          "Yes, if it covers both. Check your plan, because some low-cost Income Tax plans do not send VAT Returns.",
+      },
+      {
+        question: "Are the penalty points shared?",
+        answer:
+          "No. GOV.UK says your penalty points for MTD for Income Tax are separate from your points for VAT.",
+      },
+    ],
+    related: [
+      {
+        href: "/compare/xero-vs-quickbooks-mtd",
+        title: "Xero vs QuickBooks",
+        description: "Two big names with separate VAT plans.",
+      },
+      digitalRecordsLink,
+      {
+        href: "/guides/mtd-quarterly-deadlines",
+        title: "Quarterly deadlines",
+        description: "Every Income Tax date in one place.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "VAT registered", path: "/guides/mtd-vat-registered-sole-traders" },
+    ],
+    onlyIds: vatToolIds,
+    preset: { sort: "recommended" },
+    explorerTitle: "Tools that also handle VAT",
+    explorerIntro:
+      "The five tools named above. The price on a card may be for a plan without VAT, so check the plan first.",
+  },
+  {
+    path: "/guides/mtd-letting-agent-landlords",
+    title: "MTD if You Use a Letting Agent",
+    description:
+      "If a letting agent collects your rent, MTD counts the full rent, not what reaches your bank. How to record fees, and what to ask your agent for.",
+    eyebrow: "Trade guide",
+    h1: "MTD if a letting agent collects your rent",
+    lede:
+      "Making Tax Digital counts the full rent your tenant pays, before your letting agent takes its fee. What lands in your bank is not the figure to use. You need a digital record of the whole rent and a separate one for the fee, so ask your agent for a clear monthly statement.",
+    sections: [
+      {
+        heading: "The full rent decides your start date",
+        paragraphs: [
+          `Qualifying income is before expenses, and an agent’s fee is an expense. [Read GOV.UK’s rules](${govUk.qualifying}). ${longTailChecked}`,
+          "An example: two flats bring in £2,600 a month between them, or £31,200 a year. The agent keeps 12%, so £27,456 reaches the landlord. HMRC looks at £31,200, which is over £30,000, so MTD starts in April 2027.",
+          "There is one exception. If you own the property with someone else and are only told your share after costs, GOV.UK says HMRC uses that figure for the threshold test.",
+        ],
+      },
+      {
+        heading: "What to record each month",
+        paragraphs: [
+          `If you only know the amount left after costs, GOV.UK says to ask for the full amount of income, make a record of that, and make a separate record of the expenses. [GOV.UK sets out the records](${govUk.records}).`,
+        ],
+        bullets: [
+          "The full rent, with the date.",
+          "The agent’s management fee.",
+          "Repairs, safety checks or insurance the agent paid for you, each as its own expense.",
+          "A bank feed will only show the one net payment, so you will need to correct or split it.",
+        ],
+      },
+      {
+        heading: "What to ask your agent for",
+        paragraphs: [],
+        bullets: [
+          "A statement for each month that shows rent, fees and repairs on separate lines.",
+          "A file you can import, such as a CSV, if they have one.",
+          "Statements soon after each quarter ends. Updates are due by 7 August, 7 November, 7 February and 7 May.",
+          "Your share worked out, if you own the property jointly.",
+        ],
+      },
+      {
+        heading: "If a statement is late",
+        paragraphs: [
+          "Send the update on time with the records you have. Each update covers the tax year so far, so anything you add later is picked up in the next one. If the late item comes after your fourth update, add it before you send your tax return.",
+        ],
+      },
+      {
+        heading: "Can the agent do MTD for me?",
+        paragraphs: [
+          "Your letting agent keeps its own records, but sending updates to HMRC is a tax agent’s job and needs your authorisation. Ask what your agent offers. You can also use an accountant or bookkeeper. [How agents work under MTD](/guides/mtd-with-an-accountant).",
+          "Some landlord software can take figures from agents. Provestor says rent and fees flow straight in if your agent is one of its partners. Ask whether yours is before you choose on that basis.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Does MTD count rent before or after letting agent fees?",
+        answer:
+          "Before. Qualifying income is income before expenses, and the agent’s fee is an expense. If you jointly own the property and are only told your share after costs, HMRC uses that figure for the threshold.",
+      },
+      {
+        question: "Does my letting agent’s statement count as a digital record?",
+        answer:
+          "Not on its own. You need a digital record of each income and expense in software that works with MTD. Keep the statement to back them up.",
+      },
+      {
+        question: "Can I still claim my letting agent’s fees?",
+        answer:
+          "Yes. GOV.UK lists letting agent and management fees among the costs you can deduct from rental income. Record them separately from the rent.",
+      },
+    ],
+    related: [
+      thresholdCalculatorLink,
+      {
+        href: "/mtd-landlord-spreadsheet",
+        title: "Free landlord spreadsheet",
+        description: "Rent and costs in HMRC’s property categories.",
+      },
+      {
+        href: "/compare/hammock-vs-provestor",
+        title: "Hammock vs Provestor",
+        description: "Two landlord tools that file the tax return.",
+      },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
+      { name: "Letting agents", path: "/guides/mtd-letting-agent-landlords" },
+    ],
+    preset: { userType: "landlord", yearEnd: true, sort: "recommended" },
+    explorerTitle: "Landlord software that files the return",
+    explorerIntro: "Filtered to landlord tools HMRC lists for the quarterly updates and the tax return.",
+  },
 ];
 
 export function requireSegment(path: string): LaunchPage {
@@ -5373,6 +6674,8 @@ export const comparisonGroups: ComparisonGroup[] = [
       "landlord-vision-vs-landlord-studio",
       "hammock-vs-landlord-vision",
       "patma-vs-getground",
+      "hammock-vs-provestor",
+      "hammock-vs-freeagent",
     ],
   },
   {
@@ -5386,6 +6689,8 @@ export const comparisonGroups: ComparisonGroup[] = [
       "xero-vs-sage",
       "sage-vs-quickbooks",
       "zoho-books-vs-xero",
+      "quickbooks-vs-coconut",
+      "pandle-vs-xero",
     ],
   },
   {
@@ -5399,6 +6704,12 @@ export const comparisonGroups: ComparisonGroup[] = [
     heading: "Free plans and simple apps",
     intro: "Low-cost and free plans, and simple apps for sole traders and landlords.",
     slugs: ["pandle-vs-quickfile", "sage-vs-pandle", "clear-books-vs-sage", "freeagent-vs-sage", "coconut-vs-taxfix"],
+  },
+  {
+    id: "spreadsheets",
+    heading: "Keep your spreadsheet",
+    intro: "Bridging software that sends the totals from your own spreadsheet to HMRC.",
+    slugs: ["123-sheets-vs-vitaltax", "flonancial-vs-my-tax-digital"],
   },
 ];
 
