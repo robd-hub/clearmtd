@@ -21,6 +21,18 @@ export const changelog: ChangeEntry[] = [
     href: "/deposits",
   },
   {
+    date: "2026-12-28",
+    kind: "New page",
+    text: "Ten new guides, checked on GOV.UK the same day: the January 2027 tax return, HMRC’s letters, limited companies and partnerships, using an accountant, digital records, business bank accounts, childminders, delivery drivers, VAT-registered sole traders, and landlords with a letting agent.",
+    href: "/guides",
+  },
+  {
+    date: "2026-12-28",
+    kind: "New page",
+    text: "Six new comparisons, with prices rechecked on each provider’s own site: 123 Sheets vs VitalTax, flonancial vs My Tax Digital, QuickBooks vs Coconut, Pandle vs Xero, Hammock vs Provestor, and Hammock vs FreeAgent.",
+    href: "/compare",
+  },
+  {
     date: "2026-12-26",
     kind: "Provider data",
     text: "HMRC’s software finder now lists Landlord Studio for the year-end tax return as well as quarterly updates. It was quarterly only on 15 December 2026. We updated its profile, our three comparisons and the landlord pages. We also took five short comparison videos off the site until they are re-made, because they give old listings, prices or scores.",
