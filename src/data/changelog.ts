@@ -17,6 +17,12 @@ export const changelog: ChangeEntry[] = [
   {
     date: "2026-12-28",
     kind: "New page",
+    text: "New deposit guides for landlords: the rules in England, Wales, Scotland and Northern Ireland, a deadline calculator, 15 common questions and a page for each approved scheme. Every rule comes from the official government page, read on 28 December 2026. They have not yet been checked by a solicitor.",
+    href: "/deposits",
+  },
+  {
+    date: "2026-12-28",
+    kind: "New page",
     text: "Ten new guides, checked on GOV.UK the same day: the January 2027 tax return, HMRC’s letters, limited companies and partnerships, using an accountant, digital records, business bank accounts, childminders, delivery drivers, VAT-registered sole traders, and landlords with a letting agent.",
     href: "/guides",
   },
