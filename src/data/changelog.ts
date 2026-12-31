@@ -15,6 +15,30 @@ export type ChangeEntry = {
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2026-12-31",
+    kind: "Rules and dates",
+    text: "Corrected the tax rates on rent from 6 April 2027. We gave 22%, 42% and 47%, but the October 2026 Budget raised them to 24%, 44% and 49%. The new rates are not law yet. Checked on GOV.UK on 31 December 2026.",
+    href: "/making-tax-digital-for-landlords",
+  },
+  {
+    date: "2026-12-28",
+    kind: "Provider data",
+    text: "Read HMRC’s software finder again: still 201 products, with no change to any listing. We rechecked prices for all 26 tools on our shortlist and none had moved.",
+    href: "/hmrc-recognised-mtd-software",
+  },
+  {
+    date: "2026-12-28",
+    kind: "Provider data",
+    text: "Two bank offers added. Existing Revolut Pro customers can get one year of Coconut free; we used to say only new Revolut customers qualified. Lloyds offers two years with no account fee, instead of one, if you apply by 31 January 2027 and meet its conditions.",
+    href: "/free-mtd-software-via-uk-banks",
+  },
+  {
+    date: "2026-12-28",
+    kind: "Rules and dates",
+    text: "Rechecked start dates, thresholds, quarterly deadlines, exemptions, penalties and the England landlord register dates on GOV.UK: no changes.",
+    href: "/deadline-checker",
+  },
+  {
     date: "2026-12-28",
     kind: "New page",
     text: "New deposit guides for landlords: the rules in England, Wales, Scotland and Northern Ireland, a deadline calculator, 15 common questions and a page for each approved scheme. Every rule comes from the official government page, read on 28 December 2026. They have not yet been checked by a solicitor.",

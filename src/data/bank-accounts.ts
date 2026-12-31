@@ -27,7 +27,7 @@ export type BankAccount = {
   deal: BankDeal;
 };
 
-const CHECKED = "26 December 2026";
+const CHECKED = "28 December 2026";
 
 const freeAgentSource = {
   label: "FreeAgent: free with a business account",
@@ -94,7 +94,8 @@ export const bankAccounts: BankAccount[] = [
       summary: "Lloyds includes its MTD software with a Lloyds Business Account, at no extra cost.",
       conditions: [
         "The account itself has no fee for the first year if it is your first Lloyds business account, then £10 a month.",
-        "HMRC’s finder listed Lloyds for quarterly updates only on 26 December 2026.",
+        "Apply by 31 January 2027 and Lloyds offers two years with no fee, if you set up two direct debits and spend £200 a month on the debit card. Miss that and you get one year.",
+        "HMRC’s finder listed Lloyds for quarterly updates only on 28 December 2026.",
       ],
       source: {
         label: "Lloyds Bank: Making Tax Digital",
@@ -111,7 +112,7 @@ export const bankAccounts: BankAccount[] = [
       kind: "while-you-bank",
       summary: "Tide builds free MTD features into its free business bank account.",
       conditions: [
-        "Tide says it helps you submit the final declaration, but HMRC’s finder listed it for quarterly updates only on 26 December 2026.",
+        "Tide says it helps you submit the final declaration, but HMRC’s finder listed it for quarterly updates only on 28 December 2026.",
       ],
       source: { label: "Tide: Making Tax Digital", url: "https://www.tide.co/making-tax-digital/" },
       checked: CHECKED,
@@ -160,7 +161,8 @@ export const bankAccounts: BankAccount[] = [
       kind: "new-customers",
       summary: "If you are new to both Revolut and Coconut, you can get Coconut free for 2 years.",
       conditions: [
-        "Only if you open a new Revolut Pro account through Coconut, add money and make a £5 transaction. An existing Revolut account does not qualify.",
+        "Only if you open a new Revolut Pro account through Coconut, add money and make a £5 transaction.",
+        "Already have Revolut Pro? You can get one year of Coconut free instead, through Pro Perks in the Revolut app.",
         "After 2 years, Coconut’s MTD Filing plan is £129.99 a year.",
       ],
       source: {
