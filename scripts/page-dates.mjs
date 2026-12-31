@@ -214,7 +214,12 @@ const filePages = {
     "src/data/hmrc-software-list.json",
   ],
   "/changelog": ["src/app/changelog/page.tsx"],
+  "/deposits": ["src/app/deposits/page.tsx", "src/data/deposit-guides.ts", "src/data/deposit-rules.ts"],
 };
+// Deposit guides are built from two shared data files, so they move together.
+for (const slug of [...readFileSync("src/data/deposit-guides.ts", "utf8").matchAll(/^ {4}slug: "([^"]+)"|^ {2}"?[a-z-]+"?: "([a-z-]+)",$/gm)].map((m) => m[1] || m[2]).filter((slug) => !["nations", "deadlines", "questions", "schemes"].includes(slug))) {
+  filePages[`/deposits/${slug}`] = ["src/app/deposits/[slug]/page.tsx", "src/data/deposit-guides.ts", "src/data/deposit-rules.ts"];
+}
 for (const [path, files] of Object.entries(filePages)) {
   dates[path] = {
     published: minDay(files.map(fileFirst)),
@@ -227,6 +232,7 @@ for (const [hub, prefix] of [
   ["/guides", "/guides/"],
   ["/compare", "/compare/"],
   ["/software", "/software/"],
+  ["/deposits", "/deposits/"],
 ]) {
   const children = Object.entries(dates)
     .filter(([path]) => path.startsWith(prefix))

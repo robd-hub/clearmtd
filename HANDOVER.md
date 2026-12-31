@@ -51,6 +51,7 @@ MTDbadger is an independent UK guide to Making Tax Digital (MTD) for Income Tax 
 | Filter and "Recommended" sort logic | `src/lib/filters.ts` |
 | Affiliate vs direct outbound links | `src/lib/links.ts` |
 | JSON-LD helpers | `src/lib/seo.ts`, `src/components/json-ld.tsx` |
+| Deposit guides for landlords (`/deposits`): rules for England, Wales, Scotland and Northern Ireland, with sources, and the page content. Not yet checked by a solicitor; every page says so | `src/data/deposit-rules.ts`, `src/data/deposit-guides.ts` (kept in step by hand with `lib/deposit/uk-rules.js` in robd-hub/tenant-inbox) |
 | Routes | `src/app/` |
 
 The canonical URL in `src/config/site.ts` is `https://mtdbadger.co.uk`.
