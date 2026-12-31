@@ -64,6 +64,13 @@ input:focus-visible{outline:2px solid #1f5c52;outline-offset:1px}
 .rows li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;margin:0;border-top:1px solid #c7ddd6}
 .rows li:last-child{font-weight:600}
 .rows span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.years{width:100%;margin-top:10px;border-collapse:collapse;font-size:.875rem}
+.years th,.years td{padding:8px 0 8px 10px;text-align:right;vertical-align:top;font-variant-numeric:tabular-nums}
+.years td{white-space:nowrap}
+.years th:first-child{padding-left:0;text-align:left;font-weight:400}
+.years thead th{font-size:.75rem;font-weight:600;color:#1f5c52}
+.years tbody tr{border-top:1px solid #c7ddd6}
+.years .total th,.years .total td{font-weight:600}
 .clock{display:flex;gap:8px;margin-top:12px}
 .unit{flex:1;max-width:96px;border:1px solid #c7ddd6;border-radius:8px;background:#fff;padding:10px 4px;text-align:center}
 .unit b{display:block;font:600 1.9rem/1 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}

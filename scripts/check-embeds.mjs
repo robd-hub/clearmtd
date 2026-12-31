@@ -2,16 +2,18 @@
 /**
  * Checks that the embeddable calculators give the same answers as the site's
  * own. The frames repeat the sums as plain script (src/lib/embed/maths.ts), so
- * run `npm run check-embeds` after changing take-home.ts or qualifying-income.ts.
+ * run `npm run check-embeds` after changing take-home.ts, qualifying-income.ts
+ * or rental-tax.ts. It also checks the rental sums against GOV.UK's examples.
  * Needs Node 22.18 or later, which runs TypeScript files directly.
  */
 import assert from "node:assert/strict";
-import { qualifyingScript, takeHomeScript } from "../src/lib/embed/maths.ts";
+import { qualifyingScript, rentalTaxScript, takeHomeScript } from "../src/lib/embed/maths.ts";
 import { qualifyingIncome, thresholdYears } from "../src/lib/qualifying-income.ts";
+import { rentalTax, rentalTaxYears } from "../src/lib/rental-tax.ts";
 import * as tax from "../src/lib/take-home.ts";
 
 const embed = new Function(
-  `${qualifyingScript}${takeHomeScript}return { qualifyingIncome, takeHome, profitForTakeHome };`,
+  `${qualifyingScript}${takeHomeScript}${rentalTaxScript}return { qualifyingIncome, takeHome, profitForTakeHome, rentalTax };`,
 )();
 const { personalAllowance, allowanceTaperStart, incomeTaxBands, class4 } = tax;
 // Through JSON, as the frames receive it.
@@ -45,4 +47,36 @@ for (const a of amounts) {
     checked++;
   }
 }
+
+// Rental tax: the frame against the site, for both years.
+const frameYears = JSON.parse(JSON.stringify(rentalTaxYears));
+const rentalAmounts = [0, 1_000, 9_000, 12_570, 14_400, 26_000, 50_270, 90_000, 101_001, 125_140, 200_000];
+rentalTaxYears.forEach((year, i) => {
+  for (const region of ["ruk", "scotland"])
+    for (const rent of rentalAmounts)
+      for (const costs of [0, 2_400, 15_000])
+        for (const interest of [0, 5_000, 40_000])
+          for (const otherIncome of rentalAmounts) {
+            const site = rentalTax(year, { rent, costs, interest, otherIncome, region });
+            const frame = embed.rentalTax(rates, frameYears[i], rent, costs, interest, otherIncome, region);
+            for (const key of Object.keys(site)) close(site[key], frame[key], `rental ${key}, ${year.id} ${region} ${rent}/${costs}/${interest}/${otherIncome}`);
+            assert.ok(site.relief >= 0 && site.taxBeforeRelief >= -0.01);
+            checked++;
+          }
+});
+
+// GOV.UK's own worked examples. The landlord case studies use 2016 to 2017 bands.
+const [thisYear, nextYear] = rentalTaxYears;
+const caseBands = [[32_000, 0.2], [139_000, 0.4], [Infinity, 0.45]].map(([upTo, rate]) => ({ name: "", upTo, rate, property: rate }));
+const caseYear = { ...thisYear, bands: { ruk: caseBands, scotland: caseBands } };
+const caseRates = { ...rates, personalAllowance: 11_000 };
+const total = (r, year, rent, costs, interest, other) =>
+  embed.rentalTax(r, year, rent, costs, interest, other, "ruk").tax + embed.rentalTax(r, year, other, 0, 0, 0, "ruk").tax;
+close(total(caseRates, caseYear, 52_000, 9_000, 20_000, 0), 2_400, "GOV.UK example 1");
+close(total(caseRates, caseYear, 18_000, 2_000, 8_000, 35_000), 8_000, "GOV.UK example 2");
+close(total(caseRates, caseYear, 20_000, 7_000, 15_000, 36_000), 6_200, "GOV.UK example 4");
+// Technical note example, at the 22% rate it was written for: £660 less £220.
+const noteYear = { ...nextYear, reliefRate: 0.22, bands: { ruk: nextYear.bands.ruk.map((b) => ({ ...b, property: b.rate + 0.02 })) } };
+close(rentalTax(noteYear, { rent: 3_000, costs: 0, interest: 1_000, otherIncome: 30_000, region: "ruk" }).tax, 440, "technical note example");
+checked += 4;
 console.log(`Embeds match the site on ${checked} checks.`);

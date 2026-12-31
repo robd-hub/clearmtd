@@ -2,9 +2,9 @@
  * The sums behind the embeddable calculators, as plain browser script.
  *
  * The frames load no framework, so these repeat the logic in
- * `qualifying-income.ts` and `take-home.ts`. Rates and thresholds are not
- * repeated: they are passed in from those files. After changing either file,
- * run `npm run check-embeds`, which compares the two on thousands of inputs.
+ * `qualifying-income.ts`, `take-home.ts` and `rental-tax.ts`. Rates and thresholds are not
+ * repeated: they are passed in from those files. After changing any of them,
+ * run `npm run check-embeds`, which compares them on thousands of inputs.
  */
 export const amountScript = `
 function parseAmount(raw){
@@ -56,5 +56,26 @@ function profitForTakeHome(rates, target, software, region){
     if (at(mid) < target) low = mid; else high = mid;
   }
   return high;
+}
+`;
+
+/** `rates` holds `personalAllowance` and `allowanceTaperStart`; `year` is one of `rentalTaxYears`. */
+export const rentalTaxScript = `
+function rentIncomeTax(rates, year, other, property, region){
+  var income = other + property;
+  var allowance = Math.max(0, rates.personalAllowance - Math.floor(Math.max(0, income - rates.allowanceTaperStart) / 2));
+  var otherTaxed = Math.max(0, other - allowance), taxed = Math.max(0, income - allowance), floor = 0, tax = 0;
+  year.bands[region].forEach(function(band){
+    var top = band.upTo === null ? Infinity : band.upTo;
+    var all = Math.max(0, Math.min(taxed, top) - floor), fromOther = Math.max(0, Math.min(otherTaxed, top) - floor);
+    tax += fromOther * band.rate + (all - fromOther) * band.property; floor = top;
+  });
+  return { tax: tax, taxed: taxed };
+}
+function rentalTax(rates, year, rent, costs, interest, other, region){
+  var profit = Math.max(0, rent - costs), withRent = rentIncomeTax(rates, year, other, profit, region);
+  var before = withRent.tax - rentIncomeTax(rates, year, other, 0, region).tax;
+  var base = Math.min(interest, profit, withRent.taxed), relief = Math.min(base * year.reliefRate, withRent.tax);
+  return { profit: profit, loss: Math.max(0, costs - rent), taxBeforeRelief: before, relief: relief, interestCarriedForward: interest - base, tax: before - relief, left: rent - costs - interest - (before - relief) };
 }
 `;

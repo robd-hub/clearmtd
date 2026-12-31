@@ -15,6 +15,18 @@ export type ChangeEntry = {
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2026-12-31",
+    kind: "Rules and dates",
+    text: "Corrected the tax rates on rent from 6 April 2027. We gave 22%, 42% and 47%, but the October 2026 Budget raised them to 24%, 44% and 49%. The new rates are not law yet. Checked on GOV.UK on 31 December 2026.",
+    href: "/making-tax-digital-for-landlords",
+  },
+  {
+    date: "2026-12-31",
+    kind: "New page",
+    text: "New rental income tax calculator: the tax on your rent after mortgage interest relief, this year and at the rates planned from April 2027. Accountants and letting agents can put it on their own websites for free.",
+    href: "/rental-income-tax-calculator",
+  },
+  {
     date: "2026-12-28",
     kind: "New page",
     text: "New deposit guides for landlords: the rules in England, Wales, Scotland and Northern Ireland, a deadline calculator, 15 common questions and a page for each approved scheme. Every rule comes from the official government page, read on 28 December 2026. They have not yet been checked by a solicitor.",
