@@ -15,6 +15,12 @@ export type ChangeEntry = {
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2026-12-31",
+    kind: "Rules and dates",
+    text: "Corrected the tax rates on rent from 6 April 2027. We gave 22%, 42% and 47%, but the October 2026 Budget raised them to 24%, 44% and 49%. The new rates are not law yet. Checked on GOV.UK on 31 December 2026.",
+    href: "/making-tax-digital-for-landlords",
+  },
+  {
     date: "2026-12-28",
     kind: "Provider data",
     text: "Read HMRC’s software finder again: still 201 products, with no change to any listing. We rechecked prices for all 26 tools on our shortlist and none had moved.",
