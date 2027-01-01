@@ -1455,6 +1455,11 @@ export const segmentPages: LaunchPage[] = [
     ],
     related: [
       {
+        href: "/how-many-free-mtd-tools-are-free",
+        title: "How many stay free?",
+        description: "All 50 tools HMRC lists as free, checked through to the tax return.",
+      },
+      {
         href: "/free-mtd-software-via-uk-banks",
         title: "Free via a UK bank",
         description: "The conditions behind each bank deal.",

@@ -52,6 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/mtd-landlord-spreadsheet", priority: 0.7, changeFrequency: "monthly" },
     { path: "/mtd-deadline-calendar", priority: 0.8, changeFrequency: "monthly" },
     { path: "/software", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/how-many-free-mtd-tools-are-free", priority: 0.8, changeFrequency: "monthly" },
     { path: "/hmrc-recognised-mtd-software", priority: 0.7, changeFrequency: "monthly" },
     { path: "/compare", priority: 0.6, changeFrequency: "monthly" },
     { path: "/embed", priority: 0.5, changeFrequency: "yearly" },

@@ -14,7 +14,7 @@ import { providers } from "@/data/providers";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo";
 
 const path = "/hmrc-recognised-mtd-software";
-const checkedDate = "16 December 2026";
+const checkedDate = "26 December 2026";
 const title = `HMRC-Recognised MTD Software: All ${hmrcCounts.total} Listed`;
 const description = `Every product on HMRC’s MTD for Income Tax software finder on ${checkedDate}, A to Z: free or paid, bridging or records, and whether it files the tax return.`;
 
