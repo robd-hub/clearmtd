@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { BadgerPointer } from "@/components/badger-pointer";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CompareBoard } from "@/components/compare-board";
+import { FeatureGrid } from "@/components/feature-grid";
 import { JsonLd } from "@/components/json-ld";
 import { VerifiedStamp } from "@/components/verified-stamp";
 import { groupedComparisons } from "@/data/launch-pages";
@@ -47,6 +48,7 @@ export default function ComparePage() {
           <CompareBoard />
         </Suspense>
       </div>
+      <FeatureGrid className="mt-12" />
       <section className="mt-12" aria-labelledby="written-comparisons">
         <h2 id="written-comparisons" className="font-heading text-3xl tracking-tight">
           Written comparisons

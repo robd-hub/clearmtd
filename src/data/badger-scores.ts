@@ -304,7 +304,7 @@ export const badgerScores: Record<string, BadgerScore> = {
     ],
   },
   "anna": {
-    bankFeeds: "own-bank",
+    bankFeeds: "feeds",
     marks: { filing: 5, records: 5, value: 2, fit: 3, support: 4, transparency: 2 },
     reasons: {
       filing: "HMRC lists it for quarterly updates and the tax return.",

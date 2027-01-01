@@ -122,16 +122,16 @@ export const providerFeatureSets: Record<string, ProviderFeatureSet> = {
     },
   },
   "sage-sole-trader": {
-    checked,
+    checked: "1 January 2027",
     mobileApp: {
       status: "yes",
       note: "Sage calls it a “free accounting app for sole traders”.",
       source: "https://www.sage.com/en-gb/products/sage-sole-trader/features/free-accounting-app/",
     },
     receiptPhotos: {
-      status: "yes",
-      note: "“Snap a photo of a receipt and the app fills in the details.”",
-      source: "https://www.sage.com/en-gb/products/sage-sole-trader/features/free-accounting-app/",
+      status: "plan",
+      note: "“Snap and scan receipt records” is on the £7 + VAT plan. On the free plan you enter receipts by hand.",
+      source: "https://www.sage.com/en-gb/products/sage-sole-trader/",
     },
     invoicing: {
       status: "yes",
@@ -139,7 +139,11 @@ export const providerFeatureSets: Record<string, ProviderFeatureSet> = {
       source: "https://www.sage.com/en-gb/products/sage-sole-trader/features/free-accounting-app/",
     },
     mileage: unknown,
-    cis: unknown,
+    cis: {
+      status: "plan",
+      note: "“Calculate and manage CIS” is on the £7 + VAT plan.",
+      source: "https://www.sage.com/en-gb/products/sage-sole-trader/",
+    },
   },
   "123-sheets": {
     checked,
@@ -158,13 +162,17 @@ export const providerFeatureSets: Record<string, ProviderFeatureSet> = {
     cis: unknown,
   },
   hammock: {
-    checked,
+    checked: "1 January 2027",
     mobileApp: {
       status: "yes",
       note: "Hammock says you can use it “on our mobile apps for Apple and Android”.",
       source: "https://www.usehammock.com/hammock-app/",
     },
-    receiptPhotos: unknown,
+    receiptPhotos: {
+      status: "yes",
+      note: "Hammock says to “get all your receipts in one place”, and a customer quote on its pricing page describes attaching a receipt photo to a transaction.",
+      source: "https://www.usehammock.com/pricing/",
+    },
     invoicing: unknown,
     mileage: unknown,
     cis: unknown,
@@ -276,9 +284,13 @@ export const providerFeatureSets: Record<string, ProviderFeatureSet> = {
     },
   },
   "landlord-vision": {
-    checked,
+    checked: "1 January 2027",
     mobileApp: unknown,
-    receiptPhotos: unknown,
+    receiptPhotos: {
+      status: "yes",
+      note: "“Data extraction from scanned receipts” is listed from the Starter plan.",
+      source: "https://www.landlordvision.co.uk/landlord-software-pricing.html",
+    },
     invoicing: unknown,
     mileage: unknown,
     cis: unknown,
@@ -513,7 +525,7 @@ export const providerFeatureSets: Record<string, ProviderFeatureSet> = {
     cis: unknown,
   },
   taxfix: {
-    checked,
+    checked: "22 December 2026",
     mobileApp: unknown,
     receiptPhotos: {
       status: "yes",
@@ -526,7 +538,11 @@ export const providerFeatureSets: Record<string, ProviderFeatureSet> = {
       source: "https://taxfix.com/en-uk/making-tax-digital",
     },
     mileage: unknown,
-    cis: unknown,
+    cis: {
+      status: "no",
+      note: "HMRC’s software finder lists the Construction Industry Scheme as not included.",
+      source: "https://www.tax.service.gov.uk/find-making-tax-digital-income-tax-software/product-details?productId=3740",
+    },
   },
   "iris-kashflow": {
     checked,
