@@ -15,6 +15,36 @@ export type ChangeEntry = {
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2026-12-31",
+    kind: "Rules and dates",
+    text: "Corrected the tax rates on rent from 6 April 2027. We gave 22%, 42% and 47%, but the October 2026 Budget raised them to 24%, 44% and 49%. The new rates are not law yet. Checked on GOV.UK on 31 December 2026.",
+    href: "/making-tax-digital-for-landlords",
+  },
+  {
+    date: "2026-12-31",
+    kind: "New page",
+    text: "New rental income tax calculator: the tax on your rent after mortgage interest relief, this year and at the rates planned from April 2027. Accountants and letting agents can put it on their own websites for free.",
+    href: "/rental-income-tax-calculator",
+  },
+  {
+    date: "2026-12-31",
+    kind: "New page",
+    text: "New guide to the whole tax return: which MTD tools are ready for a job, savings, dividends, pensions and capital gains, read from HMRC’s software finder on 31 December 2026.",
+    href: "/guides/mtd-software-for-paye-savings-and-capital-gains",
+  },
+  {
+    date: "2026-12-31",
+    kind: "New page",
+    text: "Eleven more guides, checked on GOV.UK the same day: Sage for MTD, Xero for MTD, GetGround alternatives, the cheapest and easiest software, whether HMRC can see your bank account, signing up clients, tutors, whether MTD has been delayed, the £50,000 threshold and the 7 February 2027 deadline.",
+    href: "/guides",
+  },
+  {
+    date: "2026-12-31",
+    kind: "New page",
+    text: "Three new comparisons: Pandle vs QuickBooks, FreeAgent vs Tide, and Monzo vs Tide.",
+    href: "/compare",
+  },
+  {
     date: "2026-12-28",
     kind: "New page",
     text: "New deposit guides for landlords: the rules in England, Wales, Scotland and Northern Ireland, a deadline calculator, 15 common questions and a page for each approved scheme. Every rule comes from the official government page, read on 28 December 2026. They have not yet been checked by a solicitor.",

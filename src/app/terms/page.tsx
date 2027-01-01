@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 
 const title = "Terms of use";
 const description =
-  "The terms for using MTDbadger: general information only, not tax advice, prices can change, and affiliate links are labelled.";
+  "The terms for using MTDbadger: general information only, not tax advice, prices can change, and some links, but not all, may be affiliate links.";
 
 export const metadata: Metadata = pageMeta({ title, description, path: "/terms" });
 
@@ -49,7 +49,7 @@ export default function TermsPage() {
           heading: "Affiliate links",
           body: (
             <p>
-              Some links to providers may be affiliate links, and we may earn a commission if you buy. They do not affect our rankings. See <Link href="/about">About</Link> for how the site makes money.
+              Some links to providers may be affiliate links, but not all of them are. If you buy through one, we may earn a commission. Affiliate links do not affect our rankings. See <Link href="/about">About</Link> for how the site makes money.
             </p>
           ),
         },

@@ -37,6 +37,7 @@ const tools = [
 ];
 
 const rules = [
+  page("/guides/mtd-50000-threshold-april-2026"),
   page("/guides/mtd-30000-threshold-april-2027"),
   page("/guides/mtd-20000-threshold-april-2028"),
   page("/guides/mtd-quarterly-deadlines"),
@@ -53,10 +54,14 @@ const rules = [
   page("/guides/mtd-with-an-accountant"),
   page("/guides/mtd-business-bank-account"),
   page("/guides/mtd-limited-companies-and-partnerships"),
+  page("/guides/has-mtd-been-delayed"),
+  page("/guides/can-hmrc-see-my-bank-account"),
+  page("/guides/sign-up-clients-for-mtd"),
 ];
 
 /** "What do I do now?" guides for people already using MTD. */
 const nowWhat = [
+  page("/guides/mtd-7-february-2027-deadline"),
   page("/guides/first-mtd-quarterly-update"),
   page("/guides/mtd-missed-quarterly-update"),
   page("/guides/change-mtd-software"),
@@ -76,6 +81,7 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
           page("/guides/mtd-for-online-sellers"),
           page("/guides/mtd-for-delivery-drivers"),
           page("/guides/mtd-for-childminders"),
+          page("/guides/mtd-for-tutors"),
           page("/guides/mtd-vat-registered-sole-traders"),
           page("/guides/mtd-if-you-are-also-employed"),
           page("/guides/mtd-two-businesses"),
@@ -91,6 +97,11 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
           page("/best-mtd-software-for-sole-traders"),
           page("/free-mtd-software"),
           page("/guides/free-mtd-software-no-credit-card"),
+          page("/guides/cheapest-mtd-software"),
+          page("/guides/easiest-mtd-software"),
+          page("/guides/mtd-software-for-paye-savings-and-capital-gains"),
+          page("/guides/sage-making-tax-digital"),
+          page("/guides/xero-making-tax-digital"),
           page("/free-mtd-software-via-uk-banks"),
           page("/mtd-bridging-software-for-spreadsheets"),
           page("/best-mtd-software-for-landlord-and-sole-trader"),
@@ -109,6 +120,9 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
           compare("sage-vs-pandle"),
           compare("quickbooks-vs-coconut"),
           compare("pandle-vs-xero"),
+          compare("pandle-vs-quickbooks"),
+          compare("freeagent-vs-tide"),
+          compare("monzo-vs-tide"),
           compare("123-sheets-vs-vitaltax"),
           compare("flonancial-vs-my-tax-digital"),
         ],
@@ -145,6 +159,12 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
           page("/best-mtd-software-for-small-landlords"),
           page("/free-mtd-software"),
           page("/guides/free-mtd-software-no-credit-card"),
+          page("/guides/cheapest-mtd-software"),
+          page("/guides/easiest-mtd-software"),
+          page("/guides/mtd-software-for-paye-savings-and-capital-gains"),
+          page("/guides/sage-making-tax-digital"),
+          page("/guides/xero-making-tax-digital"),
+          page("/guides/getground-alternatives"),
           page("/mtd-bridging-software-for-spreadsheets"),
           page("/best-mtd-software-for-landlord-and-sole-trader"),
         ],
@@ -166,7 +186,11 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
       },
       {
         heading: "Tools",
-        links: [...tools, { href: "/mtd-landlord-spreadsheet", title: "Free landlord income and expenses spreadsheet" }],
+        links: [
+          ...tools,
+          { href: "/rental-income-tax-calculator", title: "Rental income tax calculator" },
+          { href: "/mtd-landlord-spreadsheet", title: "Free landlord income and expenses spreadsheet" },
+        ],
       },
     ],
   },
