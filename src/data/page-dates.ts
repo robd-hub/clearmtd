@@ -23,7 +23,7 @@ export const pageDates: Record<string, PageDate> = {
   "/compare/clear-books-vs-sage": { published: "2026-12-16", updated: "2026-12-26" },
   "/compare/coconut-vs-taxfix": { published: "2026-12-12", updated: "2026-12-26" },
   "/compare/flonancial-vs-my-tax-digital": { published: "2026-12-28", updated: "2026-12-28" },
-  "/compare/freeagent-vs-coconut": { published: "2026-11-26", updated: "2026-12-22" },
+  "/compare/freeagent-vs-coconut": { published: "2026-11-26", updated: "2027-01-01" },
   "/compare/freeagent-vs-sage": { published: "2026-12-16", updated: "2026-12-26" },
   "/compare/freeagent-vs-xero": { published: "2026-11-30", updated: "2026-12-26" },
   "/compare/hammock-vs-freeagent": { published: "2026-12-28", updated: "2026-12-28" },
