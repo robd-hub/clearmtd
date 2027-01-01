@@ -215,6 +215,10 @@ const filePages = {
     "src/app/hmrc-recognised-mtd-software/page.tsx",
     "src/data/hmrc-software-list.json",
   ],
+  "/how-many-free-mtd-tools-are-free": [
+    "src/app/how-many-free-mtd-tools-are-free/page.tsx",
+    "src/data/free-tools-check.ts",
+  ],
   "/changelog": ["src/app/changelog/page.tsx"],
   "/deposits": ["src/app/deposits/page.tsx", "src/data/deposit-guides.ts", "src/data/deposit-rules.ts"],
 };

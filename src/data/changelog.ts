@@ -21,6 +21,12 @@ export const changelog: ChangeEntry[] = [
     href: "/file-it-for-me",
   },
   {
+    date: "2027-01-01",
+    kind: "New page",
+    text: "New research: we checked all 50 tools HMRC lists as free. 20 stay free through to the tax return, 17 are listed for quarterly updates only, and 13 have a price, an end date, a low limit or a bank account attached. Checked on 31 December 2026.",
+    href: "/how-many-free-mtd-tools-are-free",
+  },
+  {
     date: "2026-12-31",
     kind: "Rules and dates",
     text: "Corrected the tax rates on rent from 6 April 2027. We gave 22%, 42% and 47%, but the October 2026 Budget raised them to 24%, 44% and 49%. The new rates are not law yet. Checked on GOV.UK on 31 December 2026.",
