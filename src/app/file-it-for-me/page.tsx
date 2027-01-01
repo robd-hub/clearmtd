@@ -17,6 +17,7 @@ import {
   fileItForMePath as path,
   fileItForMeSources,
   filingPrices,
+  filingPricesChecked,
   handOver,
   pickFirm,
   stillYours,
@@ -146,17 +147,16 @@ export default function FileItForMePage() {
       <section className="mt-12">
         <h2 className={h2}>What it costs</h2>
         <p className="mt-3 max-w-3xl text-base leading-7 text-foreground">
-          These are firms that publish a price for MTD with an accountant involved, cheapest first. Many local accountants quote only when you ask, so use these as a guide.
+          What you pay depends on how much you hand over. These ranges come from a handful of UK firms that publish their MTD prices. Many local accountants quote only when you ask, so use them as a guide.
         </p>
         <ScrollTable className="mt-4" surface="card">
-          <table className="w-full min-w-[48rem] text-left text-sm">
+          <table className="w-full min-w-[40rem] text-left text-sm">
             <thead className="bg-muted/50 text-xs tracking-wide text-muted-foreground uppercase">
               <tr>
                 <th scope="col" className="px-3 py-2 font-semibold">Service</th>
                 <th scope="col" className="px-3 py-2 font-semibold">Price</th>
                 <th scope="col" className="px-3 py-2 font-semibold">You</th>
                 <th scope="col" className="px-3 py-2 font-semibold">They</th>
-                <th scope="col" className="px-3 py-2 font-semibold">Checked</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -164,25 +164,18 @@ export default function FileItForMePage() {
                 <tr key={row.service} className="align-top">
                   <th scope="row" className="px-3 py-3 font-medium text-foreground">
                     {row.service}
-                    <span className="block text-xs font-normal text-muted-foreground">{row.who}</span>
                   </th>
-                  <td className="px-3 py-3 text-foreground">
-                    <span className="font-semibold">{row.price}</span>
-                    <span className="block text-xs text-muted-foreground">{row.note}</span>
-                  </td>
+                  <td className="px-3 py-3 font-semibold text-foreground">{row.price}</td>
                   <td className="px-3 py-3 text-foreground">{row.you}</td>
                   <td className="px-3 py-3 text-foreground">{row.they}</td>
-                  <td className="px-3 py-3">
-                    <a href={row.source} target="_blank" rel="noopener noreferrer" className={textLink}>
-                      Price page
-                    </a>
-                    <span className="block text-xs text-muted-foreground">{row.checked}</span>
-                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </ScrollTable>
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">
+          Full prices including VAT, not first-year offers. Checked {filingPricesChecked}.
+        </p>
       </section>
 
       <div className="mt-12 max-w-3xl space-y-12">

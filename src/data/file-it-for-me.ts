@@ -1,6 +1,6 @@
 /**
- * Facts and copy for /file-it-for-me. Prices are each firm's own published
- * figures: recheck them on the source page and update `checked` with them.
+ * Facts and copy for /file-it-for-me. Prices come from firms' own published
+ * pages: recheck those and update `filingPricesChecked` with them.
  */
 export const fileItForMePath = "/file-it-for-me";
 export const fileItForMeLabel = "Have someone file it for you";
@@ -13,58 +13,37 @@ const govUk = {
   registration: "https://www.gov.uk/government/news/tax-advisers-check-if-you-need-to-register-under-new-rules",
 };
 
+/**
+ * Price ranges by level of help. The owner decided (1 January 2027) not to name
+ * firms on the page, so the pages behind each figure are listed here only:
+ * - Check: £249 a year (provestor.co.uk/tour/mtd, Assisted, 1 January 2027) and
+ *   £24.99 a month (taxfix.com/en-uk/making-tax-digital, Assistance, 31 December 2026).
+ * - Everything: £39.99 a month (Taxfix, Full Support) and £499 a year
+ *   (Provestor, Done For You, up to 10 properties), same pages and dates.
+ * - Package: £24.50 + £35 + VAT a month, £714 + VAT a year
+ *   (theaccountancy.co.uk/services/mtd-income-tax-quarterly-updates, 31 December 2026).
+ */
 export const filingPrices = [
   {
-    service: "Provestor Assisted",
-    who: "UK landlords",
+    service: "They check and file",
     you: "Keep the records",
-    they: "Check each update, then prepare and send the tax return",
-    price: "£249 a year inc. VAT",
-    note: "£199 in the first year",
-    checked: "1 January 2027",
-    source: "https://www.provestor.co.uk/tour/mtd",
+    they: "Check each update, and handle the tax return",
+    price: "£249 to £300 a year",
   },
   {
-    service: "Taxfix MTD Assistance",
-    who: "Sole traders and landlords",
-    you: "Keep the records",
-    they: "Review every update and the tax return",
-    price: "£24.99 a month inc. VAT",
-    note: "About £300 a year",
-    checked: "31 December 2026",
-    source: "https://taxfix.com/en-uk/making-tax-digital/",
+    service: "They do everything",
+    you: "Send statements and receipts",
+    they: "Keep the records, and do every update and the tax return",
+    price: "£480 to £500 a year",
   },
   {
-    service: "Taxfix MTD Full Support",
-    who: "Sole traders and landlords",
-    you: "Hand over the bookkeeping",
-    they: "Do the books, every update and the tax return",
-    price: "£39.99 a month inc. VAT",
-    note: "About £480 a year",
-    checked: "31 December 2026",
-    source: "https://taxfix.com/en-uk/making-tax-digital/",
-  },
-  {
-    service: "Provestor Done For You",
-    who: "UK landlords, up to 10 properties",
-    you: "Upload statements and receipts",
-    they: "Keep the records, send every update and the tax return",
-    price: "£499 a year inc. VAT",
-    note: "£399 in the first year",
-    checked: "1 January 2027",
-    source: "https://www.provestor.co.uk/tour/mtd",
-  },
-  {
-    service: "The Accountancy Partnership",
-    who: "Sole traders",
+    service: "Monthly accountant package",
     you: "Keep digital records",
-    they: "Prepare and send each update, and the tax return",
-    price: "From £59.50 + VAT a month",
-    note: "£24.50 package plus £35 for the updates. From £714 + VAT a year",
-    checked: "31 December 2026",
-    source: "https://www.theaccountancy.co.uk/services/mtd-income-tax-quarterly-updates",
+    they: "Prepare each update, and do the tax return",
+    price: "From about £860 a year",
   },
 ];
+export const filingPricesChecked = "31 December 2026";
 
 export const suits = {
   yes: [
