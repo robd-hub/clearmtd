@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqList } from "@/components/faq-list";
+import { FileItForMeCard } from "@/components/file-it-for-me-card";
 import { FreeDownloads } from "@/components/free-downloads";
 import { InlineText } from "@/components/inline-text";
 import { JsonLd } from "@/components/json-ld";
@@ -207,6 +208,7 @@ export default function LandlordSpreadsheetPage() {
           <p className="mt-3 text-sm leading-6 text-muted-foreground">This is general information, not tax advice.</p>
         </section>
       </div>
+      <FileItForMeCard className="mt-12 max-w-3xl" topic="spreadsheet" />
       <KeepReading links={keepReading("landlord")} />
     </article>
   );

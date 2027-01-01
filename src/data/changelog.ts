@@ -15,6 +15,12 @@ export type ChangeEntry = {
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2027-01-01",
+    kind: "New page",
+    text: "New page for people who would rather hand over a spreadsheet than use software: what it costs to have someone file MTD for you, what to give them, how to pick a firm and eight things to ask.",
+    href: "/file-it-for-me",
+  },
+  {
     date: "2026-12-31",
     kind: "Rules and dates",
     text: "Corrected the tax rates on rent from 6 April 2027. We gave 22%, 42% and 47%, but the October 2026 Budget raised them to 24%, 44% and 49%. The new rates are not law yet. Checked on GOV.UK on 31 December 2026.",

@@ -92,6 +92,27 @@ export const siteConfig = {
     /** Coconut affiliate link, sent by the owner December 2026. */
     coconut: "https://www.getcoconut.com/?utm_source=MTDBadger&utm_medium=affiliate",
   } as Record<string, string>,
+  /**
+   * The accountant or bookkeeper we send "file it for me" visitors to. Leave
+   * `name` and `url` empty until a firm is agreed: /file-it-for-me then shows
+   * only how to choose a firm, with no partner box. Once both are set, the box
+   * appears with a tracked, sponsored link. Every other field is optional and
+   * must come from the firm's own published page.
+   */
+  filingPartner: {
+    /** The firm's public name. */
+    name: "",
+    /** The tracked link, such as https://example.co.uk/?ref=mtdbadger */
+    url: "",
+    /** One or two plain sentences on what the firm does, for whom. */
+    summary: "",
+    /** Price as published, saying whether VAT is included. */
+    price: "",
+    /** The firm's own page showing that price. */
+    priceSource: "",
+    /** When we checked the summary and price, such as "12 January 2027". */
+    checked: "",
+  },
 };
 
 export type SiteConfig = typeof siteConfig;

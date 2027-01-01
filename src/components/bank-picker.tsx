@@ -6,6 +6,7 @@ import { useState } from "react";
 import { BadgerMascot } from "@/components/badger-mascot";
 import { Button } from "@/components/ui/button";
 import { bankAccounts, bankKindLabels } from "@/data/bank-accounts";
+import { fileItForMePath } from "@/data/file-it-for-me";
 import { providers, type Provider } from "@/data/providers";
 import { getOutboundUrl, isAffiliateLink, outboundRel } from "@/lib/links";
 import { cn } from "@/lib/utils";
@@ -102,6 +103,16 @@ export function BankPicker({ className }: { className?: string }) {
           <p className="text-sm text-muted-foreground">Nothing picked yet. It runs in your browser and we do not store your answer.</p>
         )}
       </div>
+
+      {picked ? (
+        <p className="mt-4 text-sm leading-6 text-muted-foreground">
+          Don’t want to use software at all?{" "}
+          <Link href={fileItForMePath} className="font-medium text-primary hover:underline">
+            Have someone file it for you
+          </Link>
+          .
+        </p>
+      ) : null}
     </section>
   );
 }

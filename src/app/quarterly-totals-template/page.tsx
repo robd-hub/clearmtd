@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqList } from "@/components/faq-list";
+import { FileItForMeCard } from "@/components/file-it-for-me-card";
 import { InlineText } from "@/components/inline-text";
 import { JsonLd } from "@/components/json-ld";
 import { VerifiedStamp } from "@/components/verified-stamp";
@@ -263,6 +264,7 @@ export default function QuarterlyTemplatePage() {
           ))}
         </aside>
       </div>
+      <FileItForMeCard className="mt-12 max-w-3xl" topic="spreadsheet" />
       <KeepReading links={keepReading("all")} />
     </article>
   );

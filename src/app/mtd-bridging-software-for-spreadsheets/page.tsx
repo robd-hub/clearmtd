@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FileItForMeCard } from "@/components/file-it-for-me-card";
 import { LaunchArticle } from "@/components/launch-page";
 import { requireSegment } from "@/data/launch-pages";
 import { pageMeta } from "@/lib/seo";
@@ -12,5 +13,10 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function Page() {
-  return <LaunchArticle page={page} />;
+  return (
+    <LaunchArticle
+      page={page}
+      afterArticle={<FileItForMeCard className="mt-12" topic="spreadsheet" />}
+    />
+  );
 }

@@ -13,6 +13,7 @@ import {
   type IncomeBand,
   type PersonType,
 } from "@/lib/deadlines";
+import { fileItForMeLabel, fileItForMePath } from "@/data/file-it-for-me";
 import { cn } from "@/lib/utils";
 
 function Choice({
@@ -163,6 +164,11 @@ export function DeadlineChecker({ variant = "compact" }: { variant?: "compact" |
             {result.guideHref && result.guideLabel ? (
               <Link href={result.guideHref} className="text-primary hover:underline">
                 {result.guideLabel}
+              </Link>
+            ) : null}
+            {band !== "under20" ? (
+              <Link href={fileItForMePath} className="text-primary hover:underline">
+                {fileItForMeLabel}
               </Link>
             ) : null}
             <a
