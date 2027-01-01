@@ -15,6 +15,12 @@ export type ChangeEntry = {
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2027-01-01",
+    kind: "New page",
+    text: "New research: we checked all 50 tools HMRC lists as free. 20 stay free through to the tax return, 17 are listed for quarterly updates only, and 13 have a price, an end date, a low limit or a bank account attached. Checked on 31 December 2026.",
+    href: "/how-many-free-mtd-tools-are-free",
+  },
+  {
     date: "2026-12-28",
     kind: "New page",
     text: "New deposit guides for landlords: the rules in England, Wales, Scotland and Northern Ireland, a deadline calculator, 15 common questions and a page for each approved scheme. Every rule comes from the official government page, read on 28 December 2026. They have not yet been checked by a solicitor.",
