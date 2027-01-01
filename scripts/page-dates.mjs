@@ -186,6 +186,7 @@ const dates = {};
 
 // --- Pages with their own file
 const filePages = {
+  "/file-it-for-me": ["src/app/file-it-for-me/page.tsx", "src/data/file-it-for-me.ts"],
   "/deadline-checker": ["src/app/deadline-checker/page.tsx", "src/lib/deadlines.ts"],
   "/mtd-threshold-calculator": [
     "src/app/mtd-threshold-calculator/page.tsx",

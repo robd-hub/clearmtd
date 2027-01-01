@@ -72,6 +72,7 @@ export function GET() {
     "## Guides",
     "",
     ...guidePages.map((page) => link(page.path, page.h1, page.description)),
+    link("/file-it-for-me", "Can someone file Making Tax Digital for me?", "published prices, what to hand over, how to pick a firm and what to ask"),
     "",
     "## Software profiles",
     "",

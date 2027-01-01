@@ -6,7 +6,7 @@
 export type PageDate = { published: string; updated: string };
 
 export const pageDates: Record<string, PageDate> = {
-  "/": { published: "2026-11-26", updated: "2026-12-26" },
+  "/": { published: "2026-11-26", updated: "2027-01-01" },
   "/about": { published: "2026-11-28", updated: "2026-12-14" },
   "/about/rob-doughty": { published: "2026-12-02", updated: "2026-12-14" },
   "/badger-score": { published: "2026-12-04", updated: "2026-12-22" },
@@ -16,7 +16,7 @@ export const pageDates: Record<string, PageDate> = {
   "/best-mtd-software-for-landlords": { published: "2026-11-26", updated: "2026-12-26" },
   "/best-mtd-software-for-small-landlords": { published: "2026-11-30", updated: "2026-12-26" },
   "/best-mtd-software-for-sole-traders": { published: "2026-11-26", updated: "2026-12-26" },
-  "/changelog": { published: "2026-12-12", updated: "2026-12-31" },
+  "/changelog": { published: "2026-12-12", updated: "2027-01-01" },
   "/compare": { published: "2026-11-26", updated: "2027-01-01" },
   "/compare/123-sheets-vs-vitaltax": { published: "2026-12-29", updated: "2026-12-29" },
   "/compare/anna-vs-tide": { published: "2026-12-12", updated: "2026-12-26" },
@@ -80,6 +80,7 @@ export const pageDates: Record<string, PageDate> = {
   "/deposits/tenancy-deposit-scheme-tds": { published: "2026-12-30", updated: "2026-12-30" },
   "/deposits/unpaid-rent-from-deposit": { published: "2026-12-30", updated: "2026-12-30" },
   "/embed": { published: "2026-11-30", updated: "2026-12-31" },
+  "/file-it-for-me": { published: "2027-01-01", updated: "2027-01-01" },
   "/free-mtd-software": { published: "2026-11-30", updated: "2026-12-26" },
   "/free-mtd-software-via-uk-banks": { published: "2026-11-26", updated: "2026-12-26" },
   "/guides": { published: "2026-11-26", updated: "2027-01-01" },

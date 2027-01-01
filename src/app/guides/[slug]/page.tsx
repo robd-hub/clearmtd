@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { FileItForMeCard } from "@/components/file-it-for-me-card";
 import { FreeDownloads } from "@/components/free-downloads";
 import { LaunchArticle } from "@/components/launch-page";
 import { getGuide, guidePages } from "@/data/launch-pages";
@@ -51,7 +52,11 @@ export default async function GuidePage({
       page={page}
       articleFirst
       afterArticle={
-        downloads ? <FreeDownloads items={downloads} placement={`guide-${slug}`} className="mt-12" /> : null
+        downloads ? (
+          <FreeDownloads items={downloads} placement={`guide-${slug}`} className="mt-12" />
+        ) : slug === "mtd-if-you-use-spreadsheets" ? (
+          <FileItForMeCard className="mt-12" topic="spreadsheet" />
+        ) : null
       }
     />
   );

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BadgerPicks } from "@/components/badger-picks";
 import { DeadlineChecker } from "@/components/deadline-checker";
 import { FaqList } from "@/components/faq-list";
+import { FileItForMeCard } from "@/components/file-it-for-me-card";
 import { FreeDownloads } from "@/components/free-downloads";
 import { JsonLd } from "@/components/json-ld";
 import { MtdCountdown } from "@/components/mtd-countdown";
@@ -86,6 +87,8 @@ export default function HomePage() {
           foldOnPhone
         />
       </div>
+
+      <FileItForMeCard className="mt-10" />
 
       <section className="mt-16">
         <h2 className="font-heading text-3xl tracking-tight text-foreground sm:text-4xl">Start with your situation</h2>
