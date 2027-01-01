@@ -23,7 +23,7 @@ export const pageDates: Record<string, PageDate> = {
   "/compare/clear-books-vs-sage": { published: "2026-12-16", updated: "2026-12-26" },
   "/compare/coconut-vs-taxfix": { published: "2026-12-12", updated: "2026-12-26" },
   "/compare/flonancial-vs-my-tax-digital": { published: "2026-12-29", updated: "2026-12-29" },
-  "/compare/freeagent-vs-coconut": { published: "2026-11-26", updated: "2026-12-22" },
+  "/compare/freeagent-vs-coconut": { published: "2026-11-26", updated: "2027-01-01" },
   "/compare/freeagent-vs-sage": { published: "2026-12-16", updated: "2026-12-26" },
   "/compare/freeagent-vs-tide": { published: "2027-01-01", updated: "2027-01-01" },
   "/compare/freeagent-vs-xero": { published: "2026-11-30", updated: "2026-12-26" },
@@ -174,6 +174,6 @@ export const pageDates: Record<string, PageDate> = {
   "/software/xero": { published: "2026-11-26", updated: "2026-12-26" },
   "/software/zoho-books": { published: "2026-11-29", updated: "2026-12-26" },
   "/take-home-pay-calculator": { published: "2026-12-09", updated: "2026-12-31" },
-  "/terms": { published: "2026-11-28", updated: "2026-12-14" },
+  "/terms": { published: "2026-11-28", updated: "2027-01-01" },
   "/what-to-charge-calculator": { published: "2026-12-09", updated: "2026-12-22" },
 };
