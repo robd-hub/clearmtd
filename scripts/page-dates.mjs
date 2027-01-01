@@ -193,6 +193,7 @@ const filePages = {
     "src/lib/qualifying-income.ts",
   ],
   "/take-home-pay-calculator": ["src/app/take-home-pay-calculator/page.tsx"],
+  "/rental-income-tax-calculator": ["src/app/rental-income-tax-calculator/page.tsx", "src/lib/rental-tax.ts"],
   "/what-to-charge-calculator": ["src/app/what-to-charge-calculator/page.tsx"],
   "/quarterly-totals-template": ["src/app/quarterly-totals-template/page.tsx"],
   "/mtd-landlord-spreadsheet": ["src/app/mtd-landlord-spreadsheet/page.tsx", "src/data/sa105-boxes.json"],

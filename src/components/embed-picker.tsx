@@ -28,7 +28,7 @@ export function EmbedPicker({ tools }: { tools: (EmbedTool & { snippet: string }
   return (
     <section id="embed-picker" aria-label="Choose a tool" className="mt-8 scroll-mt-6">
       <h2 className="font-heading text-3xl tracking-tight">Choose a tool</h2>
-      <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {tools.map((entry) => (
           <button
             key={entry.id}

@@ -10,6 +10,8 @@ const guideDownloads: Record<string, ("calendar" | "spreadsheet")[]> = {
   "mtd-quarterly-deadlines": ["calendar"],
   "first-mtd-quarterly-update": ["calendar", "spreadsheet"],
   "mtd-30000-threshold-april-2027": ["calendar"],
+  "mtd-50000-threshold-april-2026": ["calendar"],
+  "mtd-7-february-2027-deadline": ["calendar", "spreadsheet"],
   "mtd-20000-threshold-april-2028": ["calendar"],
   "mtd-jointly-owned-property": ["spreadsheet", "calendar"],
 };

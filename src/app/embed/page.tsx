@@ -12,7 +12,7 @@ import { breadcrumbJsonLd, faqJsonLd, pageMeta, webPageJsonLd } from "@/lib/seo"
 
 const title = "Free MTD Calculators for Your Website";
 const description =
-  "Add a free MTD start-date checker, threshold calculator, deadline countdown, take-home or day rate calculator to your website. Copy one snippet, no sign-up.";
+  "Add a free MTD start-date checker, threshold calculator, countdown, rental tax, take-home or day rate calculator to your website. Copy one snippet, no sign-up.";
 
 export const metadata: Metadata = pageMeta({ title, description, path: "/embed" });
 
@@ -33,7 +33,7 @@ const faqs = [
   {
     question: "Does it cost anything?",
     answer:
-      "No. All five tools are free to embed and there is nothing to sign up for. We only ask that you keep the short credit line under each one.",
+      "No. All six tools are free to embed and there is nothing to sign up for. We only ask that you keep the short credit line under each one.",
   },
   {
     question: "Does it collect my clients’ details?",
@@ -58,7 +58,7 @@ const faqs = [
   {
     question: "I’m a letting agent. Is it useful for my landlords?",
     answer:
-      "Yes. The start-date checker and the threshold calculator cover people with rental income only as well as those who also have self-employed income. Our free one-page 2027 Landlord MTD Cheat Sheet covers start dates, quarterly deadlines, record keeping, joint ownership and the England landlord register, ready to print or forward. For landlords who want to go further, our guide to software for landlords compares the tools, and our free quarterly totals spreadsheet helps them get their figures ready. You are welcome to share or link to any of them.",
+      "Yes. The start-date checker and the threshold calculator cover people with rental income only as well as those who also have self-employed income. The rental tax calculator shows the tax on their rent after mortgage interest relief, and what changes in April 2027. Our free one-page 2027 Landlord MTD Cheat Sheet covers start dates, quarterly deadlines, record keeping, joint ownership and the England landlord register, ready to print or forward. For landlords who want to go further, our guide to software for landlords compares the tools, and our free quarterly totals spreadsheet helps them get their figures ready. You are welcome to share or link to any of them.",
   },
   {
     question: "Something looks wrong. Who do I tell?",
@@ -83,7 +83,7 @@ export default function EmbedPage() {
             Put our free MTD tools on your website
           </h1>
           <p className="mt-4 text-lg leading-8 text-muted-foreground">
-            Give your clients or members a start-date checker, a threshold calculator, a deadline countdown, or a take-home pay or day rate calculator, on your own page. Each one is free, needs no sign-up and sets no cookies.
+            Give your clients or members a start-date checker, a threshold calculator, a deadline countdown, or a rental tax, take-home pay or day rate calculator, on your own page. Each one is free, needs no sign-up and sets no cookies.
           </p>
         </header>
         {video ? <SiteVideo video={video} className="lg:w-80" /> : null}

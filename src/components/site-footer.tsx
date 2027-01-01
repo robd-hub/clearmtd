@@ -29,6 +29,7 @@ const columns = [
     title: "Free tools",
     links: [
       { href: "/mtd-threshold-calculator", label: "MTD threshold calculator" },
+      { href: "/rental-income-tax-calculator", label: "Rental tax calculator" },
       { href: "/take-home-pay-calculator", label: "Take-home pay calculator" },
       { href: "/what-to-charge-calculator", label: "What to charge calculator" },
       { href: "/quarterly-totals-template", label: "Quarterly spreadsheet" },
