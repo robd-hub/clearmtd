@@ -51,6 +51,15 @@ export const embedTools: EmbedTool[] = [
     height: 300,
   },
   {
+    id: "rental-tax-calculator",
+    name: "Rental tax calculator",
+    frameTitle: "Rental income tax calculator",
+    summary: "Work out the tax on rent after mortgage interest relief, now and at the higher rates planned from April 2027.",
+    path: "/embed/rental-tax-calculator",
+    sitePath: "/rental-income-tax-calculator",
+    height: 960,
+  },
+  {
     id: "take-home-calculator",
     name: "Take-home pay calculator",
     frameTitle: "Take-home pay calculator",

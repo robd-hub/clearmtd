@@ -186,7 +186,11 @@ export const audienceHubs: Record<HubAudience, { heading: string; groups: HubGro
       },
       {
         heading: "Tools",
-        links: [...tools, { href: "/mtd-landlord-spreadsheet", title: "Free landlord income and expenses spreadsheet" }],
+        links: [
+          ...tools,
+          { href: "/rental-income-tax-calculator", title: "Rental income tax calculator" },
+          { href: "/mtd-landlord-spreadsheet", title: "Free landlord income and expenses spreadsheet" },
+        ],
       },
     ],
   },
